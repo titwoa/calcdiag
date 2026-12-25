@@ -29,7 +29,7 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 3. **Construire.** Astro assemble les pages. La même source donne aussi un fichier unique, qui s'ouvre sans connexion.
 4. **Essayer.** Microsoft Edge, commandé par un script, ouvre chaque onglet, essaie les listes et les doutes, et produit les notes.
 5. **Garder l'historique.** Git enregistre chaque version des textes et des programmes : ce qui a changé, quand et pourquoi. On peut revenir à tout état antérieur.
-6. **Publier.** L'envoi vers GitHub déclenche GitHub Actions, qui reconstruit le site. GitHub Pages sert ensuite les pages, à l'adresse regrain.fr/calculs-ba/.
+6. **Publier.** L'envoi vers GitHub déclenche GitHub Actions, qui reconstruit le site. GitHub Pages sert ensuite les pages, à l'adresse regrain.fr/calcdiag/.
 
 ### Les logiciels
 

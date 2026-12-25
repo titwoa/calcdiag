@@ -71,14 +71,14 @@ Le fichier `.github/workflows/publier.yml` construit et met en ligne le site à 
 
 4. Une fois le dépôt en ligne, mettre `ouvert: true` sous « avis » dans `textes/0-site.md`, puis reconstruire : les internautes peuvent alors poser une question ou laisser un commentaire. Les messages arrivent dans l'onglet « Issues » du dépôt, publics, et GitHub prévient le propriétaire.
 
-### Adresse https://regrain.fr/calculs-ba/
+### Adresse https://regrain.fr/calcdiag/
 
 Relevé le 24 décembre 2026 : regrain.fr est servi par le dépôt `titwoa/regrain.fr` (dossier `docs/` de la branche `master`). Le compte `olitur` sert canopee.org : un dépôt créé sur ce compte n'apparaîtra pas sous regrain.fr.
 
 GitHub place les dépôts d'un compte sous le domaine de son site principal, celui du dépôt `<compte>.github.io` ([documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)). Deux solutions :
 
-- **A, conseillée.** Sur le compte `titwoa`, renommer le dépôt `regrain.fr` en `titwoa.github.io`, vérifier que regrain.fr répond toujours, puis créer sur ce même compte le dépôt `calculs-ba`, en minuscules, avec `olitur` comme collaborateur. Chaque envoi sur `main` publie alors le site à cette adresse.
-- **B.** Copier le site construit avec `BASE=/calculs-ba` dans `public/calculs-ba/` du dépôt `titwoa/regrain.fr`, puis reconstruire ce site. À refaire à chaque mise à jour. Le dossier `docs/` seul ne suffit pas : il est réécrit à chaque construction.
+- **A, conseillée.** Sur le compte `titwoa`, renommer le dépôt `regrain.fr` en `titwoa.github.io`, vérifier que regrain.fr répond toujours, puis créer sur ce même compte le dépôt `calcdiag`, en minuscules, avec `olitur` comme collaborateur. Chaque envoi sur `main` publie alors le site à cette adresse.
+- **B.** Copier le site construit avec `BASE=/calcdiag` dans `public/calcdiag/` du dépôt `titwoa/regrain.fr`, puis reconstruire ce site. À refaire à chaque mise à jour. Le dossier `docs/` seul ne suffit pas : il est réécrit à chaque construction.
 
 Reporter le dépôt choisi dans `depot:`, sous « avis », dans `textes/0-site.md`.
 

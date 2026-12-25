@@ -83,7 +83,7 @@ commun:
     attente: "Préparation…"
     site: "CalcDiag"
     # Adresse du lien « CalcDiag » quand la note est faite sur le poste ; en ligne, le site met la sienne
-    adresse: "https://regrain.fr/calculs-ba/"
+    adresse: "https://regrain.fr/calcdiag/"
     page: "page"
     ouvrage: "Ouvrage :"
     releve: "Relevé du :"
