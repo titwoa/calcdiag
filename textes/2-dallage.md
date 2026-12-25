@@ -56,6 +56,12 @@ vues:
     titre: "Les joints et la charge admissible, vus de dessus"
     glisser: "La couleur donne la charge permise quand le centre de la machine, ou le pied, est à cet endroit. Faites glisser la charge pour essayer."
     partout: "La charge couvre le dallage, loin des joints libres."
+  coupe:
+    titre: "Coupe A-A : la charge étudiée, le béton et le sol"
+    texte: "Même charge et mêmes joints que sur le plan. Pour une machine, la coupe passe par deux des quatre pieds, vers le joint le plus proche. En bleu, la zone de sol qui réagit sous chaque pied, de largeur Deq. Les lignes brisées indiquent que chaque couche continue au-delà du dessin. Une couche de plus de 3 m est dessinée raccourcie."
+    scie: "joint scié"
+    coupe: "fractionnement"
+    bord: "bord"
   joints:
     titre: "Les deux sortes de joints, en coupe"
     texte: "Schéma de principe, sans échelle."
@@ -65,9 +71,6 @@ vues:
     coupe: "Joint de fractionnement"
     coupe_relie: "coupé sur toute l'épaisseur ; un goujon relie"
     coupe_libre: "coupé sur toute l'épaisseur ; rien ne relie"
-  coupe:
-    titre: "Coupe : le béton et le sol"
-    texte: "En bleu, la zone de sol qui réagit sous une charge isolée, de largeur Deq. Les lignes brisées indiquent que chaque couche continue au-delà du dessin. Une couche de plus de 3 m est dessinée raccourcie."
   doute:
     titre: "Et si le sol était plus mou ?"
     texte: "Le module du sol naturel est la donnée la moins sûre. Le grand point est votre valeur."
@@ -156,7 +159,7 @@ Le module dit combien le sol s'écrase sous une charge. Ici, il vient d'un essai
 
 [exemple] E<sub>s</sub> = 2,67 × 2,2 = **{exemple:dl_E} MPa**.
 
-[voir] Au centre : « Coupe : le béton et le sol ».
+[voir] Au centre : « Coupe A-A : la charge étudiée, le béton et le sol ».
 
 ### 2. La raideur du béton
 

@@ -21,6 +21,7 @@ export default ({ $, t, C }) => {
   let E, mode, ech = 1, essai, memo = {}; const relie = {}, prendre = () => { essai = C.essai; for (const c of GENRES) relie[c] = +C[c]; };
   const demi = I => mode === "machine" ? [I.a / 2, I.c / 2] : [0, 0];
 
+  const seul = I => I.mode !== "repartie";
   const TEINTES = ["#eef6fa", "#cfe5ef", "#9fcadd", "#62a5c2", "#2b7a9b"];
   // Carte des charges admissibles : une image d'un point par case, et des seuils ronds
   function fond(I) {
@@ -34,18 +35,27 @@ export default ({ $, t, C }) => {
     val.forEach((v, n) => { g.fillStyle = v == null ? "#e3e6e4" : v < Q ? "#e9a9a4" : TEINTES[m.seuils.filter(s => v >= s).length]; g.fillRect(n % nx, ny - 1 - Math.floor(n / nx), 1, 1); });
     return cv.toDataURL();
   }
-  function plan(I, r) {
+  // Coupe A-A, commune au plan et à la coupe : par une rangée de pieds, dans le sens du joint le plus proche ; positions en m le long de la coupe
+  function trace(I, r) {
+    const P = pieds(I), dist = (l, v) => Math.min(...l.map(j => Math.abs(j.pos - v))), milieu = [I.lx[1].pos / 2, I.ly[1].pos / 2], proche = (l, n) => Math.min(...P.map(p => dist(l, p[n]))), s = P.length && proche(I.ly, 1) < proche(I.lx, 0) - 1e-6 ? 1 : 0;   // s : 0 coupe selon x, 1 selon y
+    const J = s ? I.ly : I.lx, o = 1 - s, rangs = [...new Set(P.map(p => p[o]))].sort((a, b) => dist(s ? I.lx : I.ly, a) - dist(s ? I.lx : I.ly, b) || a - b), fixe = rangs[0] ?? milieu[o], F = P.filter(p => p[o] === fixe).map(p => p[s]).sort((a, b) => a - b);
+    let de = (F[0] ?? milieu[s]) - r.D / 2 - .15, a = (F.at(-1) ?? milieu[s]) + r.D / 2 + .15; const base = a - de;
+    if (F.length) { const g = Math.max(...J.map(j => j.pos).filter(p => p <= F[0] + 1e-9)), d = Math.min(...J.map(j => j.pos).filter(p => p >= F.at(-1) - 1e-9)), eg = F[0] - g, ed = d - F.at(-1); for (const [e, v] of [[eg, g - .5], [ed, d + .5]].sort((x, y) => x[0] - y[0])) { const n = [Math.min(de, v), Math.max(a, v)]; if (n[1] - n[0] <= Math.max(2.4 * base, 7)) [de, a] = n; } }
+    return { s, fixe, F, de, a, J: J.filter(j => j.pos > de + 1e-6 && j.pos < a - 1e-6) };
+  }
+  function plan(I, r, A) {
     const W = 760, k = Math.min(600 / I.X, 440 / I.Y), x0 = (W - I.X * k) / 2 + 8, y0 = 44, X = x => x0 + x * k, Y = y => y0 + (I.Y - y) * k, H = Y(0) + 84, B = [X(0), Y(I.Y), I.X * k, I.Y * k], seul = mode !== "repartie", m = seul ? fond(I) : null; ech = k;
     let s = m?.c ? `<image href="${image(m, I.Q)}" x="${B[0]}" y="${B[1]}" width="${B[2]}" height="${B[3]}" preserveAspectRatio="none" style="image-rendering:pixelated"/>` : RC(...B, 'fill="#e9ecea"');
     const style = g => g === "scie" ? 'stroke-width="1.3" stroke-dasharray="8 5"' : `stroke-width="${g === "bord" ? 2.4 : 4}"`;
     for (const j of I.lx) s += LG(X(j.pos), Y(0), X(j.pos), Y(I.Y), style(j.genre)); for (const j of I.ly) s += LG(X(0), Y(j.pos), X(I.X), Y(j.pos), style(j.genre));
+    { const f = A.fixe, lim = A.s ? I.Y : I.X, p = Math.max(A.de, 0), q = Math.min(A.a, lim), pt = (v, d) => A.s ? [X(f), Y(v) - d] : [X(v) + d, Y(f)], bout = (v, d) => { const [x, y] = pt(v, 0), [u, w] = pt(v, d), [tx, ty] = pt(v, d * 2.1); s += LG(x, y, u, w, 'stroke-width="3"') + `<text x="${tx}" y="${ty + 5}" font-size="14" font-weight="700" fill="#1d2521" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">A</text>`; }; s += LG(...pt(p, 0), ...pt(q, 0), 'stroke-width="1.1" stroke-dasharray="9 3 2 3"'); bout(p, -9); bout(q, 9); }
     if (seul) {
       const P = pieds(I), [dx, dy] = demi(I), p = Math.max(I.plat, 6 / k), e = Math.max(0, 40 - (2 * Math.min(dx, dy) + p) * k) / 2;
       s += "<g data-charge>" + RC(X(I.x - dx - p / 2) - e, Y(I.y + dy + p / 2) - e, (2 * dx + p) * k + 2 * e, (2 * dy + p) * k + 2 * e, 'fill="#fff" fill-opacity="0"') + (mode === "machine" ? RC(X(I.x - dx - p / 2), Y(I.y + dy + p / 2), (2 * dx + p) * k, (2 * dy + p) * k, 'fill="#fff" fill-opacity=".55" stroke="#b52a2a" stroke-width="1.4"') : "");
       for (const [x, y] of P) s += RC(X(x - p / 2), Y(y + p / 2), p * k, p * k, 'fill="#b52a2a"');
       s += etiquette(X(I.x), Y(I.y + dy) - p * k / 2 - 8, `${mode === "machine" ? "4 × " : ""}${fr(I.Q, 0)} kN`) + "</g>";
       if (I.x * k > 46) s += coteH(X(0), X(I.x), y0 - 16, `${fr(I.x)} m`); if (I.y * k > 46) s += coteV(Y(I.y), Y(0), X(I.X) + 40, `${fr(I.y)} m`);
-    } else s += etiquette(X(I.lx[1].pos / 2), Y(I.ly[1].pos / 2) + 5, `${fr(I.q, 1)} kN/m²`);
+    } else s += etiquette(X(I.lx[1].pos / 2), Y(I.ly[1].pos / 2) - 12, `${fr(I.q, 1)} kN/m²`);
     const a = I.lx[1].pos, b = I.ly[1].pos;
     s += coteH(X(0), X(a), Y(0) + 26, `${fr(a)}`, Y(0) + 6) + coteH(X(0), X(I.X), Y(0) + 54, `${fr(I.X)} m`, Y(0) + 6) + coteV(Y(b), Y(0), X(0) - 24, `${fr(b)}`, X(0) - 6) + coteV(Y(I.Y), Y(0), X(0) - 54, `${fr(I.Y)} m`, X(0) - 6);
     $("plan").innerHTML = SVG(W, H, s, "Plan du dallage, de ses joints, de la charge et des charges admissibles");
@@ -61,27 +71,39 @@ export default ({ $, t, C }) => {
     $("joints").innerHTML = SVG(W, H, s, "Coupes d'un joint scié et d'un joint de fractionnement");
   }
   // Couches alignées à gauche, du côté des cotes ; à droite, chacune s'arrête avant celle du dessous. Lignes brisées : la matière continue au-delà du dessin.
-  function coupe(I, r) {
-    const vue = I.couches.map(c => c.ep == null ? .5 : Math.min(c.ep, 3)), prof = I.H + vue.reduce((a, b) => a + b, 0), W = 760, k = Math.min(300 / prof, 330 / r.D), x0 = 96, l = 360, marche = 30, y0 = 76, xc = x0 + l / 2;
+  function coupe(I, r, A) {
+    const vue = I.couches.map(c => c.ep == null ? .5 : Math.min(c.ep, 3)), prof = I.H + vue.reduce((a, b) => a + b, 0), W = 760, l = 380, k = Math.min(300 / prof, l / (A.a - A.de)), x0 = 96, marche = 24, y0 = 92, mil = (A.de + A.a) / 2, X = v => x0 + l / 2 + (v - mil) * k, xc = x0 + l / 2, bords = A.J.filter(j => j.genre === "bord").map(j => j.pos), fin = A.s ? I.Y : I.X, xg = bords.includes(0) ? X(0) : x0, xd = bords.includes(fin) ? X(fin) : null;
     const cm = v => v < 1 ? `${fr(v * 100, v * 100 % 1 > .05 ? 1 : 0)} cm` : `${fr(v)} m`, coupee = (x, y1, y2) => { const m = (y1 + y2) / 2, b = Math.min(7, (y2 - y1) / 4.5); return `L${x} ${m - 2 * b}L${x - 5} ${m - b}L${x + 5} ${m + b}L${x} ${m + 2 * b}L${x} ${y2}`; };
     const C_ = [{ ep: I.H, h: Math.max(18, I.H * k), f: "#e9ecea", nom: t("couches.beton"), trait: 1.5 }, ...I.couches.map((c, i) => ({ ep: c.ep, h: Math.max(18, vue[i] * k), f: { forme: "#e6dcc6", sol: "#f3ead9", fond: "#d9cbae" }[c.id], nom: `${t("couches." + c.id)} : E = ${fr(c.Es, 1)} MPa`, trait: .8 }))];
     let s = "", z = y0; const hd = C_[0].h, bas = y0 + C_.reduce((a, c) => a + c.h, 0), xt = x0 + l + marche * (C_.length - 1) + 18;
     C_.forEach((c, i) => {
+      if (!i) { const y2 = z + c.h, x2 = xd ?? x0 + l, cote = xd ? `L${xd} ${y2}` : coupee(x2, z, y2); s += `<path d="M${xg} ${z}L${x2} ${z}${cote}L${xg} ${y2}Z" fill="${c.f}" stroke="#1d2521" stroke-width="1.5"/>` + LG(x2 + 8, z + c.h / 2, xt - 5, z + c.h / 2, 'stroke-width=".7" style="stroke:var(--discret)"') + T(xt, z + c.h / 2 + 4.5, c.nom, 'font-weight="700"') + T(x0 - 32, z + c.h / 2 + 4.5, cm(c.ep), 'text-anchor="end"'); if (xg > x0) s += LG(x0 - 4, z, xg, z, 'stroke-width=".8"'); s += LG(x0, y2, x0 + l, y2, 'stroke-width=".8"'); z = y2; return; }
       const y2 = z + c.h, x2 = x0 + l + marche * i, dernier = i === C_.length - 1, ym = z + c.h / 2;
       s += `<path d="M${x0} ${z}L${x2} ${z}${coupee(x2, z, y2)}L${x0} ${y2}Z" fill="${c.f}"/><path d="M${x0} ${z}L${x2} ${z}${coupee(x2, z, y2)}${dernier ? "" : `L${x0} ${y2}`}" fill="none" stroke="#1d2521" stroke-width="${c.trait}"/>`;
       s += LG(x2 + 8, ym, xt - 5, ym, 'stroke-width=".7" style="stroke:var(--discret)"') + T(xt, ym + 4.5, c.nom, 'font-weight="700"');
       if (c.ep != null) s += T(x0 - 32, ym + 4.5, cm(c.ep), 'text-anchor="end"');
       z = y2;
     });
-    s += briseeH(bas, x0, x0 + l + marche * (C_.length - 1)) + `<path d="M${x0} ${y0}${coupee(x0, y0 + hd, bas)}" fill="none" stroke="#1d2521" stroke-width="1"/>`;
+    s += briseeH(bas, x0, x0 + l + marche * (C_.length - 1)) + `<path d="M${x0} ${xg > x0 ? y0 + hd : y0}${coupee(x0, y0 + hd, bas)}" fill="none" stroke="#1d2521" stroke-width="1"/>`;
     // Cotes en chaîne, une par couche d'épaisseur connue
     let y = y0; const xa = x0 - 24, tiret = v => LG(xa - 4, v + 4, xa + 4, v - 4, 'stroke-width="1.4"') + LG(xa + 5, v, x0 - 4, v, 'stroke-width=".8"'), connues = C_.filter(c => c.ep != null);
     s += tiret(y); for (const c of connues) { y += c.h; s += tiret(y); } s += LG(xa, y0 - 6, xa, y + 6, 'stroke-width=".8"');
-    const rx = r.D / 2 * k; s += `<path d="M${xc - rx} ${y0 + hd}A${rx} ${Math.min(rx, bas - y0 - hd)} 0 0 0 ${xc + rx} ${y0 + hd}" fill="#1f6f8b" fill-opacity=".1" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="6 4"/>`; z = bas;
-    if (mode === "repartie") { for (let i = 0; i <= 12; i++) s += fleche(x0 + l * i / 12, y0, 26); s += LG(x0, y0 - 26, x0 + l, y0 - 26, 'style="stroke:var(--rouge)" stroke-width="2"') + T(xc, y0 - 33, `${fr(I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
-    else s += RC(xc - I.plat / 2 * k, y0 - 4, I.plat * k, 4, 'fill="#b52a2a"') + fleche(xc, y0 - 3, 32) + T(xc, y0 - 42, `${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`);
-    s += coteH(xc - rx, xc + rx, z + 30, `Deq = ${fr(r.D)} m`, z + 6);
-    $("coupe").innerHTML = SVG(W, z + 50, s, "Coupe du dallage et des couches de sol");
+    const rx = r.D / 2 * k, ax = A.F.length ? A.F.map(X) : [xc]; for (const c of ax) s += `<path d="M${c - rx} ${y0 + hd}A${rx} ${Math.min(rx, bas - y0 - hd)} 0 0 0 ${c + rx} ${y0 + hd}" fill="#1f6f8b" fill-opacity=".1" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="6 4"/>`; z = bas;
+    // Joints traversés, à leur place : trait de scie et fissure, ou coupure sur toute l'épaisseur ; acier s'ils sont reliés
+    const ya = y0 + hd * .75, acier = 'style="stroke:var(--acier)"', noms = [];
+    for (const j of A.J) {
+      const x = X(j.pos), scie = j.genre === "scie"; if (scie) s += (relie.scie ? LG(x - 24, ya, x + 24, ya, acier + ' stroke-width="2"') : "") + `<path d="M${x} ${y0 + hd / 3}l-2 ${hd / 6}l4 ${hd / 4}l-2 ${hd / 4}" fill="none" stroke="#1d2521" stroke-width="1.1"/>` + RC(x - 1.8, y0 - .8, 3.6, hd / 3 + .8, 'fill="#fff" stroke="#1d2521" stroke-width=".9"');
+      else if (j.genre === "coupe") s += LG(x, y0, x, y0 + hd, 'stroke-width="3.4"') + (relie.coupe ? LG(x - 18, y0 + hd / 2, x + 18, y0 + hd / 2, acier + ' stroke-width="4"') : "");
+      if (noms.every(n => Math.abs(n - x) > 104)) { noms.push(x); s += LG(x, 22, x, y0 - 3, 'stroke-width=".7" style="stroke:var(--discret)"') + T(x, 16, t("vues.coupe." + j.genre), 'text-anchor="middle"'); }
+    }
+    if (mode === "repartie") { const g = xg, d = xd ?? x0 + l; for (let i = 0; i <= 12; i++) s += fleche(g + (d - g) * i / 12, y0, 26); s += LG(g, y0 - 26, d, y0 - 26, 'style="stroke:var(--rouge)" stroke-width="2"') + T(xc, y0 - 33, `${fr(I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
+    else {
+      const lp = Math.max(5, I.plat * k), serre = ax.length > 1 && ax[1] - ax[0] < 52; for (const c of ax) s += RC(c - lp / 2, y0 - 4, lp, 4, 'fill="#b52a2a"') + fleche(c, y0 - 3, 32);
+      for (const c of serre ? [(ax[0] + ax[1]) / 2] : ax) s += etiquette(c, y0 - 42, `${serre ? "2 × " : ""}${fr(I.Q, 0)} kN`);
+      const pts = [...new Set([...A.J.map(j => j.pos), ...A.F].map(v => Math.round(v * 1000) / 1000))].sort((a, b) => a - b); for (let i = 1; i < pts.length; i++) { const u = X(pts[i - 1]), v = X(pts[i]), e = fr(pts[i] - pts[i - 1]), petit = v - u < 30; if (v - u < 3) continue; s += coteH(u, v, z + 30, petit ? "" : e, z + 6) + (petit ? T(i === 1 ? u - 9 : v + 9, z + (i === 1 || i === pts.length - 1 ? 27 : 44), e, `text-anchor="${i === 1 ? "end" : "start"}"`) : ""); }
+    }
+    const yd = z + (seul(I) ? 58 : 30); s += coteH(ax[0] - rx, ax[0] + rx, yd, `Deq = ${fr(r.D)} m`, yd - 14);
+    $("coupe").innerHTML = SVG(W, yd + 20, s, "Coupe du dallage et des couches de sol");
   }
   function doute(I) {                                               // taux selon le module du sol naturel, de 4 fois plus mou à 4 fois plus raide
     const i = I.couches.findIndex(c => c.id === "sol"), fs = [.25, .35, .5, .7, 1, 1.4, 2, 2.8, 4], v = fs.map(f => avecSol(I, f, i)), m = Math.max(1.15, ...v) * 1.08, W = 760, x = f => 70 + 640 * Math.log(f / .25) / Math.log(16), y = a => 210 - 180 * a / m;
@@ -130,7 +152,7 @@ export default ({ $, t, C }) => {
       if (seul && (2 * dx > I.X || 2 * dy > I.Y)) return { bloque: [t("alertes.trop_grande")] };
       if (seul) { const x = borne(I.x, dx, I.X - dx), y = borne(I.y, dy, I.Y - dy); if (Math.abs(x - I.x) + Math.abs(y - I.y) > 1e-6) avis.push(t("alertes.ramenee")); I.x = x; I.y = y; }
       const r = ensemble(I), p = Math.max(...r.V.map(v => v.taux));
-      plan(I, r); joints(); coupe(I, r); const mou = doute(I); deroule(I, r);
+      const A = trace(I, r); plan(I, r, A); joints(); coupe(I, r, A); const mou = doute(I); deroule(I, r);
       if (essai === "panda" || essai === "dcp") avis.push(t(essai === "dcp" ? "alertes.calage_dcp" : "alertes.calage"));
       if (Math.max(mou, p) > 1 && p <= 1) avis.push(t("alertes.sol_mou", { t: fr(mou) }));
       if (seul && I.plat <= .3 && r.C.taux !== 0 && r.C.sigma / r.sl > .5 && r.C.sigma <= r.sl) avis.push(t("alertes.platine"));
