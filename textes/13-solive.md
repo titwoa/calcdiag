@@ -339,6 +339,8 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 - Le glissement des boulons dans le bois et la flèche d'effort tranchant, qui ajoutent un peu de flèche.
 - La place des boulons près des bords du bois (EN 1995-1-1, tableau 8.4).
 
+- Les boulons entre le bois et le Kerto : leurs formules (EN 1995-1-1, 8.6 et 8.7) restent à confronter au texte de la norme.
+
 Hypothèses : appuis simples ; boulons 8.8, filetage dans le plan de cisaillement ; effet de corde négligé ; valeurs recommandées par les Eurocodes. Les annexes nationales françaises n'ont pas été lues : elles peuvent modifier ces valeurs.
 
 Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; classes de bois : extrait de la NF EN 338 dans le guide d'initiation à la charpente du Codifab ; Kerto-S : déclaration de performances de Metsä Wood du 10 juillet 2023 ; profilés : catalogue ArcelorMittal V2026-3, pages 104 à 109.
