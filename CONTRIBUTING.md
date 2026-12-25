@@ -25,3 +25,7 @@ Les calculs sont comparés à un second programme, en Python, qui n'est pas dans
 - Rien d'inventé : une valeur vient d'une norme, d'un document de fabricant ou d'une mesure, et sa source est citée. Ce qui n'a pas été vérifié est signalé.
 - Pas de nom, d'adresse ni de plan d'un client ; pas de copie de norme. Tout ce qui est envoyé est public.
 - Des phrases courtes, en français courant ; les termes du calcul de structures sont expliqués dans `textes/0-glossaire.md`.
+
+## Licence de votre contribution
+
+En proposant une modification, vous acceptez de la diffuser sous la licence du projet, EUPL 1.2 (`LICENSE`).

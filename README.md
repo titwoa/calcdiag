@@ -1,8 +1,68 @@
 # CalcDiag
 
-Que peut porter cet élément existant ? Ce site vérifie la portance d'un sol, une poutre ou une solive en bois et son renfort, une poutre en profilé d'acier, une longrine de répartition sur poutrelles, un dallage sur terre-plein, un plancher à dalle pleine ou à poutrelles-hourdis, une poutre, un poteau, une semelle isolée ou filante, d'après les mesures faites sur place, puis suit la charge du plancher au sol. Les doutes sur les mesures sont chiffrés ; le relevé s'enregistre dans un fichier. Les calculs se font dans le navigateur ; aucune donnée n'est envoyée.
+**Que peut porter cet ouvrage existant ?** CalcDiag vérifie la charge admissible d'un élément de structure d'après les mesures faites sur place : sol, bois, béton armé, acier.
 
-Aide à la vérification : ne remplace pas la note d'un ingénieur structure.
+**[Ouvrir le site : regrain.fr/calcdiag](https://regrain.fr/calcdiag/)**
 
-- `textes/` : tous les textes, un fichier Markdown par page.
-- `src/` : le site, construit avec Astro ; mode d’emploi dans `LISEZMOI.md`.
+![Page d'accueil de CalcDiag : coupe d'un bâtiment, avec le taux de travail de chaque élément](.github/images/accueil.webp)
+
+> **Aide à la vérification.** Ce site ne remplace pas la note d'un ingénieur structure, et aucun ingénieur n'a encore relu ses calculs. En cas de fissure large, de rouille ou de plancher qui s'affaisse, arrêtez de charger et demandez un avis.
+
+## Ce que l'on peut vérifier
+
+| Matériau | Éléments |
+|---|---|
+| Sol | Portance sous une fondation |
+| Bois | Poutre ou solive, et son renfort par des profilés en U ou du Kerto |
+| Béton armé | Dallage, plancher à dalle pleine, plancher à poutrelles-hourdis, poutre, poteau, semelle isolée, semelle filante |
+| Acier | Poutre en profilé, longrine de répartition |
+
+La descente de charges suit ensuite la charge du plancher jusqu'au sol, et désigne l'élément le plus faible.
+
+- **Doutes chiffrés** : chaque mesure peut avoir une valeur basse et une valeur haute. La réponse est alors oui, non, ou « mesurez d'abord ».
+- **Note de calcul en PDF** : verdict, formules, articles des Eurocodes, graphiques et dessins cotés sur une feuille A3.
+- **Rien n'est envoyé** : les calculs se font dans le navigateur, et les saisies y restent.
+
+## Participer
+
+- **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
+- **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Ce qu'il reste à faire** : la liste est dans [textes/0-participer.md](textes/0-participer.md), et sur la page d'accueil du site.
+
+## Lancer le site sur son ordinateur
+
+Il faut [Node.js](https://nodejs.org/) 26.
+
+```sh
+git clone https://github.com/titwoa/calcdiag.git
+cd calcdiag
+npm ci
+npm run dev
+```
+
+L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `dist/`.
+
+## Ce que contient le dépôt
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| `textes/` | Tous les textes, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
+| `src/calcul/` | Les calculs (`moteur-*.js`) et leur affichage |
+| `src/note/` | La note en PDF, composée par Typst dans le navigateur |
+| `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
+| `public/guides/` | Les deux guides PDF joints au site |
+| `.github/workflows/` | La construction et la mise en ligne automatiques |
+| `LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
+
+Les commandes `just` citées dans `LISEZMOI.md` servent sur le poste de l'auteur. Elles comparent aussi les calculs à un second programme, en Python, qui n'est pas dans ce dépôt.
+
+## Licence
+
+Le programme et les textes du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+
+Ne sont pas couverts par cette licence :
+
+- les **photos**, de Wikimedia Commons : auteur et licence de chacune dans [textes/0-site.md](textes/0-site.md), sous `photos` ;
+- les **polices**, sous [licence OFL](src/note/polices/OFL.txt) ;
+- les **deux guides PDF** de `public/guides/`, qui portent leurs propres mentions ;
+- les **bibliothèques** installées par `npm`, chacune sous sa licence.

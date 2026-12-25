@@ -44,3 +44,5 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 | Hébergement | GitHub Actions et GitHub Pages |
 
 Les versions ont été relevées le 24 décembre 2026. Polices : Jost et Atkinson Hyperlegible, et Noto Sans pour les lettres grecques des notes, toutes sous licence libre OFL.
+
+Le programme et les textes du site sont sous licence libre EUPL 1.2 (licence publique de l'Union européenne). Les photos, les polices et les deux guides PDF ont leurs propres droits.

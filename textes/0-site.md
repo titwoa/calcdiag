@@ -62,8 +62,8 @@ documents:
   - { guide: "2", fichier: "guide-planchers-2-reference.pdf", titre: "Guide 2, de référence", texte: "Les méthodes de calcul, les essais, les renforts et les exemples complets." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
-  ouvert: false
-  depot: "olitur/calcdiag"
+  ouvert: true
+  depot: "titwoa/calcdiag"
   titre: "Une question, un commentaire ?"
   texte: "Dites ce qui n'est pas clair, ce qui manque, ou ce qui vous semble faux. La réponse servira aussi aux autres lecteurs."
   genre: "C'est"

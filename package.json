@@ -1,5 +1,6 @@
 {
-  "name": "calcul-beton-arme-web",
+  "name": "calcdiag",
+  "license": "EUPL-1.2",
   "private": true,
   "type": "module",
   "scripts": {
