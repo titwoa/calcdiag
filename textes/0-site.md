@@ -49,7 +49,7 @@ documents:
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: false
-  depot: "olitur/calculs-BA"
+  depot: "olitur/calcdiag"
   titre: "Une question, un commentaire ?"
   texte: "Dites ce qui n'est pas clair, ce qui manque, ou ce qui vous semble faux. La réponse servira aussi aux autres lecteurs."
   genre: "C'est"

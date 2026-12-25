@@ -65,7 +65,7 @@ Sur le site en ligne, le bouton « Note en PDF » écrit la note avec Typst, dan
 
 Le fichier `.github/workflows/publier.yml` construit et met en ligne le site à chaque envoi sur la branche `main`. L'adresse s'adapte au nom du dépôt.
 
-1. Créer le dépôt vide `calculs-BA` sur le compte `olitur`. Avec un compte gratuit, il doit être public.
+1. Créer le dépôt vide `calcdiag` sur le compte `olitur`. Avec un compte gratuit, il doit être public.
 2. Dans le dépôt : Settings, Pages, Source : « GitHub Actions ».
 3. Avant chaque envoi, lancer `just web` : GitHub ne refait pas les contrôles de calcul.
 
