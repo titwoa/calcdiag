@@ -3,9 +3,13 @@ import { GC, GS, GG, GQ, flexionTe, tranchantSans, cherche } from "./moteur.js";
 import { portance, betonSeul } from "./moteur-sol.js";
 import { enfoncement, mini, nappes } from "./moteur-semelle.js";
 
-// I : B, t (mur), h, d, ht, ex (décalage de la charge), L (longueur) en m ; As en m²/m ; NG, NQ en kN/m ; terrain ou sol, comme la semelle isolée ; nue : sans aciers
+// Charge concentrée P sur le mur : elle descend entre deux droites partant des bords de son appui a, jusqu'à la semelle, à la hauteur H dessous. Mur armé : 30° sur la verticale (le DTU 23.1, 4.2.2.4, admet la pente 2/3, soit 33,7°) ; sans armatures : pente 1/3 (18,4°).
+// Au bout du mur, la longueur chargée reste centrée sur la charge : deux fois la distance c au bout le plus proche, au plus.
+export const PENTE = { arme: Math.tan(Math.PI / 6), seul: 1 / 3 };
+export const longueur = P => Math.min(P.a + 2 * P.H * PENTE[P.mur], 2 * Math.min(P.c, P.L / 2));
+// I : P = { G, Q (kN), a, H, c, L (m), mur } si une charge concentrée s'ajoute ; B, t (mur), h, d, ht, ex (décalage de la charge), L (longueur) en m ; As en m²/m ; NG, NQ en kN/m ; terrain ou sol, comme la semelle isolée ; nue : sans aciers
 export function verifier(I, k = 1) {
-  const fcd = I.fck / GC, fyd = I.fyk / GS, NQ = I.NQ * k, NEd = GG * I.NG + GQ * NQ, Nser = I.NG + NQ, pp = 25 * I.B * I.h, terre = I.gt * (I.B - I.t) * I.ht;
+  const fcd = I.fck / GC, fyd = I.fyk / GS, Ld = I.P ? longueur(I.P) : 1, NG = I.NG + (I.P ? I.P.G / Ld : 0), NQ = I.NQ * k + (I.P ? I.P.Q / Ld : 0), NEd = GG * NG + GQ * NQ, Nser = NG + NQ, pp = 25 * I.B * I.h, terre = I.gt * (I.B - I.t) * I.ht;
   const W = pp + terre, ec = (N, w) => I.ex * N / (N + w), e = ec(Nser, W), eu = ec(NEd, GG * W), ie = Math.max(.01, 1 - 2 * e / I.B), ieu = Math.max(.01, 1 - 2 * eu / I.B);
   const p = (Nser + W) / I.B, pu = (NEd + GG * W) / I.B, ter = { D: I.h + I.ht, ...(I.terrain || { methode: "etude", qadm: I.sol }) }, G = portance(ter, I.B, Infinity, p, pu, ie, ieu);
   // Débord : moitié de ce qui dépasse, plus le décalage ; pression du sol due au mur, sur la largeur utile
@@ -18,7 +22,7 @@ export function verifier(I, k = 1) {
     const l = deb + .15 * I.t, R = flexionTe(I.As, I.d, 1, 1, I.h, fcd, fyd), v = tranchantSans(I.As, 1, I.d, I.fck), VEd = pd * Math.max(0, deb - I.d); M = { MEd: pd * l * l / 2, l, R }; T = { VEd, v };
     V.push({ id: "M", taux: M.MEd / R.MRd, a: M.MEd, b: R.MRd, u: "kN·m/m", r: 1 }, { id: "V", taux: VEd / v.VRd, a: VEd, b: v.VRd, u: "kN/m", r: 1 });
   }
-  return { V, fcd, fyd, NEd, Nser, pp, terre, p, pu, pd, e, ie, ieu, deb, rigide, Td, Rd, C, M, T, G, ter, ...enfoncement(I, ter, I.B, Math.max(1, I.L / I.B), (I.NG + (I.psi2 ?? 1) * NQ + W) / I.B, (I.N0 || 0) > 0 ? (I.N0 + W) / I.B : 0) };
+  return { V, fcd, fyd, Ld: I.P ? Ld : 0, NG, NQ, NEd, Nser, pp, terre, p, pu, pd, e, ie, ieu, deb, rigide, Td, Rd, C, M, T, G, ter, ...enfoncement(I, ter, I.B, Math.max(1, I.L / I.B), (NG + (I.psi2 ?? 1) * NQ + W) / I.B, (I.N0 || 0) > 0 ? (I.N0 + W) / I.B : 0) };
 }
 export const admissible = I => cherche(k => verifier({ ...I, NQ: 1 }, k).V);
 // Aciers en travers nécessaires sous la charge étudiée (m²/m) : bielles si la semelle est épaisse, sinon flexion et tranchant du débord. calcul : null si le débord ne tient avec aucune quantité d'acier. repart : barres le long du mur, 20 % des aciers en travers (9.3.1.1 (2))

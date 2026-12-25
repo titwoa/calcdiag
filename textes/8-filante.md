@@ -3,7 +3,7 @@ onglet: "Semelle filante"
 titre: "Semelle filante"
 normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1) ; NF P94-261 pour le sol"
 chapeau: "La bande de béton qui court sous un mur porteur. Tout se compte pour 1 mètre de mur."
-groupes: { geometrie: "Géométrie", aciers: "Aciers relevés, en travers du mur", materiaux: "Matériaux", sol: "Portance du sol", etat: "État et passé", charge: "Charge à étudier, par mètre de mur" }
+groupes: { geometrie: "Géométrie", aciers: "Aciers relevés, en travers du mur", materiaux: "Matériaux", sol: "Portance du sol", etat: "État et passé", charge: "Charge à étudier, par mètre de mur", ponctuelle: "Charge concentrée sur le mur" }
 unites: { filante: "kN/m d'exploitation" }
 champs:
   B: "Largeur B"
@@ -21,18 +21,39 @@ champs:
   N0: "Charge déjà portée sans désordre"
   NG: "Charge permanente"
   NQ: "Charge d'exploitation"
+  PG: "Charge concentrée permanente"
+  PQ: "Charge concentrée d'exploitation"
+  pa: "Largeur d'appui, le long du mur"
+  pH: "Hauteur, de l'appui à la semelle"
+  pc: "Distance au bout de mur le plus proche"
   psi2: "Part de longue durée ψ₂, pour l'enfoncement"
 aides:
   geometrie: "Mur en limite de propriété : il est souvent au bord de la semelle. Saisir alors son décalage."
   aciers: "Beaucoup de semelles filantes n'ont pas d'acier en travers, ou seulement des barres le long du mur. Celles-ci ne comptent pas ici."
   sol: "Une valeur par défaut n'a aucun sens pour un vrai sol : remplacez-la par un essai. Voir « La portance du sol, en détail », plus bas."
+  ponctuelle: "Une poutre ou un poteau posé sur le mur. S'ajoute à la charge par mètre ; 0 s'il n'y en a pas. Mur en maçonnerie : choisir « Sans armatures »."
   etat: "Ø restant : 0 si l'acier est sain. Charge déjà portée : la plus forte que le mur a connue pendant des années, sans fissure ni enfoncement ; 0 si on l'ignore."
 listes:
   arme: { titre: "Aciers en travers", v_1: "Relevés sur place", v_0: "Aucun, ou inconnus" }
+  mur: { titre: "Le mur", v_arme: "Béton armé : diffusion à 30°", v_seul: "Sans armatures : pente 1/3, soit 18°" }
 vues:
+  long:
+    titre: "Élévation, semelle coupée dans son débord"
+    texte: "Le mur et la semelle sont deux ouvrages linéaires. Lignes brisées : l'ouvrage continue au-delà du dessin. Seule la semelle est coupée ; le mur est vu, en arrière. La terre au-dessus de la semelle n'est pas dessinée."
+    mur: "mur"
+    semelle: "semelle filante"
+    metre: "le mètre de mur calculé"
+    travers: "aciers en travers, vus en bout : Ø {o} tous les {e} cm"
+    filants: "barres le long du mur, non relevées ici"
+    coupe: "longueur du mur : {L} m"
+    hors_echelle: " ; hauteur hors échelle"
+    lineaire: "{n} kN/m (ELU)"
+    concentree: "P = {p} kN (ELU)"
+    diffusion: "la charge concentrée s'étale sur {L} m : {n} kN par mètre de semelle au total (ELU)"
+    entier: "mur montré en entier : {L} m"
   coupe:
-    titre: "Coupe en travers du mur"
-    texte: "Cotes en cm. En ocre : les bielles de béton comprimé, du mur vers les bords de la semelle. Hauteur du mur hors échelle."
+    titre: "Coupe A-A, en travers du mur"
+    texte: "Le mur et la semelle se prolongent en avant et en arrière du dessin. Cotes en cm. En ocre : les bielles de béton comprimé, du mur vers les bords de la semelle. Hauteur du mur hors échelle."
     travers: "aciers en travers Ø {o} tous les {e} cm : {a} cm²/m"
     requis: " pour {r} requis"
     filants: "barres le long du mur, non relevées ici"
@@ -110,11 +131,16 @@ alertes:
   d: "La hauteur utile d doit être inférieure à l'épaisseur de la semelle."
   mur: "Le mur est plus large que la semelle."
   ex: "Le mur sort de la semelle : réduire son décalage."
+  bout: "Charge concentrée trop près du bout du mur : son appui dépasse. Vérifier la distance et la largeur d'appui."
+  concentree: "Charge concentrée : la semelle est vérifiée sous la zone où elle s'étale. La résistance du mur sous l'appui et ses armatures horizontales ne sont pas vérifiées. Pas d'ouverture dans cette zone."
   nue: "Semelle calculée sans aciers : le béton seul doit résister à la traction. Il casse alors sans prévenir."
   mince: "Semelle mince et large : le débord est calculé comme une petite console."
   decalee: "Mur décalé : le sol n'est chargé que sur une partie de la largeur. La semelle tend aussi à tourner et à pousser le mur : à montrer à un ingénieur."
 calcul_note: "Pour 1 m de mur. Pression : charges réelles, puis majorées. Entre parenthèses, l'article de l'Eurocode 2 ; pour le sol, le tableau de la NF P94-261."
 calcul:
+  t0: "0. La charge concentrée"
+  diffusion: "Longueur de semelle chargée"
+  ajout: "Charge ajoutée, puis total par mètre"
   t1: "1. La pression sous la semelle"
   semelle: "Poids de la semelle"
   terre: "Poids des terres"
@@ -218,6 +244,18 @@ On garde le taux le plus élevé.
 
 ## Cas particuliers
 
+### Une charge concentrée sur le mur
+
+Une poutre ou un poteau posé sur le mur ne charge pas toute la semelle. Dans un mur en béton armé, sa charge s'étale en descendant, à 30° de la verticale de chaque côté. Sans armatures, elle s'étale moins : 1 de côté pour 3 de hauteur, soit environ 18°.
+
+[formule] Longueur de semelle chargée | L<sub>d</sub> = a + 2 H tan 30° ; sans armatures, L<sub>d</sub> = a + 2 H / 3
+
+[formule] Charge ajoutée, puis total par mètre | N<sub>G</sub> + P<sub>G</sub> / L<sub>d</sub> et N<sub>Q</sub> + P<sub>Q</sub> / L<sub>d</sub>
+
+a est la largeur d'appui et H la hauteur entre l'appui et la semelle. Près d'un bout de mur, la longueur est limitée à deux fois la distance au bout, pour rester centrée sous la charge. Deux charges voisines dont les zones se recouvrent s'additionnent : la page n'en traite qu'une.
+
+Le DTU 23.1 (NF P18-210, article 4.2.2.4) admet une pente de 2/3 pour un mur armé, soit 33,7° : les 30° retenus ici sont un peu plus prudents. Il donne 1/3 sans armatures. Cet article a été lu dans un résumé en ligne de l'édition de 1993, pas dans le texte officiel.
+
 ### Une semelle mince et large
 
 Si d est plus petit que (B − t) / 4, le débord plie comme une étagère. La page le calcule ainsi, à la place de l'étape 4.
@@ -281,6 +319,7 @@ Pour étudier un élargissement, cliquez sur « Garder comme avant », puis chan
 ## Ce que cette page ne vérifie pas
 
 - Le mur lui-même, et la rotation d'une semelle décalée.
+- La résistance du mur sous une charge concentrée, et ses armatures horizontales.
 - Une ouverture dans le mur, qui concentre la charge de chaque côté.
 - La différence d'enfoncement le long du mur, plusieurs couches de sol, une pente voisine.
 - La nappe d'eau, le gel et le retrait-gonflement des argiles.

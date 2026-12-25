@@ -27,13 +27,14 @@ function dessin(svg, styles) {                                      // un SVG au
 }
 
 // Vues qui sont des dessins : reprises au trait sur la feuille A3 ; les autres, efforts et graphiques, restent dans le texte
-const DESSINS = new Set(["plan", "coupe", "elev", "joints", "bande", "joint", "percage"]), COUPES = /^(coupe|bande|joints)$/, LARG = 382, HAUT = 211;
+const DESSINS = new Set(["plan", "long", "coupe", "elev", "joints", "bande", "joint", "percage"]), COUPES = /^(long|coupe|bande|joints)$/, LARG = 382, HAUT = 211;
 const hexa = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return !m.length || m[3] === 0 ? null : "#" + m.slice(0, 3).map(x => Math.round(x).toString(16).padStart(2, "0")).join(""); };
 function legende(leg, texte, coupe) {                               // légende d'un croquis au trait : point noir, hachure ou trait, puis le texte ; ce qui ne tenait qu'à une couleur disparaît
   return (leg ? [...leg.children].filter(e => !e.classList.contains("aide")) : []).map(e => {
     const i = e.querySelector("i"), mot = texte(e).replace(/&/g, "&amp;").replace(/</g, "&lt;"); if (!mot || /:\s*$/.test(mot)) return null; if (!i) return { forme: "", mot };
     const c = getComputedStyle(i), h = hexa(c.backgroundColor), m = matiere(h);
-    if (h) return !coupe || !m ? null : { forme: /Ø/.test(mot) ? '<circle cx="3" cy="-.9" r=".9"/>' : `<rect x="0" y="-2.1" width="6" height="2.4" fill="url(#${m}-m)" stroke="#000" stroke-width=".2"/>`, mot };
+    if (h && /, 0?\.[0-5]\d*\)$/.test(c.backgroundColor)) return { forme: '<rect x="0" y="-2.1" width="6" height="2.4" fill="none" stroke="#000" stroke-width=".2" stroke-dasharray="1 .6"/>', mot };   // zone translucide : contour en tirets, comme sur le dessin
+    if (h) return !coupe || !m ? null : { forme: /Ø/.test(mot) || c.borderTopLeftRadius === "50%" ? '<circle cx="3" cy="-.9" r=".9"/>' : `<rect x="0" y="-2.1" width="6" height="2.4" fill="url(#${m}-m)" stroke="#000" stroke-width=".2"/>`, mot };
     return { forme: `<path d="M0 -.9h6" stroke="#000" stroke-width="${Math.min(.6, parseFloat(c.borderTopWidth) * .2)}"${c.borderTopStyle === "dashed" ? ' stroke-dasharray="1.6 .9"' : ""}/>`, mot };
   }).filter(Boolean);
 }

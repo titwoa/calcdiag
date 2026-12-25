@@ -35,8 +35,8 @@ export default ({ $, t, C }) => {
   }
   function coupe(I, r, Z) {
     const W = 760, k = Math.min(500 / I.A, 200 / I.h), x0 = 380, haut = Math.max(50, Math.min(90, I.ht * k + 24)), y0 = 56 + haut, X = x => x0 + x * k, Y = z => y0 + z * k, a = I.a / 2, D = I.A / 2, H = Y(I.h) + 118, e = BORD, n = 18, c = I.nue ? I.h : I.dA, L = lits(I), v = (q, o) => t("vues.coupe." + q, o), ocre = 'style="stroke:#9a6200"', th = theta(c, r.X);
-    let s = I.ht ? RC(X(-D) - 40, Y(0) - Math.min(haut - 14, I.ht * k), I.A * k + 80, Math.min(haut - 14, I.ht * k) + I.h * k, 'fill="#f3ead9"') : "";
-    s += RC(X(-D), Y(0), I.A * k, I.h * k, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + RC(X(-a), Y(0) - haut, I.a * k, haut, 'fill="#e9ecea"') + LG(X(-a), Y(0) - haut, X(-a), Y(0), 'stroke-width="1.5"') + LG(X(a), Y(0) - haut, X(a), Y(0), 'stroke-width="1.5"') + briseeH(Y(0) - haut, X(-a) - 6, X(a) + 6);
+    let s = I.ht ? [-1, 1].map(c => `<path d="M${X(c * D) + c * 40} ${Y(0) - Math.min(haut - 14, I.ht * k)}H${X(c * a)}V${Y(0)}H${X(c * D)}V${Y(I.h)}H${X(c * D) + c * 40}Z" fill="#f3ead9"/>`).join("") : "";
+    s += RC(X(-D), Y(0), I.A * k, I.h * k, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + RC(X(-a), Y(0) - haut, I.a * k, haut, 'fill="#dfe5e2"') + LG(X(-a), Y(0) - haut, X(-a), Y(0), 'stroke-width="1.5"') + LG(X(a), Y(0) - haut, X(a), Y(0), 'stroke-width="1.5"') + briseeH(Y(0) - haut, X(-a) - 6, X(a) + 6);
     for (let i = 0; i <= 8; i++) { const f = -1 + i / 4, bord = i % 8 === 0; s += LG(X(f * a), Y(0), X(f * D), Y(c), `${ocre} stroke-width="${bord ? 2 : 1.1}"${bord ? "" : ' stroke-dasharray="6 4"'}`); }
     if (!I.nue) {
       const long = `<g data-lit="${L[0].k === "A" ? 1 : 2}">${LG(X(-D + e), Y(I.dA), X(D - e), Y(I.dA), AC + ' stroke-width="3.2"')}</g>`, nb = L.find(l => l.k === "B").n, pts = Array.from({ length: nb }, (_, j) => `<circle cx="${X(-D + e + (I.A - 2 * e) * j / (nb - 1))}" cy="${Y(I.dB)}" r="${Math.max(3.4, E.oB / 2000 * k)}" style="fill:var(--acier)"/>`).join("");
