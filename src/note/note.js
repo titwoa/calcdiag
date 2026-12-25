@@ -9,6 +9,8 @@ import jost from "./polices/Jost-SemiBold.ttf?url";
 import grec from "./polices/NotoSans-grec.ttf?url";                  // lettres grecques et signes, absents d'Atkinson
 import modele from "./note.typ?raw";
 import { lire } from "../calcul/releve.js";
+import { autrait, matiere, planche } from "./plan.js";
+import { planSolive } from "./plan-solive.js";
 
 let pret;
 const compilateur = () => pret ??= (async () => { const c = createTypstCompiler(); await c.init({ getModule: () => wasm, beforeBuild: [loadFonts([atkinson, atkinsonGras, jost, grec], { assets: false })] }); return c; })().catch(e => { pret = null; throw e; });
@@ -24,13 +26,19 @@ function dessin(svg, styles) {                                      // un SVG au
   return new XMLSerializer().serializeToString(c).replace(/var\((--[\w-]+)\)/g, (_, v) => styles.getPropertyValue(v).trim());
 }
 
-const couleur = s => { const m = s.match(/[\d.]+/g).map(Number); return m[3] === 0 ? null : `rgb(${m[0]}, ${m[1]}, ${m[2]})`; };
-function repere(i) {                                                // un repère de légende : aplat ou trait, avec sa couleur
-  const c = getComputedStyle(i), fond = couleur(c.backgroundColor), coul = couleur(c.borderTopColor) || "luma(0)", ep = parseFloat(c.borderTopWidth) * .7;
-  return fond ? `box(width: 14pt, height: 7pt, fill: ${fond}, stroke: 0.4pt + luma(150))` : `box(width: 16pt, height: 7pt, align(horizon, line(length: 100%, stroke: (paint: ${coul}, thickness: ${ep}pt, dash: ${c.borderTopStyle === "dashed" ? '"dashed"' : "none"}))))`;
+// Vues qui sont des dessins : reprises au trait sur la feuille A3 ; les autres, efforts et graphiques, restent dans le texte
+const DESSINS = new Set(["plan", "coupe", "elev", "joints", "bande", "joint", "percage"]), COUPES = /^(coupe|bande|joints)$/, LARG = 382, HAUT = 211;
+const hexa = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return !m.length || m[3] === 0 ? null : "#" + m.slice(0, 3).map(x => Math.round(x).toString(16).padStart(2, "0")).join(""); };
+function legende(leg, texte, coupe) {                               // légende d'un croquis au trait : point noir, hachure ou trait, puis le texte ; ce qui ne tenait qu'à une couleur disparaît
+  return (leg ? [...leg.children].filter(e => !e.classList.contains("aide")) : []).map(e => {
+    const i = e.querySelector("i"), mot = texte(e).replace(/&/g, "&amp;").replace(/</g, "&lt;"); if (!mot || /:\s*$/.test(mot)) return null; if (!i) return { forme: "", mot };
+    const c = getComputedStyle(i), h = hexa(c.backgroundColor), m = matiere(h);
+    if (h) return !coupe || !m ? null : { forme: /Ø/.test(mot) ? '<circle cx="3" cy="-.9" r=".9"/>' : `<rect x="0" y="-2.1" width="6" height="2.4" fill="url(#${m}-m)" stroke="#000" stroke-width=".2"/>`, mot };
+    return { forme: `<path d="M0 -.9h6" stroke="#000" stroke-width="${Math.min(.6, parseFloat(c.borderTopWidth) * .2)}"${c.borderTopStyle === "dashed" ? ' stroke-dasharray="1.6 .9"' : ""}/>`, mot };
+  }).filter(Boolean);
 }
 
-export async function note(racine, t) {
+export async function note(racine, t, plan) {
   const q = s => racine.querySelector(s), id = s => q(`[data-id="${s}"]`), txt = n => n?.textContent.trim() ?? "", styles = getComputedStyle(document.documentElement), fichiers = [];
   const classe = n => ["ok", "juste", "non"].find(c => n.classList.contains(c)) || "ok", V = id("verdict"), vis = n => !n.closest("[hidden]");
   const verifs = [...V.querySelectorAll("h3, .ligne")].filter(n => !n.closest(".comparer")).map(n => n.tagName === "H3" ? liste([ch(txt(n))]) : (() => { const b = n.querySelector("b"), nom = [...n.childNodes].filter(x => x.nodeType === 3 || x.classList?.contains("terme")).map(x => x.textContent).join("").trim(); return liste([ch(nom), ch(txt(n.querySelector("small"))), ch(txt(b).split(" ").slice(0, -1).join(" ")), ch(classe(b))]); })());
@@ -43,22 +51,24 @@ export async function note(racine, t) {
     return dico({ titre: ch(txt(f.querySelector("legend"))), lignes: liste(l) });
   });
   const texteLeg = x => { const n = x.querySelector(".lit"); return n ? `${txt(n)} : ${txt(x).slice(txt(n).length).trim()}` : txt(x); };      // numéro du lit détaché du nombre de barres
-  const croquis = [...racine.querySelectorAll('[data-vue="croquis"] section')].map(s => {
-    const images = [...s.querySelectorAll("svg")].map(g => { const nom = `/f${fichiers.length}.svg`; fichiers.push([nom, dessin(g, styles)]); return ch(nom); }), leg = s.querySelector(".legende");
-    return images.length ? dico({ titre: ch(txt(s.querySelector("h3"))), images: liste(images), texte: leg && txt(leg) ? liste([...leg.children].filter(x => !x.classList.contains("aide")).map(x => `[${x.querySelector("i") ? `#${repere(x.querySelector("i"))}; ` : ""}#${ch(texteLeg(x))};]`)) : "none" }) : null;
-  }).filter(Boolean);
+  const sections = [...racine.querySelectorAll('[data-vue="croquis"] section')].map(s => ({ s, cle: [...s.classList].find(c => c.startsWith("v-"))?.slice(2), titre: txt(s.querySelector("h3")), svgs: [...s.querySelectorAll("svg")] })).filter(x => x.svgs.length), dessine = x => DESSINS.has(x.cle);
+  const graphes = sections.filter(x => !dessine(x) || x.s.querySelector("image")).map(x => dico({ titre: ch(x.titre), images: liste(x.svgs.map(g => { const nom = `/f${fichiers.length}.svg`; fichiers.push([nom, dessin(g, styles)]); return ch(nom); })), large: String(+x.svgs[0].getAttribute("viewBox").split(" ")[2] > 500), noms: liste([...x.s.querySelectorAll("h4")].map(h => ch(txt(h)))) }));
+  const P = plan?.solive ? planSolive(plan.solive, t, LARG, HAUT) : (() => { const V = sections.filter(dessine).flatMap(x => x.svgs.map(g => ({ titre: x.titre, svg: autrait(g, COUPES.test(x.cle)), legende: legende(x.s.querySelector(".legende"), texteLeg, COUPES.test(x.cle)) }))); return { titre: t("note.croquis"), planches: V.length ? planche(V, LARG, HAUT) : [], nomenclature: [], entete: [], notes: [t("note.sans_echelle"), t("note.plan_note")] }; })();
+  const planches = P.planches.map((s, i) => { const nom = `/p${i}.svg`; fichiers.push([nom, s]); return ch(nom); });
   const calcul = []; for (const tr of id("calcul").querySelectorAll("tr")) {
     const h = tr.querySelector("h3"); if (h) { calcul.push([ch(txt(h)), []]); continue; }
     const [a, b, c] = tr.cells, num = b.querySelector(".num"), f = b.cloneNode(true); f.querySelector(".num")?.remove(); calcul.at(-1)[1].push(liste([contenu(a), contenu(f), num && txt(num) ? contenu(num) : "none", contenu(c)]));
   }
   const { ouvrage: O } = lire(), F = V.querySelector(".fourche"), cmp = V.querySelector(".comparer table");
-  const doute = F ? dico({ titre: ch(t("note.doutes")), issue: ch(["passe", "refus", "doute"].find(c => F.classList.contains(c))), mot: ch(txt(F.querySelector("strong"))), texte: liste([...F.querySelectorAll("p")].map(x => ch(txt(x)))), effets: liste([...F.querySelectorAll("li")].map(x => liste([ch(x.firstChild.data.trim()), ch(txt(x.querySelector("small")))]))) }) : "none";
+  const doute = F ? dico({ titre: ch(t("note.doutes")), issue: ch(["passe", "refus", "doute"].find(c => F.classList.contains(c))), mot: ch(txt(F.querySelector("strong"))), texte: liste([...F.querySelectorAll("p")].map(x => ch(txt(x)))), effets: liste([...F.querySelectorAll("li")].map(x => liste([ch((n => n.slice(0, n.findIndex(e => e.classList?.contains("plage"))).map(e => e.textContent).join("").trim())([...x.childNodes])), ch(txt(x.querySelector("small")))]))) }) : "none";
   const comparer = cmp ? dico({ titre: ch(t("comparer.titre")), lignes: liste([...cmp.rows].map(r => liste([...r.cells].map(c => ch(txt(c)))))) }) : "none";
   const adm = V.querySelector(".adm"), d = dico({ doute, comparer, nom: ch(O.nom), auteur: ch(O.auteur), jour: ch(O.date.split("-").reverse().join("/")),
-    site: ch(t("note.site")), titre: ch(txt(q(".titre h1, .titre h2"))), date: ch(new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), page: ch(t("note.page")), cadre: liste([ch(t("note.ouvrage")), ch(t("note.releve"))]),
-    t_verdict: ch(t("verdict.titre")), t_donnees: ch(t("note.donnees")), t_croquis: ch(t("note.croquis")), t_calcul: ch(t("calcul_titre")),
+    normes: ch(t("normes")), fiche: ch(t("note.fiche")), suivant: ch(t("note.suivant")), origine: ch(t("note.avis_site")), sous_site: ch(t("note.sous_site")), mots: dico(Object.fromEntries(["feuille", "format", "echelles", "echelles_plan", "cotes_plan", "notes", "nomenclature", "date", "avis_plan"].map(k => [k, ch(t("note." + k))]))),
+    echelle: String(!!plan?.solive),
+    site: ch(t("note.site")), adresse: ch(/^(127\.|localhost|\[::1\])/.test(location.hostname) || !location.hostname ? t("note.adresse") : new URL(import.meta.env.BASE_URL, location.origin).href), /* en ligne : adresse réelle du site ; sur le poste : celle de 0-site.md */ titre: ch(txt(q(".titre h1, .titre h2"))), date: ch(new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), page: ch(t("note.page")), cadre: liste([ch(t("note.ouvrage")), ch(t("note.releve"))]),
+    t_verdict: ch(t("verdict.titre")), t_donnees: ch(t("note.donnees")), t_graphes: ch(t("note.graphes")), t_calcul: ch(t("calcul_titre")),
     classe: ch(classe(V.querySelector(".grand"))), taux: ch(txt(V.querySelector(".grand"))), mot: ch(txt(V.querySelector(".puce"))), cause: ch(txt(V.querySelector(".puce + p"))), adm: liste(adm ? [ch(`${txt(adm.children[0])} : ${txt(adm.children[1])}`), ...[...adm.children].slice(2).map(x => ch(txt(x)))] : []),
-    verifs: liste(verifs), avis: liste([...V.querySelectorAll(".alerte")].map(x => ch(txt(x)))), donnees: liste(donnees), croquis: liste(croquis), calcul_note: ch(txt(q('[data-vue="calcul"] > .aide'))), calcul: liste(calcul.map(([titre, l]) => dico({ titre, lignes: liste(l) }))), pied: ch(txt(document.querySelector("footer p"))) });
+    verifs: liste(verifs), avis: liste([...V.querySelectorAll(".alerte")].map(x => ch(txt(x)))), donnees: liste(donnees), graphes: liste(graphes), planches: liste(planches), plan: dico({ titre: ch(P.titre), entete: liste(P.entete.map(ch)), lignes: liste(P.nomenclature.map(l => liste(l.map(ch)))), notes: liste(P.notes.map(ch)) }), calcul_note: ch(txt(q('[data-vue="calcul"] > .aide'))), calcul: liste(calcul.map(([titre, l]) => dico({ titre, lignes: liste(l) }))), pied: ch(txt(document.querySelector("footer p"))) });
   const c = await compilateur(); c.resetShadow(); for (const [n, s] of fichiers) c.mapShadow(n, new TextEncoder().encode(s)); c.addSource("/note.typ", `#let d = ${d}\n${modele}`);
   const { result, diagnostics } = await c.compile({ mainFilePath: "/note.typ", format: CompileFormatEnum.pdf, diagnostics: "unix" });
   if (!result) throw new Error(`Typst : ${(diagnostics || []).join("\n")}`);

@@ -1,6 +1,7 @@
 ---
 onglet: "Poutre"
 titre: "Poutre"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1)"
 chapeau: "Une poutre rectangulaire ou en té, simple ou continue."
 groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Appuis : ancrage et continuité", etat: "État relevé", renfort: "Renfort : aciers ajoutés", charge: "Charge à étudier" }
 modes: { repartie: "Répartie", ponctuelle: "Concentrée" }

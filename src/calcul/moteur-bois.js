@@ -49,6 +49,21 @@ export function eclisse(S, fy, fu, X, M, V, Ms, Vs) {
 }
 // Écartement maximal des boulons d'âme en long (tableau 3.3, pièces comprimées)
 const pasAme = (S, ta) => Math.max(5, Math.floor(Math.min(14 * Math.min(S.tw * 1000, ta), 200) / 5 + 1e-9) * 5);
+// Boulons à travers le bois (m, depuis l'appui gauche) : écart égal ou inférieur à sb, aucun au droit des éclisses, qu'elles soient sur un côté ou sur l'autre, puisque chaque boulon traverse les deux renforts ; vide : longueur sans boulon à chaque éclisse. bouts : boulons des bouts, si le renfort s'arrête au bord des murs. large : plus grande longueur de poutre portée par un boulon courant
+export function implanter(I, R, D, vide) {
+  const { L } = I, T = [], bouts = R.appui === "mur" ? [] : Array.from({ length: R.nbout }, (_, i) => .06 + i * 5 * R.db / 1000), a = bouts.length ? bouts.at(-1) + R.sb : R.sb / 2, z = [...new Set(D.x.flatMap(x => R.n > 1 ? [x, L - x] : [x]))].sort((p, q) => p - q);
+  for (const x of z) { const t = T.at(-1); if (t && x - vide / 2 < t[1] + .1) t[1] = x + vide / 2; else T.push([x - vide / 2, x + vide / 2]); }
+  const bords = [Math.min(a, L / 2), ...T.flat(), Math.max(L - a, L / 2)], P = [];
+  for (let i = 0; i < bords.length; i += 2) { const p = bords[i], q = bords[i + 1], l = q - p, bout = i === 0 ? q : p; if (l < .1) { if (bout > .03 && bout < L - .03) P.push(bout); continue; } const n = Math.ceil(l / R.sb - 1e-6); for (let j = 0; j <= n; j++) P.push(p + l * j / n); }
+  const g = bouts.at(-1) ?? 0, B = [g, ...P, L - g]; let large = 0; for (let i = 1; i < B.length - 1; i++) large = Math.max(large, (B[i + 1] - B[i]) / (i === B.length - 2 && !bouts.length ? 1 : 2) + (B[i] - B[i - 1]) / (i === 1 && !bouts.length ? 1 : 2));
+  // tous : [x, en haut ou non], en alternance depuis chaque bout, pour que les deux renforts se percent de la même façon
+  const xs = [...bouts, ...P, ...bouts.map(b => L - b).reverse()]; return { P, xs, tous: xs.map((x, i) => [x, Math.min(i, xs.length - 1 - i) % 2 === 0]), large };
+}
+// Deux files de boulons à travers le bois, l'une en haut, l'autre en bas, pour ne pas percer à l'axe neutre, où le cisaillement est le plus fort. Hauteurs depuis le dessus du bois (m). Distances aux bords du bois et du Kerto : 4 d (tableau 8.4, bord chargé) ; dans un U : hors du congé, plus 1 d pour la rondelle. Si les deux files ne tiennent pas, une seule, au milieu
+export function files(I, R) {
+  const { S } = R, d = R.db / 1000, y0 = R.calage === "contact" ? 0 : (I.h - S.h) / 2, m = S.genre === "U" ? S.tf + S.r + d : 4 * d, a = Math.max(I.pa + 4 * d, y0 + m), b = Math.min(I.h - I.pa - 4 * d, y0 + S.h - m), pas = (v, f) => f(v * 200 + (f === Math.ceil ? -1e-6 : 1e-6)) / 200, h = pas(a, Math.ceil), l = pas(b, Math.floor), deux = l - h > .004, c = (a + b) / 2;
+  return { y0, d, deux, haut: deux ? h : c, bas: deux ? l : c, min: 4 * d, reel: a <= b ? Math.max(4 * d, deux ? Math.min(h - I.pa, I.h - I.pa - l) : 0) : Math.max(1e-3, 4 * d - (a - b) / 2) };
+}
 // Découpe d'un U : morceaux de pmax kg au plus, si possible ; pos : place de l'éclisse, en part de la portée
 export function decoupe(R, L, masse) {
   const lr = L + (R.appui === "mur" ? 2 * R.la : 0), P = masse * lr, p = Math.min(R.pos, 1 - R.pos), bout = (lr - L) / 2, long = (1 - p) * L + bout, trois = Math.max(p * L + bout, (1 - 2 * p) * L);
@@ -65,7 +80,7 @@ function base(L, x) {
 // I : mode ("repartie", "ponctuelle"), L, b, h, pa (bois abîmé, par face), e, la, bois (classe), service (0, 1, 2), duree, g et q (kN/m²), Q, x, psi2, lI, lF, Em (module mesuré, sinon null)
 //     R : null ou { S, n, nuance, pose ("soulagee", "charge"), appui ("mur", "poutre"), la, db (mm), sb (m), nbout, eclisse, pos, pmax, X } ; k : multiplicateur de la charge étudiée
 export function verifier(I, k = 1, o = {}) {
-  const { L, bois: B, R } = I, b = I.b - 2 * I.pa, h = I.h - 2 * I.pa, W = b * h * h / 6, Iw = b * h ** 3 / 12, E = I.Em || B.E, kd = KDEF[I.service], seul = I.mode === "repartie", n = R ? R.n : 0, S = R?.S, D = R ? decoupe(R, L, S.m) : null;
+  const { L, bois: B, R } = I, b = I.b - 2 * I.pa, h = I.h - 2 * I.pa, F = R ? files(I, R) : null, dt = R ? (R.db + 1) / 1000 : 0, vide2 = y => dt * (y * y + dt * dt / 12), yF = F ? Math.max(Math.abs(F.haut - I.h / 2), Math.abs(F.bas - I.h / 2)) : 0, W = b * h * h / 6 - (F ? b * vide2(yF) / (h / 2) : 0), Iw = b * h ** 3 / 12, E = I.Em || B.E, kd = KDEF[I.service], seul = I.mode === "repartie", n = R ? R.n : 0, S = R?.S, D = R ? decoupe(R, L, S.m) : null;
   const pp = B.rm * PES * I.b * I.h, g = I.g * I.e + pp, gr = R ? n * S.m * PES : 0, q = I.q * I.e * (seul ? k : 1), Q = seul ? 0 : I.Q * k, x = seul ? null : Math.min(L, Math.max(0, I.x));
   const Ew = E * 1000 * Iw, Er = R ? (S.genre === "U" ? EA : KERTO.E) * 1000 * S.I * n : 0, Ewf = Ew / (1 + kd), Erf = S?.genre === "K" ? Er / (1 + kd) : Er, ri = Er / (Ew + Er), rf = Erf / (Ewf + Erf);      // part du renfort : au début, puis après fluage du bois (2.3.2.2)
   const seulg = R?.pose === "charge", U = base(L, x), pas = R || !seul ? 4 : 720;
@@ -78,15 +93,15 @@ export function verifier(I, k = 1, o = {}) {
   const part = R?.appui === "mur" ? 1 - ri : 1, bV = [[A, kp], [C, km]].map(([c, m]) => { const v = Vde(c.du + part * c.u, part * c.P), a = 1.5 * v / (KCR * b * h) / 1000, r = lim(m * B.fv); return { v, a, b: r, taux: a / r }; }).reduce((a, c) => c.taux > a.taux ? c : a);
   const lef = I.la + Math.min(.03, I.la), bR = [[A, kp], [C, km]].map(([c, m]) => { const v = Vde(c.du + part * c.u, part * c.P), a = v / (b * lef) / 1000, r = lim(m * B.fc); return { v, a, b: r, taux: a / r }; }).reduce((a, c) => c.taux > a.taux ? c : a);
   V.push({ id: "bM", ou: "bois", ...bM, u: "MPa", r: 1 }, { id: "bV", ou: "bois", ...bV, u: "MPa", r: 1 }, { id: "bR", ou: "bois", ...bR, u: "MPa", r: 1 });
-  const r = { b, h, W, Iw, E, kd, kh, km, kp, pp, g, gr, q, Q, x, Ew, Er, Ewf, Erf, ri, rf, C, A, bM, bV, bR, lef, n, S, D, V, MEd: Mde(C.du + C.u, C.P), Mw: Mde(C.du + (1 - ri) * C.u, (1 - ri) * C.P), VEd: Vde(C.du + C.u, C.P), Vw: bV.v, MwRd: lim(km * kh * B.fm) * W * 1000, VwRd: lim(km * B.fv) * KCR * b * h / 1.5 * 1000 };
+  const r = { F, b, h, W, Iw, E, kd, kh, km, kp, pp, g, gr, q, Q, x, Ew, Er, Ewf, Erf, ri, rf, C, A, bM, bV, bR, lef, n, S, D, V, MEd: Mde(C.du + C.u, C.P), Mw: Mde(C.du + (1 - ri) * C.u, (1 - ri) * C.P), VEd: Vde(C.du + C.u, C.P), Vw: bV.v, MwRd: lim(km * kh * B.fm) * W * 1000, VwRd: lim(km * B.fv) * KCR * b * h / 1.5 * 1000 };
   let wj = 0;
   if (R) {
     const Mr = Mde(rf * C.u, rf * C.P) / n, Vr = Vde(rf * C.u, rf * C.P) / n, acier = S.genre === "U", fy = acier ? limite(R.nuance, S.tf) : 0, kk = acier ? 1 : Math.min(1.2, (.3 / S.h) ** KERTO.s);
-    const MrRd = acier ? S.W * fy * 1000 : S.W * km * kk * KERTO.fm / GL * 1000, VrRd = acier ? S.Av * fy * 1000 / Math.sqrt(3) : S.Av * km * KERTO.fv / GL * 1000;
+    const yS = Math.max(Math.abs(F.haut - F.y0 - S.h / 2), Math.abs(F.bas - F.y0 - S.h / 2)), WS = S.W * (1 - (acier ? S.tw : S.t) * vide2(yS) / S.I), MrRd = acier ? WS * fy * 1000 : WS * km * kk * KERTO.fm / GL * 1000, VrRd = acier ? S.Av * fy * 1000 / Math.sqrt(3) : S.Av * km * KERTO.fv / GL * 1000;
     V.push({ id: "rM", ou: "renfort", taux: Mr / MrRd, a: Mr, b: MrRd, u: "kN·m", r: 1 }, { id: "rV", ou: "renfort", taux: Vr / VrRd, a: Vr, b: VrRd, u: "kN", r: 1 });
-    const FRk = boulonBois(R.db, b, B, S, n, BOULONS[R.clb][0]), FRd = km * FRk / GM, pr = rf * C.u / n, vide = D.x.length ? 2 * (2 * haut5(2 * trou(R.X.d)) + (R.X.nf - 1) * R.X.p1) / 1000 + .105 : 0, sbe = Math.max(R.sb, (vide + R.sb) / 2), FB = pr * sbe + rf * C.P / n / 2, Fe = Vr / R.nbout, he = R.calage === "contact" ? Math.min(.5, S.h / 2 / h) : .5, F90 = km * 14 * b * 1000 * Math.sqrt(he * h * 1000 / (1 - he)) / GM / 1000, F9 = n * (R.appui === "mur" ? FB : Math.max(FB, Vr));
+    const FRk = boulonBois(R.db, b, B, S, n, BOULONS[R.clb][0]), FRd = km * FRk / GM, pr = rf * C.u / n, vide = D.x.length ? 2 * (2 * haut5(2 * trou(R.X.d)) + (R.X.nf - 1) * R.X.p1) / 1000 + .105 : 0, trous_bois = implanter(I, R, D, vide), sbe = trous_bois.large, FB = pr * sbe + rf * C.P / n / 2, Fe = Vr / R.nbout, he = Math.min(.5, (F.haut - I.pa) / h, R.appui === "mur" ? 1 : (I.h - I.pa - F.bas) / h), F90 = km * 14 * b * 1000 * Math.sqrt(he * h * 1000 / (1 - he)) / GM / 1000, F9 = n * (R.appui === "mur" ? FB : Math.max(FB, Vr));
     V.push({ id: "lB", ou: "liaison", taux: FB / FRd, a: FB, b: FRd, u: "kN", r: 1 }); if (R.appui !== "mur") V.push({ id: "lE", ou: "liaison", taux: Fe / FRd, a: Fe, b: FRd, u: "kN", r: 1 });
-    V.push({ id: "lF", ou: "liaison", taux: F9 / F90, a: F9, b: F90, u: "kN", r: 1 }); Object.assign(r, { he, vide, sbe, Mr, Vr, MrRd, VrRd, fy, kk, FRk, FRd, pr, FB, Fe, F90, F9 });
+    V.push({ id: "lF", ou: "liaison", taux: F9 / F90, a: F9, b: F90, u: "kN", r: 1 }, { id: "lD", ou: "liaison", taux: F.min / F.reel, a: F.min * 1000, b: F.reel * 1000, u: "mm", r: 1 }); Object.assign(r, { WS, he, vide, sbe, trous_bois, Mr, Vr, MrRd, VrRd, fy, kk, FRk, FRd, pr, FB, Fe, F90, F9 });
     if (D.x.length) {
       // Les éclisses de deux U sont placées en miroir : chacun est vérifié aux deux places
       const zs = [...new Set([...D.x, ...(n > 1 ? D.x.map(z => L - z) : [])])], f = rf / n, fu = FU[R.nuance]; let P = null;

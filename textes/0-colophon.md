@@ -36,7 +36,7 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 | Rôle | Logiciels |
 |---|---|
 | Pages du site | Astro {version:astro}, marked {version:marked}, js-yaml {version:js-yaml}, Node.js 26.14.0 |
-| Note de calcul, dans le navigateur | Typst, par typst.ts {version:@myriaddreamin/typst.ts} |
+| Note de calcul, dans le navigateur | Typst, par typst.ts {version:@myriaddreamin/typst.ts}, qui contient Typst 0.15.1 |
 | Guides en PDF | Typst 0.15.1 ; le détail est dans le colophon des guides |
 | Contrôle des calculs | Python 3.13.17 |
 | Enchaînement des tâches | just 1.59.0, PowerShell 7 |

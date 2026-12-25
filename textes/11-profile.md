@@ -1,6 +1,7 @@
 ---
 onglet: "Poutre en profilé"
 titre: "Poutre en profilé d'acier"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 3 (EN 1993-1-1 et EN 1993-1-5)"
 chapeau: "Un profilé IPE ou HE sur deux appuis simples : poutre existante, ou renfort posé de mur à mur."
 groupes: { geometrie: "Profilé", appuis: "Appuis et maintien", etat: "État relevé", charge: "Charge à étudier", fleches: "Limites de flèche" }
 modes: { repartie: "Répartie", pied: "Un pied", machine: "Deux pieds" }

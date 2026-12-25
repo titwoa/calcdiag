@@ -3,7 +3,7 @@
 Tous les textes du site sont dans ce dossier. Ouvrez un fichier dans VS Code, modifiez, enregistrez, puis lancez dans le terminal, depuis `guide-planchers` :
 
 - `just web-dev` pour voir le résultat dans le navigateur, mis à jour à chaque enregistrement ;
-- `just web` pour refaire `livrables/Calcul_beton-arme.html`.
+- `just web` pour refaire `livrables/calcdiag.html`.
 
 ## Quel fichier ?
 

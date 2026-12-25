@@ -10,7 +10,7 @@ import { colophon, elements, familles, lien, seul, site, textesDe } from '../ele
 const s = site.meta, a = s.accueil, c = colophon.meta, base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cartes = elements.map(({ id, meta }) => ({ id, meta, v: vignette(id, textesDe(id)) }));
 const dessin = batiment(Object.fromEntries(cartes.filter((x) => x.v).map((x) => [x.id, { nom: a.etiquettes[x.id] ?? x.meta.onglet, ...x.v }])), lien, a.dessin);
-const pdf = seul ? 'exemples-notes/exemple-plancher.pdf' : `${base}exemples/note-plancher.pdf`;
+const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exemples/calcdiag_exemple-solive.pdf`;
 ---
 <section class="accueil" data-element={seul ? 'site' : undefined}>
   <div class="ouverture">
@@ -27,7 +27,7 @@ const pdf = seul ? 'exemples-notes/exemple-plancher.pdf' : `${base}exemples/note
   </div>
   <div class="bande" id="site-note"><div class="page">
     <div><h2>{a.note_titre}</h2><p>{a.note_texte}</p><ul>{a.note_points.map((x: string) => <li>{x}</li>)}</ul><p class="appels"><a class="appel pdf" href={pdf} target="_blank" rel="noopener">{a.note_lien}</a></p></div>
-    <a class="feuilles" href={pdf} target="_blank" rel="noopener" aria-label={a.note_lien}><img src={note2} alt="" width="800" height="1131"><img src={note1} alt={a.note_image} width="800" height="1131"></a>
+    <a class="feuilles" href={pdf} target="_blank" rel="noopener" aria-label={a.note_lien}><img src={note2} alt="" width="800" height="566"><img src={note1} alt={a.note_image} width="800" height="1131"></a>
   </div></div>
   <div class="page">
     <h2>{s.documents_titre}</h2><p>{s.documents_texte}</p><Documents />

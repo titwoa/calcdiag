@@ -1,6 +1,7 @@
 ---
 onglet: "Plancher poutrelles-hourdis"
 titre: "Plancher à poutrelles et hourdis"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1) ; résistances données par le fabricant des poutrelles"
 chapeau: "Les poutrelles portent tout, chacune pour sa bande de plancher. Leurs résistances se lisent dans le document du fabricant."
 groupes: { plancher: "Plancher", fabricant: "Valeurs du fabricant, par poutrelle", treillis: "Treillis de la dalle de compression", etat: "État relevé", charge: "Charge à étudier" }
 modes: { repartie: "Répartie", machine: "Machine à 4 pieds", pied: "Un pied", ilot: "Îlot de sacs" }

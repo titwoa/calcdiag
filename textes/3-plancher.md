@@ -1,6 +1,7 @@
 ---
 onglet: "Plancher dalle pleine"
 titre: "Plancher : dalle pleine sur poutres"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1) ; Eurocode 4 (EN 1994-1-1, 9.4.3), par analogie, pour les charges concentrées"
 chapeau: "Une dalle qui franchit le vide, portée sur deux ou quatre côtés (posée sur le sol, c'est un dallage). La page vérifie la dalle et la poutre en même temps."
 groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Aciers du haut, sur les appuis", etat: "État relevé", charge: "Charge à étudier" }
 modes: { repartie: "Répartie", machine: "Machine à 4 pieds", pied: "Un pied", ilot: "Îlot de sacs" }

@@ -1,6 +1,7 @@
 ---
 onglet: "Poteau"
 titre: "Poteau"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1)"
 chapeau: "Un poteau rectangulaire, chargé au milieu comme presque toujours en bâtiment. Un décalage de la charge peut être ajouté."
 groupes: { geometrie: "Dimensions", charge: "Charges en haut du poteau", aciers: "Barres relevées", materiaux: "Matériaux", decalage: "Cas rare : charge pas au milieu", reglages: "Réglage du fluage", etat: "État relevé", renfort: "Renfort : béton ajouté autour" }
 unites: { poteau: "kN d'exploitation" }

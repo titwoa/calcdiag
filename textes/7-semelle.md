@@ -1,6 +1,7 @@
 ---
 onglet: "Semelle isolée"
 titre: "Semelle isolée"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1) ; NF P94-261 pour le sol"
 chapeau: "Une semelle rectangulaire, centrée sous un poteau, sans moment en pied."
 groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", sol: "Portance du sol", etat: "État et passé", charge: "Charge à étudier" }
 unites: { semelle: "kN d'exploitation" }

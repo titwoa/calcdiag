@@ -1,6 +1,7 @@
 ---
 onglet: "Portance"
 titre: "Portance du sol"
+normes: "NF P94-261"
 chapeau: "Ce que le sol peut porter sous une semelle, d'après un essai fait sur place."
 groupes: { geometrie: "Surface d'appui", sol: "Essai de sol", charge: "Charge sur le sol" }
 unites: { rect: "kN d'exploitation", filante: "kN/m d'exploitation" }

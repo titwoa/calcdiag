@@ -1,6 +1,7 @@
 ---
 onglet: "Longrine de répartition"
 titre: "Longrine de répartition sur poutrelles"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 3 (EN 1993-1-1 et EN 1993-1-5) ; résistances données par le fabricant des poutrelles"
 chapeau: "Des profilés posés en travers d'un plancher à poutrelles et hourdis, sous les pieds d'une machine, pour partager la charge."
 groupes: { longrine: "Longrines", plancher: "Plancher", fabricant: "Valeurs du fabricant, par poutrelle", charge: "Charge à étudier" }
 modes: { machine: "Machine à 4 pieds, 2 longrines", paire: "2 pieds, 1 longrine", pied: "Un pied" }

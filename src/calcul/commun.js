@@ -171,8 +171,8 @@ export function monter(racine, textes, faire, id, autres = {}) {
     prete?.(); if (__SEUL__) return print();
     const b = $("imprimer"), mot = b.textContent; if (b.disabled) return; b.disabled = true; b.textContent = t("note.attente");
     try {
-      const { note } = await import("../note/note.js"), url = URL.createObjectURL(new Blob([await note(racine, t)], { type: "application/pdf" }));
-      const a = Object.assign(document.createElement("a"), { href: url, download: `note-${racine.dataset.element}-${new Date().toISOString().slice(0, 10)}.pdf` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      const { note } = await import("../note/note.js"), url = URL.createObjectURL(new Blob([await note(racine, t, dernier?.plan)], { type: "application/pdf" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: `calcdiag_${racine.dataset.element}_${new Date().toISOString().slice(0, 10)}.pdf` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (e) { console.error(e); print(); }
     b.disabled = false; b.textContent = mot;
   };

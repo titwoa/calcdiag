@@ -3,7 +3,7 @@
 Site Astro : un accueil, puis une page par élément. Les onglets du haut sont les matériaux (ouvrage, sol, pierre, bois, béton armé, acier) ; le menu de gauche donne les éléments du matériau ouvert. Les mêmes sources donnent deux versions :
 
 - le site, dans `web/dist/`, à héberger ;
-- `livrables/Calcul_beton-arme.html`, un seul fichier à onglets, qui s'ouvre sans connexion ; ses liens vers les guides supposent les deux PDF dans le même dossier.
+- `livrables/calcdiag.html`, un seul fichier à onglets, qui s'ouvre sans connexion ; ses liens vers les guides supposent les deux PDF dans le même dossier.
 
 ## Modifier un texte
 
@@ -51,7 +51,12 @@ Le menu, l'accueil, la page et l'onglet de la version hors ligne se créent tout
 
 Sur le site en ligne, le bouton « Note en PDF » écrit la note avec Typst, dans le navigateur : aucun serveur, aucune donnée envoyée. Le compilateur (paquet `@myriaddreamin/typst-ts-web-compiler`, environ 11 Mo compressé) n'est chargé qu'au premier clic.
 
+- Version : Typst 0.15.1, la même que sur le poste. Elle vient de la préversion `0.8.0-rc4` des paquets, fixée dans `package.json` : la dernière version stable (0.7.0) contient encore Typst 0.14.2. Passer à la 0.8.0 stable dès sa sortie.
+- Fichier : `calcdiag_<élément>_<date>.pdf`. Pages A4 : en-tête encadré, verdict, données, calcul, sollicitations. Puis une feuille A3 en paysage, parfois deux : les dessins, au trait et sans aplat, avec le cartouche.
 - Mise en forme : `src/note/note.typ`, un fichier Typst ordinaire.
+- Dessins : `src/note/plan.js` donne les outils de tracé et de rangement, et reprend au trait les croquis de la page (vues listées dans `DESSINS`, `note.js`), sans échelle. `src/note/plan-solive.js` dessine à l'échelle la poutre en bois et son renfort, avec la nomenclature ; `solive.js` lui passe ses valeurs par `plan`.
+- « CalcDiag », dans les en-têtes et le cartouche, est un lien vers le site : son adresse réelle quand il est en ligne, sinon `note.adresse` de `textes/0-site.md`.
+- Normes citées dans l'en-tête : `normes:`, en tête de chaque fichier de `textes/`.
 - Contenu : `src/note/note.js` le lit dans la page. Un nouvel élément n'a rien à ajouter.
 - Polices : `src/note/polices/`, toutes libres (licence OFL). ISOCPEUR ne l'est pas : les croquis du PDF sont en Atkinson Hyperlegible.
 - La version hors ligne garde l'impression du navigateur : le compilateur ne tient pas dans un fichier léger.

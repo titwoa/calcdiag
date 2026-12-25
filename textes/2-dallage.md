@@ -1,6 +1,7 @@
 ---
 onglet: "Dallage"
 titre: "Dallage sur terre-plein"
+normes: "DTU 13.3, annexe C, édition de 2005 ; NF P94-261 pour le sol"
 chapeau: "Une dalle posée sur le sol, qui la porte partout. Portée par des poutres au-dessus d'un vide, c'est un plancher : voir les deux onglets suivants."
 groupes: { geometrie: "Dallage et joints", sol: "Sol sous le dallage", etat: "État relevé", charge: "Charge à étudier" }
 modes: { repartie: "Stockage étalé", machine: "Machine à 4 pieds", pied: "Un pied" }

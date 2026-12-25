@@ -1,6 +1,7 @@
 ---
 onglet: "Descente de charges"
 titre: "Descente de charges"
+normes: "cumul de charges non pondérées ; chaque élément suit les normes de son propre onglet"
 chapeau: "La charge descend du plancher au sol. Cette page la suit, additionne, et montre l'élément le plus faible."
 groupes: { niveaux: "Chemin de la charge", toiture: "Ce qui s'ajoute", mur: "Le mur" }
 champs:

@@ -1,6 +1,7 @@
 ---
 onglet: "Semelle filante"
 titre: "Semelle filante"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1) ; NF P94-261 pour le sol"
 chapeau: "La bande de béton qui court sous un mur porteur. Tout se compte pour 1 mètre de mur."
 groupes: { geometrie: "Géométrie", aciers: "Aciers relevés, en travers du mur", materiaux: "Matériaux", sol: "Portance du sol", etat: "État et passé", charge: "Charge à étudier, par mètre de mur" }
 unites: { filante: "kN/m d'exploitation" }

@@ -1,6 +1,7 @@
 ---
 onglet: "Poutre, solive"
 titre: "Poutre ou solive en bois"
+normes: "Eurocode 0 (EN 1990) ; Eurocode 5 (EN 1995-1-1) ; Eurocode 3 (EN 1993-1-1 et EN 1993-1-8) ; NF EN 338 pour les classes de bois"
 chapeau: "Une poutre en bois sur deux appuis, seule ou renforcée par des profilés en U ou du lamibois boulonnés sur ses côtés."
 groupes: { geometrie: "Poutre en bois", bois: "Qualité du bois", etat: "Flèche mesurée sur place", charge: "Charge à étudier", renfort: "Renfort moisé", liaison: "Boulons à travers le bois", eclisse: "Éclisse du U", fleches: "Limites de flèche" }
 modes: { repartie: "Répartie", ponctuelle: "Et une charge concentrée" }
@@ -39,7 +40,7 @@ aides:
   bois: "Sans classement par un spécialiste, C18 est prudent pour un résineux. La durée est celle de la charge q."
   etat: "Tendre un fil d'un appui à l'autre, sous la poutre, et mesurer l'écart au milieu. 0 si la flèche n'est pas mesurée. Charge : meubles et personnes ce jour-là, hors plancher."
   renfort: "Le renfort va d'un mur à l'autre."
-  liaison: "Boulons traversants, avec de larges rondelles, au milieu de la hauteur du renfort. Percer le bois 1 mm de plus que le boulon, au maximum."
+  liaison: "Boulons traversants, avec de larges rondelles, une fois en haut, une fois en bas : un trou à mi-hauteur aggraverait les fentes, fréquentes à cet endroit. Percer le bois 1 mm de plus que le boulon, au maximum."
   eclisse: "Compter de quoi monter chaque pièce à la main par l'escalier. Le plat d'âme est aussi long que les plats d'aile. « Au besoin » : le site prend le plus petit nombre de boulons qui convient."
   fleches: "L'Eurocode 5 propose L/300 à L/500 au début et L/250 à L/350 à la fin (tableau 7.2). L'annexe nationale française n'a pas été lue."
 listes:
@@ -144,11 +145,47 @@ vues:
     deux: "deux côtés"
     aucun: "aucun ne suffit"
     note: "Boulons : par aile et dans l'âme, de chaque côté de la coupe. Kerto : de la hauteur du bois, en épaisseurs de 27 à 75 mm ; hauteur débitée à la demande."
+plan:
+  titre: "Renfort de la poutre en bois"
+  titre_nu: "Poutre en bois, état relevé"
+  elevation: "ÉLÉVATION"
+  elevation2: "ÉLÉVATION, identique vue de l'autre côté"
+  coupe_a: "COUPE A-A, courante"
+  coupe_b: "COUPE B-B, éclisse"
+  eclisse: "ÉCLISSE MONTÉE"
+  jeu: "jeu de 5 entre les bouts"
+  plat_ame: "{r}. PLAT D'ÂME"
+  plat_aile: "{r}. PLAT D'AILE"
+  plat_note: "{n} pièces, ép. {ep}, {t} trous Ø {d0} pour M{d}"
+  bout_ame: "BOUT DU U, ÂME"
+  bout_aile: "BOUT DU U, AILE"
+  bout_note: "trous Ø {d0}, à chaque aboutage"
+  dos: "dos du U"
+  rep: "Rep."
+  designation: "Désignation"
+  nombre: "Nb"
+  matiere: "Matière"
+  masse: "Masse, kg"
+  n_u: "{nom}, longueur {l}"
+  n_k: "{nom}, longueur {l}"
+  n_ame: "Plat d'âme {a} × {e}, longueur {l}"
+  n_aile: "Plat d'aile {a} × {e}, longueur {l}"
+  n_boulon_ame: "Boulon M{d}, éclisse, âme ; épaisseur serrée {s}"
+  n_boulon_aile: "Boulon M{d}, éclisse, aile ; épaisseur serrée {s}"
+  n_boulon_bois: "Boulon M{d} à travers le bois ; épaisseur serrée {s}, larges rondelles"
+  classe: "{c}, écrou {e}"
+  note_cotes: "Cotes en mm, à vérifier sur place avant de couper."
+  note_bois: "Bois percé à Ø {t}."
+  note_alterne: "Boulons du bois alternés, une fois en haut, une fois en bas : ne pas percer à mi-hauteur."
+  note_percer: "Percer le U et les plats ensemble, sans jeu si le calcul le suppose."
+  note_tetes: "Têtes des boulons d'âme contre le bois : logement à prévoir, non calculé."
+  note_site: "Calcul et hypothèses : pages précédentes."
 legende:
   bois: "bois"
   eclisse: "éclisse"
   autre: "éclisse du U de l'autre côté"
-  boulons: "M{d} tous les {s} cm, bois percé à {t} mm"
+  boulons: "M{d} tous les {s} cm au plus, alternés à {h} et {b} mm du dessus, bois percé à {t} mm"
+  boulons_1: "M{d} tous les {s} cm au plus, à {h} mm du dessus, bois percé à {t} mm"
 resume:
   renfort: "Renfort"
   nu: "Taux du bois seul"
@@ -164,6 +201,7 @@ verifs:
   lB: "Boulons courants | 8.2 et 8.5.1"
   lE: "Boulons des bouts | 8.2 et 8.5.1"
   lF: "Fendage du bois | 8.1.4"
+  lD: "Boulons, distance aux bords | 8.5.1, tableau 8.4"
   xB: "Boulons des ailes | EN 1993-1-8, 3.6"
   xW: "Boulons de l'âme | EN 1993-1-8, 3.6"
   xP: "Plats, contrainte la plus forte | EN 1993-1-1, 6.2.5"
@@ -188,6 +226,8 @@ alertes:
   lourd: "Une pièce pèse {p} kg, plus que les {m} kg voulus : la prévoir à plusieurs, avec un treuil, ou choisir un renfort plus léger."
   jeu: "Avec {d} mm de jeu, les trous laissent l'éclisse tourner avant de travailler : jusqu'à {w} mm de flèche en plus. Percer les pièces ensemble, ou précontraindre les boulons."
   precontrainte: "Boulons précontraints : il faut des boulons prévus pour cela (EN 14399), une clé dynamométrique et des surfaces brossées, sans peinture. Frottement supposé : 0,3."
+  une_file: "Pas la place pour deux files de boulons : ils sont tous à la même hauteur. Prendre un renfort plus haut, ou des boulons plus petits."
+  file_axe: "Une file de boulons passe à {x} mm de l'axe du bois, là où il se fend souvent. Centrer le renfort, ou le prendre plus haut."
   plat_haut: "Renfort posé contre le plancher : le plat du haut ({e} mm) et ses têtes de boulons gênent. Entailler le plancher, ou s'en passer."
   ame_courte: "Les boulons d'âme ne vont pas jusqu'au bout du plat, car leur écart est limité par la norme : en mettre davantage."
   classe_precontrainte: "Seuls les boulons 8.8 et 10.9 peuvent être précontraints : changer de classe ou de serrage."
@@ -217,6 +257,7 @@ calcul:
   boulon: "Boulons courants"
   bouts: "Boulons des bouts"
   fendage: "Fendage du bois"
+  distances: "Distance des boulons aux bords"
   t6: "6. Découpe et éclisse"
   masse: "Pièces à monter, par renfort"
   moment_eclisse: "Moment à l'éclisse"
@@ -281,11 +322,15 @@ La charge arrive sur le bois ; les boulons la transmettent aux renforts. Le bois
 
 [formule] Boulons courants | charge transmise au mètre × espacement ≤ k<sub>mod</sub> F<sub>v,Rk</sub> / 1,3
 
+Les boulons sont alternés, l'un en haut, l'autre en bas. À mi-hauteur, le bois subit le cisaillement le plus fort et il est souvent déjà fendu : y aligner des trous le couperait en deux. Les trous sont déduits du bois et du renfort.
+
+[formule] Boulons, distance aux bords | au moins quatre fois le diamètre
+
 [formule] Fendage du bois | 14 b √(h<sub>e</sub> / (1 − h<sub>e</sub> / h)), h<sub>e</sub> étant la distance du boulon au bord chargé
 
-Aucun boulon ne traverse le bois au droit de l'éclisse : il en faut un de chaque côté, à 5 cm du bout des plats. Ils portent un peu plus que les autres, et le calcul en tient compte.
+Aucun boulon ne traverse le bois au droit de l'éclisse : il en faut un de chaque côté, à 5 cm du bout des plats. Avec deux U aux coupes croisées, cela fait deux endroits. Ces boulons portent un peu plus que les autres, et le calcul en tient compte.
 
-[exemple] Un M14 tous les 40 cm transmet {exemple:so_FB} kN de chaque côté, pour {exemple:so_FR} : taux de **{exemple:so_tB}**.
+[exemple] Un M14 tous les 40 cm au plus transmet {exemple:so_FB} kN de chaque côté, pour {exemple:so_FR} : taux de **{exemple:so_tB}**.
 
 ### 5. Faut-il couper le U ?
 
@@ -362,7 +407,7 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 - Les entailles, les vibrations du plancher, l'incendie. L'acier apparent perd vite sa résistance au feu.
 - Le mur sous les appuis, et l'âme du U à cet endroit.
 - Le glissement des boulons dans le bois et la flèche d'effort tranchant, qui ajoutent un peu de flèche.
-- La place des boulons près des bords du bois (EN 1995-1-1, tableau 8.4).
+- La distance des boulons aux bouts de la poutre (EN 1995-1-1, tableau 8.4), et l'état des fentes existantes.
 
 - La place de la clé et des écrous dans le creux du U, et l'écart entre les deux files de boulons d'âme des grands U.
 - Les boulons entre le bois et le Kerto : leurs formules (EN 1995-1-1, 8.6 et 8.7) restent à confronter au texte de la norme.
