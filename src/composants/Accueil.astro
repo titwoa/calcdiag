@@ -6,7 +6,7 @@ import note2 from '../images/note-2.webp?inline';
 import Documents from './Documents.astro';
 import { batiment } from '../batiment.js';
 import { vignette } from '../vignettes.js';
-import { colophon, elements, lien, seul, site, textesDe } from '../elements';
+import { colophon, elements, familles, lien, seul, site, textesDe } from '../elements';
 const s = site.meta, a = s.accueil, c = colophon.meta, base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cartes = elements.map(({ id, meta }) => ({ id, meta, v: vignette(id, textesDe(id)) }));
 const dessin = batiment(Object.fromEntries(cartes.filter((x) => x.v).map((x) => [x.id, { nom: a.etiquettes[x.id] ?? x.meta.onglet, ...x.v }])), lien, a.dessin);
@@ -19,9 +19,9 @@ const pdf = seul ? 'exemples-notes/exemple-plancher.pdf' : `${base}exemples/note
   </div>
   <div class="page">
     <h2>{a.elements_titre}</h2>
-    <div class="cartes illustrees">{cartes.map(({ id, meta, v }) => <a class="carte-element" href={lien(id)}>
+    {familles.filter((f) => f.elements.length).map((f) => <><h3 class="famille">{f.nom}</h3><div class="cartes illustrees">{cartes.filter((c) => f.elements.some((e) => e.id === c.id)).map(({ id, meta, v }) => <a class="carte-element" href={lien(id)}>
       <span class={`mini mini-${id}`}>{v ? <Fragment set:html={v.svg} /> : <svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#1d2521" stroke-width="2"><path d="M95 20h110v116h-110z" fill="#fff" /><path d="M130 12h40v14h-40z" fill="#cfd6d2" /></g>{a.releve.map((x: string, i: number) => <g><path d={`M108 ${46 + i * 21}l5 5l9 -10`} fill="none" stroke="#2e7d5b" stroke-width="2.6" /><text x="130" y={51 + i * 21} font-size="13" fill="#1d2521">{x}</text></g>)}</svg>}</span>
-      <strong>{meta.titre}</strong><span>{meta.chapeau}</span>{v && <small>{a.exemple} : <b class={v.classe}>{v.taux} {v.passe ? 'OK' : 'NOK'}</b></small>}</a>)}</div>
+      <strong>{meta.titre}</strong><span>{meta.chapeau}</span>{v && <small>{a.exemple} : <b class={v.classe}>{v.taux} {v.passe ? 'OK' : 'NOK'}</b></small>}</a>)}</div></>)}
     <h2>{a.etapes_titre}</h2>
     <ol class="etapes">{(a.etapes as { nom: string; textes: string[] }[]).map((e) => <li><h3>{e.nom}</h3>{e.textes.map((x) => <p>{x}</p>)}</li>)}</ol>
   </div>

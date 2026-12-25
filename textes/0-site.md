@@ -1,10 +1,21 @@
 ---
-titre: "Calcul de béton armé"
-sous_titre: "Que peut porter cet ouvrage existant ? Vérification d'après les mesures faites sur place."
+titre: "CalculsA"
+sous_titre: "Que peut porter cet ouvrage existant ? Sol, béton armé, acier : vérification d'après les mesures faites sur place."
+# Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
+familles:
+  - { id: ouvrage, nom: "Ouvrage", elements: [ouvrage, descente] }
+  - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
+  - { id: pierre, nom: "Pierre" }
+  - { id: bois, nom: "Bois" }
+  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante], voir: [portance, longrine] }
+  - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles] }
+menu_familles: "Matériaux"
+menu_voir: "Voir aussi"
+menu_avenir: "À venir"
 pied: "Aide au contre-calcul : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
 # Page d'accueil ; la suite du texte est après l'en-tête, le colophon dans 0-colophon.md
 accueil:
-  titre: "Vérifier un ouvrage en béton armé existant"
+  titre: "Vérifier un ouvrage existant"
   texte: "Saisissez ce que vous avez mesuré sur place : la page calcule la charge admissible, montre ce qui limite et indique ce qu'il faut encore mesurer."
   commencer: "Commencer par l'ouvrage"
   voir_note: "Voir une note de calcul"
@@ -17,7 +28,7 @@ accueil:
   etapes_titre: "Saisir, vérifier, justifier"
   etapes:
     - nom: "Saisir"
-      textes: ["Commencez par l'onglet Ouvrage : béton, acier, sol et charges servent ensuite dans tous les onglets.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
+      textes: ["Choisissez un matériau en haut, puis un élément à gauche. Les valeurs de l'onglet Ouvrage servent ensuite partout.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
     - nom: "Vérifier"
       textes: ["Le verdict donne le taux de travail et la charge admissible. Avec des doutes, la réponse est oui, non, ou « mesurez d'abord ».", "La descente de charges suit la charge jusqu'au sol et désigne l'élément le plus faible."]
     - nom: "Justifier"
@@ -70,7 +81,7 @@ commun:
     releve: "Aciers relevés sur place"
   note:
     attente: "Préparation…"
-    site: "Calcul de béton armé"
+    site: "CalculsA"
     page: "page"
     ouvrage: "Ouvrage :"
     releve: "Relevé du :"
@@ -145,7 +156,12 @@ commun:
     rouille: "Barres rouillées : Ø {a} réduit à {b} mm, soit {p} % d'acier en moins. C'est compté. La rouille peut aussi décoller le béton et l'ancrage : cela n'est pas compté."
     fissure: "Fissure de {w} mm : au-delà de 0,3 mm, ouverture que l'Eurocode 2 conseille de ne pas dépasser dans une pièce neuve (0,4 mm au sec, tableau 7.1N). Chercher la cause avant d'ajouter une charge."
     fleche: "Flèche mesurée ({m} mm) plus forte que la flèche calculée ({c} mm) : une donnée est fausse, ou la pièce est abîmée. Le verdict n'est pas sûr."
+  profils:
+    titre: "Profilé (catalogue ArcelorMittal V2026-3)"
+    autre: "Autre : saisir ses cotes"
+    autre_court: "Profilé relevé"
   listes:
+    nuance: { titre: "Nuance d'acier", v_S235: "S235", v_S275: "S275", v_S355: "S355", v_autre: "Autre : saisir fy" }
     methode: { titre: "Ce que l'on sait du sol", v_pressio: "Essai au pressiomètre", v_penetro: "Pénétromètre, calé sur un pressiomètre", v_etude: "Pression admissible d'une étude de sol" }
     nature: { titre: "Nature du sol", v_argile: "Argile ou limon", v_sable: "Sable ou grave", v_craie: "Craie", v_marne: "Marne ou roche altérée" }
     encastre: { titre: "Terre autour de la semelle", v_0: "peut être enlevée, ou a été remuée", v_1: "restera en place, jamais remuée" }

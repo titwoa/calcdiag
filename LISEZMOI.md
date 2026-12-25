@@ -1,6 +1,6 @@
-# Site « Calcul de béton armé »
+# Site « CalculsA »
 
-Site Astro : un accueil, puis une page par élément (ouvrage, dallage, plancher à dalle pleine, plancher à poutrelles-hourdis, poutre, poteau, semelle isolée, semelle filante, descente de charges). Les mêmes sources donnent deux versions :
+Site Astro : un accueil, puis une page par élément. Les onglets du haut sont les matériaux (ouvrage, sol, pierre, bois, béton armé, acier) ; le menu de gauche donne les éléments du matériau ouvert. Les mêmes sources donnent deux versions :
 
 - le site, dans `web/dist/`, à héberger ;
 - `livrables/Calcul_beton-arme.html`, un seul fichier à onglets, qui s'ouvre sans connexion ; ses liens vers les guides supposent les deux PDF dans le même dossier.
@@ -35,11 +35,15 @@ Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/
 
 ## Ajouter une page de calcul
 
-1. Écrire le texte `textes/10-<nom>.md`, sur le modèle d'un autre. Le numéro donne la place dans le menu.
+1. Écrire le texte `textes/13-<nom>.md`, sur le modèle d'un autre, puis ajouter `<nom>` (sans tiret) à sa famille, sous `familles`, dans `textes/0-site.md` : c'est l'ordre du menu. Une famille sans élément s'affiche en grisé.
 2. Écrire le calcul `src/calcul/moteur-<nom>.js`, et l'affichage `src/calcul/<nom>.js`.
 3. Ajouter son contrôle dans `../travail/outils/controle_web.py`.
 
 Le menu, l'accueil, la page et l'onglet de la version hors ligne se créent tout seuls. Pour le croquis de sa carte, ajouter la vue à montrer dans `VUE`, `src/vignettes.js` ; pour une étiquette sur le dessin du bâtiment, `src/batiment.js`. La note montrée sur l'accueil se refait par `just web-notes`, puis `just web`.
+
+## Les profilés d'acier
+
+`src/profils.json` contient les cotes des 90 profilés IPE et HE. `travail/outils/profils_web.py` l'écrit d'après le catalogue ArcelorMittal archivé ; à relancer seulement si le catalogue change. Aire, inerties et modules sont calculés par `src/calcul/moteur-acier.js` et comparés aux valeurs imprimées.
 
 ## La note en PDF
 

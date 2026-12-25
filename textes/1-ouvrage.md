@@ -36,7 +36,7 @@ champs:
 aides:
   charges: "Valeurs conseillées par l'Eurocode 1 (tableaux 6.2 et 6.4) et l'Eurocode 0. L'annexe nationale française peut les modifier : elle n'a pas été lue. Une charge pesée ou lue sur une fiche vaut mieux."
   materiaux: "Dates et nuances : {renvoi:f-nuances}. Une date ne prouve pas la nuance : dégagez une barre."
-  sol: "Une seule valeur pour tout le bâtiment suppose un sol partout semblable. Les onglets Dallage, Semelle isolée et Semelle filante la reprennent."
+  sol: "Une seule valeur pour tout le bâtiment suppose un sol partout semblable. Les onglets Portance, Dallage, Semelle isolée et Semelle filante la reprennent."
 fichier:
   enregistrer: "Enregistrer le relevé"
   ouvrir: "Ouvrir un relevé"

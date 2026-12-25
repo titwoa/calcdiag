@@ -12,7 +12,7 @@ Tous les textes du site sont dans ce dossier. Ouvrez un fichier dans VS Code, mo
 | `0-site.md` | Accueil, bandeau, pied de page, boutons, mots du verdict, module de questions |
 | `0-colophon.md` | Colophon |
 | `0-glossaire.md` | Bulles d'aide au survol |
-| `1-ouvrage.md` à `9-descente.md` | Un fichier par onglet ; le numéro donne l'ordre du menu |
+| `1-ouvrage.md` à `12-longrine.md` | Un fichier par élément. Sa place dans les menus se règle dans `0-site.md`, sous `familles` |
 
 ## Les deux parties d'un fichier
 

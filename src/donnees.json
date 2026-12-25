@@ -1,5 +1,10 @@
 {
  "renvois": {
+  "ch-comp-renforts": {
+   "guide": "2",
+   "numero": "8.4",
+   "page": 17
+  },
   "ch-dal-methode": {
    "guide": "2",
    "numero": "10.3",
@@ -115,6 +120,11 @@
    "numero": "9.7.8",
    "page": 45
   },
+  "f-mat-report": {
+   "guide": "2",
+   "numero": "9.7.10",
+   "page": 47
+  },
   "f-nuances": {
    "guide": "2",
    "numero": "9.3.2",
@@ -170,9 +180,21 @@
    297,
    "0,00"
   ],
+  "portance": [
+   372,
+   "0,00"
+  ],
   "dallage": [
    1415,
    "0,13"
+  ],
+  "acier": [
+   1900,
+   "1,17"
+  ],
+  "longrine": [
+   152,
+   "0,09"
   ]
  },
  "treillis": [

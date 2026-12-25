@@ -16,6 +16,13 @@ import { admissible as admSemelle, armatures as armSemelle, dimensions, verifier
 import { admissible as admPoutrelles, verifier as verPoutrelles } from "./calcul/moteur-poutrelles.js";
 import { surPoteau } from "./calcul/moteur-ouvrage.js";
 import { admissible as admDalle, verifier as verDalle } from "./calcul/moteur-plancher.js";
+import { champs as cPortance } from "./calcul/portance.js";
+import { champs as cProfile } from "./calcul/profile.js";
+import { champs as cLongrine } from "./calcul/longrine.js";
+import { profilDe } from "./calcul/acier.js";
+import { largeur as largPortance, verifier as verPortance } from "./calcul/moteur-portance.js";
+import { E as EA, admissible as admAcier, verifier as verAcier } from "./calcul/moteur-acier.js";
+import { admissible as admLongrine, verifier as verLongrine } from "./calcul/moteur-longrine.js";
 
 const val = c => Object.fromEntries(Object.values(c).flat().map(x => [x[0], x[2]])), bas = v => fr(Math.floor(v * 10 + 1e-9) / 10, 1);
 const p = val(cPoutrelles), P = { ...p, chi: p.chi / 100, ht: p.ht / 100, hf: p.hf / 100, I: p.I * 1e-8, As: aire(p.oL) * 100 / p.eL, As2: aire(p.oT) * 100 / p.eT, dt: p.dt / 100, plat: p.plat / 100 };
@@ -35,6 +42,9 @@ const dl = val(cDallage), Dl = eDallage(dl, "machine", "panda", { scie: 1, coupe
 // Cas de base des planchers : charge répartie de 2,5 kN/m² ; chaîne de la descente de charges
 const Dr = { ...D, q: 2.5 }, br = verDalle(Dr), Pr = { ...P, mode: "repartie", q: 2.5, psi2: .3 }, bp = verPoutrelles(Pr), max = r => Math.max(...r.V.map(v => v.taux));
 const de0 = surPoteau({ g: 25 * D.h + D.grev, poutre: 25 * D.bw * (D.hp - D.h), q: 2.5, e: D.e, Lp: D.Lp, pose: [] }, { n: 1, fe: 1, fl: 1, cont: 1, gt: 0, qt: 0, plus: 0, poteau: 0 });
+const sl = val(cPortance), Sl = { ...sl, ...sol(sl) }, rl0 = verPortance(Sl), libre = { nuance: "S235" };
+const ac = { ...val(cProfile), pe: 0 }, Ac = { mode: "repartie", L: ac.L, ...profilDe(ac, libre), tenue: "libre", la: ac.la / 100, g: ac.g, q: ac.q, lT: ac.lT, lA: ac.lA }, ra = verAcier(Ac);
+const lg = val(cLongrine), Lo = { ...P, ...lg, mode: "machine", chi: P.chi, ht: P.ht, hf: P.hf, I: P.I, plat: lg.plat / 100, ...profilDe(lg, libre) }, rg = verLongrine(Lo), EIp = rg.Ecm * 1000 * Lo.I, EIl = EA * 1000 * rg.S.Iy;
 const defauts = Object.fromEntries(Object.entries({ poutre: cPoutre, plancher: cDalle, poutrelles: cPoutrelles, semelle: cSemelle }).flatMap(([n, c]) => Object.entries(val(c)).map(([k, v]) => [`c_${n}_${k}`, fr(v, String(v).split(".")[1]?.length ?? 0)])));      // {exemple:c_poutre_L} : valeur affichée à l'ouverture
 const controles = Object.fromEntries(Object.entries(donnees.controles).flatMap(([k, [n, e]]) => [[`n_${k}`, fr(n, 0)], [`e_${k}`, e]]));
 export const exemples = {
@@ -60,6 +70,10 @@ export const exemples = {
   se_A0: f2(dimensions(Se).A0), se_A: f2(dimensions(Se).A), se_rA: f2(armSemelle(Se, rs).A.requis * 1e4), se_aA: f2(Se.AsA * 1e4), fi_B0: f2(largeur(Fi).B0), fi_B: f2(largeur(Fi).B), fi_rq: f2(armFilante(Fi, rf).requis * 1e4), fi_As: f2(Fi.As * 1e4),
   fi_W: f1(rf.pp + rf.terre), fi_p: f1(rf.p), fi_kp: f2(rf.G.kp), fi_q0: f1(rf.G.q0), fi_ad: f1(rf.G.adm), fi_tS: f2(de(rf, "S").taux), fi_w: fr(rf.w * 1000, 0), fi_N: f1(rf.NEd), fi_T: f1(rf.Td), fi_R: f1(rf.Rd), fi_adm: bas(admFilante(Fi).val),
   dl_E: f1(Dl.couches[1].Es), dl_D: f2(rl.D), dl_sl: f2(rl.sl), dl_s: f2(rl.C.sigma), dl_t: f2(rl.V[0].taux), dl_adm: fr(Math.floor(admDallage(Dl).val), 0), dl_angle: f2(de(coin, "A").taux),
+  sl_p: f1(rl0.p), sl_pu: f1(rl0.pu), sl_kp: f2(rl0.G.kp), sl_qn: fr(rl0.G.qnet, 0), sl_q0: f1(rl0.G.q0), sl_ad: f1(rl0.G.adm), sl_tS: f2(de(rl0, "S").taux), sl_tU: f2(de(rl0, "U").taux), sl_w: fr(rl0.w * 1000, 0), sl_B: f2(largPortance(Sl)),
+  ac_g: f2(ra.S.g), ac_M: f1(ra.MEd), ac_V: f1(ra.VEd), ac_cs: f1(ra.C.cs), ac_ca: f1(ra.C.ca), ac_cl: ra.C.classe, ac_Mc: f1(ra.Mc), ac_tM: f2(de(ra, "M").taux), ac_Vpl: f1(ra.Vpl), ac_tV: f2(de(ra, "V").taux), ac_Mcr: f1(ra.D.Mcr), ac_la: f2(ra.D.lambda), ac_chi: f2(ra.D.chi), ac_tD: f2(de(ra, "D").taux), ac_R: f1(ra.B.FRd), ac_tR: f2(de(ra, "R").taux),
+  ac_f: f1(ra.max), ac_f250: f1(ra.limT), ac_a: f1(ra.ajout), ac_a500: f1(ra.limA), ac_t: f2(max(ra)), ac_adm: bas(admAcier(Ac).tout.val),
+  lo_EIp: fr(EIp, 0), lo_EIl: fr(EIl, 0), lo_rap: fr(EIl / EIp, 0), lo_g: f1(rg.S.g * Lo.Lr), lo_n: rg.contact, lo_R: f1(Math.max(...rg.R)), lo_M: f1(rg.MEd), lo_MR: f1(Lo.MRdu), lo_tM: f2(de(rg, "M").taux), lo_Mq: f1(rg.Mqp), lo_Mqp: f1(Lo.Mfiqp), lo_tP: f2(de(rg, "P").taux), lo_tH: f2(de(rg, "H").taux), lo_t: f2(max(rg)), lo_nu: f2(max({ V: rp.V.filter(v => v.id !== "T") })), lo_adm: bas(admLongrine(Lo).tout.val),
   dalle_seule: bas(lo), dalle_poutre: bas(admDalle(D).tout.val),
   poutrelles_bureaux: bas(admPoutrelles({ ...P, mode: "repartie", psi2: .3 }).tout.val), poutrelles_pied: bas(admPoutrelles({ ...P, mode: "pied", q: 0 }).resistance.val),
   dta_mini: fr(Math.min(...m164)), dta_maxi: fr(Math.max(...m164)),

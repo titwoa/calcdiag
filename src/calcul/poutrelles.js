@@ -4,7 +4,8 @@ import { verifier, admissible, partage } from "./moteur-poutrelles.js";
 import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, trace, lire, tableau, borne, pas5, aire, treillis, liste, avisEtat, brisee } from "./commun.js";
 import donneesSite from "../donnees.json";
 
-const { dta, treillis: panneaux } = donneesSite, X = dta.find(m => m.nom === "X114" && m.montage === "16+4"), CLES = ["chi", "ht", "hf", "Pm", "MRdu", "Mfic", "Mfiqp", "I", "Vwu", "Vcu", "Vpu"];
+const { dta, treillis: panneaux } = donneesSite, X = dta.find(m => m.nom === "X114" && m.montage === "16+4");
+export const CLES = ["chi", "ht", "hf", "Pm", "MRdu", "Mfic", "Mfiqp", "I", "Vwu", "Vcu", "Vpu"];
 export const champs = {
   plancher: [["L", "m", 5, 1, 9], ["chi", "cm", X.chi, 30, 90], ["ht", "cm", X.ht, 10, 45], ["hf", "cm", X.hf, 2, 12], ["Pm", "kN/m²", X.Pm, .5, 8], ["grev", "kN/m²", 1, 0, 8], ["fck", "MPa", 25, 12, 27], ["age", "ans", 25, .1, 100]],
   fabricant: [["MRdu", "kN·m", X.MRdu, .5, 200], ["Mfic", "kN·m", X.Mfic, .5, 200], ["Mfiqp", "kN·m", X.Mfiqp, .5, 200], ["I", "cm⁴", X.I, 500, 200000], ["Vwu", "kN", X.Vwu, 1, 200], ["Vcu", "kN", X.Vcu, 1, 200], ["Vpu", "kN", X.Vpu, 1, 200]],
