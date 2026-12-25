@@ -1,14 +1,14 @@
 ---
 titre: "CalculsA"
-sous_titre: "Que peut porter cet ouvrage existant ? Sol, béton armé, acier : vérification d'après les mesures faites sur place."
+sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, acier : vérification d'après les mesures faites sur place."
 # Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
 familles:
   - { id: ouvrage, nom: "Ouvrage", elements: [ouvrage, descente] }
   - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
   - { id: pierre, nom: "Pierre" }
-  - { id: bois, nom: "Bois" }
+  - { id: bois, nom: "Bois", elements: [solive], voir: [profile] }
   - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante], voir: [portance, longrine] }
-  - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles] }
+  - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles, solive] }
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
 menu_avenir: "À venir"

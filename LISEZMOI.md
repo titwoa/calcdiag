@@ -35,7 +35,7 @@ Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/
 
 ## Ajouter une page de calcul
 
-1. Écrire le texte `textes/13-<nom>.md`, sur le modèle d'un autre, puis ajouter `<nom>` (sans tiret) à sa famille, sous `familles`, dans `textes/0-site.md` : c'est l'ordre du menu. Une famille sans élément s'affiche en grisé.
+1. Écrire le texte `textes/14-<nom>.md`, sur le modèle d'un autre, puis ajouter `<nom>` (sans tiret) à sa famille, sous `familles`, dans `textes/0-site.md` : c'est l'ordre du menu. Une famille sans élément s'affiche en grisé.
 2. Écrire le calcul `src/calcul/moteur-<nom>.js`, et l'affichage `src/calcul/<nom>.js`.
 3. Ajouter son contrôle dans `../travail/outils/controle_web.py`.
 
@@ -44,6 +44,8 @@ Le menu, l'accueil, la page et l'onglet de la version hors ligne se créent tout
 ## Les profilés d'acier
 
 `src/profils.json` contient les cotes des 90 profilés IPE et HE. `travail/outils/profils_web.py` l'écrit d'après le catalogue ArcelorMittal archivé ; à relancer seulement si le catalogue change. Aire, inerties et modules sont calculés par `src/calcul/moteur-acier.js` et comparés aux valeurs imprimées.
+
+`src/profils-u.json` contient les 30 profilés UPE et UPN, écrits par `travail/outils/profils_u.py`. Les deux fichiers se refont avec `just profils-site`.
 
 ## La note en PDF
 
