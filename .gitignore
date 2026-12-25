@@ -1,0 +1,6 @@
+# Rien de lourd ni de reconstruit. Les deux guides PDF (public/guides) sont publiés avec le site.
+/node_modules/
+/dist/
+/dist-seul/
+/.astro/
+.env*

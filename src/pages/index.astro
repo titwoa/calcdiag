@@ -1,0 +1,10 @@
+---
+// Site : l'accueil. Fichier unique (SEUL=1) : l'accueil, puis tous les éléments, un par onglet.
+import Gabarit from '../composants/Gabarit.astro';
+import Element from '../composants/Element.astro';
+import Accueil from '../composants/Accueil.astro';
+import { elements, seul } from '../elements';
+---
+{seul
+  ? <Gabarit ids={elements.map((e) => e.id)}><Accueil />{elements.map((e) => <Element {...e} />)}</Gabarit>
+  : <Gabarit><Accueil /></Gabarit>}

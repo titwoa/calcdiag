@@ -1,0 +1,31 @@
+// moteur-ouvrage.js — ce qui sert à tout l'ouvrage : résistance du béton d'après les carottes, descente de charges.
+// Carottes : [{ f: MPa à l'écrasement, D: diamètre (mm), l: longueur (mm) }] ; règles de la NF EN 13791/CN lues dans la fiche D1-7 (Université Gustave Eiffel, Cerema)
+export function carottes(liste, KN) {
+  const s = liste.map(c => { const E = c.l / c.D, K1 = 108.748 / (-.0003 * c.D ** 2 + .244 * c.D + 78.898), K2 = .18 * E + .64; return { ...c, E, K1, K2, fis: K1 * K2 * c.f, bon: E >= .995 && E <= 2.005 && c.D >= 50 }; }), ok = s.filter(c => c.bon), n = ok.length;
+  if (n < 3) return { s, n, fck: null };
+  const x = ok.map(c => c.fis), m = x.reduce((a, b) => a + b) / n, ec = Math.sqrt(x.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1)), sig = Math.max(ec, .08 * m), mini = Math.min(...x), marge = mini >= 20 ? 4 : mini >= 16 ? 3 : mini >= 12 ? 2 : 1;
+  const i = KN.findLastIndex(([a]) => a <= n), [a, ka] = KN[i], [b, kb] = KN[i + 1] || KN[i], kn = b > a ? ka + (kb - ka) * (n - a) / (b - a) : ka, minimum = ok.some(c => c.D < 75) ? 12 : 8;
+  const fis = Math.min(m - kn * sig, mini + marge);
+  return { s, n, m, ec, sig, mini, marge, kn, fis, fck: fis / .85, norme: n >= minimum, minimum, dispersion: ec / m };
+}
+// Poteau d'une trame e × Lp. P : { g (kN/m²), poutre (kN/m, retombée), q, e, Lp, pose: [[kN, x, y]] } ; D : { n planchers, fe, fl (part de la travée de chaque côté : 1 ou 0,5), cont, gt, qt, plus (kN), poteau (kN, poids d'un poteau) }
+export function surPoteau(P, D) {
+  const S = P.e * D.fe * P.Lp * D.fl, etages = D.n - 1 + (D.gt > 0 ? 1 : 0);
+  const planchers = D.cont * D.n * P.g * S, poutres = D.cont * D.n * P.poutre * P.Lp * D.fl, toit = D.cont * D.gt * S, dessus = etages * D.poteau;
+  const coins = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([i, j]) => P.pose.reduce((s, [Q, x, y]) => s + Q * (i ? x / P.e : 1 - x / P.e) * (j ? y / P.Lp : 1 - y / P.Lp), 0)), posee = Math.max(0, ...coins);
+  const etalee = D.cont * D.n * P.q * S, neige = D.cont * D.qt * S;
+  return { S, etages, planchers, poutres, toit, dessus, etalee, neige, posee, NG: planchers + poutres + toit + dessus + D.plus, NQ: etalee + neige + posee };
+}
+// Mur porteur, par mètre. P : { g, q, L, pose: [[kN, y]] (sur une largeur « large »), large } ; D : { n, cotes: 1 ou 2, gt, qt, plus, hm, gm (kN/m²) }
+export function surMur(P, D) {
+  const S = P.L / 2 * D.cotes, planchers = D.n * P.g * S, mur = D.n * D.hm * D.gm, toit = D.gt * S, etalee = D.n * P.q * S, neige = D.qt * S;
+  const R = Math.max(P.pose.reduce((s, [Q, y]) => s + Q * (1 - y / P.L), 0), P.pose.reduce((s, [Q, y]) => s + Q * y / P.L, 0)), pied = P.large + 2 * D.hm / Math.tan(Math.PI / 3);      // étalement à 60° dans le mur
+  return { S, planchers, mur, toit, etalee, neige, R, pied, posee: R / pied, NG: planchers + mur + toit + D.plus, NQ: etalee + neige + R / pied };
+}
+// Cumul niveau par niveau, de la toiture au pied. R : résultat de surPoteau ou de surMur ; D : ses données ; { nom, i, G, Q (apportés), cG, cQ (cumulés), ELS, ELU }. La charge posée est comptée au plancher le plus bas ; chaque poteau pèse au niveau qu'il porte.
+export function niveaux(R, D) {
+  const n = D.n, poteau = R.dessus === undefined ? 0 : D.poteau, l = [], toit = D.gt > 0 || D.qt > 0 || D.plus > 0;
+  if (toit) l.push({ nom: "toit", G: R.toit + D.plus + (D.gt > 0 ? poteau : 0), Q: R.neige });
+  for (let i = n; i >= 1; i--) l.push({ nom: "plancher", i, G: (R.planchers + (R.poutres ?? 0) + (R.mur ?? 0)) / n + (i > 1 ? poteau : 0), Q: R.etalee / n + (i === 1 ? R.posee : 0) });
+  let cG = 0, cQ = 0; return l.map(x => { cG += x.G; cQ += x.Q; return { ...x, cG, cQ, ELS: cG + cQ, ELU: 1.35 * cG + 1.5 * cQ }; });
+}

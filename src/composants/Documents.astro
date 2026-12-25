@@ -1,0 +1,8 @@
+---
+// Les guides en PDF : liste détaillée (accueil) ou courte (encadrés, pied de page).
+import { documents } from '../elements';
+const { court = false } = Astro.props as { court?: boolean };
+---
+{court
+  ? documents.map((d) => <p><a class="pdf" href={d.lien} target="_blank" rel="noopener">{d.titre}</a> <small>({d.poids})</small></p>)
+  : <div class="cartes">{documents.map((d) => <a class="carte-element pdf" href={d.lien} target="_blank" rel="noopener"><strong>{d.titre}</strong><span>{d.texte} {d.poids}.</span></a>)}</div>}

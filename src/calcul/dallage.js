@@ -1,0 +1,137 @@
+// dallage.js — onglet « Dallage » : dallage non armé posé sur le sol. Les textes sont dans textes/2-dallage.md.
+import { ensemble, admissibleIci, lignes, carte, pieds, avecSol } from "./moteur-dallage.js";
+import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, etiquette, tableau, borne, pas5, liste, cadre } from "./commun.js";
+
+export const champs = {
+  geometrie: [["H", "cm", 15.8, 8, 60], ["fck", "MPa", 25, 12, 40], ["X", "m", 36, 2, 200], ["Y", "m", 24, 2, 200], ["sx", "m", 6, 1, 30], ["sy", "m", 6, 1, 30], ["fx", "m", 18, 1, 200], ["fy", "m", 12, 1, 200]],
+  sol: [["e1", "cm", 38, 0, 200, 1], ["E1", "MPa", 40, 1, 500], ["q1", "MPa", 16, .1, 100], ["i1", "mm/coup", 6.25, .5, 200], ["k1", "", 2.5, .3, 10],
+    ["e2", "m", 1.64, .1, 30, 1], ["E2", "MPa", 5.9, .3, 500], ["EM", "MPa", 2.9, .2, 300], ["al", "", .5, .2, 1], ["q2", "MPa", 2.2, .1, 100], ["i2", "mm/coup", 45, .5, 200], ["k2", "", 2.67, .3, 10], ["E3", "MPa", 80, .3, 1000, 1]],
+  etat: [["wf", "mm", 0, 0, 20], ["df", "mm", 0, 0, 50]],
+  charge: [["q", "kN/m²", 16.7, 0, 500], ["Q", "kN", 20, 0, 500], ["plat", "cm", 20, 5, 100], ["a", "m", 1.6, .1, 12], ["c", "m", 1, .1, 12], ["x", "m", 9, 0, 200], ["y", "m", 9, 0, 200]],
+};
+const GENRES = ["scie", "coupe"], ESSAIS = ["pressio", "panda", "dcp", "module"], VUS = { pressio: ["E1", "EM", "al"], panda: ["q1", "k1", "q2", "k2"], dcp: ["i1", "k1", "i2", "k2"], module: ["E1", "E2"] }, TOUJOURS = ["e1", "e2", "E3"];
+// Modules des couches selon l'essai choisi
+export const modules = (E, essai) => essai === "pressio" ? [E.E1, E.EM / E.al, E.E3] : essai === "panda" ? [E.q1 * E.k1, E.q2 * E.k2, E.E3] : essai === "dcp" ? [100 / E.i1 * E.k1, 100 / E.i2 * E.k2, E.E3] : [E.E1, E.E2, E.E3];
+const pas = (f, s) => Math.max(1, Math.round(f / s));               // un joint de fractionnement tombe sur un joint de retrait (DTU 13.3, 5.6.1)
+export const entrees = (E, mode, essai, relie) => {
+  const [m1, m2, m3] = modules(E, essai);
+  return { mode, H: E.H / 100, fck: E.fck, X: E.X, Y: E.Y, relie, lx: lignes(E.X, E.sx, pas(E.fx, E.sx)), ly: lignes(E.Y, E.sy, pas(E.fy, E.sy)), q: E.q, Q: E.Q, plat: E.plat / 100, a: E.a, c: E.c, x: E.x, y: E.y, couches: [...(E.e1 ? [{ id: "forme", ep: E.e1 / 100, Es: m1 }] : []), { id: "sol", ep: E.e2, Es: m2 }, { id: "fond", ep: null, Es: m3 }] };
+};
+export default ({ $, t, C }) => {
+  let E, mode, ech = 1, essai, memo = {}; const relie = {}, prendre = () => { essai = C.essai; for (const c of GENRES) relie[c] = +C[c]; };
+  const demi = I => mode === "machine" ? [I.a / 2, I.c / 2] : [0, 0];
+
+  const TEINTES = ["#eef6fa", "#cfe5ef", "#9fcadd", "#62a5c2", "#2b7a9b"];
+  // Carte des charges admissibles : une image d'un point par case, et des seuils ronds
+  function fond(I) {
+    const cle = JSON.stringify({ ...I, x: 0, y: 0, Q: 0, q: 0, plat: 0 }); if (memo.cle === cle) return memo;
+    const p = Math.max(.25, Math.sqrt(I.X * I.Y / 14000)), c = carte(I, p), v = c.val.filter(x => x != null); if (!v.length) return memo = { cle };
+    const mini = Math.min(...v), maxi = Math.max(...v), brut = (maxi - mini) / 5, dix = 10 ** Math.floor(Math.log10(brut || 1)), saut = [1, 2, 5, 10].map(m => m * dix).find(m => m >= brut * .999) || 1, base = Math.ceil(mini / saut) * saut, seuils = [0, 1, 2, 3].map(i => base + i * saut).filter(x => x < maxi - .3 * saut);
+    return memo = { cle, c, mini, maxi, seuils };
+  }
+  function image(m, Q) {                                            // teinte selon la charge admissible ; rouge là où la charge étudiée ne passe pas
+    const { nx, ny, val } = m.c, cv = document.createElement("canvas"); cv.width = nx; cv.height = ny; const g = cv.getContext("2d");
+    val.forEach((v, n) => { g.fillStyle = v == null ? "#e3e6e4" : v < Q ? "#e9a9a4" : TEINTES[m.seuils.filter(s => v >= s).length]; g.fillRect(n % nx, ny - 1 - Math.floor(n / nx), 1, 1); });
+    return cv.toDataURL();
+  }
+  function plan(I, r) {
+    const W = 760, k = Math.min(600 / I.X, 440 / I.Y), x0 = (W - I.X * k) / 2 + 8, y0 = 44, X = x => x0 + x * k, Y = y => y0 + (I.Y - y) * k, H = Y(0) + 84, B = [X(0), Y(I.Y), I.X * k, I.Y * k], seul = mode !== "repartie", m = seul ? fond(I) : null; ech = k;
+    let s = m?.c ? `<image href="${image(m, I.Q)}" x="${B[0]}" y="${B[1]}" width="${B[2]}" height="${B[3]}" preserveAspectRatio="none" style="image-rendering:pixelated"/>` : RC(...B, 'fill="#e9ecea"');
+    const style = g => g === "scie" ? 'stroke-width="1.3" stroke-dasharray="8 5"' : `stroke-width="${g === "bord" ? 2.4 : 4}"`;
+    for (const j of I.lx) s += LG(X(j.pos), Y(0), X(j.pos), Y(I.Y), style(j.genre)); for (const j of I.ly) s += LG(X(0), Y(j.pos), X(I.X), Y(j.pos), style(j.genre));
+    if (seul) {
+      const P = pieds(I), [dx, dy] = demi(I), p = Math.max(I.plat, 6 / k), e = Math.max(0, 40 - (2 * Math.min(dx, dy) + p) * k) / 2;
+      s += "<g data-charge>" + RC(X(I.x - dx - p / 2) - e, Y(I.y + dy + p / 2) - e, (2 * dx + p) * k + 2 * e, (2 * dy + p) * k + 2 * e, 'fill="#fff" fill-opacity="0"') + (mode === "machine" ? RC(X(I.x - dx - p / 2), Y(I.y + dy + p / 2), (2 * dx + p) * k, (2 * dy + p) * k, 'fill="#fff" fill-opacity=".55" stroke="#b52a2a" stroke-width="1.4"') : "");
+      for (const [x, y] of P) s += RC(X(x - p / 2), Y(y + p / 2), p * k, p * k, 'fill="#b52a2a"');
+      s += etiquette(X(I.x), Y(I.y + dy) - p * k / 2 - 8, `${mode === "machine" ? "4 × " : ""}${fr(I.Q, 0)} kN`) + "</g>";
+      if (I.x * k > 46) s += coteH(X(0), X(I.x), y0 - 16, `${fr(I.x)} m`); if (I.y * k > 46) s += coteV(Y(I.y), Y(0), X(I.X) + 40, `${fr(I.y)} m`);
+    } else s += etiquette(X(I.lx[1].pos / 2), Y(I.ly[1].pos / 2) + 5, `${fr(I.q, 1)} kN/m²`);
+    const a = I.lx[1].pos, b = I.ly[1].pos;
+    s += coteH(X(0), X(a), Y(0) + 26, `${fr(a)}`, Y(0) + 6) + coteH(X(0), X(I.X), Y(0) + 54, `${fr(I.X)} m`, Y(0) + 6) + coteV(Y(b), Y(0), X(0) - 24, `${fr(b)}`, X(0) - 6) + coteV(Y(I.Y), Y(0), X(0) - 54, `${fr(I.Y)} m`, X(0) - 6);
+    $("plan").innerHTML = SVG(W, H, s, "Plan du dallage, de ses joints, de la charge et des charges admissibles");
+    $("aidePlan").textContent = t(seul ? "vues.plan.glisser" : "vues.plan.partout");
+    const trait = o => `<i style="border:0;border-top:${o};height:0"></i>`, S = m?.seuils || [], unite = t("unites." + mode), cases = m?.c ? [...S, null].map((x, i) => ({ c: TEINTES[i], bas: i ? S[i - 1] : m.mini, haut: x ?? m.maxi })).filter(z => z.haut > I.Q) : [];
+    $("legPlan").innerHTML = `<span>${trait("2px dashed #1d2521")}${t("legende.scie")}</span><span>${trait("4px solid #1d2521")}${t("legende.coupe")}</span>${m?.c ? `<span>${t("legende.carte", { u: unite })}</span>` + (m.mini < I.Q ? `<span><i style="background:#e9a9a4"></i>${t("legende.refus", { q: fr(I.Q, 0) })}</span>` : "") + cases.map(z => `<span><i style="background:${z.c};border-color:#9db4bf"></i>${fr(Math.floor(z.bas), 0)} à ${fr(Math.floor(z.haut), 0)}</span>`).join("") + `<span><i style="background:#e3e6e4"></i>${t("legende.dehors")}</span>` : ""}`;
+  }
+  function joints() {                                              // les deux sortes de joints, en coupe
+    const W = 760, H = 230, y = 70, h = 84, acier = 'style="stroke:var(--acier)" stroke-width="2.4"', un = (x, titre, note, dessin) => T(x + 165, 24, titre, 'text-anchor="middle" font-weight="700"') + RC(x, y, 330, h, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.4"') + RC(x, y + h, 330, 24, 'fill="#e6dcc6"') + dessin + T(x + 165, y + h + 48, note, 'text-anchor="middle"');
+    const a = 25, b = 405, ma = a + 165, mb = b + 165;
+    let s = un(a, t("vues.joints.scie"), t(relie.scie ? "vues.joints.scie_relie" : "vues.joints.scie_libre"), RC(ma - 2, y - 1, 4, 28, 'fill="#fff" stroke="#1d2521"') + `<path d="M${ma} ${y + 27}l-4 14l6 14l-5 14l3 15" fill="none" stroke="#1d2521" stroke-width="1.1"/>` + (relie.scie ? LG(a + 12, y + h * .78, a + 318, y + h * .78, acier) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${a + 25 + i * 40}" cy="${y + h * .78 - 5}" r="3" style="fill:var(--acier)"/>`).join("") : ""));
+    s += un(b, t("vues.joints.coupe"), t(relie.coupe ? "vues.joints.coupe_relie" : "vues.joints.coupe_libre"), LG(mb, y, mb, y + h, 'stroke-width="3.2"') + (relie.coupe ? LG(mb - 62, y + h / 2, mb + 62, y + h / 2, 'style="stroke:var(--acier)" stroke-width="7"') : ""));
+    $("joints").innerHTML = SVG(W, H, s, "Coupes d'un joint scié et d'un joint de fractionnement");
+  }
+  function coupe(I, r) {
+    const vue = I.couches.map(c => c.ep == null ? .5 : Math.min(c.ep, 3)), prof = I.H + vue.reduce((a, b) => a + b, 0), W = 760, k = Math.min(300 / prof, 420 / r.D), x0 = 74, l = 440, y0 = 76, Y = z => y0 + z * k, coul = { forme: "#e6dcc6", sol: "#f3ead9", fond: "#d9cbae" }, xc = x0 + l / 2, hd = Math.max(5, I.H * k);
+    let s = "", z = y0 + hd;
+    I.couches.forEach((c, i) => {
+      const h = Math.max(18, vue[i] * k), y = z + h / 2 + 5; s += RC(x0, z, l, h, `fill="${coul[c.id]}" stroke="#8b958f" stroke-width=".8"`) + T(x0 + l + 58, y, `${t("couches." + c.id)} : E = ${fr(c.Es, 1)} MPa`, 'font-weight="700"');
+      if (c.ep != null) s += coteV(z, z + h, x0 + l + 24, "", x0 + l + 5) + T(x0 - 8, y, c.ep < 1 ? `${fr(c.ep * 100, 0)} cm` : `${fr(c.ep)} m`, 'text-anchor="end"'); z += h;
+    });
+    const rx = r.D / 2 * k; s += `<path d="M${xc - rx} ${y0 + hd}A${rx} ${Math.min(rx, z - y0 - hd)} 0 0 0 ${xc + rx} ${y0 + hd}" fill="#1f6f8b" fill-opacity=".1" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="6 4"/>`;
+    s += RC(x0, y0, l, hd, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + T(x0 + l + 58, y0 + hd / 2 + 1, `béton : ${fr(E.H, 1)} cm`, 'font-weight="700"');
+    if (mode === "repartie") { for (let i = 0; i <= 12; i++) s += fleche(x0 + l * i / 12, y0, 26); s += LG(x0, y0 - 26, x0 + l, y0 - 26, 'style="stroke:var(--rouge)" stroke-width="2"') + T(xc, y0 - 33, `${fr(I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
+    else s += RC(xc - I.plat / 2 * k, y0 - 4, I.plat * k, 4, 'fill="#b52a2a"') + fleche(xc, y0 - 3, 32) + T(xc, y0 - 42, `${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`);
+    s += coteH(xc - rx, xc + rx, z + 30, `Deq = ${fr(r.D)} m`, z + 6);
+    $("coupe").innerHTML = SVG(W, z + 50, s, "Coupe du dallage et des couches de sol");
+  }
+  function doute(I) {                                               // taux selon le module du sol naturel, de 4 fois plus mou à 4 fois plus raide
+    const i = I.couches.findIndex(c => c.id === "sol"), fs = [.25, .35, .5, .7, 1, 1.4, 2, 2.8, 4], v = fs.map(f => avecSol(I, f, i)), m = Math.max(1.15, ...v) * 1.08, W = 760, x = f => 70 + 640 * Math.log(f / .25) / Math.log(16), y = a => 210 - 180 * a / m;
+    let s = LG(70, 210, 710, 210) + LG(70, y(1), 710, y(1), 'stroke-width="1.4" stroke-dasharray="7 4"') + T(62, y(1) + 4, "1", 'text-anchor="end"') + T(62, 214, "0", 'text-anchor="end"') + `<path d="M${fs.map((f, n) => `${x(f)} ${y(v[n])}`).join("L")}" fill="none" stroke="#1f6f8b" stroke-width="2.4"/>`;
+    for (const f of [.25, .5, 1, 2, 4]) { const a = v[fs.indexOf(f)]; s += `<circle cx="${x(f)}" cy="${y(a)}" r="${f === 1 ? 6 : 4}" fill="${a > 1 ? "#b52a2a" : "#1f6f8b"}" stroke="#fff" stroke-width="1.5"/>` + T(x(f), y(a) - 12, fr(a), `text-anchor="middle"${f === 1 ? ' font-weight="700"' : ""} stroke="#fff" stroke-width="4" paint-order="stroke"`) + T(x(f), 230, `${fr(I.couches[i].Es * f, 1)}`, 'text-anchor="middle"'); }
+    s += T(390, 252, t("vues.doute.axe"), 'text-anchor="middle"') + T(70, 16, t("vues.doute.taux"), 'font-weight="700"');
+    $("doute").innerHTML = SVG(W, 262, s, "Taux de travail selon le module du sol");
+    return v[2];
+  }
+  function deroule(I, r) {
+    const { h3, li, html } = tableau(), c = (k, v) => t("calcul." + k, v), f1 = v => fr(v, 1), f2 = v => fr(v, 2), [m1, m2] = modules(E, essai), taux = id => pct(r.V.find(v => v.id === id).taux);
+    h3(c("t1"));
+    const mesure = (n, m) => { const nom = c("module_de", { s: t("couches." + (n === 1 ? "forme" : "sol")) }); if (essai === "panda") li(nom, "E<sub>s</sub> = k q<sub>d</sub>", `${f2(E["k" + n])} × ${f1(E["q" + n])}`, `${f1(m)} MPa`); else if (essai === "dcp") li(nom, "q<sub>d</sub> ≈ 100 / enfoncement par coup ; E<sub>s</sub> = k q<sub>d</sub>", `100 / ${f1(E["i" + n])} = ${f1(100 / E["i" + n])} MPa ; × ${f2(E["k" + n])}`, `${f1(m)} MPa`); else if (essai === "pressio" && n === 2) li(nom, "E<sub>s</sub> = E<sub>M</sub> / α", `${f1(E.EM)} / ${f2(E.al)}`, `${f1(m)} MPa`); else li(nom, c("saisi"), "", `${f1(m)} MPa`); };
+    if (E.e1) mesure(1, m1); mesure(2, m2); li(c("module_de", { s: t("couches.fond") }), c("saisi"), "", `${f1(E.E3)} MPa`);
+    h3(c("t2"));
+    li(c("beton"), "E<sub>bv</sub> = E<sub>cm</sub> / (1 + φ)", `${fr(r.Ecm, 0)} / (1 + ${f2(r.phi)})`, `${fr(r.Eb, 0)} MPa`);
+    li(c("deq"), "1/K = Σ [I(h<sub>i</sub>) − I(b<sub>i</sub>)] (1 − ν²) D<sub>eq</sub> / E<sub>i</sub> ; D<sub>eq</sub> = 1,72 (E<sub>bv</sub> H³ / K)<sup>1/4</sup>", `K = ${fr(r.K, 0)} kN/m³`, `${f2(r.D)} m`);
+    li(c("part"), c("part_f"), r.detail.map(d => `${t("couches." + d.id)} : ${fr(d.part * 100, 0)} %`).join(" ; "), "");
+    li(c("limite"), "σ<sub>lim</sub> = 0,21 f<sub>ck</sub><sup>2/3</sup>", `0,21 × ${f1(I.fck)}<sup>2/3</sup>`, `${f2(r.sl)} MPa`);
+    h3(c("t3"));
+    if (r.q) { li(c("moment"), "M = 0,035 q D<sub>eq</sub>²", `0,035 × ${f1(I.q)} × ${f2(r.D)}²`, `${f2(r.q.M)} kN·m/m`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.q.M)} / ${fr(I.H, 3)}² = ${f2(r.q.sigma)} MPa, pour ${f2(r.sl)}`, taux("R")); }
+    else {
+      li(c("seul"), "M = Q / 8", `${f1(r.Q)} / 8`, `${f2(r.Q / 8)} kN·m/m`);
+      if (r.P.length > 1) li(c("ensemble"), c("ensemble_f"), "", `${f2(r.C.M)} kN·m/m`);
+      li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.C.M)} / ${fr(I.H, 3)}² = ${f2(r.C.sigma)} MPa, pour ${f2(r.sl)}`, taux("C"));
+      li(c("tassement"), "w = 4 Q / (π D<sub>eq</sub>² K)", `4 × ${f1(r.Q)} / (π × ${f2(r.D)}² × ${fr(r.K, 0)})`, `${f1(r.w)} mm`);
+      h3(c("t4"));
+      li(c("souleve"), "L<sub>s</sub> = (0,0375 ε E<sub>bv</sub> H / γ)<sup>1/2</sup>", `ε = ${fr(r.s.eps * 1e4, 2)} × 10⁻⁴`, `${f2(r.s.Ls)} m`);
+      if (r.B) { li(c("bord"), "Q<sub>e</sub> = (1 − ω) 6 H / (L + 6 H) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f1(r.B.om)} ; L = ${f2(r.B.L)} m ; ${c(r.B.Qe <= r.B.Qs ? "en_l_air" : "pose", { q: f1(r.B.Qs) })}`, `${f1(r.B.Qe)} kN`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.B.M)} / ${fr(I.H, 3)}² = ${f2(r.B.sigma)} MPa, pour ${f2(r.sl)}`, taux("B")); }
+      if (r.A) { li(c("angle"), "Q<sub>e</sub> = (1 − ω) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f2(r.A.om)} ; ${c(r.A.Qe <= r.A.Qs ? "en_l_air" : "pose", { q: f1(r.A.Qs) })}`, `${f1(r.A.Qe)} kN`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.A.M)} / ${fr(I.H, 3)}² = ${f2(r.A.sigma)} MPa, pour ${f2(r.sl)}`, taux("A")); }
+      if (!r.B && !r.A) li(c("loin"), c("loin_f"), "", "—");
+    }
+    $("calcul").innerHTML = html();
+  }
+  const caches = (E, m, C) => champs.sol.map(c => c[0]).filter(k => !(TOUJOURS.includes(k) || VUS[C.essai].includes(k)) || (!E.e1 && ["E1", "q1", "i1", "k1"].includes(k)));
+  return {
+    champs, modes: ["repartie", "machine", "pied"], mode0: "machine", visible: { repartie: ["q"], machine: ["Q", "plat", "a", "c", "x", "y"], pied: ["Q", "plat", "x", "y"] },
+    choix: { essai: ["panda", "pressio", "dcp", "module"], scie: ["1", "0"], coupe: ["0", "1"] }, caches, plies: ["etat"],
+    communs: { fck: "fck", q: "q", Q: "Q", plat: "plat", essai: "methode", q2: "qd", EM: "EM", al: "al" }, traduire: { essai: { penetro: "panda", etude: "" } },
+    genres: { H: "epaisseur", fck: "beton", q2: "module", i2: "module", EM: "module", E2: "module", E1: "module", q1: "module", i1: "module", Q: "charge", q: "charge" },
+    aides: { geometrie: cadre(GENRES.map(c => liste(t, c, ["1", "0"], true)).join("")), sol: liste(t, "essai", ["pressio", "panda", "dcp", "module"]) + '<p class="aide avant" data-id="aideEssai"></p>' },
+    evaluer(E, mode) { prendre(); const I = entrees(E, mode, essai, { ...relie }), [dx, dy] = mode === "machine" ? [I.a / 2, I.c / 2] : [0, 0]; if (mode !== "repartie") { if (2 * dx > I.X || 2 * dy > I.Y) return null; I.x = borne(I.x, dx, I.X - dx); I.y = borne(I.y, dy, I.Y - dy); } return ensemble(I).V; },
+    calculer(E_, mode_) {
+      E = E_; mode = mode_; prendre(); $("aideEssai").textContent = t("aides_essais." + essai);
+      const I = entrees(E, mode, essai, { ...relie }), [dx, dy] = demi(I), avis = [], seul = mode !== "repartie";
+      if (seul && (2 * dx > I.X || 2 * dy > I.Y)) return { bloque: [t("alertes.trop_grande")] };
+      if (seul) { const x = borne(I.x, dx, I.X - dx), y = borne(I.y, dy, I.Y - dy); if (Math.abs(x - I.x) + Math.abs(y - I.y) > 1e-6) avis.push(t("alertes.ramenee")); I.x = x; I.y = y; }
+      const r = ensemble(I), p = Math.max(...r.V.map(v => v.taux));
+      plan(I, r); joints(); coupe(I, r); const mou = doute(I); deroule(I, r);
+      if (essai === "panda" || essai === "dcp") avis.push(t(essai === "dcp" ? "alertes.calage_dcp" : "alertes.calage"));
+      if (Math.max(mou, p) > 1 && p <= 1) avis.push(t("alertes.sol_mou", { t: fr(mou) }));
+      if (seul && I.plat <= .3 && r.C.taux !== 0 && r.C.sigma / r.sl > .5 && r.C.sigma <= r.sl) avis.push(t("alertes.platine"));
+      if (seul && I.Q > 80) avis.push(t("alertes.poinconnement")); if (!seul) avis.push(t("alertes.stockage", { l: fr(r.s.Ls) })); const [px, py] = [I.lx[1].pos, I.ly[1].pos], rap = Math.max(px, py) / Math.min(px, py);
+      if (Math.max(px, py) > 6.6) avis.push(t("alertes.panneau")); else if (rap > 1.5) avis.push(t("alertes.rapport", { r: fr(rap) }));
+      const fx = pas(E.fx, E.sx) * E.sx, fy = pas(E.fy, E.sy) * E.sy; if (Math.abs(fx - E.fx) + Math.abs(fy - E.fy) > 1e-6) avis.push(t("alertes.fraction", { x: fr(fx), y: fr(fy) }));
+      if (seul && r.tous.length > 1) avis.push(t("alertes.a_cheval"));
+      if (E.wf > 0) avis.push(t("alertes.fissure")); if (E.df > 2) avis.push(t("alertes.desaffleur", { d: fr(E.df, 0) }));
+      const pv = r.V.reduce((a, b) => b.taux > a.taux ? b : a), resume = [["H", `${fr(E.H, 1)} cm`], ["panneau", `${fr(E.sx)} × ${fr(E.sy)} m`], ["Deq", `${fr(r.D)} m`], ["contrainte", `${fr(pv.a)} / ${fr(pv.b)} MPa`, pv.taux > 1 ? "non" : ""], ...(seul ? [["w", `${fr(r.w, 1)} mm`]] : [])];
+      return { V: r.V, resume, avis, adm: admissibleIci(I), unite: t("unites." + mode), decimales: seul ? 0 : 1, lieu: seul, depart: { x: I.x, y: I.y }, glisser: (E, d, gx, gy) => { E.x = borne(pas5(d.x + gx / ech), dx, E.X - dx); E.y = borne(pas5(d.y - gy / ech), dy, E.Y - dy); } };
+    },
+  };
+};

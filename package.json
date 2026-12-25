@@ -1,0 +1,22 @@
+{
+  "name": "calcul-beton-arme-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "5.3.1",
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@myriaddreamin/typst-ts-web-compiler": "0.7.0",
+    "@myriaddreamin/typst.ts": "0.7.0",
+    "astro": "7.5.3",
+    "js-yaml": "5.6.1",
+    "marked": "18.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12"
+  }
+}

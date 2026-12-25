@@ -1,0 +1,24 @@
+---
+// L'onglet « Ouvrage » : relevé et valeurs communes à gauche, bilan et carottes au centre, avancement à droite.
+import { seul, site } from '../elements';
+const { meta: m } = Astro.props as { meta: Record<string, any> }, f = m.fichier;
+---
+<div class="outil">
+  <div class="entree">
+    <div class="titre">{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p></div>
+    <form class="saisie" data-id="saisie" autocomplete="off"></form>
+  </div>
+  <div class="centre">
+    <div class="bandeau releve">
+      <button type="button" class="fort" data-id="enregistrer">{f.enregistrer}</button><button type="button" data-id="ouvrir">{f.ouvrir}</button><button type="button" data-id="effacer">{f.effacer}</button>
+      <input type="file" accept=".json,application/json" data-id="fichier" hidden aria-label={f.ouvrir}>
+      <span data-id="message" role="status"></span><a class="vers" href="#ouvrage-texte">{site.meta.commun.boutons.explications} ↓</a>
+    </div>
+    <div class="croquis defile">
+      <p class="alerte vide-cache" data-id="memoire"></p>
+      <section class="bloc"><h3>{m.bilan.titre}</h3><p>{m.bilan.texte}</p><div data-id="bilan"></div></section>
+      <section class="bloc"><h3>{m.carottes.titre}</h3><p>{m.carottes.texte}</p><div data-id="carottes"></div></section>
+    </div>
+  </div>
+  <aside class="verdict" data-id="verdict" aria-live="polite"></aside>
+</div>

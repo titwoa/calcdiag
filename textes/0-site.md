@@ -1,0 +1,229 @@
+---
+titre: "Calcul de béton armé"
+sous_titre: "Que peut porter cet ouvrage existant ? Vérification d'après les mesures faites sur place."
+pied: "Aide au contre-calcul : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
+# Page d'accueil ; la suite du texte est après l'en-tête, le colophon dans 0-colophon.md
+accueil:
+  titre: "Vérifier un ouvrage en béton armé existant"
+  texte: "Saisissez ce que vous avez mesuré sur place : la page calcule la charge admissible, montre ce qui limite et indique ce qu'il faut encore mesurer."
+  commencer: "Commencer par l'ouvrage"
+  voir_note: "Voir une note de calcul"
+  dessin: "Coupe d'un bâtiment en béton armé : planchers, poutre, poteaux, mur, semelles, dallage et sol. Chaque étiquette ouvre un onglet."
+  legende: "Bâtiment imaginaire. Chaque étiquette donne le taux de travail de l'exemple de l'onglet, avec ses propres charges, et ouvre cet onglet."
+  etiquettes: { plancher: "Dalle pleine", poutrelles: "Poutrelles-hourdis" }
+  exemple: "Taux de l'exemple"
+  releve: ["béton", "acier", "sol", "charges"]
+  elements_titre: "Que voulez-vous vérifier ?"
+  etapes_titre: "Saisir, vérifier, justifier"
+  etapes:
+    - nom: "Saisir"
+      textes: ["Commencez par l'onglet Ouvrage : béton, acier, sol et charges servent ensuite dans tous les onglets.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
+    - nom: "Vérifier"
+      textes: ["Le verdict donne le taux de travail et la charge admissible. Avec des doutes, la réponse est oui, non, ou « mesurez d'abord ».", "La descente de charges suit la charge jusqu'au sol et désigne l'élément le plus faible."]
+    - nom: "Justifier"
+      textes: ["La note de calcul reprend vos données, les formules et les schémas.", "Le relevé s'enregistre dans un fichier, à garder ou à transmettre."]
+  note_titre: "Une note de calcul pour chaque élément"
+  note_texte: "Elle s'écrit d'un clic, sans rien envoyer. L'exemple montré est celui du plancher à dalle pleine."
+  note_points: ["Le verdict et chaque vérification, avec l'article de l'Eurocode", "Vos données, et leurs doutes si vous en avez saisi", "Les formules, avec vos valeurs", "Les schémas cotés et les efforts"]
+  note_lien: "Ouvrir l'exemple en PDF"
+  note_image: "Première page de la note de calcul du plancher : verdict, vérifications et données relevées."
+colophon_lien: "À propos et colophon"
+accueil_lien: "Accueil"
+documents_titre: "Documents compagnons"
+documents_texte: "Les deux guides expliquent les méthodes et leurs sources. Les renvois marqués PDF ouvrent le guide à la bonne page."
+# fichier : nom du PDF, copié par « just publier » dans web/public/guides
+documents:
+  - { guide: "1", fichier: "guide-planchers-1-terrain.pdf", titre: "Guide 1, sur le terrain", texte: "Que mesurer, avec quoi, et quand s'arrêter." }
+  - { guide: "2", fichier: "guide-planchers-2-reference.pdf", titre: "Guide 2, de référence", texte: "Les méthodes de calcul, les essais, les renforts et les exemples complets." }
+# Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
+avis:
+  ouvert: false
+  depot: "olitur/calculs-BA"
+  titre: "Une question, un commentaire ?"
+  texte: "Dites ce qui n'est pas clair, ce qui manque, ou ce qui vous semble faux. La réponse servira aussi aux autres lecteurs."
+  genre: "C'est"
+  genres: ["Une question", "Un commentaire", "Une erreur dans un calcul"]
+  message: "Votre message"
+  joindre: "Joindre mes valeurs saisies et le verdict"
+  public: "Votre message sera public : n'y mettez ni nom, ni adresse, ni téléphone. Rien ne part avant que vous ayez validé sur GitHub, avec un compte gratuit."
+  attente: "L'envoi en ligne ouvrira avec la publication du site. En attendant, copiez votre message et transmettez-le à la personne qui vous a donné cette page."
+  envoyer: "Continuer sur GitHub"
+  copier: "Copier le message"
+  copie: "Message copié."
+  echec: "La copie a échoué : sélectionnez le texte et copiez-le à la main."
+  vide: "Écrivez d'abord votre message."
+  lire: "Lire les questions déjà posées"
+  page: "Page"
+  valeurs: "Valeurs saisies"
+  verdict: "Taux affiché"
+commun:
+  boutons:
+    croquis: "Vue schéma"
+    calcul: "Note de calcul"
+    imprimer: "Imprimer la fiche"
+    imprimer_pdf: "Note en PDF"
+    explications: "Explications"
+    raz: "Revenir à l'exemple"
+    raz_sur: "Effacer les valeurs de cet onglet et revenir à l'exemple ?"
+  treillis:
+    titre: "Panneau de treillis soudé"
+    releve: "Aciers relevés sur place"
+  note:
+    attente: "Préparation…"
+    site: "Calcul de béton armé"
+    page: "page"
+    ouvrage: "Ouvrage :"
+    releve: "Relevé du :"
+    donnees: "Données relevées"
+    croquis: "Croquis et efforts"
+    cas: "Cas de charge"
+    doutes: "Doutes"
+    comparer: "Avant et après renfort"
+    origine: "Doute et origine"
+  # Doutes : une valeur au plus bas et au plus haut, un verdict à trois issues
+  doutes:
+    proposer: "± Proposer des doutes"
+    effacer: "Effacer"
+    bouton: "Doute et origine de cette valeur"
+    bas: "Au plus bas"
+    haut: "Au plus haut"
+    origine: "D'où vient la valeur ?"
+    aucun: "Aucun doute saisi : le verdict suppose toutes les valeurs exactes. Le bouton ± règle une valeur, « Proposer des doutes » les remplit toutes."
+    passe: "Oui, malgré les doutes"
+    refus: "Non, même dans le cas favorable"
+    mesurez: "Mesurez d'abord"
+    court_passe: "oui"
+    court_refus: "non"
+    court_doute: "à mesurer"
+    plage: "Taux de {b} à {h} ({v})."
+    deja_non: "Avec les valeurs saisies, la réponse est déjà non : la mesure peut la confirmer ou l'inverser."
+    suffit: "Si la mesure confirme la valeur saisie, les autres doutes ne changent plus la réponse."
+    insuffisant: "Cette mesure seule ne suffira pas : il faudra lever aussi les suivantes."
+    effets: "Effet de chaque doute, pris seul, sur le taux"
+    exclus: "Doute trop large, non compté : {n}."
+    de_a: "avec les doutes : {b} à {h}"
+  origines:
+    aucune: "non précisée"
+    mesure: "Mesuré sur place"
+    plan: "Lu sur un plan"
+    document: "Lu dans un document"
+    descente: "Descente de charges"
+    suppose: "Supposé"
+  mesures:
+    d: "Ouvrir l'enrobage en un point et mesurer la hauteur au réglet."
+    treillis: "Ouvrir l'enrobage en un point et mesurer la hauteur au réglet."
+    beton: "Prélever des carottes et les faire écraser."
+    acier: "Dégager une barre : lisse ou à reliefs ? Si besoin, en faire essayer un morceau."
+    portee: "Mesurer la portée au télémètre, entre appuis."
+    portee_courte: "Mesurer la portée au télémètre, entre appuis."
+    revetement: "Percer le revêtement et mesurer chaque couche."
+    leger: "Percer le revêtement et mesurer chaque couche."
+    charge: "Peser la charge, ou lire la fiche de la machine."
+    module: "Demander un essai pressiométrique, ou une plaque."
+    portance: "Demander un essai de sol au pied de la fondation."
+    epaisseur: "Percer ou carotter, puis mesurer l'épaisseur."
+    fouille: "Faire une fouille au pied et mesurer."
+    fouille_cm: "Faire une fouille au pied et mesurer."
+    moment: "Préciser la liaison entre la poutre et le poteau."
+    autre: "Mesurer cette valeur sur place."
+  # Valeurs communes à tous les onglets
+  communs:
+    lie: "valeur commune"
+    relier: "reprendre la valeur commune ({v})"
+    refus: "{n} : la valeur commune sort des limites de cet onglet, elle n'est pas reprise."
+  plis: { rempli: "rempli", vide: "facultatif" }
+  comparer:
+    titre: "Avant et après renfort"
+    aide: "Gardez le résultat actuel, puis changez les données (renfort, charge) : les deux s'affichent côte à côte."
+    avant: "Avant"
+    apres: "Maintenant"
+    taux: "Taux"
+    garder: "Garder comme « avant »"
+    refaire: "Remplacer « avant »"
+    oublier: "Oublier"
+  etat:
+    rouille: "Barres rouillées : Ø {a} réduit à {b} mm, soit {p} % d'acier en moins. C'est compté. La rouille peut aussi décoller le béton et l'ancrage : cela n'est pas compté."
+    fissure: "Fissure de {w} mm : au-delà de 0,3 mm, ouverture que l'Eurocode 2 conseille de ne pas dépasser dans une pièce neuve (0,4 mm au sec, tableau 7.1N). Chercher la cause avant d'ajouter une charge."
+    fleche: "Flèche mesurée ({m} mm) plus forte que la flèche calculée ({c} mm) : une donnée est fausse, ou la pièce est abîmée. Le verdict n'est pas sûr."
+  listes:
+    methode: { titre: "Ce que l'on sait du sol", v_pressio: "Essai au pressiomètre", v_penetro: "Pénétromètre, calé sur un pressiomètre", v_etude: "Pression admissible d'une étude de sol" }
+    nature: { titre: "Nature du sol", v_argile: "Argile ou limon", v_sable: "Sable ou grave", v_craie: "Craie", v_marne: "Marne ou roche altérée" }
+    encastre: { titre: "Terre autour de la semelle", v_0: "peut être enlevée, ou a été remuée", v_1: "restera en place, jamais remuée" }
+  champs:
+    qadm: "Pression admissible (ELS), poids compris"
+    pl: "Pression limite pl*"
+    qd: "Résistance de pointe qd"
+    rb: "Rapport β = qd / pl*, calé sur place"
+    EM: "Module EM"
+    al: "Coefficient α"
+  portance:
+    titre: "2. Le sol : de l'essai à la pression admissible"
+    essai: "Résistance mesurée, pl*"
+    net: "Rupture sous la semelle"
+    securite: "Après sécurité (÷ 2,76)"
+    terres: "Pression admissible, avec le poids des terres"
+    admise: "Pression admissible"
+    reelle: "Pression réelle sous la semelle"
+    lecture: "La semelle appuie à <b>{p} kPa</b> ; le sol en admet <b>{a}</b>."
+    minimum_pl: "Pour que le sol tienne, il faut une pression limite pl* d'au moins <b>{v} MPa</b>."
+    minimum_qd: "Pour que le sol tienne, il faut une résistance de pointe qd d'au moins <b>{v} MPa</b>."
+    tassement: "Enfoncement calculé, à long terme : environ <b>{w} mm</b>."
+    tassement_plus: "Il en reste {w} mm à venir, au-delà de la charge déjà portée."
+    calage: "Du pénétromètre au pressiomètre"
+    facteur: "Facteur de portance (tableau 11)"
+    resistance: "Pression de rupture"
+    au_dessus: "Poids des terres à côté de la semelle"
+    decalage: "Réduction pour charge décalée"
+    taux_els: "Sol, charges réelles (ELS)"
+    taux_elu: "Sol, charges majorées (ELU)"
+    enfoncement: "Enfoncement (Ménard, annexe H)"
+    al_calage: "Un pénétromètre seul ne donne pas la portance : β doit venir d'un pressiomètre fait à côté. Sans ce calage, le verdict sur le sol n'est qu'un ordre de grandeur."
+    al_faible: "Sol très mou : la méthode sort de son domaine courant. Il faut une étude particulière."
+    al_encastre: "La terre autour de la semelle est comptée : toute tranchée ou fouille à côté retirerait cette aide."
+    al_etude: "Vérifiez dans l'étude que la pression donnée est bien à l'ELS et comprend le poids de la semelle et des terres. L'enfoncement n'est pas calculé ici."
+    al_tassement: "Enfoncement calculé de {w} mm : au-delà de 10 mm, à faire juger par un géotechnicien."
+    al_hausse: "La charge dépasse de {h} % celle déjà portée sans désordre."
+    al_moins: "La charge reste inférieure de {h} % à celle déjà portée sans désordre. C'est rassurant, mais ce n'est pas une preuve."
+  sommaire: "Sur cette page"
+  dans_guide: "Dans les guides"
+  autres: "Autres éléments"
+  calcul_titre: "Note de calcul"
+  verdict:
+    titre: "Verdict"
+    taux: "taux de travail le plus élevé"
+    ok: "OK"
+    juste: "OK, marge faible"
+    non_resistance: "NOK : résistance dépassée"
+    non_fleche: "NOK : flèche dépassée"
+    non_deux: "NOK : résistance et flèche dépassées"
+    bloque: "Ce qui bloque"
+    limite_mot: "Ce qui limite"
+    limite: "Limite"
+    admissible: "Charge admissible"
+    admissible_ici: "Charge admissible à cet endroit"
+    sans_fleche: "Sans tenir compte des flèches"
+    detail: "Vérifications"
+    pour: "pour"
+    corriger: "Données à corriger"
+    corriger_vue: "Corrigez les données pour afficher le résultat."
+    inconnu_vue: "Choisissez une poutrelle, ou saisissez ses valeurs, pour afficher le résultat."
+    mise_en_garde: "Aide au contre-calcul : ne remplace pas la note d'un ingénieur structure."
+---
+
+## Questions fréquentes
+
+### Dans quel ordre vérifier un bâtiment ?
+
+De haut en bas, comme descend la charge : le plancher, la poutre, le poteau ou le mur, puis la semelle et le sol. Le plus faible décide pour tous les autres. Un dallage se vérifie à part : il repose directement sur le sol.
+
+### Plancher ou dallage ?
+
+Un plancher passe au-dessus du vide et s'appuie sur des poutres ou des murs. Un dallage est posé sur le sol, qui le porte partout. Les deux se ressemblent vus de dessus, mais ne se calculent pas de la même façon.
+
+### Mes données sont-elles envoyées quelque part ?
+
+Non. Les calculs se font dans votre navigateur, et vos saisies y restent d'une visite à l'autre. Effacer les données du navigateur les efface aussi : enregistrez le relevé dans un fichier, depuis l'onglet Ouvrage, pour le garder ou le transmettre.
+
+### Ce site remplace-t-il un ingénieur structure ?
+
+Non. En cas de fissure large, de rouille, de plancher qui s'affaisse ou de doute sur les mesures, arrêtez de charger et demandez un avis.

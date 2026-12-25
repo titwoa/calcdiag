@@ -1,0 +1,46 @@
+---
+titre: "Colophon"
+# La phrase affichée dépend de « avis: ouvert » dans 0-site.md : false avant la mise en ligne, true après.
+etat_avant: "Le site n'est pas encore en ligne. Les étapes 5 et 6 décrivent la publication prévue."
+etat_apres: "Ce site est en ligne, publié par GitHub Pages."
+---
+
+Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (modèle Claude Opus 5.6, dans Claude Code), sous la direction et avec les corrections du bureau d'études [Regrain](https://regrain.fr/). Aucun ingénieur structure n'a encore relu les calculs.
+
+### Le travail de Claude
+
+- Les programmes de calcul, les schémas, la note en PDF et la mise en page.
+- Les textes d'explication, le glossaire et les deux guides.
+- Les contrôles : les calculs de chaque onglet sont comparés à des programmes Python écrits pour les guides. Le site n'est pas produit si l'écart dépasse la limite fixée.
+
+### Les demandes et corrections de Regrain
+
+- **L'objet du site** : contrôler des ouvrages existants à partir de mesures, avec leurs doutes, et non dimensionner du neuf.
+- **La mise en page** : données à gauche, schémas au centre, vérifications à droite, explications dessous. Le principe, comme celui de l'accueil, vient de [CalculPro](https://calculpro.fr/) ; les dessins et les couleurs sont propres à ce site.
+- **Les éléments ajoutés** : le dallage sur terre-plein, avec les essais au pressiomètre et au pénétromètre, le plan des joints, trois types de planchers et les panneaux de treillis courants.
+- **Le poteau, repris plusieurs fois** : croix décentrée alors que la charge était centrée, déformée trop forte, saisie difficile à comprendre, graphiques obscurs. Un schéma d'appuis et de forces les remplace.
+- **Les textes** : le calcul courant d'abord, pas à pas, puis les cas particuliers. Les définitions, jugées trop familières, reprennent les termes du calcul de structures.
+- **Les outils** : textes séparés du programme, notes composées par Typst, guides joints en PDF, bulles d'aide.
+
+### De l'écriture à la mise en ligne
+
+1. **Écrire.** Les textes sont des fichiers Markdown, un par onglet, modifiés dans Visual Studio Code. Les calculs sont en JavaScript.
+2. **Contrôler.** Python compare les calculs du site à ceux des guides.
+3. **Construire.** Astro assemble les pages. La même source donne aussi un fichier unique, qui s'ouvre sans connexion.
+4. **Essayer.** Microsoft Edge, commandé par un script, ouvre chaque onglet, essaie les listes et les doutes, et produit les notes.
+5. **Garder l'historique.** Git enregistre chaque version des textes et des programmes : ce qui a changé, quand et pourquoi. On peut revenir à tout état antérieur.
+6. **Publier.** L'envoi vers GitHub déclenche GitHub Actions, qui reconstruit le site. GitHub Pages sert ensuite les pages, à l'adresse regrain.fr/calculs-ba/.
+
+### Les logiciels
+
+| Rôle | Logiciels |
+|---|---|
+| Pages du site | Astro {version:astro}, marked {version:marked}, js-yaml {version:js-yaml}, Node.js 26.14.0 |
+| Note de calcul, dans le navigateur | Typst, par typst.ts {version:@myriaddreamin/typst.ts} |
+| Guides en PDF | Typst 0.15.1 ; le détail est dans le colophon des guides |
+| Contrôle des calculs | Python 3.13.17 |
+| Enchaînement des tâches | just 1.59.0, PowerShell 7 |
+| Historique des versions | Git 2.56.1 |
+| Hébergement | GitHub Actions et GitHub Pages |
+
+Les versions ont été relevées le 24 décembre 2026. Polices : Jost et Atkinson Hyperlegible, et Noto Sans pour les lettres grecques des notes, toutes sous licence libre OFL.

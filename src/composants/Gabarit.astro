@@ -1,0 +1,37 @@
+---
+// Le cadre commun à toutes les pages : titre, menu, textes utiles au calcul.
+import '@fontsource-variable/jost';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../style.css';
+import icone from '../images/favicon-regrain.png?inline';                                    // icône du BET Regrain (https://regrain.fr/)
+import Documents from './Documents.astro';
+import { elements, glossaire, lien, seul, site, textesDe } from '../elements';
+interface Props { titre?: string; description?: string; actif?: string; ids?: string[] }
+const { titre, description, actif, ids = [] } = Astro.props, s = site.meta;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href={icone}>
+  <title>{titre ? `${titre} · ${s.titre}` : s.titre}</title>
+  <meta name="description" content={description ?? s.sous_titre}>
+</head>
+<body>
+  <header>
+    <a class="logo" href={lien()} aria-label={`${s.titre} : ${s.accueil_lien}`} title={s.accueil_lien}><img src={icone} alt="" width="94" height="102"></a>
+    <div>{titre ? <p class="marque"><a href={lien()}>{s.titre}</a></p> : <h1 class="marque"><a href={lien()}>{s.titre}</a></h1>}<p>{s.sous_titre}</p></div>
+    <nav role={seul ? 'tablist' : undefined} aria-label={s.titre}>
+      {elements.map(({ id, meta }) => seul
+        ? <a href={lien(id)} role="tab" id={`onglet-${id}`} aria-controls={`panneau-${id}`}>{meta.onglet}</a>
+        : <a href={lien(id)} aria-current={id === actif ? 'page' : undefined}>{meta.onglet}</a>)}
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer><strong>{s.titre}</strong><p>{s.pied}</p><div class="docs"><Documents court /><p><a href={seul ? '#site-colophon' : `${lien()}#site-colophon`}>{s.colophon_lien}</a></p></div></footer>
+  {ids.length > 0 && <script is:inline type="application/json" id="glossaire" set:html={JSON.stringify(glossaire).replaceAll('<', '\\u003c')}></script>}
+  {ids.length > 0 && <script is:inline type="application/json" id="textes" set:html={JSON.stringify(Object.fromEntries(ids.map((id) => [id, textesDe(id)]))).replaceAll('<', '\\u003c')}></script>}
+</body>
+</html>

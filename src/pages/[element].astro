@@ -1,0 +1,9 @@
+---
+// Une page par élément. Dans le fichier unique, ces pages n'existent pas : ce sont les onglets de l'accueil.
+import Gabarit from '../composants/Gabarit.astro';
+import Element from '../composants/Element.astro';
+import { elements, seul } from '../elements';
+export const getStaticPaths = () => seul ? [] : elements.map((e) => ({ params: { element: e.id }, props: e }));
+const e = Astro.props;
+---
+<Gabarit titre={e.meta.titre} description={e.meta.chapeau} actif={e.id} ids={[e.id]}><Element {...e} /></Gabarit>
