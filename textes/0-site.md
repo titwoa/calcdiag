@@ -1,5 +1,5 @@
 ---
-titre: "CalculsA"
+titre: "CalcDiag"
 sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, acier : vérification d'après les mesures faites sur place."
 # Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
 familles:
@@ -12,7 +12,7 @@ familles:
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
 menu_avenir: "À venir"
-pied: "Aide au contre-calcul : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
+pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
 # Page d'accueil ; la suite du texte est après l'en-tête, le colophon dans 0-colophon.md
 accueil:
   titre: "Vérifier un ouvrage existant"
@@ -81,7 +81,7 @@ commun:
     releve: "Aciers relevés sur place"
   note:
     attente: "Préparation…"
-    site: "CalculsA"
+    site: "CalcDiag"
     page: "page"
     ouvrage: "Ouvrage :"
     releve: "Relevé du :"
@@ -223,7 +223,7 @@ commun:
     corriger: "Données à corriger"
     corriger_vue: "Corrigez les données pour afficher le résultat."
     inconnu_vue: "Choisissez une poutrelle, ou saisissez ses valeurs, pour afficher le résultat."
-    mise_en_garde: "Aide au contre-calcul : ne remplace pas la note d'un ingénieur structure."
+    mise_en_garde: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure."
 ---
 
 ## Questions fréquentes

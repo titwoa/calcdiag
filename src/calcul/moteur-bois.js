@@ -6,7 +6,9 @@ import { E as EA, limite } from "./moteur-acier.js";
 export const CLASSES = { C18: { fm: 18, fv: 3.4, fc: 2.2, E: 9000, rk: 320, rm: 380 }, C24: { fm: 24, fv: 4, fc: 2.5, E: 11000, rk: 350, rm: 420 }, D24: { fm: 24, fv: 4, fc: 7.8, E: 10000, rk: 485, rm: 580, dur: true } };      // NF EN 338, d'après le guide du Codifab
 export const KERTO = { fm: 44, s: .12, fv: 4.2, E: 13800, rk: 480, rm: 510 };
 export const KMOD = { permanent: [.6, .6, .5], long: [.7, .7, .55], moyen: [.8, .8, .65], court: [.9, .9, .7] }, KDEF = [.6, .8, 2];
-export const FU = { S235: 360, S275: 430, S355: 490 }, AS = { 12: 84.3, 14: 115, 16: 157, 20: 245 }, GM = 1.3, GL = 1.2, G2 = 1.25, KCR = .67;
+// Classes de boulons (EN 1993-1-8, tableaux 3.1 et 3.4) : fub, αv filetage dans le plan de cisaillement, précontrainte permise (3.1.2)
+export const BOULONS = { c46: [400, .6], c56: [500, .6], c68: [600, .5], c88: [800, .6, 1], c109: [1000, .5, 1] };
+export const FU = { S235: 360, S275: 430, S355: 490 }, AS = { 14: 115, 16: 157, 18: 192, 20: 245 }, GM = 1.3, GL = 1.2, G2 = 1.25, KCR = .67;
 const PES = 9.81 / 1000, haut5 = v => Math.ceil(v / 5 - 1e-9) * 5, trou = d => d + (d >= 16 ? 2 : 1);
 
 // Un U du catalogue, en m et kN
@@ -28,27 +30,25 @@ export function boulonBois(d, b, bois, S, n, fub = 800) {
   return Math.min(A, f2 * t2 * d, c, m1, m2, m3) / 1000;
 }
 
-// Éclisse d'un U : forme "semelles" (un plat sur chaque aile et un sur l'âme) ou "ame" (un seul plat sur l'âme). X : { forme, nb, d, tp, p1, serrage, mu } en mm ; efforts en kN et kN·m
+// Éclisse d'un U : un plat sur l'âme et un plat sous l'aile basse, de même longueur, plus un plat sur l'aile haute si plats = "deux". Les plats se partagent l'effort selon leur section nette (élasticité) ; sans plat du haut, l'effort du plat bas revient par les boulons d'âme.
+// X : { plats, nf (boulons en ligne par aile et par côté), nw (boulons d'âme par côté, sur deux files), d, cl, ta (âme), tp (ailes), p1, serrage, mu, nuP } en mm ; efforts en kN et kN·m
 export function eclisse(S, fy, fu, X, M, V, Ms, Vs) {
-  const d = X.d, d0 = trou(d), e1 = haut5(2 * d0), jeu = 5, mm = k => S[k] * 1000, h = mm("h"), b = mm("b"), tw = mm("tw"), tf = mm("tf"), r = mm("r"), hp = Math.floor(mm("d") / 5) * 5, e2 = haut5(1.2 * d0), p2 = hp - 2 * e2;
-  const Fv = .6 * 800 * AS[d] / G2 / 1000, Fs = X.serrage === "precontraint" ? X.mu * .7 * 800 * AS[d] / 1.1 / 1000 : Infinity;
-  const pince = (e, p, eb, pb, t) => Math.min(1, 800 / fu, e / (3 * d0), p ? p / (3 * d0) - .25 : 9) * Math.max(0, Math.min(2.5, 2.8 * eb / d0 - 1.7, pb ? 1.4 * pb / d0 - 1.7 : 9)) * fu * d * t / G2 / 1000;      // pression diamétrale, tableau 3.4
-  const o = { d0, e1, e2, p1: X.p1, p2, hp, Fv, Fs, forme: X.forme }, t2 = Math.min(tw, X.tp), I0 = S.I * 1e12, aile = 2 * d0 * tf * ((h - tf) / 2) ** 2, ame = 2 * d0 * tw * (p2 / 2) ** 2;
-  if (X.forme === "semelles") {
-    const nf = { 4: 1, 6: 2, 8: 3 }[X.nb], plat = b - tw - r, ef = Math.max(1.2 * d0, plat - d), N1 = M / (h / 1000), Ns = Ms / (h / 1000), t = Math.min(tf, X.tp), Fb = pince(e1, nf > 1 ? X.p1 : 0, ef, 0, t);
-    const a = e1 + jeu / 2, Fz = V / 2, Fx = V * a / p2, Fa = Math.hypot(Fz, Fx), Fba = Math.min(pince(e2, 0, e1, 0, t2), pince(e1, 0, e2, p2, t2)), NRd = Math.min(b * X.tp * fy, .9 * (b - d0) * X.tp * fu / G2) / 1000;
-    Object.assign(o, { nf, nw: 2, N: N1, F: N1 / nf, FRd: Math.min(Fv, Fb), Fb, Fa, FaRd: Math.min(Fv, Fba), NRd, S: N1 / NRd, Sa: N1, Sb: NRd, su: "kN", need: 1.2 * d0 + d, avail: plat, glisse: Math.max(Ns / nf, Math.hypot(Vs / 2, Vs * a / p2)), long: 2 * (e1 + (nf - 1) * X.p1 + e1) + jeu, lame: 4 * e1 + jeu });
-    if (2.4 * d0 > p2) Object.assign(o, { need: 2.4 * d0, avail: Math.max(1, p2) });
-    o.Wn = (I0 - aile - ame) / (h / 2) * 1e-9; o.theta = 4 * (d0 - d) / h;
-  } else {
-    const nc = X.nb / 2, a = e1 + jeu / 2 + (nc - 1) * X.p1 / 2, Mg = (M * 1000 + V * a), xs = Array.from({ length: nc }, (_, i) => (i - (nc - 1) / 2) * X.p1), J = 2 * xs.reduce((s, x) => s + x * x, 0) + X.nb * (p2 / 2) ** 2, xm = maxi(xs), rm = Math.hypot(xm, p2 / 2);
-    const effort = (Mo, Vo) => [Mo * (p2 / 2) / J, Vo / X.nb + Mo * xm / J], [Fx, Fz] = effort(Mg, V), [sx, sz] = effort(Ms * 1000 + Vs * a, Vs), Fbx = pince(e1, X.p1, e2, p2, t2), Fbz = pince(e2, p2, e1, X.p1, t2), k = Math.max(Math.hypot(Fx, Fz) / Fv, Fx / Fbx, Fz / Fbz), F = Math.hypot(Fx, Fz);
-    const Wp = X.tp * (hp ** 3 / 12 - 2 * d0 * (p2 / 2) ** 2) / (hp / 2) * 1e-9, MRd = Wp * fy * 1000;
-    Object.assign(o, { nc, a, Mg: Mg / 1000, J, rm, Fx, Fz, Fbx, Fbz, F, FRd: F / k || Fv, Wp, MRd, Sa: M, Sb: MRd, su: "kN·m", need: 2.4 * d0, avail: Math.max(1, p2), glisse: Math.hypot(sx, sz), long: 2 * (2 * e1 + (nc - 1) * X.p1) + jeu });
-    o.Wn = (I0 - ame) / (h / 2) * 1e-9; o.theta = 2 * (d0 - d) / rm;
-  }
-  o.MnRd = o.Wn * fy * 1000; o.jeu = X.serrage === "jeu"; if (!o.jeu) o.theta = 0; return o;      // theta : rotation permise par le jeu des trous, boulons centrés au montage
+  const { d, nf, ta, tp, p1 } = X, [fub, av] = BOULONS[X.cl], nc = X.nw / 2, deux = X.plats === "deux", d0 = trou(d), e1 = haut5(2 * d0), jeu = 5, mm = k => S[k] * 1000, h = mm("h"), b = mm("b"), tw = mm("tw"), tf = mm("tf"), hp = Math.floor(mm("d") / 5 + 1e-9) * 5, e2 = haut5(1.2 * d0), p2 = hp - 2 * e2;
+  const plat = b - tw - mm("r"), ef = Math.max(haut5(1.2 * d0), Math.floor((plat - d) / 5 + 1e-9) * 5), fya = limite(X.nuP, ta / 1000), fyp = limite(X.nuP, tp / 1000), fp = Math.min(fya, fyp), fup = FU[X.nuP], lf = (nf - 1) * p1, pm = pasAme(S, ta), pw = nc === nf && p1 <= pm ? p1 : Math.min(Math.floor(lf / (nc - 1) / 5 + 1e-9) * 5, pm), lw = (nc - 1) * pw, a = jeu / 2 + e1 + lw / 2;
+  const long1 = L => Math.min(1, Math.max(.75, 1 - (L - 15 * d) / (200 * d))), Fv = av * fub * AS[d] / G2 / 1000, Fs = X.serrage === "precontraint" ? X.mu * .7 * fub * AS[d] / 1.1 / 1000 : Infinity;
+  const pince = (e, p, eb, pb, t, f) => Math.min(1, fub / f, e / (3 * d0), p ? p / (3 * d0) - .25 : 9) * Math.max(0, Math.min(2.5, 2.8 * eb / d0 - 1.7, pb ? 1.4 * pb / d0 - 1.7 : 9)) * f * d * t / G2 / 1000, moindre = (e, p, eb, pb, t1, t2) => Math.min(pince(e, p, eb, pb, t1, fu), pince(e, p, eb, pb, t2, fup));      // pression diamétrale, tableau 3.4 : U et plat
+  // Section nette des plats, au droit de l'aboutage ; y vers le bas, depuis le milieu du U
+  const Aa = ta * (hp - 2 * d0), Ia = ta * hp ** 3 / 12 - 2 * ta * d0 * ((p2 / 2) ** 2 + d0 * d0 / 12), Af = tp * (b - d0), yf = (h + tp) / 2, yc = deux ? 0 : Af * yf / (Aa + Af), I = Ia + Aa * yc * yc + Af * (yf - yc) ** 2 + (deux ? Af * yf * yf : 0) + (deux ? 2 : 1) * Af * tp * tp / 12, ym = Math.max(h / 2 + tp - yc, (deux ? h / 2 + tp : hp / 2) + yc);
+  const xs = Array.from({ length: nc }, (_, i) => i * pw - lw / 2), J = 2 * xs.reduce((s, x) => s + x * x, 0) + X.nw * (p2 / 2) ** 2;
+  const boulons = (m, v) => { const N = m * 1000 * (yf - yc) * Af / I, Ma = m * 1000 * Ia / I, Mg = Ma + v * a, Fx = (deux ? 0 : N / X.nw) + Mg * (p2 / 2) / J, Fz = v / X.nw + Mg * (lw / 2) / J; return { N, Ma, Mg, Fx, Fz, Fa: Math.hypot(Fx, Fz) }; };
+  const o = boulons(M, V), s = boulons(Ms, Vs), Fb = moindre(e1, p1, ef, 0, tf, tp), Fvf = Fv * long1(lf), Fva = Fv * long1(lw), Fbx = moindre(e1, pw, e2, p2, tw, ta), Fbz = moindre(e2, p2, e1, pw, tw, ta), k = Math.max(o.Fa / Fva, o.Fx / Fbx, o.Fz / Fbz);
+  const [need, avail] = [[1.2 * d0 + d, plat], [2.4 * d0, Math.max(1, p2)], [2.2 * d0, p1], [2.2 * d0, Math.max(1, pw)]].reduce((m, c) => c[0] / c[1] > m[0] / m[1] ? c : m);
+  // U percé : trous déduits, axe neutre déplacé
+  const T = [[d0 * tw, p2 / 2], [d0 * tw, -p2 / 2], [d0 * tf, (h - tf) / 2], ...(deux ? [[d0 * tf, (tf - h) / 2]] : [])], At = S.A * 100 - T.reduce((q, t) => q + t[0], 0), yt = -T.reduce((q, t) => q + t[0] * t[1], 0) / At, It = S.I * 1e12 - T.reduce((q, t) => q + t[0] * t[1] ** 2, 0) - At * yt * yt, Wn = It / (h / 2 + Math.abs(yt)) * 1e-9, long = 2 * (2 * e1 + lf) + jeu;
+  return { ...o, d0, e1, e2, ef, p1, p2, pw, hp, nf, nc, nw: X.nw, deux, a, J, yc, I, Fv, Fvf, Fva, Fs, Fb, Fbx, Fbz, F: o.N / nf, FRd: Math.min(Fvf, Fb), FaRd: k ? o.Fa / k : Fva, sig: M * 1e6 * ym / I, fp, VaRd: Aa / 1.5 * fya / Math.sqrt(3) / 1000, need, avail, glisse: Math.max(s.N / nf, s.Fa), long, bord: long / 2 - jeu / 2 - e1 - lw, Wn, MnRd: Wn * fy * 1000, masse: 7.85e-6 * long * (ta * hp + tp * b * (deux ? 2 : 1)), jeu: X.serrage === "jeu", theta: X.serrage === "jeu" ? 4 * (d0 - d) / (deux ? h : (h + p2) / 2) : 0 };      // theta : rotation permise par le jeu des trous, boulons centrés au montage
 }
+// Écartement maximal des boulons d'âme en long (tableau 3.3, pièces comprimées)
+const pasAme = (S, ta) => Math.max(5, Math.floor(Math.min(14 * Math.min(S.tw * 1000, ta), 200) / 5 + 1e-9) * 5);
 // Découpe d'un U : morceaux de pmax kg au plus, si possible ; pos : place de l'éclisse, en part de la portée
 export function decoupe(R, L, masse) {
   const lr = L + (R.appui === "mur" ? 2 * R.la : 0), P = masse * lr, p = Math.min(R.pos, 1 - R.pos), bout = (lr - L) / 2, long = (1 - p) * L + bout, trois = Math.max(p * L + bout, (1 - 2 * p) * L);
@@ -84,14 +84,14 @@ export function verifier(I, k = 1, o = {}) {
     const Mr = Mde(rf * C.u, rf * C.P) / n, Vr = Vde(rf * C.u, rf * C.P) / n, acier = S.genre === "U", fy = acier ? limite(R.nuance, S.tf) : 0, kk = acier ? 1 : Math.min(1.2, (.3 / S.h) ** KERTO.s);
     const MrRd = acier ? S.W * fy * 1000 : S.W * km * kk * KERTO.fm / GL * 1000, VrRd = acier ? S.Av * fy * 1000 / Math.sqrt(3) : S.Av * km * KERTO.fv / GL * 1000;
     V.push({ id: "rM", ou: "renfort", taux: Mr / MrRd, a: Mr, b: MrRd, u: "kN·m", r: 1 }, { id: "rV", ou: "renfort", taux: Vr / VrRd, a: Vr, b: VrRd, u: "kN", r: 1 });
-    const FRk = boulonBois(R.db, b, B, S, n), FRd = km * FRk / GM, pr = rf * C.u / n, FB = pr * R.sb + rf * C.P / n / 2, Fe = Vr / R.nbout, he = .5, F90 = km * 14 * b * 1000 * Math.sqrt(he * h * 1000 / (1 - he)) / GM / 1000, F9 = n * (R.appui === "mur" ? FB : Math.max(FB, Vr));
+    const FRk = boulonBois(R.db, b, B, S, n, BOULONS[R.clb][0]), FRd = km * FRk / GM, pr = rf * C.u / n, vide = D.x.length ? 2 * (2 * haut5(2 * trou(R.X.d)) + (R.X.nf - 1) * R.X.p1) / 1000 + .105 : 0, sbe = Math.max(R.sb, (vide + R.sb) / 2), FB = pr * sbe + rf * C.P / n / 2, Fe = Vr / R.nbout, he = R.calage === "contact" ? Math.min(.5, S.h / 2 / h) : .5, F90 = km * 14 * b * 1000 * Math.sqrt(he * h * 1000 / (1 - he)) / GM / 1000, F9 = n * (R.appui === "mur" ? FB : Math.max(FB, Vr));
     V.push({ id: "lB", ou: "liaison", taux: FB / FRd, a: FB, b: FRd, u: "kN", r: 1 }); if (R.appui !== "mur") V.push({ id: "lE", ou: "liaison", taux: Fe / FRd, a: Fe, b: FRd, u: "kN", r: 1 });
-    V.push({ id: "lF", ou: "liaison", taux: F9 / F90, a: F9, b: F90, u: "kN", r: 1 }); Object.assign(r, { Mr, Vr, MrRd, VrRd, fy, kk, FRk, FRd, pr, FB, Fe, F90, F9 });
+    V.push({ id: "lF", ou: "liaison", taux: F9 / F90, a: F9, b: F90, u: "kN", r: 1 }); Object.assign(r, { he, vide, sbe, Mr, Vr, MrRd, VrRd, fy, kk, FRk, FRd, pr, FB, Fe, F90, F9 });
     if (D.x.length) {
       // Les éclisses de deux U sont placées en miroir : chacun est vérifié aux deux places
       const zs = [...new Set([...D.x, ...(n > 1 ? D.x.map(z => L - z) : [])])], f = rf / n, fu = FU[R.nuance]; let P = null;
-      for (const z of zs) { const p = eclisse(S, fy, fu, R.X, 0, 0, 0, 0).long / 2000, M = Math.max(...[...Array.from({ length: 21 }, (_, i) => z + p * (i / 10 - 1)), x != null && Math.abs(x - z) < p ? x : z].map(y => M1(C, Math.min(L, Math.max(0, y))))) * f, T = Math.max(V1(C, Math.max(0, z - p)), V1(C, Math.min(L, z + p))) * f, J = eclisse(S, fy, fu, R.X, M, T, M1(Sv, z) * f, V1(Sv, z) * f); Object.assign(J, { z, M, V: T, taux: Math.max(J.F / J.FRd, J.Sa / J.Sb, M / J.MnRd, J.Fa ? J.Fa / J.FaRd : 0, J.need / J.avail, J.glisse / J.Fs) }); if (!P || J.taux > P.taux) P = J; }
-      const v = (id, a, c, u) => V.push({ id, ou: "eclisse", taux: a / c, a, b: c, u, r: 1 }); v("xB", P.F, P.FRd, "kN"); if (P.Fa !== undefined) v("xW", P.Fa, P.FaRd, "kN"); v(P.forme === "ame" ? "xP" : "xQ", P.Sa, P.Sb, P.su); v("xN", P.M, P.MnRd, "kN·m"); if (P.Fs < Infinity) v("xS", P.glisse, P.Fs, "kN"); v("xG", P.need, P.avail, "mm");
+      for (const z of zs) { const p = eclisse(S, fy, fu, R.X, 0, 0, 0, 0).long / 2000, M = Math.max(...[...Array.from({ length: 21 }, (_, i) => z + p * (i / 10 - 1)), x != null && Math.abs(x - z) < p ? x : z].map(y => M1(C, Math.min(L, Math.max(0, y))))) * f, T = Math.max(V1(C, Math.max(0, z - p)), V1(C, Math.min(L, z + p))) * f, J = eclisse(S, fy, fu, R.X, M, T, M1(Sv, z) * f, V1(Sv, z) * f); Object.assign(J, { z, M, V: T, taux: Math.max(J.F / J.FRd, J.sig / J.fp, M / J.MnRd, J.Fa / J.FaRd, T / J.VaRd, J.need / J.avail, J.glisse / J.Fs) }); if (!P || J.taux > P.taux + 1e-9) P = J; }
+      const v = (id, a, c, u) => V.push({ id, ou: "eclisse", taux: a / c, a, b: c, u, r: 1 }); v("xB", P.F, P.FRd, "kN"); v("xW", P.Fa, P.FaRd, "kN"); v("xP", P.sig, P.fp, "MPa"); v("xV", P.V, P.VaRd, "kN"); v("xN", P.M, P.MnRd, "kN·m"); if (P.Fs < Infinity) v("xS", P.glisse, P.Fs, "kN"); v("xG", P.need, P.avail, "mm");
       r.X = P; if (P.jeu) wj = D.x.reduce((s, z) => s + P.theta * z * (L - z) / L, 0) * 1000;
     }
   }
@@ -113,13 +113,21 @@ export function mesure(I, fm, qm) {
   const J = { ...I, R: null, Em: null }, r = verifier(J, 0, { sansFleche: 1 }), u = r.g + qm * I.e, debut = 5 * u * I.L ** 4 / 384 / r.Ew * 1000, long = debut * (1 + r.kd);
   return { debut, long, u, etat: !fm ? "vide" : fm < .8 * debut ? "raide" : fm <= 1.1 * long ? "normal" : "anormal", E: fm ? I.bois.E * long / fm : null };
 }
+const pireDe = r => maxi(r.V.map(v => v.taux)), pireEcl = r => maxi(r.V.filter(v => v.ou === "eclisse").map(v => v.taux));
+// Nombres de boulons laissés au choix du site (0) : les moins nombreux qui conviennent ; au moins 3 en ligne par aile et 4 dans l'âme, colonnes d'âme réparties sur la longueur du plat
+export function regler(I) {
+  const R = I.R; if (!R || R.S.genre !== "U" || (R.X.nf && R.X.nw)) return I;
+  const avec = (nf, nw) => ({ ...I, R: { ...R, X: { ...R.X, nf, nw } } }), pm = pasAme(R.S, R.X.ta), L = []; if (!decoupe(R, I.L, R.S.m).x.length) return avec(R.X.nf || 3, R.X.nw || 4);
+  for (const nf of R.X.nf ? [R.X.nf] : [3, 4, 5, 6]) { const lf = (nf - 1) * R.X.p1; for (const nw of R.X.nw ? [R.X.nw] : [4, 6, 8, 10, 12]) if (R.X.nw || nw === 12 || lf / (nw / 2 - 1) <= pm) L.push([nf, nw]); }
+  L.sort((a, b) => (R.X.plats === "deux" ? 2 : 1) * (a[0] - b[0]) + a[1] - b[1]); let m = null;
+  for (const c of L) { const J = avec(...c), t = pireEcl(verifier(J, 1, { sansFleche: 1 })); if (t <= 1) return J; if (!m || t < m.t - 1e-9) m = { t, J }; } return m.J;
+}
 export function admissible(I) { const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans }).V, 18); return { resistance: max(true), tout: max(false) }; }
-const pireDe = r => maxi(r.V.map(v => v.taux));
-// Renforts qui conviennent : le plus léger de chaque série, pour une pièce puis deux ; nombre de boulons d'éclisse choisi parmi 4, 6 et 8. R0 : réglages communs du renfort
+// Renforts qui conviennent : le plus léger de chaque série, pour une pièce puis deux ; boulons d'éclisse choisis par regler(). R0 : réglages communs du renfort
 export function proposer(I, R0, liste, epaisseurs, hk) {
-  const L = [], essai = (S, n) => { for (const nb of [4, 6, 8]) { const R = { ...R0, S, n, X: { ...R0.X, nb } }, r = verifier({ ...I, R }), taux = pireDe(r); if (taux <= 1) return { S, n, nb: r.D.x.length ? nb : 0, pieces: r.D.n * n, poids: r.D.poids, m: S.m * n, taux }; if (!r.D.x.length) break; } return null; };
+  const L = [], essai = (S, n) => { const J = { ...I, R: { ...R0, S, n, X: { ...R0.X, nf: R0.X.nf || 3, nw: R0.X.nw || 4 } } }, r0 = verifier(J); if (r0.V.some(v => v.ou !== "eclisse" && v.taux > 1)) return null; const K = regler({ ...J, R: { ...J.R, X: R0.X } }), r = verifier(K), taux = pireDe(r); return taux > 1 ? null : { S, n, nf: r.D.x.length ? K.R.X.nf : 0, nw: K.R.X.nw, pieces: r.D.n * n, poids: r.D.poids, m: S.m * n, taux }; };
   for (const serie of ["UPE", "UPN"]) for (const n of [1, 2]) L.push({ serie, n, ...liste.filter(p => p.nom.startsWith(serie) && p.h / 1000 <= I.h).sort((a, b) => a.G - b.G).reduce((t, p) => t || essai(enU(p), n), null) });
   for (const n of [1, 2]) L.push({ serie: "Kerto-S", n, ...epaisseurs.reduce((t, e) => t || essai(enK(e / 1000, Math.min(hk, I.h)), n), null) }); return L;
 }
-// Même U, éclisse à d'autres places et avec d'autres nombres de boulons : taux de l'éclisse seule
-export const placer = (I, places, nombres) => places.map(p => { const f = nb => verifier({ ...I, R: { ...I.R, eclisse: "oui", pmax: 1e9, pos: p, X: { ...I.R.X, nb } } }, 1, { sansFleche: 1 }), r0 = f(6); return { p, part: r0.X.M / r0.Mr, l: nombres.map(nb => maxi(f(nb).V.filter(v => v.ou === "eclisse").map(v => v.taux))) }; });
+// Même U, éclisse à d'autres places et avec d'autres nombres de boulons par aile : taux de l'éclisse seule
+export const placer = (I, places, nombres) => places.map(p => { const f = nf => { const J = regler({ ...I, R: { ...I.R, eclisse: "oui", pmax: 1e9, pos: p, X: { ...I.R.X, nf, nw: 0 } } }), r = verifier(J, 1, { sansFleche: 1 }); return { nw: J.R.X.nw, taux: maxi(r.V.filter(v => v.ou === "eclisse" && (v.id !== "xG" || v.taux > 1)).map(v => v.taux)), part: r.X.M / r.Mr }; }, l = nombres.map(f); return { p, part: l[0].part, l }; });

@@ -29,17 +29,18 @@ champs:
   nbout: "Boulons à chaque bout, par renfort"
   pmax: "Poids maximal d'une pièce"
   pos: "Place de l'éclisse, en part de la portée"
-  tp: "Épaisseur des plats"
-  p1: "Écart entre boulons, en long"
+  ta: "Épaisseur du plat d'âme"
+  tp: "Épaisseur des plats d'aile"
+  p1: "Écart entre boulons d'aile"
   lI: "Au début : portée divisée par"
   lF: "Finale : portée divisée par"
 aides:
   geometrie: "Mesurer la section à plusieurs endroits, et le bois sain seulement : sonder au poinçon près des murs, où l'humidité et les insectes l'attaquent d'abord."
   bois: "Sans classement par un spécialiste, C18 est prudent pour un résineux. La durée est celle de la charge q."
   etat: "Tendre un fil d'un appui à l'autre, sous la poutre, et mesurer l'écart au milieu. 0 si la flèche n'est pas mesurée. Charge : meubles et personnes ce jour-là, hors plancher."
-  renfort: "Le renfort va d'un mur à l'autre, centré sur la hauteur de la poutre."
-  liaison: "Boulons traversants de classe 8.8, avec de larges rondelles, au milieu de la hauteur."
-  eclisse: "Compter de quoi monter chaque pièce à la main par l'escalier. Boulons de classe 8.8 ; plats de la même nuance que le U."
+  renfort: "Le renfort va d'un mur à l'autre."
+  liaison: "Boulons traversants, avec de larges rondelles, au milieu de la hauteur du renfort. Percer le bois 1 mm de plus que le boulon, au maximum."
+  eclisse: "Compter de quoi monter chaque pièce à la main par l'escalier. Le plat d'âme est aussi long que les plats d'aile. « Au besoin » : le site prend le plus petit nombre de boulons qui convient."
   fleches: "L'Eurocode 5 propose L/300 à L/500 au début et L/250 à L/350 à la fin (tableau 7.2). L'annexe nationale française n'a pas été lue."
 listes:
   essence: { titre: "Classe du bois", v_C18: "C18, résineux courant", v_C24: "C24, bon résineux", v_D24: "D24, chêne courant", v_autre: "Autre : saisir fm,k et E" }
@@ -52,11 +53,16 @@ listes:
   nuanceR: { titre: "Nuance", v_S235: "S235", v_S275: "S275", v_S355: "S355" }
   pose: { titre: "Pose du renfort", v_soulagee: "Poutre soulagée par des étais", v_charge: "Poutre laissée en charge" }
   appuiR: { titre: "Bouts du renfort", v_mur: "Posés sur les murs, comme la poutre", v_poutre: "Arrêtés au bord des murs" }
-  vis: { titre: "Diamètre", v_12: "M12", v_14: "M14", v_16: "M16" }
+  calage: { titre: "Hauteur de pose", v_contact: "Contre le plancher", v_centre: "Au milieu de la hauteur du bois" }
+  vis: { titre: "Diamètre", v_14: "M14", v_16: "M16", v_18: "M18", v_20: "M20" }
+  clb: { titre: "Classe du boulon et de l'écrou", v_c46: "4.6, écrou 5", v_c56: "5.6, écrou 5", v_c68: "6.8, écrou 6", v_c88: "8.8, écrou 8", v_c109: "10.9, écrou 10" }
   coupe: { titre: "Couper le U en plusieurs pièces", v_auto: "Si une pièce est trop lourde", v_oui: "Toujours", v_non: "Jamais" }
-  forme: { titre: "Forme de l'éclisse", v_semelles: "Un plat sur chaque aile et un sur l'âme", v_ame: "Un seul plat, sur l'âme" }
-  nb: { titre: "Boulons par côté", v_4: "4", v_6: "6", v_8: "8" }
-  diam: { titre: "Diamètre", v_12: "M12", v_16: "M16", v_20: "M20" }
+  plats: { titre: "Plats de l'éclisse", v_bas: "Âme et aile du bas", v_deux: "Âme et deux ailes" }
+  nf: { titre: "Boulons en ligne par aile, par côté", v_auto: "Au besoin", v_3: "3", v_4: "4", v_5: "5", v_6: "6" }
+  nw: { titre: "Boulons d'âme, par côté", v_auto: "Au besoin", v_4: "4", v_6: "6", v_8: "8", v_10: "10", v_12: "12" }
+  diam: { titre: "Diamètre", v_14: "M14", v_16: "M16", v_18: "M18", v_20: "M20" }
+  cle: { titre: "Classe du boulon et de l'écrou", v_c46: "4.6, écrou 5", v_c56: "5.6, écrou 5", v_c68: "6.8, écrou 6", v_c88: "8.8, écrou 8", v_c109: "10.9, écrou 10" }
+  nuanceP: { titre: "Nuance des plats", v_S235: "S235", v_S275: "S275", v_S355: "S355" }
   serrage: { titre: "Trous et serrage", v_ajuste: "Trous percés ensemble, sans jeu", v_precontraint: "Boulons précontraints, contact brossé", v_jeu: "Trous courants, avec jeu" }
 vues:
   elev:
@@ -100,10 +106,17 @@ vues:
     sans: "Pas de renfort, donc pas d'éclisse."
     kerto: "Le Kerto est léger : la page le suppose d'une seule pièce ({p} kg, pour {m} au plus)."
     entier: "Le U reste d'une seule pièce : {p} kg, pour {m} au plus."
-    effort_semelles: "À {z} m d'un appui : M = {m} kN·m, soit {n} kN dans chaque plat d'aile ; V = {v} kN dans l'âme"
-    effort_ame: "À {z} m d'un appui : M = {m} kN·m et V = {v} kN, tout par l'âme"
-    legende_semelles: "De chaque côté de la coupe, {nb} boulons M{d} : {nf} par aile et 2 dans l'âme. Trous de {d0} mm. Plats d'aile {b} × {tp}, longs de {l} mm ; plat d'âme {hp} × {tp}, long de {a} mm."
-    legende_ame: "De chaque côté de la coupe, {nb} boulons M{d}. Trous de {d0} mm. Plat {hp} × {tp}, long de {l} mm."
+    effort: "À {z} m d'un appui, ce U demande M = {m} kN·m et V = {v} kN"
+    bas: "Plat du bas : {n} kN, que les boulons d'âme rendent ; plat d'âme : {a} kN·m et V"
+    deux: "Plats d'aile : {n} kN chacun ; plat d'âme : {a} kN·m et V"
+    legende: "De chaque côté de la coupe : {nf} boulons en ligne par aile et {nw} dans l'âme, M{d} classe {cl}, écrou classe {ec}. À droite, coupe au droit d'un boulon ; le bois est contre le dos du U."
+  percage:
+    titre: "Plan de perçage"
+    texte: "Plats vus à plat, cotes en mm. Le trait d'axe vertical marque l'aboutage."
+    ame: "Plat d'âme : {n} × {hp} × {ta}, long de {l}, {nu} ; {t} trous Ø {d0} pour M{d}"
+    aile: "Plat d'aile : {n} × {b} × {tp}, long de {l}, {nu} ; {t} trous Ø {d0} pour M{d}"
+    u: "Sur le U : premier trou à {x} mm du bout coupé, pour un jeu de {j} mm entre les deux bouts. Âme : files à {a} mm du dessus et du dessous. Aile : file à {e} mm du dos du U."
+    total: "En tout : {t} boulons M{d} classe {cl}, écrous classe {ec}, et {m} kg de plats par éclisse. Percer U et plats ensemble."
   places:
     titre: "Où couper, et avec combien de boulons ?"
     texte: "Taux de l'éclisse seule, pour le même U et la même charge."
@@ -114,8 +127,8 @@ vues:
     p4: "au quart"
     p3: "au tiers"
     p2: "au milieu"
-    note: "Nombre de boulons de chaque côté de la coupe. Avec une charge répartie, le moment au tiers vaut encore 89 % du plus grand ; au quart, 75 %. Le tableau le prend au bord de l'éclisse, un peu plus haut."
-    note2: "Nombre de boulons de chaque côté de la coupe. Croiser les coupes : l'une à gauche, l'autre à droite, pour ne jamais affaiblir les deux U au même endroit. Le moment est pris au bord de l'éclisse."
+    note: "Boulons par côté de la coupe : par aile, puis dans l'âme. Le moment est pris au bord de l'éclisse : l'allonger le rapproche du milieu."
+    note2: "Boulons par côté de la coupe : par aile, puis dans l'âme. Le moment est pris au bord de l'éclisse. Si chaque U n'a qu'une coupe, les croiser : l'une à gauche, l'autre à droite, pour ne jamais affaiblir les deux U au même endroit."
     sans: "Ce tableau concerne les profilés en U."
   choix:
     titre: "Renforts qui conviennent"
@@ -130,11 +143,12 @@ vues:
     un: "un côté"
     deux: "deux côtés"
     aucun: "aucun ne suffit"
-    note: "Boulons : nombre par côté d'éclisse. Kerto : de la hauteur du bois, en épaisseurs de 27 à 75 mm ; hauteur débitée à la demande."
+    note: "Boulons : par aile et dans l'âme, de chaque côté de la coupe. Kerto : de la hauteur du bois, en épaisseurs de 27 à 75 mm ; hauteur débitée à la demande."
 legende:
   bois: "bois"
   eclisse: "éclisse"
   autre: "éclisse du U de l'autre côté"
+  boulons: "M{d} tous les {s} cm, bois percé à {t} mm"
 resume:
   renfort: "Renfort"
   nu: "Taux du bois seul"
@@ -150,10 +164,10 @@ verifs:
   lB: "Boulons courants | 8.2 et 8.5.1"
   lE: "Boulons des bouts | 8.2 et 8.5.1"
   lF: "Fendage du bois | 8.1.4"
-  xB: "Boulon le plus chargé | EN 1993-1-8, 3.6"
+  xB: "Boulons des ailes | EN 1993-1-8, 3.6"
   xW: "Boulons de l'âme | EN 1993-1-8, 3.6"
-  xP: "Plat d'âme en flexion | EN 1993-1-1, 6.2.5"
-  xQ: "Plats des ailes | EN 1993-1-1, 6.2.3"
+  xP: "Plats, contrainte la plus forte | EN 1993-1-1, 6.2.5"
+  xV: "Plat d'âme, effort tranchant | EN 1993-1-1, 6.2.6"
   xN: "U percé, à l'éclisse | trous déduits"
   xS: "Glissement en service | EN 1993-1-8, 3.9"
   xG: "Place pour les boulons | EN 1993-1-8, tableau 3.3"
@@ -174,7 +188,9 @@ alertes:
   lourd: "Une pièce pèse {p} kg, plus que les {m} kg voulus : la prévoir à plusieurs, avec un treuil, ou choisir un renfort plus léger."
   jeu: "Avec {d} mm de jeu, les trous laissent l'éclisse tourner avant de travailler : jusqu'à {w} mm de flèche en plus. Percer les pièces ensemble, ou précontraindre les boulons."
   precontrainte: "Boulons précontraints : il faut des boulons prévus pour cela (EN 14399), une clé dynamométrique et des surfaces brossées, sans peinture. Frottement supposé : 0,3."
-  ame_seule: "Un plat sur l'âme seule transmet mal la flexion, car il est bien moins haut et moins large que le U. Ajouter un plat sur chaque aile."
+  plat_haut: "Renfort posé contre le plancher : le plat du haut ({e} mm) et ses têtes de boulons gênent. Entailler le plancher, ou s'en passer."
+  ame_courte: "Les boulons d'âme ne vont pas jusqu'au bout du plat, car leur écart est limité par la norme : en mettre davantage."
+  classe_precontrainte: "Seuls les boulons 8.8 et 10.9 peuvent être précontraints : changer de classe ou de serrage."
   delai: "Profilé livré sur accord préalable pour les plus grands U : vérifier le délai auprès du fournisseur."
 calcul_note: "Charges pondérées par 1,35 et 1,5 (Eurocode 0). γM = 1,3 pour le bois et ses assemblages, 1,2 pour le Kerto, 1,0 pour l'acier et 1,25 pour ses boulons. Entre parenthèses, l'article de l'EN 1995-1-1."
 calcul:
@@ -204,11 +220,13 @@ calcul:
   t6: "6. Découpe et éclisse"
   masse: "Pièces à monter, par renfort"
   moment_eclisse: "Moment à l'éclisse"
+  section_plats: "Section des plats"
+  plat: "Contrainte dans les plats"
+  plat_tranchant: "Tranchant du plat d'âme"
   effort_aile: "Effort dans chaque plat d'aile"
-  boulon_eclisse: "Boulon le plus chargé"
+  boulon_eclisse: "Boulons des ailes"
+  moment_groupe: "Moment sur les boulons d'âme"
   boulon_ame: "Boulons de l'âme"
-  moment_groupe: "Moment sur le groupe de boulons"
-  plat: "Plats de l'éclisse"
   section_nette: "U percé, à l'éclisse"
   glissement: "Glissement en service"
   t7: "7. Flèches"
@@ -265,7 +283,9 @@ La charge arrive sur le bois ; les boulons la transmettent aux renforts. Le bois
 
 [formule] Fendage du bois | 14 b √(h<sub>e</sub> / (1 − h<sub>e</sub> / h)), h<sub>e</sub> étant la distance du boulon au bord chargé
 
-[exemple] Un M12 tous les 40 cm transmet {exemple:so_FB} kN de chaque côté, pour {exemple:so_FR} : taux de **{exemple:so_tB}**.
+Aucun boulon ne traverse le bois au droit de l'éclisse : il en faut un de chaque côté, à 5 cm du bout des plats. Ils portent un peu plus que les autres, et le calcul en tient compte.
+
+[exemple] Un M14 tous les 40 cm transmet {exemple:so_FB} kN de chaque côté, pour {exemple:so_FR} : taux de **{exemple:so_tB}**.
 
 ### 5. Faut-il couper le U ?
 
@@ -275,15 +295,19 @@ Si la plus longue pièce reste trop lourde, la page prévoit deux coupes, donc t
 
 ### 6. L'éclisse tient-elle ?
 
-Au tiers, le moment est encore proche de son maximum. L'éclisse doit le transmettre presque entier. Les ailes du U portent l'essentiel de la flexion : ce sont elles qu'il faut raccorder d'abord.
+Au tiers, le moment est encore proche de son maximum. L'éclisse doit le transmettre presque entier, avec un plat sur l'âme et un plat sous l'aile du bas, de même longueur. Le plat du haut est facultatif : il gêne si le U est posé contre le plancher.
 
-[formule] Effort dans chaque plat d'aile | N = M / h
+[formule] Contrainte dans les plats | M y / I<sub>net</sub> ≤ f<sub>y</sub>, les plats formant ensemble une seule section, trous déduits
 
-[formule] Boulon le plus chargé | N divisé par le nombre de boulons d'une aile
+[formule] Boulons des ailes | effort du plat d'aile / nombre de boulons d'un côté
 
-[exemple] M = {exemple:so_xM} kN·m, soit {exemple:so_xN} kN par aile. Avec 6 boulons par côté, 2 par aile et 2 dans l'âme, le taux de l'éclisse est de **{exemple:so_x6}**. Avec 4 boulons, un seul par aile, il monte à **{exemple:so_x4}** : refusé.
+[formule] Boulons de l'âme | la part de moment de l'âme, le tranchant et, sans plat du haut, l'effort du plat du bas en sens inverse
 
-Avec un seul plat sur l'âme, même avec 6 boulons, le taux serait de {exemple:so_xa} : le plat plie avant les boulons.
+[exemple] M = {exemple:so_xM} kN·m. Le plat du bas prend {exemple:so_xN} kN. Avec {exemple:so_nf} boulons par aile et {exemple:so_nw} dans l'âme, des plats de 12 mm en S355 : taux de l'éclisse de **{exemple:so_x6}**. Les mêmes plats en S235 donneraient {exemple:so_x4} : refusé.
+
+Avec un second plat sur l'aile du haut, le taux tomberait à {exemple:so_xa}. Sans lui, ce sont les plats qui limitent, pas les boulons : les épaissir ou monter en nuance sert plus qu'ajouter des boulons.
+
+[voir] Au centre : « Plan de perçage ».
 
 [voir] Au centre : « Où couper, et avec combien de boulons ? ».
 
@@ -326,7 +350,8 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|
 | Flèche | Soulager la poutre avant la pose ; renfort plus haut |
-| Boulon d'éclisse | Passer de 4 à 6 boulons ; couper au quart ; diamètre plus grand |
+| Plats d'éclisse | Plats plus épais ou en S355 ; couper au quart ; plat sur l'aile du haut |
+| Boulons d'éclisse | Laisser le site en ajouter, jusqu'à 6 par aile et par côté ; diamètre ou classe au-dessus |
 | Boulons courants | Les rapprocher ; un diamètre au-dessus |
 | Appui du bois | Poser les renforts sur les murs ; sabot ou corbeau |
 | Pièce trop lourde | Kerto ; deux coupes ; U plus petit de chaque côté |
@@ -339,9 +364,10 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 - Le glissement des boulons dans le bois et la flèche d'effort tranchant, qui ajoutent un peu de flèche.
 - La place des boulons près des bords du bois (EN 1995-1-1, tableau 8.4).
 
+- La place de la clé et des écrous dans le creux du U, et l'écart entre les deux files de boulons d'âme des grands U.
 - Les boulons entre le bois et le Kerto : leurs formules (EN 1995-1-1, 8.6 et 8.7) restent à confronter au texte de la norme.
 
-Hypothèses : appuis simples ; boulons 8.8, filetage dans le plan de cisaillement ; effet de corde négligé ; valeurs recommandées par les Eurocodes. Les annexes nationales françaises n'ont pas été lues : elles peuvent modifier ces valeurs.
+Hypothèses : appuis simples ; filetage des boulons dans le plan de cisaillement ; effet de corde négligé ; valeurs recommandées par les Eurocodes. Les annexes nationales françaises n'ont pas été lues : elles peuvent modifier ces valeurs.
 
 Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; classes de bois : extrait de la NF EN 338 dans le guide d'initiation à la charpente du Codifab ; Kerto-S : déclaration de performances de Metsä Wood du 10 juillet 2023 ; profilés : catalogue ArcelorMittal V2026-3, pages 104 à 109.
 
@@ -351,9 +377,13 @@ Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; cl
 
 ## Questions fréquentes
 
-### Pourquoi 6 boulons valent-ils mieux que 4 ?
+### Pourquoi trois boulons en ligne sur les ailes ?
 
-Deux boulons dans l'âme sont nécessaires pour l'effort tranchant. Avec 4 boulons, il n'en reste qu'un par aile, qui prend tout l'effort de flexion. Avec 6, il y en a deux : chacun en prend la moitié.
+L'aile d'un U est étroite : elle n'a la place que d'une file de trous. Trois boulons de chaque côté se partagent l'effort du plat. S'ils ne suffisent pas, on allonge l'éclisse, jusqu'à six.
+
+### Pourquoi un plat d'âme aussi long ?
+
+Des boulons plus écartés résistent mieux à la rotation. Sans plat du haut, ils doivent en plus rendre tout l'effort du plat du bas.
 
 ### Pourquoi couper au tiers plutôt qu'au milieu ?
 

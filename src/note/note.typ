@@ -3,7 +3,7 @@
 #let gris = rgb("#5f6b65")
 #let trait = 0.5pt + rgb("#d5dbd8")
 #let teinte = (ok: rgb("#2e7d5b"), juste: rgb("#9a6200"), non: rgb("#b52a2a"))
-#set document(title: d.titre, keywords: ("béton armé", "contre-calcul"))
+#set document(title: d.titre, keywords: ("structure existante", "vérification"))
 #set text(font: ("Atkinson Hyperlegible", "Noto Sans"), size: 9.5pt, lang: "fr", region: "FR")
 #set par(leading: 0.6em)
 #set page(paper: "a4", margin: (x: 18mm, top: 20mm, bottom: 18mm),

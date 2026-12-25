@@ -1,4 +1,4 @@
-# Site « CalculsA »
+# Site « CalcDiag »
 
 Site Astro : un accueil, puis une page par élément. Les onglets du haut sont les matériaux (ouvrage, sol, pierre, bois, béton armé, acier) ; le menu de gauche donne les éléments du matériau ouvert. Les mêmes sources donnent deux versions :
 
