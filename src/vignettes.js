@@ -5,7 +5,7 @@ import { vide } from "./calcul/releve.js";
 const fichiers = import.meta.glob(["./calcul/*.js", "!./calcul/moteur*.js", "!./calcul/{commun,releve,onglet,doutes,sol,ouvrage}.js"], { eager: true, import: "default" });
 const modules = Object.fromEntries(Object.entries(fichiers).map(([k, v]) => [k.split("/").pop().replace(".js", ""), v]));
 const VUE = { dallage: "coupe", plancher: "coupe", poutrelles: "coupe", poutre: "elev", poteau: "elev", semelle: "coupe", filante: "coupe", descente: "chaine" };      // la vue la plus parlante
-const CADRE = { dallage: "60 0 480 380", plancher: "60 20 640 210", poutrelles: "75 30 610 115", poutre: "80 35 610 110", poteau: "140 30 480 436", semelle: "60 10 640 325", filante: "125 15 510 375", descente: "140 5 350 444" };      // partie montrée, sans les marges
+const CADRE = { dallage: "20 0 540 420", plancher: "60 20 640 210", poutrelles: "75 30 610 115", poutre: "80 35 610 110", poteau: "140 30 480 436", semelle: "60 10 640 325", filante: "125 15 510 375", descente: "140 5 350 444" };      // partie montrée, sans les marges
 // Une zone de page qui n'existe pas : garde ce qu'on y écrit, ignore le reste
 const zone = () => { const z = {}; return new Proxy(z, { get: (o, k) => k in o ? o[k] : k === "querySelectorAll" ? () => [] : k === "querySelector" ? () => zone() : k === "innerHTML" || k === "textContent" ? "" : k === Symbol.toPrimitive ? () => "" : () => zone() }); };
 export function vignette(id, textes) {

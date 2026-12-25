@@ -49,7 +49,7 @@ aides:
   etat: "Saisir 0 si rien n'est visible."
   geometrie: "Joints sciés : 6 m au plus à l'intérieur (DTU 13.3, 5.6.6). Fractionnement : le DTU ne fixe pas de distance ; 18 et 12 m sont un exemple. Sur un ouvrage existant, saisir les distances mesurées. Épaisseur : sur carotte, au point le plus mince."
   sol: "Sans terrain dur repéré, saisir au-dessous le même module que le sol naturel. Épaisseur de forme inconnue : saisir 0."
-couches: { forme: "couche de forme", sol: "sol naturel", fond: "terrain dur" }
+couches: { beton: "dallage en béton", forme: "couche de forme", sol: "sol naturel", fond: "terrain dur" }
 vues:
   plan:
     titre: "Les joints et la charge admissible, vus de dessus"
@@ -66,7 +66,7 @@ vues:
     coupe_libre: "coupé sur toute l'épaisseur ; rien ne relie"
   coupe:
     titre: "Coupe : le béton et le sol"
-    texte: "En bleu, la zone de sol qui réagit sous une charge isolée, de largeur Deq. Une couche de plus de 3 m est dessinée raccourcie."
+    texte: "En bleu, la zone de sol qui réagit sous une charge isolée, de largeur Deq. Les lignes brisées indiquent que chaque couche continue au-delà du dessin. Une couche de plus de 3 m est dessinée raccourcie."
   doute:
     titre: "Et si le sol était plus mou ?"
     texte: "Le module du sol naturel est la donnée la moins sûre. Le grand point est votre valeur."

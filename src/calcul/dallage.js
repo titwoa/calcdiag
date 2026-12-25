@@ -1,6 +1,6 @@
 // dallage.js — onglet « Dallage » : dallage non armé posé sur le sol. Les textes sont dans textes/2-dallage.md.
 import { ensemble, admissibleIci, lignes, carte, pieds, avecSol } from "./moteur-dallage.js";
-import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, etiquette, tableau, borne, pas5, liste, cadre } from "./commun.js";
+import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, briseeH, etiquette, tableau, borne, pas5, liste, cadre } from "./commun.js";
 
 export const champs = {
   geometrie: [["H", "cm", 15.8, 8, 60], ["fck", "MPa", 25, 12, 40], ["X", "m", 36, 2, 200], ["Y", "m", 24, 2, 200], ["sx", "m", 6, 1, 30], ["sy", "m", 6, 1, 30], ["fx", "m", 18, 1, 200], ["fy", "m", 12, 1, 200]],
@@ -60,15 +60,24 @@ export default ({ $, t, C }) => {
     s += un(b, t("vues.joints.coupe"), t(relie.coupe ? "vues.joints.coupe_relie" : "vues.joints.coupe_libre"), LG(mb, y, mb, y + h, 'stroke-width="3.2"') + (relie.coupe ? LG(mb - 62, y + h / 2, mb + 62, y + h / 2, 'style="stroke:var(--acier)" stroke-width="7"') : ""));
     $("joints").innerHTML = SVG(W, H, s, "Coupes d'un joint scié et d'un joint de fractionnement");
   }
+  // Couches alignées à gauche, du côté des cotes ; à droite, chacune s'arrête avant celle du dessous. Lignes brisées : la matière continue au-delà du dessin.
   function coupe(I, r) {
-    const vue = I.couches.map(c => c.ep == null ? .5 : Math.min(c.ep, 3)), prof = I.H + vue.reduce((a, b) => a + b, 0), W = 760, k = Math.min(300 / prof, 420 / r.D), x0 = 74, l = 440, y0 = 76, Y = z => y0 + z * k, coul = { forme: "#e6dcc6", sol: "#f3ead9", fond: "#d9cbae" }, xc = x0 + l / 2, hd = Math.max(5, I.H * k);
-    let s = "", z = y0 + hd;
-    I.couches.forEach((c, i) => {
-      const h = Math.max(18, vue[i] * k), y = z + h / 2 + 5; s += RC(x0, z, l, h, `fill="${coul[c.id]}" stroke="#8b958f" stroke-width=".8"`) + T(x0 + l + 58, y, `${t("couches." + c.id)} : E = ${fr(c.Es, 1)} MPa`, 'font-weight="700"');
-      if (c.ep != null) s += coteV(z, z + h, x0 + l + 24, "", x0 + l + 5) + T(x0 - 8, y, c.ep < 1 ? `${fr(c.ep * 100, 0)} cm` : `${fr(c.ep)} m`, 'text-anchor="end"'); z += h;
+    const vue = I.couches.map(c => c.ep == null ? .5 : Math.min(c.ep, 3)), prof = I.H + vue.reduce((a, b) => a + b, 0), W = 760, k = Math.min(300 / prof, 330 / r.D), x0 = 96, l = 360, marche = 30, y0 = 76, xc = x0 + l / 2;
+    const cm = v => v < 1 ? `${fr(v * 100, v * 100 % 1 > .05 ? 1 : 0)} cm` : `${fr(v)} m`, coupee = (x, y1, y2) => { const m = (y1 + y2) / 2, b = Math.min(7, (y2 - y1) / 4.5); return `L${x} ${m - 2 * b}L${x - 5} ${m - b}L${x + 5} ${m + b}L${x} ${m + 2 * b}L${x} ${y2}`; };
+    const C_ = [{ ep: I.H, h: Math.max(18, I.H * k), f: "#e9ecea", nom: t("couches.beton"), trait: 1.5 }, ...I.couches.map((c, i) => ({ ep: c.ep, h: Math.max(18, vue[i] * k), f: { forme: "#e6dcc6", sol: "#f3ead9", fond: "#d9cbae" }[c.id], nom: `${t("couches." + c.id)} : E = ${fr(c.Es, 1)} MPa`, trait: .8 }))];
+    let s = "", z = y0; const hd = C_[0].h, bas = y0 + C_.reduce((a, c) => a + c.h, 0), xt = x0 + l + marche * (C_.length - 1) + 18;
+    C_.forEach((c, i) => {
+      const y2 = z + c.h, x2 = x0 + l + marche * i, dernier = i === C_.length - 1, ym = z + c.h / 2;
+      s += `<path d="M${x0} ${z}L${x2} ${z}${coupee(x2, z, y2)}L${x0} ${y2}Z" fill="${c.f}"/><path d="M${x0} ${z}L${x2} ${z}${coupee(x2, z, y2)}${dernier ? "" : `L${x0} ${y2}`}" fill="none" stroke="#1d2521" stroke-width="${c.trait}"/>`;
+      s += LG(x2 + 8, ym, xt - 5, ym, 'stroke-width=".7" style="stroke:var(--discret)"') + T(xt, ym + 4.5, c.nom, 'font-weight="700"');
+      if (c.ep != null) s += T(x0 - 32, ym + 4.5, cm(c.ep), 'text-anchor="end"');
+      z = y2;
     });
-    const rx = r.D / 2 * k; s += `<path d="M${xc - rx} ${y0 + hd}A${rx} ${Math.min(rx, z - y0 - hd)} 0 0 0 ${xc + rx} ${y0 + hd}" fill="#1f6f8b" fill-opacity=".1" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="6 4"/>`;
-    s += RC(x0, y0, l, hd, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + T(x0 + l + 58, y0 + hd / 2 + 1, `béton : ${fr(E.H, 1)} cm`, 'font-weight="700"');
+    s += briseeH(bas, x0, x0 + l + marche * (C_.length - 1)) + `<path d="M${x0} ${y0}${coupee(x0, y0 + hd, bas)}" fill="none" stroke="#1d2521" stroke-width="1"/>`;
+    // Cotes en chaîne, une par couche d'épaisseur connue
+    let y = y0; const xa = x0 - 24, tiret = v => LG(xa - 4, v + 4, xa + 4, v - 4, 'stroke-width="1.4"') + LG(xa + 5, v, x0 - 4, v, 'stroke-width=".8"'), connues = C_.filter(c => c.ep != null);
+    s += tiret(y); for (const c of connues) { y += c.h; s += tiret(y); } s += LG(xa, y0 - 6, xa, y + 6, 'stroke-width=".8"');
+    const rx = r.D / 2 * k; s += `<path d="M${xc - rx} ${y0 + hd}A${rx} ${Math.min(rx, bas - y0 - hd)} 0 0 0 ${xc + rx} ${y0 + hd}" fill="#1f6f8b" fill-opacity=".1" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="6 4"/>`; z = bas;
     if (mode === "repartie") { for (let i = 0; i <= 12; i++) s += fleche(x0 + l * i / 12, y0, 26); s += LG(x0, y0 - 26, x0 + l, y0 - 26, 'style="stroke:var(--rouge)" stroke-width="2"') + T(xc, y0 - 33, `${fr(I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
     else s += RC(xc - I.plat / 2 * k, y0 - 4, I.plat * k, 4, 'fill="#b52a2a"') + fleche(xc, y0 - 3, 32) + T(xc, y0 - 42, `${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`);
     s += coteH(xc - rx, xc + rx, z + 30, `Deq = ${fr(r.D)} m`, z + 6);
