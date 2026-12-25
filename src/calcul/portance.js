@@ -16,7 +16,7 @@ export default ({ $, t, C }) => {
     const W = 760, k = Math.min(250 / I.B, 150 / Math.max(I.D, .3), 200), x0 = 380, y0 = 40, X = x => x0 + x * k, Y = z => y0 + z * k, b = I.B / 2, h = Math.min(.35, Math.max(.12, I.D * .7)), prof = 1.5 * I.B, kb = Math.min(k, 230 / prof), YB = z => Y(I.D) + z * kb, H = YB(prof) + 40, n = 12;
     let s = RC(60, y0, 640, H - y0 - 12, 'fill="#f3ead9"') + RC(X(-b) - 10, y0, I.B * k + 20, Y(I.D) - y0, 'fill="#efe3c9"') + LG(60, y0, 700, y0, 'stroke-width="1.6"') + brisee(60, y0 - 8, H - 8) + brisee(700, y0 - 8, H - 8);
     s += `<path d="M${X(-b)} ${Y(I.D)}C${X(-b) - 60} ${YB(prof * .6)} ${X(0) - 70} ${YB(prof)} ${X(0)} ${YB(prof)}C${X(0) + 70} ${YB(prof)} ${X(b) + 60} ${YB(prof * .6)} ${X(b)} ${Y(I.D)}Z" fill="#c9a24b" fill-opacity=".28" stroke="#9a6200" stroke-dasharray="7 4"/>`;
-    s += RC(X(-b), Y(I.D - h), I.B * k, h * k, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + RC(X(0) - 18, y0 - 12, 36, Y(I.D - h) - y0 + 12, 'fill="#dfe5e2" stroke="#1d2521" stroke-width="1.5"');
+    s += RC(X(-b), Y(I.D - h), I.B * k, h * k, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + RC(X(0) - 18, y0 - 12, 36, Y(I.D - h) - y0 + 12, 'fill="#dfe5e2" stroke="#1d2521" stroke-width="1.2"');
     s += fleche(X(0), y0 - 14, 22) + T(X(0) + 26, y0 - 20, `${fr(E.NG + E.NQ, 0)} ${u()}`, RG);
     for (let i = 0; i <= n; i++) s += `<path d="M${X(-b + I.B * i / n)} ${Y(I.D) + 22}v-19m-3 6l3 -6l3 6" fill="none" stroke="#5f6b65"/>`;
     s += T(X(0), Y(I.D) + 40, `p = ${fr(r.p, 0)} kPa`, 'text-anchor="middle" font-weight="700"') + coteV(y0, Y(I.D), X(-b) - 54, `D = ${fr(I.D)} m`, X(-b) - 14) + coteV(Y(I.D), YB(prof), X(b) + 110, `1,5 B = ${fr(prof, 1)} m`, X(b) + 8) + coteH(X(-b), X(b), YB(prof) + 26, `B = ${fr(I.B)} m`);

@@ -5,10 +5,12 @@ const n1 = v => { const x = Math.round(v * 10) / 10; return (x % 1 ? x.toFixed(1
 export const nombre = n1;
 const LARGEUR = (s, c) => String(s).length * c * .53;               // largeur approchée d'un texte
 
-// Motifs de hachures, communs à toute la feuille : -m pour les dessins en mm, -w pour les croquis repris de la page (unités quatre fois plus petites)
-const motif = (id, k, pas, a, o = "") => `<pattern id="${id}" width="${pas * k}" height="${pas * k}" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 0V${pas * k}" stroke="#000" stroke-width="${2 * FIN * k}" ${o}/></pattern>`;
+// Motifs de hachures, communs à toute la feuille : -m pour les dessins en mm, -w pour les croquis repris de la page, à l'échelle de la feuille. Un seul trait par bande, au milieu, et une bande plus longue que la feuille : aucun raccord ne coupe le trait
+const motif = (id, k, pas, a, o = "") => `<pattern id="${id}" y="${-600 * k}" width="${pas * k}" height="${1200 * k}" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M${pas * k / 2} 0V${1200 * k}" stroke="#000" stroke-width="${FIN * k}" ${o}/></pattern>`;
 const jeu = (x, k) => motif("acier-" + x, k, 1.1, 45) + motif("acier2-" + x, k, 1.1, -45) + motif("beton-" + x, k, 2.6, 45) + motif("bois-" + x, k, 2, 80) + motif("lvl-" + x, k, .7, 0) + `<pattern id="sol-${x}" width="${3 * k}" height="${3 * k}" patternUnits="userSpaceOnUse"><circle cx="${.8 * k}" cy="${.8 * k}" r="${.16 * k}"/><circle cx="${2.2 * k}" cy="${2.1 * k}" r="${.1 * k}"/></pattern>`;
-export const DEFS = `<defs>${jeu("m", 1)}${jeu("w", 4)}</defs>`;
+export const defs = (k = 1) => `<defs>${jeu("m", 1)}${jeu("w", 1 / k)}</defs>`;
+// Épaisseur d'un trait de la page (en px) sur la feuille, en mm : coupé, FORT ; vu, .25 ; cotes et lignes brisées, FIN ; aciers, plus épais. Écrite @mm@, puis ramenée à l'échelle du croquis par feuille()
+const trait = (px, tirets) => px < 1.05 ? FIN : px < 1.45 ? .25 : px < 1.75 ? (tirets ? .3 : FORT) : Math.min(1.1, px * .3), mm = x => `@${r3(x)}@`;
 
 // Un dessin : on y trace en mm de papier, il retient son cadre
 export function dessin(titre, ech, note = "") {
@@ -60,7 +62,7 @@ function poser(D, l, h, ecart) {
   }
   return P;
 }
-export const feuille = (D, P, l, h) => { const bas = Math.max(...D.map((d, i) => P[i].y + d.h)), dy = Math.min(6, (h - bas) / 2); return `<svg xmlns="http://www.w3.org/2000/svg" width="${l}mm" height="${h}mm" viewBox="0 0 ${l} ${h}" font-family="Atkinson Hyperlegible, Noto Sans">${DEFS}${D.map((d, i) => `<g transform="translate(${r3(P[i].x)} ${r3(P[i].y + dy)})">${d.svg}</g>`).join("")}</svg>`; };
+export const feuille = (D, P, l, h, k = 1) => { const bas = Math.max(...D.map((d, i) => P[i].y + d.h)), dy = Math.min(6, (h - bas) / 2); return `<svg xmlns="http://www.w3.org/2000/svg" width="${l}mm" height="${h}mm" viewBox="0 0 ${l} ${h}" font-family="Atkinson Hyperlegible, Noto Sans">${defs(k)}${D.map((d, i) => `<g transform="translate(${r3(P[i].x)} ${r3(P[i].y + dy)})">${d.svg.replace(/@([\d.]+)@/g, (_, x) => r3(x / k))}</g>`).join("")}</svg>`; };
 
 // ---- Croquis de la page repris au trait : couleurs ôtées, matières hachurées dans les coupes ------------------------
 const MATIERE = { e9ecea: "beton", cfd6d2: "beton", b9c2bd: "beton", "8b958f": "beton", "9fc6d8": "acier", cfe1ea: "acier", "6fa8c4": "acier", "1f6f8b": "acier", e3cfa4: "bois", cfa96b: "bois", e6dcc6: "sol", f3ead9: "sol", d9cbae: "sol", efe3c9: "sol", f5ecdc: "sol" };
@@ -70,11 +72,12 @@ export function autrait(svg, hachures) {
   const val = (e, k) => { for (let n = e; n && n !== c.parentNode; n = n.parentNode) { const v = n.style?.getPropertyValue(k) || n.getAttribute?.(k); if (v) return v.trim(); } return ""; };
   const blanc = v => /^(#fff(fff)?|white)$/i.test(v), L = [...c.querySelectorAll("rect, path, circle, line, polygon, polyline, ellipse, text, tspan")].map(e => { const f = val(e, "fill"), s = val(e, "stroke"), o = parseFloat(val(e, "fill-opacity") || val(e, "opacity") || 1); return [e, f, s, o]; });
   const textes = []; for (const [e, f, s, o] of L) {
-    for (const k of ["fill", "stroke", "fill-opacity", "opacity"]) { e.style.removeProperty(k); e.removeAttribute(k); }
+    const px = parseFloat(val(e, "stroke-width")) || 1, tirets = val(e, "stroke-dasharray");
+    for (const k of ["stroke-width", "fill", "stroke", "fill-opacity", "opacity"]) { e.style.removeProperty(k); e.removeAttribute(k); }
     if (/^t(ext|span)$/.test(e.tagName)) { e.setAttribute("fill", "#000"); if (e.tagName === "text") textes.push(e); continue; }
     const petit = e.tagName === "circle" ? +e.getAttribute("r") < 7 : e.tagName === "rect" && Math.min(+e.getAttribute("width"), +e.getAttribute("height")) < 7, m = matiere(f), noir = /^(#1d2521|#000|black|)$/i.test(f), vide = f === "none" || e.tagName === "line";
     e.setAttribute("fill", vide || (o < .6 && !blanc(f)) ? "none" : blanc(f) ? "#fff" : noir || (petit && !m) || (petit && m === "acier") ? "#000" : hachures && m ? `url(#${m}-w)` : "#fff");
-    e.setAttribute("stroke", s && s !== "none" ? (blanc(s) ? "#fff" : "#000") : vide || blanc(f) ? "none" : "#000"); if (!s && !vide && !blanc(f)) e.setAttribute("stroke-width", ".7"); if (o < .6 && !blanc(f) && !vide) e.setAttribute("stroke-dasharray", "5 3");
+    e.setAttribute("stroke", s && s !== "none" ? (blanc(s) ? "#fff" : "#000") : vide || blanc(f) ? "none" : "#000"); const trace = s && s !== "none"; e.setAttribute("stroke-width", mm(!trace ? FIN : hachures && m && m !== "sol" && o >= .6 && !petit ? FORT : trait(px, tirets))); if (o < .6 && !blanc(f) && !vide) e.setAttribute("stroke-dasharray", "5 3");
   }
   for (const e of textes) { const b = e.cloneNode(true); for (const x of [b, ...b.querySelectorAll("*")]) { x.setAttribute("fill", "#fff"); x.setAttribute("stroke", "#fff"); x.setAttribute("stroke-width", "4"); } e.before(b); } // fond blanc : une copie dessous, sinon le contour d'une lettre ronge la précédente
   const [, , l, h] = svg.getAttribute("viewBox").split(/\s+/).map(Number); return { l, h, s: [...c.childNodes].map(x => new XMLSerializer().serializeToString(x)).join("") };
@@ -86,6 +89,6 @@ export function planche(vues, l, h) {
     for (const { forme, mot } of v.legende || []) { const L = [""]; for (const m of mot.split(" ")) (L.at(-1) + " " + m).length > c ? L.push(m) : L[L.length - 1] += (L.at(-1) ? " " : "") + m; leg += `<g transform="translate(0 ${r3(y)})">${forme}${L.map((x, i) => `<text x="${forme ? 7.5 : 0}" y="${r3(i * 3.3)}" font-size="2.6">${x}</text>`).join("")}</g>`; y += 3.3 * L.length + .5; }
     return { l: w, h: y - 3, svg: `<text x="0" y="3.6" font-size="4" font-weight="700">${t}</text><path d="M0 4.9H${r3(LARGEUR(t, 4) * 1.02)}" stroke="#000" stroke-width="${MOYEN}"/><g transform="translate(0 7) scale(${k})">${v.svg.s}</g>${leg}` };
   });
-  const pose = (V, mini) => { for (let k = .36; k >= mini - 1e-9; k -= .01) { const D = faire(V, k), P = ranger(D, l, h); if (P) return feuille(D, P, l, h); } return null; };
+  const pose = (V, mini) => { for (let k = .36; k >= mini - 1e-9; k -= .01) { const D = faire(V, k), P = ranger(D, l, h); if (P) return feuille(D, P, l, h, k); } return null; };
   const une = pose(vues, .2); if (une) return [une]; const m = Math.ceil(vues.length / 2); return vues.length < 2 ? [pose(vues, .05)] : [...planche(vues.slice(0, m), l, h), ...planche(vues.slice(m), l, h)];
 }
