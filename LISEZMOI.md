@@ -47,6 +47,12 @@ Le menu, l'accueil, la page et l'onglet de la version hors ligne se créent tout
 
 `src/profils-u.json` contient les 30 profilés UPE et UPN, écrits par `travail/outils/profils_u.py`. Les deux fichiers se refont avec `just profils-site`.
 
+## Couleurs, pictogrammes et photos
+
+Chaque matériau a sa couleur, réglée une seule fois dans `src/style.css` (lignes `[data-mat=…]`). Les pictogrammes sont dans `src/icones.js` : un nouvel élément doit y avoir le sien, sinon la construction s'arrête.
+
+Pour changer une photo : ranger l'original dans `src/images/img-orig/`, en faire une copie de 1 200 pixels de large (`magick original.jpg -resize 1200x -strip -quality 70 src/images/photo-<nom>_c.webp`), puis mettre à jour l'auteur, la licence et la page d'origine dans `textes/0-site.md`, sous `photos`. Ne prendre que des photos dont la licence permet la publication.
+
 ## La note en PDF
 
 Sur le site en ligne, le bouton « Note en PDF » écrit la note avec Typst, dans le navigateur : aucun serveur, aucune donnée envoyée. Le compilateur (paquet `@myriaddreamin/typst-ts-web-compiler`, environ 11 Mo compressé) n'est chargé qu'au premier clic.

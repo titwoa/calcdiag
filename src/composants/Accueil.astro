@@ -4,8 +4,10 @@
 import note1 from '../images/note-1.webp?inline';
 import note2 from '../images/note-2.webp?inline';
 import Documents from './Documents.astro';
+import Photo from './Photo.astro';
 import { batiment } from '../batiment.js';
 import { vignette } from '../vignettes.js';
+import { icone } from '../icones.js';
 import { colophon, elements, familles, lien, seul, site, textesDe } from '../elements';
 const s = site.meta, a = s.accueil, c = colophon.meta, base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cartes = elements.map(({ id, meta }) => ({ id, meta, v: vignette(id, textesDe(id)) }));
@@ -19,11 +21,11 @@ const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exempl
   </div>
   <div class="page">
     <h2>{a.elements_titre}</h2>
-    {familles.filter((f) => f.elements.length).map((f) => <><h3 class="famille">{f.nom}</h3><div class="cartes illustrees">{cartes.filter((c) => f.elements.some((e) => e.id === c.id)).map(({ id, meta, v }) => <a class="carte-element" href={lien(id)}>
+    <div class="materiaux">{familles.filter((f) => f.elements.length).map((f) => <div class="materiau" data-mat={f.id} style={`--n:${Math.min(3, f.elements.length)}`}><Photo nom={f.id}><h3 class="famille"><Fragment set:html={icone('f_' + f.id)} />{f.nom}</h3></Photo><div class="cartes illustrees">{cartes.filter((c) => f.elements.some((e) => e.id === c.id)).map(({ id, meta, v }) => <a class="carte-element" href={lien(id)}>
       <span class={`mini mini-${id}`}>{v ? <Fragment set:html={v.svg} /> : <svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#1d2521" stroke-width="2"><path d="M95 20h110v116h-110z" fill="#fff" /><path d="M130 12h40v14h-40z" fill="#cfd6d2" /></g>{a.releve.map((x: string, i: number) => <g><path d={`M108 ${46 + i * 21}l5 5l9 -10`} fill="none" stroke="#2e7d5b" stroke-width="2.6" /><text x="130" y={51 + i * 21} font-size="13" fill="#1d2521">{x}</text></g>)}</svg>}</span>
-      <strong>{meta.titre}</strong><span>{meta.chapeau}</span>{v && <small>{a.exemple} : <b class={v.classe}>{v.taux} {v.passe ? 'OK' : 'NOK'}</b></small>}</a>)}</div></>)}
+      <strong>{meta.titre}</strong><span>{meta.chapeau}</span>{v && <small>{a.exemple} : <b class={v.classe}>{v.taux} {v.passe ? 'OK' : 'NOK'}</b></small>}</a>)}</div></div>)}</div>
     <h2>{a.etapes_titre}</h2>
-    <ol class="etapes">{(a.etapes as { nom: string; textes: string[] }[]).map((e) => <li><h3>{e.nom}</h3>{e.textes.map((x) => <p>{x}</p>)}</li>)}</ol>
+    <ol class="etapes">{(a.etapes as { nom: string; textes: string[] }[]).map((e, i) => <li>{i < 2 ? <Photo nom={['carottage', 'releve'][i]} /> : <figure class="cliche"><div class="photo"><img src={note2} alt="" width="800" height="566" /></div></figure>}<h3>{e.nom}</h3>{e.textes.map((x) => <p>{x}</p>)}</li>)}</ol>
   </div>
   <div class="bande" id="site-note"><div class="page">
     <div><h2>{a.note_titre}</h2><p>{a.note_texte}</p><ul>{a.note_points.map((x: string) => <li>{x}</li>)}</ul><p class="appels"><a class="appel pdf" href={pdf} target="_blank" rel="noopener">{a.note_lien}</a></p></div>
@@ -32,6 +34,6 @@ const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exempl
   <div class="page">
     <h2>{s.documents_titre}</h2><p>{s.documents_texte}</p><Documents />
     <article class="comprendre-accueil"><Fragment set:html={site.html} /></article>
-    <article class="colophon" id="site-colophon"><h2>{c.titre}</h2><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /></article>
+    <article class="colophon" id="site-colophon"><h2>{c.titre}</h2><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li><a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>
   </div>
 </section>

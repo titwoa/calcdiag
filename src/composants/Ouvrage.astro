@@ -1,11 +1,12 @@
 ---
 // L'onglet « Ouvrage » : relevé et valeurs communes à gauche, bilan et carottes au centre, avancement à droite.
 import { seul, site } from '../elements';
+import { icone } from '../icones.js';
 const { meta: m } = Astro.props as { meta: Record<string, any> }, f = m.fichier;
 ---
 <div class="outil">
   <div class="entree">
-    <div class="titre">{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p></div>
+    <div class="titre"><Fragment set:html={icone('ouvrage')} />{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p></div>
     <form class="saisie" data-id="saisie" autocomplete="off"></form>
   </div>
   <div class="centre">

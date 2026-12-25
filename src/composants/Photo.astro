@@ -1,0 +1,7 @@
+---
+// Une photo en bandeau. L'image est posée par style.css (.photo-<nom>) : le fichier unique ne la contient ainsi qu'une fois. Textes et licences : « photos » dans textes/0-site.md.
+import { site } from '../elements';
+const { nom, credit = false } = Astro.props as { nom: string; credit?: boolean }, p = site.meta.photos[nom], licence = site.meta.photos_licences[p?.licence];
+if (!p) throw new Error(`textes/0-site.md, photos : « ${nom} » manque`);
+---
+<figure class="cliche"><div class={`photo photo-${nom}`} role="img" aria-label={p.alt}><slot /></div>{credit && <figcaption>{p.titre}. Photo <a href={p.page} target="_blank" rel="noopener">{p.auteur}</a>, {licence ? <a href={licence} target="_blank" rel="noopener">{p.licence}</a> : p.licence}, recadrée.</figcaption>}</figure>

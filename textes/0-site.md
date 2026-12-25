@@ -13,6 +13,18 @@ menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
 menu_avenir: "À venir"
 pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
+# Photos : src/images/photo-<nom>_c.webp, originaux dans src/images/img-orig/ ; auteurs et licences affichés sous l'image et au colophon
+photos_titre: "Les photos"
+photos_texte: "Elles viennent de Wikimedia Commons. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
+photos_licences: { "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/deed.fr", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
+photos:
+  ouvrage: { alt: "Pièce d'une maison ancienne en travaux : mur de brique, plafond à poutres", titre: "Rez-de-chaussée en travaux, Leyde (Pays-Bas)", auteur: "Sergé Technau, RCE", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Interieur_begane_grond,_overzicht_van_de_voorkamer_tijdens_verbouwing_-_Leiden_-_20410931_-_RCE.jpg" }
+  sol: { alt: "Anciennes fondations de brique dégagées, avec un ouvrier", titre: "Anciennes fondations sous la gare centrale d'Amsterdam", auteur: "Fons Heijnsbroek", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:2012.08_-_%27Old_%26_new_foundation_constructions_under_Central_Station_Amsterdam%27,_urban_photo_of_construction_activities,_Fons_Heijnsbroek_(12101321055).jpg" }
+  bois: { alt: "Charpente et poutres apparentes en bois", titre: "Poutres apparentes", auteur: "Michael Browning", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:Rustic_house_ceiling_(Unsplash).jpg" }
+  beton: { alt: "Quai couvert par une dalle de béton portée par des poteaux évasés", titre: "Quais couverts de la gare d'Austerlitz, Paris", auteur: "Fred Romero", licence: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Paris_-_Gare_d%27Austerlitz_(23246658931).jpg" }
+  acier: { alt: "Deux profilés en I posés au sol, vus en bout", titre: "Profilés en I avant montage", auteur: "W.carter", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:I-beam_raw_material_at_WP_Welding_3.jpg" }
+  carottage: { alt: "Carottage d'un ouvrage : la carotteuse est fixée sur la paroi", titre: "Prélèvement d'une carotte de béton", auteur: "USAID Vietnam, CDM Smith", licence: "domaine public", page: "https://commons.wikimedia.org/wiki/File:Collecting_a_concrete_core_sample_of_the_containment_structure_to_analyze_the_insulating_value_after_Phase_1_treatment._(26783265476).jpg" }
+  releve: { alt: "Personne casquée agenouillée devant d'anciennes fondations de béton et de brique", titre: "Béton et brique sous la gare centrale d'Amsterdam", auteur: "Fons Heijnsbroek", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:2012.08_-_%27Concrete_%26_old_brick_foundation_under_Central_Station_Amsterdam%27,_urban_photo_of_construction_activities,_Fons_Heijnsbroek_(12101703396).jpg" }
 # Page d'accueil ; la suite du texte est après l'en-tête, le colophon dans 0-colophon.md
 accueil:
   titre: "Vérifier un ouvrage existant"

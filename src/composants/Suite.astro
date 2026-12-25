@@ -1,13 +1,14 @@
 ---
 // Sous l'outil : les explications, le sommaire, les renvois aux guides et les autres éléments.
-import { elements, lien, site } from '../elements';
+import { elements, familleDe, lien, site } from '../elements';
+import Photo from './Photo.astro';
 import Documents from './Documents.astro';
 import Avis from './Avis.astro';
 type Props = (typeof elements)[number];
 const { id, meta: m, html, sommaire } = Astro.props, mots = site.meta.commun;
 ---
 <div class="comprendre" id={`${id}-texte`}>
-  <article><Fragment set:html={html} /><Avis onglet={m.onglet} /></article>
+  <article><Photo nom={familleDe(id).id} credit /><Fragment set:html={html} /><Avis onglet={m.onglet} /></article>
   <aside>
     <nav class="carte" aria-label={mots.sommaire}><h3>{mots.sommaire}</h3>{sommaire.map((s) => <a href={`#${s.ancre}`}>{s.titre}</a>)}</nav>
     <div class="carte"><h3>{mots.dans_guide}</h3>{(m.guide ?? []).map((g: string) => <p set:html={g} />)}<Documents court /></div>

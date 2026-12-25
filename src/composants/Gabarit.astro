@@ -6,6 +6,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '../style.css';
 import icone from '../images/favicon-regrain.png?inline';                                    // icône du BET Regrain (https://regrain.fr/)
 import Documents from './Documents.astro';
+import { icone as picto } from '../icones.js';
 import { familleDe, familles, glossaire, lien, seul, site, textesDe } from '../elements';
 interface Props { titre?: string; description?: string; actif?: string; ids?: string[] }
 const { titre, description, actif, ids = [] } = Astro.props, s = site.meta;
@@ -25,8 +26,8 @@ const { titre, description, actif, ids = [] } = Astro.props, s = site.meta;
     <div>{titre ? <p class="marque"><a href={lien()}>{s.titre}</a></p> : <h1 class="marque"><a href={lien()}>{s.titre}</a></h1>}<p>{s.sous_titre}</p></div>
     <nav class="familles" aria-label={s.menu_familles} data-seul={seul ? '' : undefined}>
       {familles.map((f) => f.elements.length
-        ? <a href={lien(f.elements[0].id)} data-famille={f.elements.map((e) => e.id).join(' ')} aria-current={actif && familleDe(actif) === f ? 'true' : undefined}>{f.nom}</a>
-        : <span title={s.menu_avenir}>{f.nom}</span>)}
+        ? <a href={lien(f.elements[0].id)} data-mat={f.id} data-famille={f.elements.map((e) => e.id).join(' ')} aria-current={actif && familleDe(actif) === f ? 'true' : undefined}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</a>
+        : <span title={s.menu_avenir} data-mat={f.id}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</span>)}
     </nav>
   </header>
   <main><slot /></main>

@@ -1,11 +1,12 @@
 ---
 // Le menu de gauche : les éléments de la famille ouverte (matériau), puis ceux d'une autre famille qui en dépendent. Familles : « familles » dans textes/0-site.md.
 import { familleDe, lien, site } from '../elements';
+import { icone } from '../icones.js';
 const { id } = Astro.props as { id: string }, f = familleDe(id);
 ---
 <nav class="menu" aria-label={f.nom}>
-  <strong>{f.nom}</strong>
-  {f.elements.map((e) => <a href={lien(e.id)} aria-current={e.id === id ? 'page' : undefined}>{e.meta.onglet}</a>)}
+  <strong><Fragment set:html={icone('f_' + f.id)} />{f.nom}</strong>
+  {f.elements.map((e) => <a href={lien(e.id)} aria-current={e.id === id ? 'page' : undefined}><Fragment set:html={icone(e.id)} />{e.meta.onglet}</a>)}
   {f.voir.length > 0 && <small>{site.meta.menu_voir}</small>}
-  {f.voir.map((e) => <a class="ailleurs" href={lien(e.id)}>{e.meta.onglet}</a>)}
+  {f.voir.map((e) => <a class="ailleurs" href={lien(e.id)} data-mat={familleDe(e.id).id}><Fragment set:html={icone(e.id)} />{e.meta.onglet}</a>)}
 </nav>
