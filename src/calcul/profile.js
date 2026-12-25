@@ -1,7 +1,7 @@
 // profile.js — onglet « Poutre en profilé ». Les textes sont dans textes/11-profile.md, le catalogue dans src/profils.json.
 import { diagM, diagV } from "./moteur.js";
 import { verifier, admissible, proposer, limite, E as MODULE } from "./moteur-acier.js";
-import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, nappe, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat } from "./commun.js";
+import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat } from "./commun.js";
 import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil } from "./acier.js";
 
 export const champs = {
@@ -13,21 +13,22 @@ export const champs = {
 };
 export default ({ $, t, C, recalculer }) => {
   let E, mode, ech = 1;
-  const donnees = () => ({ mode, L: E.L, ...profilDe(E, C), tenue: C.tenue, Lc: E.Lc, la: E.la / 100, plat: E.plat / 100, g: E.g, q: E.q, Q: E.Q, x: E.x, c: E.c, lT: E.lT, lA: E.lA }), demi = I => mode === "machine" ? I.c / 2 : 0;
+  // E.x : premier pied, depuis l'appui gauche ; le moteur attend le milieu des pieds
+  const donnees = () => ({ mode, L: E.L, ...profilDe(E, C), tenue: C.tenue, Lc: E.Lc, la: E.la / 100, plat: E.plat / 100, g: E.g, q: E.q, Q: E.Q, x: E.x + (mode === "machine" ? E.c / 2 : 0), c: E.c, lT: E.lT, lA: E.lA }), demi = I => mode === "machine" ? I.c / 2 : 0;
   const erreurs = I => [...(fauxProfil(E) ? ["cotes"] : []), ...(mode === "machine" && I.c >= I.L ? ["ecart"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
-    const W = 760, x0 = 96, k = 580 / I.L, h = Math.min(90, Math.max(22, r.S.h * k)), y0 = 84, X = x => x0 + x * k, b = .1 * Math.min(1, I.L / 4), H = y0 + h + 82, tf = Math.max(3, r.S.tf / r.S.h * h); ech = k;
+    const W = 776, x0 = 96, k = 580 / I.L, h = Math.min(90, Math.max(22, r.S.h * k)), y0 = 84, X = x => x0 + x * k, b = .1 * Math.min(1, I.L / 4), H = y0 + h + (mode === "repartie" ? 82 : 102), tf = Math.max(3, r.S.tf / r.S.h * h); ech = k;
     let s = RC(X(-b), y0, (I.L + 2 * b) * k, h, 'fill="#cfe1ea" stroke="#1d2521" stroke-width="1.5"') + RC(X(-b), y0, (I.L + 2 * b) * k, tf, 'fill="#9fc6d8" stroke="#1d2521"') + RC(X(-b), y0 + h - tf, (I.L + 2 * b) * k, tf, 'fill="#9fc6d8" stroke="#1d2521"');
     for (const x of [0, I.L]) s += `<path d="M${X(x)} ${y0 + h}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
     const tenus = C.tenue === "points" ? Array.from({ length: Math.max(0, Math.ceil(I.L / I.Lc - 1e-6) - 1) }, (_, i) => (i + 1) * I.Lc) : []; for (const x of [0, ...tenus, I.L]) s += `<path d="M${X(x) - 5} ${y0 + tf / 2 - 5}l10 10m0 -10l-10 10" stroke="#9a6200" stroke-width="2.2"/>`;
     if (C.tenue === "continue") s += LG(X(0), y0 + tf / 2, X(I.L), y0 + tf / 2, 'style="stroke:#9a6200" stroke-width="2.4" stroke-dasharray="3 4"');
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);
     else {
-      if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(0) - 60, y0 - 24, `${fr(I.q, 1)} kN/m`, RG);
-      const l = Math.max(60, 2 * demi(I) * k + 40); s += `<g data-charge>` + RC(X(I.x) - l / 2, y0 - 68, l, 68 + h, 'fill="#fff" fill-opacity="0"') + r.pieds.map(x => fleche(X(x), y0, 42) + T(X(x), y0 - 49, `${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`)).join("") + "</g>";
-      if (I.x * k > 50) s += coteH(X(0), X(I.x), y0 + h + 32, `${fr(I.x)} m`);
+      if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(I.L) + 10, y0 - 6, `${fr(I.q, 1)} kN/m`, RG);
+      const l = Math.max(60, 2 * demi(I) * k + 40); s += `<g data-charge>` + RC(X(I.x) - l / 2, y0 - 68, l, 68 + h, 'fill="#fff" fill-opacity="0"') + fleches(X, r.pieds, y0, 42, I.Q) + "</g>";
+      s += chaine(X, [0, ...r.pieds, I.L], y0 + h + 36, y0 + h + 18);
     }
-    s += coteV(y0, y0 + h, X(-b) - 24, `${fr(E.h, 0)} mm`, X(-b) - 4) + coteH(X(0), X(I.L), y0 + h + 62, `L = ${fr(I.L)} m`, y0 + h + 18);
+    s += coteV(y0, y0 + h, X(-b) - 24, `${fr(E.h, 0)} mm`, X(-b) - 4) + coteH(X(0), X(I.L), y0 + h + (mode === "repartie" ? 62 : 82), `L = ${fr(I.L)} m`, y0 + h + 18);
     $("elev").innerHTML = SVG(W, H, s, "Élévation du profilé, de ses appuis et de ses charges") + `<div class="legende"><span><i style="border:0;border-top:3px solid #9a6200;height:0"></i>${t("legende." + C.tenue)}</span></div>`;
     return { z: $("elev"), X, y2: y0 + h, W };
   }
@@ -86,7 +87,7 @@ export default ({ $, t, C, recalculer }) => {
       const regle = elevation(I, r); coupe(I, r); grandeurs(I, r); choix(I); deroule(I, r);
       const M = diagM(I.L, r.elu), V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) }); $("gP").innerHTML = trace(I.L, M, V, r.w, Math.min(r.MRd, r.MbRd), r.Vpl, r.limT, "kN·m", "kN"); lire($("gP"), I.L, M, V, r.w, "kN·m", "kN", regle);
       const resume = [["profil", `${nomProfil(t, E)}, ${fr(I.fy, 0)} MPa`], ["moment", `${fr(r.MEd, 1)} / ${fr(r.MbRd, 1)} kN·m`, r.MEd > r.MbRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.Vpl, 1)} kN`, r.VEd > r.Vpl ? "non" : ""], ["fleche", `${fr(r.max, 1)} / ${fr(r.limT, 1)} mm`, r.max > r.limT ? "non" : ""]];
-      return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "repartie" ? 1 : 0, lieu: mode !== "repartie", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = pas5(borne(d.x + dx / ech, demi(I), E.L - demi(I))); } };
+      return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "repartie" ? 1 : 0, lieu: mode !== "repartie", depart: { x: I.x - demi(I) }, glisser: (E, d, dx) => { E.x = borne(pas5(d.x + dx / ech), 0, E.L - 2 * demi(I)); } };
     },
   };
 };

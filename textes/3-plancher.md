@@ -48,8 +48,8 @@ champs:
   qs: "Charge de l'îlot"
   lx: "Îlot, sens de la dalle"
   ly: "Îlot, sens des poutres"
-  x: "Position depuis la poutre"
-  y: "Position le long des poutres"
+  x: "Centre de la charge, depuis la poutre"
+  y: "Centre de la charge, le long des poutres"
   psi2: "Part de longue durée ψ₂"
 aides:
   appuis: "Chapeaux de dalle inconnus ou absents : Ø 0. d : du dessous du béton au centre des barres du haut."

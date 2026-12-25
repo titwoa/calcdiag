@@ -3,7 +3,7 @@ import { diagV, maxi } from "./moteur.js";
 import { verifier, admissible, selonLongueur } from "./moteur-longrine.js";
 import { verifier as sansLongrine } from "./moteur-poutrelles.js";
 import { E as MODULE } from "./moteur-acier.js";
-import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee } from "./commun.js";
+import { fr, pct, classe, T, LG, RC, SVG, fleches, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee } from "./commun.js";
 import { champs as cPoutrelles, CLES } from "./poutrelles.js";
 import { champsProfil, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil } from "./acier.js";
 import donneesSite from "../donnees.json";
@@ -36,7 +36,7 @@ export default ({ $, t, C, recalculer }) => {
     const f = r.G.R.reduce((a, l, i) => l[r.j] > r.G.R[a][r.j] ? i : a, 0), R = r.G.R[f], nv = r.nervures, W = 760, k = 620 / I.Lr, x0 = 70, X = x => x0 + x * k, h = Math.min(46, Math.max(18, r.S.h * k)), y0 = 78, m = Math.max(...R), y1 = y0 + h, H = y1 + 176, tf = Math.max(2.5, h * r.S.tf / r.S.h), he = 34, serre = I.chi * k < 40;
     let s = RC(X(0) - 30, y1, I.Lr * k + 60, 9, 'fill="#e9ecea" stroke="#1d2521"') + brisee(X(0) - 30, y1 - 8, y1 + he + 6) + brisee(X(I.Lr) + 30, y1 - 8, y1 + he + 6);
     s += RC(X(0), y0, I.Lr * k, h, 'fill="#cfe1ea" stroke="#1d2521" stroke-width="1.4"') + RC(X(0), y0, I.Lr * k, tf, 'fill="#9fc6d8" stroke="#1d2521" stroke-width=".8"') + RC(X(0), y1 - tf, I.Lr * k, tf, 'fill="#9fc6d8" stroke="#1d2521" stroke-width=".8"');
-    for (const [Q, z] of r.pieds) s += RC(X(z) - I.plat * k / 2, y0 - 4, I.plat * k, 4, 'fill="#b52a2a"') + fleche(X(z), y0 - 4, 34) + T(X(z), y0 - 44, `${fr(Q, 0)} kN`, `text-anchor="middle" ${RG}`);
+    for (const [, z] of r.pieds) s += RC(X(z) - I.plat * k / 2, y0 - 4, I.plat * k, 4, 'fill="#b52a2a"'); s += fleches(X, r.pieds.map(p => p[1]), y0 - 4, 34, r.pieds[0][0]);
     nv.forEach((z, j) => { const l = Math.max(0, R[j]) / m * 62, x = X(z), fort = j === r.j; s += `<path d="M${x - 8} ${y1 + he}h16v-7h-5v-18h-6v18h-5z" fill="${fort ? "#2e7d5b" : "#cfd6d2"}" stroke="#1d2521"/>` + (R[j] > 1e-6 ? `<path d="M${x} ${y1 + he + 8 + l}V${y1 + he + 6}m-4 7l4 -7l4 7" fill="none" stroke="#2e7d5b" stroke-width="2.2"/>` + (!serre || j % 2 === r.j % 2 ? T(x, y1 + he + 24 + l, fr(R[j], 1), `text-anchor="middle" ${VERT}`) : "") : T(x, y1 + he + 22, "0", 'text-anchor="middle" style="fill:var(--discret)"')); });
     if (nv.length > 1) s += coteH(X(nv[0]), X(nv[1]), H - 14, fr(E.chi, 1), H - 26);
     $("coupe").innerHTML = SVG(W, H, s, "Longrine posée sur les poutrelles et réaction de chacune") + `<div class="legende"><span>${t("vues.coupe.partage", { n: r.contact, r: fr(maxi(R), 1), p: fr(100 * maxi(R) / R.reduce((a, b) => a + b, 0), 0), d: t(r.dec ? "vues.coupe.entre" : "vues.coupe.dessus") })}</span></div>`;

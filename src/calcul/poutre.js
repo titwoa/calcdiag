@@ -1,7 +1,7 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
 import { ES, diagV, reste } from "./moteur.js";
 import { verifier, admissible, armatures } from "./moteur-poutre.js";
-import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles } from "./commun.js";
 
 export const champs = {
   geometrie: [["L", "m", 7.2, 1, 20], ["b", "cm", 25, 8, 100], ["h", "cm", 55, 12, 200], ["beff", "cm", 224, 0, 600], ["hf", "cm", 16, 0, 60]],
@@ -18,7 +18,7 @@ export default ({ $, t, C }) => {
 
   const erreurs = I => [...(I.d >= I.h || (I.cg && I.dh >= I.h) ? ["d"] : []), ...(I.hf >= I.h ? ["hf"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
-    const W = 760, x0 = 96, k = 580 / I.L, kv = Math.min(k, 110 / I.h), y0 = 78, X = x => x0 + x * k, Y = z => y0 + z * kv, b = .1, H = Y(I.h) + 74; ech = k;
+    const W = 776, x0 = 96, k = 580 / I.L, kv = Math.min(k, 110 / I.h), y0 = 78, X = x => x0 + x * k, Y = z => y0 + z * kv, b = .1, H = Y(I.h) + (mode === "repartie" ? 74 : 94); ech = k;
     let s = RC(X(-b), Y(0), (I.L + 2 * b) * k, I.h * kv, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + (r.te ? LG(X(-b), Y(I.hf), X(I.L + b), Y(I.hf), 'stroke-width=".8" stroke-dasharray="6 3"') : "");
     for (let x = I.s / 2; x < I.L; x += I.s) s += LG(X(x), Y(.03), X(x), Y(I.h - .025), AC + ' stroke-width="1"');
     s += LG(X(-b + .03), Y(I.d), X(I.L + b - .03), Y(I.d), AC + ' stroke-width="3"');
@@ -27,11 +27,11 @@ export default ({ $, t, C }) => {
     for (const x of [0, I.L]) s += `<path d="M${X(x)} ${Y(I.h)}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);
     else {
-      if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(0), y0 - 24, `${fr(I.q, 1)} kN/m`, RG);
+      if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(I.L) + 10, y0 - 6, `${fr(I.q, 1)} kN/m`, RG);
       s += `<g data-charge>` + RC(X(I.x) - 26, y0 - 64, 52, 64 + I.h * kv, 'fill="#fff" fill-opacity="0"') + fleche(X(I.x), y0, 42) + T(X(I.x), y0 - 49, `${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`) + "</g>";
-      if (I.x * k > 50) s += coteH(X(0), X(I.x), Y(I.h) + 30, `${fr(I.x)} m`);
+      s += chaine(X, [0, I.x, I.L], Y(I.h) + 36, Y(I.h) + 18);
     }
-    s += coteV(Y(0), Y(I.h), X(-b) - 24, `${fr(E.h, 0)} cm`, X(-b) - 4) + coteH(X(0), X(I.L), Y(I.h) + 58, `L = ${fr(I.L)} m`, Y(I.h) + 18);
+    s += coteV(Y(0), Y(I.h), X(-b) - 24, `${fr(E.h, 0)} cm`, X(-b) - 4) + coteH(X(0), X(I.L), Y(I.h) + (mode === "repartie" ? 58 : 78), `L = ${fr(I.L)} m`, Y(I.h) + 18);
     $("elev").innerHTML = SVG(W, H, s, "Élévation de la poutre et de ses charges");
     return { z: $("elev"), X, y2: Y(I.h), W };
   }

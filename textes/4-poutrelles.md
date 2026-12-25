@@ -37,7 +37,7 @@ champs:
   qs: "Charge de l'îlot"
   lx: "Îlot, sens des poutrelles"
   ly: "Îlot, en travers"
-  y: "Position depuis le mur gauche"
+  y: "Centre de la charge, depuis le mur gauche"
   psi2: "Part de longue durée ψ₂"
 aides:
   etat: "Regarder le dessous de chaque talon. Une fissure ou une trace de rouille sur une poutrelle précontrainte est un signe grave : un fil fin rongé peut casser d'un coup."

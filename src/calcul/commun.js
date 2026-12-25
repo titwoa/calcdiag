@@ -206,3 +206,7 @@ export function avisEtat(t, E, paires, fleche) {
   if (E.wf > .3) l.push(t("etat.fissure", { w: fr(E.wf, 1) })); if (fleche && E.fm > fleche) l.push(t("etat.fleche", { m: fr(E.fm, 0), c: fr(fleche, 1) }));
   return l;
 }
+// Pieds sur une élévation : une flèche par pied ; une seule étiquette s'ils sont trop proches
+export const fleches = (X, pieds, y, h, Q) => pieds.map(x => fleche(X(x), y, h)).join("") + (pieds.length > 1 && X(pieds[1]) - X(pieds[0]) < 64 ? T((X(pieds[0]) + X(pieds.at(-1))) / 2, y - h - 7, `${pieds.length} × ${fr(Q, 0)} kN`, `text-anchor="middle" ${RG}`) : pieds.map(x => T(X(x), y - h - 7, `${fr(Q, 0)} kN`, `text-anchor="middle" ${RG}`)).join(""));
+// Cotes en chaîne : une cote par intervalle, texte sous la ligne si l'intervalle est court
+export const chaine = (X, points, y, rappel) => points.slice(1).map((b, i) => { const a = points[i], l = X(b) - X(a), s = `${fr(b - a)} m`; return b - a < .005 ? "" : l < 60 ? coteH(X(a), X(b), y, "", rappel) + (i ? i === points.length - 2 ? T(X(b) - 5, y + 17, s, 'text-anchor="end"') : T((X(a) + X(b)) / 2, y + 17, s, 'text-anchor="middle"') : T(X(a) + 5, y + 17, s)) : coteH(X(a), X(b), y, s, rappel); }).join("");

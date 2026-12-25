@@ -36,7 +36,7 @@ champs:
   plat: "Côté de la platine"
   a: "Écart entre les deux longrines"
   c: "Écart entre les pieds d'une longrine"
-  y: "Position depuis le mur gauche"
+  y: "Centre de la charge, depuis le mur gauche"
   psi2: "Part de longue durée ψ₂"
 aides:
   longrine: "Posées en travers des poutrelles, une sous chaque file de pieds, la machine au milieu de leur longueur."

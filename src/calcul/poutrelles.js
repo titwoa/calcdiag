@@ -64,7 +64,7 @@ export default ({ $, t, C, recalculer }) => {
     for (const x of [X(0) - 18, X(I.L)]) s += RC(x, y0 + h, 18, 34, 'fill="#8b958f" stroke="#1d2521"');
     const nappe = (a, b, t, v) => { let o = LG(X(a), y0 - t, X(b), y0 - t, 'style="stroke:var(--rouge)" stroke-width="2"'); const n = Math.max(2, Math.round((b - a) * k / 34)); for (let i = 0; i <= n; i++) o += fleche(X(a + (b - a) * i / n), y0, t); return o + (v ? T(X((a + b) / 2), y0 - t - 7, v, `text-anchor="middle" ${RG}`) : ""); };
     const autour = r.q * I.chi;
-    if (autour) s += mode === "repartie" ? nappe(0, I.L, 28, `${fr(autour)} kN/m`) : nappe(0, I.L, 16) + T(X(0), y0 - 24, `autour : ${fr(autour)} kN/m`, RG);
+    if (autour) s += mode === "repartie" ? nappe(0, I.L, 28, `${fr(autour)} kN/m`) : nappe(0, I.L, 16) + (c.P.length && Math.min(...c.P.map(p => p[1])) < I.L - Math.max(...c.P.map(p => p[1])) ? T(X(I.L), y0 - 24, `autour : ${fr(autour)} kN/m`, `text-anchor="end" ${RG}`) : T(X(0), y0 - 24, `autour : ${fr(autour)} kN/m`, RG));
     for (const [P, x] of c.P) s += fleche(X(x), y0, 38) + T(X(x), y0 - 45, `${fr(P, 1)} kN`, `text-anchor="middle" ${RG}`);
     if (r.ilot) s += nappe(r.a, r.b, 34, `${fr(I.qs * r.larg)} kN/m`);
     s += coteH(X(0), X(I.L), y0 + h + 56, `L = ${fr(I.L)} m`, y0 + h + 38) + T(X(0), y0 + h + 80, `bande de plancher portée : ${fr(E.chi, 1)} cm de large`);
