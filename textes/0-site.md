@@ -31,6 +31,7 @@ accueil:
   texte: "Saisissez ce que vous avez mesuré sur place : la page calcule la charge admissible, montre ce qui limite et indique ce qu'il faut encore mesurer."
   commencer: "Commencer par l'ouvrage"
   voir_note: "Voir une note de calcul"
+  participer: "Participer"
   dessin: "Coupe d'un bâtiment en béton armé : planchers, poutre, poteaux, mur, semelles, dallage et sol. Chaque étiquette ouvre un onglet."
   legende: "Bâtiment imaginaire. Chaque étiquette donne le taux de travail de l'exemple de l'onglet, avec ses propres charges, et ouvre cet onglet."
   etiquettes: { plancher: "Dalle pleine", poutrelles: "Poutrelles-hourdis" }
@@ -51,6 +52,7 @@ accueil:
   note_lien: "Ouvrir l'exemple en PDF"
   note_image: "Première page de la note de calcul d'une poutre en bois, et le plan de son renfort sur une feuille A3."
 colophon_lien: "À propos et colophon"
+participer_lien: "Reste à faire, et participer"
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
 documents_texte: "Les deux guides expliquent les méthodes et leurs sources. Les renvois marqués PDF ouvrent le guide à la bonne page."

@@ -1,0 +1,50 @@
+---
+# Accueil : ce qu'il reste à faire, et comment participer. Une ligne faite se retire d'ici ; elle reste dans l'historique de Git.
+# Le lien vers GitHub s'affiche quand « avis: ouvert » vaut true dans 0-site.md. Les limites de chaque page sont reprises toutes seules de « Ce que cette page ne vérifie pas ».
+titre: "Ce qu'il reste à faire, et comment participer"
+texte: "Ce site est un travail en cours. Voici ce qui n'est pas encore vérifié, les questions qui restent ouvertes et ce qui manque. Un ingénieur, un artisan ou un curieux peut faire avancer chacune de ces lignes."
+lien: "Voir le projet sur GitHub"
+suivre: "Voir les questions déjà posées"
+attente: "Le projet n'est pas encore sur GitHub : le lien s'affichera ici à la mise en ligne."
+groupes:
+  - nom: "À préciser"
+    chapeau: "Des règles employées ici, mais pas encore lues dans le texte officiel."
+    points:
+      - "**Annexes nationales françaises** des Eurocodes : elles peuvent changer les charges d'usage, les limites de flèche et des coefficients de sécurité."
+      - "**Mur sous charge concentrée** (DTU 23.1, article 4.2.2.4) : la pente de diffusion vient d'un résumé en ligne de l'édition de 1993."
+      - "**Boulons entre bois et Kerto** (Eurocode 5, 8.6 et 8.7) : formules écrites de mémoire, à confronter au texte."
+      - "**Dallages** (DTU 13.3) : l'édition de décembre 2021 reste à lire."
+      - "**Carottes de béton** : NF EN 13791/CN et NF EN 12504-1 restent à lire."
+      - "**Classes de boulons et d'écrous** (ISO 898-2) et **normes de dessin** (ISO 128, 129, 5457 et 7200) : restent à lire."
+  - nom: "Questions à lever"
+    chapeau: "Il faut l'avis d'un spécialiste, ou un cas réel."
+    points:
+      - "**Relecture par un ingénieur structure** : aucun n'a encore relu les calculs."
+      - "**Un cas réel** : comparer le verdict à une note de calcul faite par un bureau d'études, ou à un essai de chargement."
+      - "**Renfort d'une poutre en bois** : a-t-on la place de passer la clé dans le creux du U ? Les têtes des boulons d'âme gênent-elles contre le bois ?"
+      - "**Limites de flèche** : lesquelles retenir pour un ouvrage ancien qui a déjà fléchi ?"
+      - "**Mur en maçonnerie** : quelle diffusion retenir sous une charge concentrée ? La page conseille celle d'un mur sans armatures."
+  - nom: "À améliorer"
+    chapeau: "Ce que le site ne sait pas encore faire."
+    points:
+      - "**Pierre et brique** : la famille est au menu, mais encore vide."
+      - "**Planchers en bois** complets, et non une seule poutre."
+      - "**Semelle décalée** : la rotation, et la poussée sur le mur."
+      - "**Mur en béton armé** : sa résistance, ses armatures, plusieurs charges concentrées proches."
+      - "**Poutres en acier continues** et assemblages."
+      - "**Photos de vrais chantiers**, à la place des photos d'illustration."
+limites_titre: "Les limites de chaque page"
+limites_texte: "Chaque page dit, à la fin de ses explications, ce qu'elle ne vérifie pas."
+participer_titre: "Comment participer"
+participer:
+  - nom: "Poser une question, signaler une erreur"
+    mot: "une « Issue »"
+    texte: "Le plus simple, sans rien connaître à la programmation. Sous chaque page, « Une question, un commentaire ? » prépare le message, avec vos valeurs si vous le voulez. Il faut un compte GitHub gratuit. Le message est public."
+  - nom: "Corriger un texte"
+    mot: "une « Pull Request »"
+    texte: "Tous les textes sont dans le dossier « textes », un fichier par page. Sur GitHub, ouvrez le fichier, cliquez sur le crayon, corrigez, puis proposez la modification. Rien ne change sur le site avant relecture."
+  - nom: "Modifier un calcul"
+    mot: "une « Issue », puis une « Pull Request »"
+    texte: "Parlons-en d'abord. Donnez l'article de la norme et un exemple résolu, avec ses nombres. Chaque calcul est refait par un second programme, indépendant : la modification n'est acceptée que si les deux concordent."
+regle: "Ne joignez ni nom, ni adresse, ni plan d'un client, ni copie d'une norme : tout est public, et les normes sont protégées par le droit d'auteur. Citez l'article et reformulez."
+---

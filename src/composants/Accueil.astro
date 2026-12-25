@@ -5,6 +5,7 @@ import note1 from '../images/note-1.webp?inline';
 import note2 from '../images/note-2.webp?inline';
 import Documents from './Documents.astro';
 import Photo from './Photo.astro';
+import Participer from './Participer.astro';
 import { batiment } from '../batiment.js';
 import { vignette } from '../vignettes.js';
 import { icone } from '../icones.js';
@@ -16,7 +17,7 @@ const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exempl
 ---
 <section class="accueil" data-element={seul ? 'site' : undefined}>
   <div class="ouverture">
-    <div class="mots"><h2>{a.titre}</h2><p>{a.texte}</p><p class="appels"><a class="appel" href={lien('ouvrage')}>{a.commencer}</a><a href="#site-note">{a.voir_note}</a></p></div>
+    <div class="mots"><h2>{a.titre}</h2><p>{a.texte}</p><p class="appels"><a class="appel" href={lien('ouvrage')}>{a.commencer}</a><a href="#site-note">{a.voir_note}</a><a href="#site-participer">{a.participer}</a></p></div>
     <figure><Fragment set:html={dessin} /><figcaption>{a.legende}</figcaption></figure>
   </div>
   <div class="page">
@@ -33,6 +34,7 @@ const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exempl
   </div></div>
   <div class="page">
     <h2>{s.documents_titre}</h2><p>{s.documents_texte}</p><Documents />
+    <Participer />
     <article class="comprendre-accueil"><Fragment set:html={site.html} /></article>
     <article class="colophon" id="site-colophon"><h2>{c.titre}</h2><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li><a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>
   </div>

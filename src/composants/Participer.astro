@@ -1,0 +1,22 @@
+---
+// Accueil : ce qu'il reste à faire, les limites de chaque page et la façon de participer. Textes : textes/0-participer.md ; dépôt GitHub : « avis » dans 0-site.md.
+import { marked } from 'marked';
+import { elements, lien, seul, site } from '../elements';
+import { icone } from '../icones.js';
+import { familleDe } from '../elements';
+import { lire } from '../textes';
+const p = lire('0-participer').meta, a = site.meta.avis, depot = `https://github.com/${a.depot}`;
+const limites = elements.flatMap((e) => { const s = e.sommaire.find((x) => x.titre.startsWith('Ce que cette page ne vérifie pas')); return s ? [{ e, href: seul ? `#${s.ancre}` : `${lien(e.id)}#${s.ancre}` }] : []; });
+if (limites.length < 10) throw new Error('Accueil : les titres « Ce que cette page ne vérifie pas » ont changé, voir Participer.astro');
+---
+<section class="participer" id="site-participer">
+  <h2>{p.titre}</h2><p class="intro">{p.texte}</p>
+  <div class="chantiers">{p.groupes.map((g: any) => <div class="chantier"><h3>{g.nom}</h3><p>{g.chapeau}</p><ul>{g.points.map((x: string) => <li set:html={marked.parseInline(x)} />)}</ul></div>)}</div>
+  <h3>{p.limites_titre}</h3><p>{p.limites_texte}</p>
+  <p class="limites">{limites.map(({ e, href }) => <a href={href} data-mat={familleDe(e.id).id}><Fragment set:html={icone(e.id)} />{e.meta.onglet}</a>)}</p>
+  <div class="contribuer"><h3>{p.participer_titre}</h3>
+    <ol>{p.participer.map((x: any) => <li><h4>{x.nom}</h4><p class="mot">{x.mot}</p><p>{x.texte}</p></li>)}</ol>
+    <p>{p.regle}</p>
+    <p class="appels">{a.ouvert ? <><a class="appel" href={depot} target="_blank" rel="noopener">{p.lien}</a><a href={`${depot}/issues`} target="_blank" rel="noopener">{p.suivre}</a></> : <span>{p.attente}</span>}</p>
+  </div>
+</section>
