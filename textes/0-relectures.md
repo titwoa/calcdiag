@@ -22,5 +22,5 @@ fiche:
   - "Ce qui manque, ou ce qui pourrait tromper un lecteur :"
   - "Avis : utilisable en l'état, utilisable sous réserve, à ne pas utiliser :"
   - "Accord pour publier mon nom et ma qualité : oui ou non."
-envoi: "Copiez cette fiche dans une « Issue » GitHub. Sans compte GitHub, écrivez au bureau d'études par le [site de Regrain](https://regrain.fr/)."
+envoi: "Copiez cette fiche dans une « Issue » GitHub. Sans compte GitHub, passez par le site [regrain.fr](https://regrain.fr/)."
 ---

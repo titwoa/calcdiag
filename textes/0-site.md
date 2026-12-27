@@ -1,6 +1,6 @@
 ---
 titre: "CalcDiag"
-auteur: 'Un outil du bureau d’études <a href="https://regrain.fr/">Regrain</a>.'
+auteur: 'Publié sur <a href="https://regrain.fr/">regrain.fr</a>.'
 sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, acier : vérification d'après les mesures faites sur place."
 # Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
 familles:
