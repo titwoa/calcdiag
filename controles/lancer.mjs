@@ -123,6 +123,30 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
   vrai("Poutre", "journal", faites > 15000, `${faites} étapes refaites`);
 }
 
+// ---- 8 bis. Carbone collé : second calcul écrit à part, par tranches de béton, avec les valeurs des avis techniques 3.3/20-1021_V3 et 3.3/19-1005_V3
+{
+  const { PLATS, BANDES } = await import("../src/calcul/moteur-carbone.js"), proche = (quoi, a, b, tol) => { n++; vrai("Carbone", quoi, Math.abs(a / b - 1) <= tol, `${a} au lieu de ${b}`); }; let faits = 0, dec = 0;
+  const tranches = (I, te, ec, x, sigma, ss, Ed, ei) => { const nb = 1500, dy = x / nb; let F = 0, Mo = 0; for (let i = 0; i < nb; i++) { const y = (i + .5) * dy, s = sigma(ec * (1 - y / x)) * (te && y < I.hf ? I.beff : I.b) * dy * 1000; F += s; Mo += s * (I.h - y); } const Fs = I.As * ss(ec * (I.d / x - 1)) * 1000, ef = Math.max(0, ec * (I.h / x - 1) - ei), Ff = I.carb.n * I.carb.bf * I.carb.t * Ed * ef * 1000; return { N: F - Fs - Ff, M: Mo - Fs * (I.h - I.d), ef, sc: sigma(ec) }; };
+  const dich = (f, a, b) => { for (let i = 0; i < 45; i++) { const k = (a + b) / 2; f(k) < 0 ? a = k : b = k; } return (a + b) / 2; };
+  proche("module de calcul des plats, exemple de l'avis (annexe 4)", 165000 / 1.1 / 1.05, 142900, 1e-3);
+  for (let i = 0; i < 160; i++) {
+    const te = i % 2 === 1, h = al(.35, .9), b = al(.2, .45), d = h - al(.04, .06), phi = .016, nb = 2 + i % 4, noms = ["p50", "p80", "p100", "p120", "p150"], carb = { ...PLATS[noms[i % 5]], n: 1, x0: .1 }, I = { mode: "repartie", L: al(4, 9), b, h, d, hf: te ? .12 : 0, beff: te ? b + al(.3, 1.2) : 0, n: nb, phi, As: nb * Math.PI * phi ** 2 / 4, na: nb, la: .3, Asw: 1e-4, s: .15, fck: al(20, 45), fyk: 500, g: al(1, 10), q: al(1, 30), Q: 0, x: 0, psi2: .3, carb };
+    const r = poutre.verifier(I), c = r.cb, fcd = I.fck / 1.5, fyd = 500 / 1.15, Ed = 165000 / (1.1 * 1.05), acier = e => Math.max(-fyd, Math.min(fyd, 2e5 * e)), pr = e => fcd * (e >= .002 ? 1 : 1 - (1 - e / .002) ** 2);
+    // Allongement initial : section fissurée sous g seul, module de longue durée
+    const lin = (E, M, ei, sansCarbone) => { const J = sansCarbone ? { ...I, carb: { ...carb, n: 0 } } : I, eq = ec => { const x = dich(x => tranches(J, te, ec, x, e => E * e, e => 2e5 * e, Ed, ei).N, .001, h * .999); return { x, ec, ...tranches(J, te, ec, x, e => E * e, e => 2e5 * e, Ed, ei) }; }; return eq(dich(ec => eq(ec).M - M, 1e-7, .01)); };
+    if (i < 24) { const E = r.E, M0 = r.g * I.L ** 2 / 8, s0 = lin(E, M0, 0, true); proche("allongement initial", c.ei, s0.ec * (h / s0.x - 1), 3e-3); const s1 = lin(r.Ecm, (r.g + r.q) * I.L ** 2 / 8, (e => e.ec * (h / e.x - 1))(lin(r.Ecm, M0, 0, true))); proche("contrainte du béton en service", c.serv[0][1], s1.sc, 4e-3); }
+    const ecDe = x => Math.min(.0035, (.008 + c.ei) / (h / x - 1)), x = dich(x => tranches(I, te, ecDe(x), x, pr, acier, Ed, c.ei).N, .001, h * .99), u = tranches(I, te, ecDe(x), x, pr, acier, Ed, c.ei); faits++;
+    proche("moment résistant", c.MRd, u.M, 2e-3); n++; vrai("Carbone", "le carbone ne diminue pas la flexion", !c.plast || c.MRd >= r.R.MRd * .985, `${c.MRd} contre ${r.R.MRd}`);
+    const ft = .21 * I.fck ** (2 / 3), lm = .7 * Math.sqrt(Ed * carb.t * 1000 / ft), kb = 1.06 * Math.sqrt((2 - carb.bf / b) / (1 + carb.bf / .4)); proche("longueur d'ancrage", c.lmax * 1000, lm, 1e-9); proche("effort d'ancrage", c.Tmax, .5 * kb * carb.bf * 1000 * Math.sqrt(Ed * carb.t * 1000 * ft) / 1000, 1e-9);
+    if (c.dec) { dec++; const pu = 1.35 * r.g + 1.5 * r.q, y0 = Math.sqrt(2 * (r.MEd - c.y.M) / pu); proche("longueur où l'acier est à sa limite", c.dec.dx, y0, .03); proche("cisaillement de la colle", c.dec.tau, carb.t * (c.e.sf - c.y.sf) / c.dec.dx + 7.8 * (1.1 - c.y.M / r.MEd) * ft, 1e-9); }
+    const W = { ...BANDES[i % 3 ? "w230" : "w300"], b: .1, s: .2 }, v = poutre.verifier({ ...I, bande: W }).bd, Et = 220000 / 1.32 * W.t * 1000, z = Math.min(.9 * d, h - (te ? .12 : 0) - .7 * Math.sqrt(Et / ft) / 3000), e = Math.min(.0156 / 1.5 / 2, .5 * Math.sqrt(ft / Et), .004); proche("bandes", v.VRdf, 2 * W.t * .5 * z * e * 220000 / 1.32 * 1000, 1e-9); n++; vrai("Carbone", "bandes sous la limite du béton", v.VRd <= r.T.VRdmax && v.VRd >= r.T.VRd - 1e-9, `${v.VRd}`);
+    const rr = poutre.verifier({ ...I, bande: W }); for (const p of poutre.journal({ ...I, bande: W }, rr)) if (p.refaire) { const w = [].concat(p.refaire()); n++; vrai("Carbone", `journal, étape ${p.cle}`, w.every((y, j) => Math.abs(y - p.res[j][0]) <= 1e-9 * Math.max(1, Math.abs(y))), `${w} au lieu de ${p.res.map(y => y[0])}`); }
+    // Plus de charge ne baisse aucun taux propre au carbone
+    const plus = poutre.verifier({ ...I, q: I.q * 1.1 }); for (const k of ["M", "N", "S", "R", "D"]) { const a = r.V.find(v => v.id === k), b = plus.V.find(v => v.id === k); if (a && b) { n++; vrai("Carbone", `taux ${k} croissant`, b.taux >= a.taux * (1 - 1e-6), `${b.taux} après ${a.taux}`); } }
+  }
+  vrai("Carbone", "cas essayés", faits === 160 && dec > 10, `${faits} sections, ${dec} avec décollement`);
+}
+
 // ---- 9. Mur en maçonnerie : ce qui doit rester vrai
 {
   const W = await import("../src/calcul/moteur-mur.js"), x = r => W.taux(r);

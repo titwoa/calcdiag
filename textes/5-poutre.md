@@ -3,7 +3,7 @@ onglet: "Poutre"
 titre: "Poutre"
 normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1)"
 chapeau: "Une poutre rectangulaire ou en té, simple ou continue."
-groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Appuis : ancrage et continuité", etat: "État relevé", renfort: "Renfort : aciers ajoutés", charge: "Charge à étudier" }
+groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Appuis : ancrage et continuité", etat: "État relevé", renfort: "Renfort : aciers ajoutés", carbone: "Renfort : carbone collé", charge: "Charge à étudier" }
 modes: { repartie: "Répartie", ponctuelle: "Concentrée" }
 unites: { repartie: "kN/m", ponctuelle: "kN" }
 champs:
@@ -32,6 +32,10 @@ champs:
   nr: "Barres ajoutées"
   or: "Barres ajoutées : Ø"
   dr: "Barres ajoutées : hauteur d"
+  np: "Plats côte à côte"
+  xp: "Bout des plats, depuis l'axe de l'appui"
+  lb: "Bandes : largeur"
+  sb: "Bandes : espacement, de bord à bord suivant"
   g: "Charge permanente, hors poids de la poutre"
   q: "Charge d'exploitation"
   q_autour: "Exploitation répartie"
@@ -44,7 +48,10 @@ aides:
   appuis: "Ancrage : à vérifier par un sondage sur l'appui, ou sur les plans. Barres du haut : d se mesure du dessous de la poutre à leur centre. Sans certitude, laisser « non comptée »."
   etat: "Ø restant : mesurer la barre la plus rongée, au pied à coulisse, après brossage. Saisir 0 si elle est saine."
   renfort: "Barres scellées ou enrobées sous la poutre, supposées parfaitement liées et de même nuance que les anciennes. d peut dépasser la hauteur de la poutre si elles sont dessous. Leur liaison au béton se calcule à part."
+  carbone: "Plats rigides collés sous la poutre, pour la flexion. Bandes de tissu souple en U près des appuis, pour l'effort tranchant : elles montent sur les deux joues et passent sous la poutre, par-dessus les plats. Les aciers ajoutés ne se comptent pas en même temps."
 listes:
+  plat: { titre: "Plats sous la poutre", v_non: "Aucun", v_p50: "50 × 1,2 mm", v_p80: "80 × 1,2 mm", v_p100: "100 × 1,2 mm", v_p120: "120 × 1,4 mm", v_p150: "150 × 1,2 mm" }
+  bande: { titre: "Bandes en U près des appuis", v_non: "Aucune", v_w230: "tissu de 230 g/m²", v_w300: "tissu de 300 g/m²" }
   forme: { titre: "Section", v_rect: "Rectangulaire, sans dalle", v_te: "En té, liée à une dalle" }
   cont: { titre: "Continuité", v_0: "Non comptée (appuis simples)", v_1: "Aciers du haut sur l'appui gauche", v_2: "Aciers du haut sur les deux appuis" }
   bout: { titre: "Bout des barres du bas", v_0: "Droit", v_1: "Crosse" }
@@ -59,6 +66,8 @@ vues:
     comprime: "béton comprimé, 0,8 x = {x} cm"
     neutre: "axe neutre, x = {x} cm"
     enrobage: "enrobage des cadres : {c} mm, déduit de h et de d"
+    plats: "carbone dessous : {n} plat(s) de {l} (épaisseur grossie)"
+    bandes: "bandes en U de {b} cm, tous les {s} cm, près des appuis"
     dalle: "dalle comptée sur {b} cm"
     dalle_coupee: "dalle comptée sur {b} cm, dessin coupé"
   efforts:
@@ -77,9 +86,11 @@ vues:
     x: "Hauteur de l'axe neutre"
     z: "Bras de levier"
     MRd: "Moment résistant"
+    MRdc: "Moment résistant, avec le carbone"
     Mcr: "Moment de fissuration"
     VRdc: "Tranchant repris par le béton seul"
     VRds: "Tranchant repris par les cadres"
+    VRdf: "Tranchant repris par les bandes de carbone"
     VRdmax: "Limite du béton entre les fissures"
   armatures:
     titre: "Armatures nécessaires et barres du commerce"
@@ -130,15 +141,30 @@ verifs:
   F: "Flèche totale | 7.4.1 (4), L/250"
   A: "Flèche ajoutée | 7.4.1 (5), L/500"
   K: "Ancrage des barres du bas | 8.4.4 et 9.2.1.4"
+  D: "Carbone : décollement en travée | avis 3.3/20-1021"
+  N: "Carbone : ancrage au bout des plats | avis 3.3/20-1021"
+  Z: "Carbone : allongement des barres avant rupture | avis 3.3/20-1021"
+  S: "Contraintes en service, carbone compris | avis 3.3/20-1021"
+  R: "Poutre seule, si le carbone lâche | G + Q, avis 3.3/20-1021"
 chercher:
-  page: "Essaie des barres ajoutées sous la poutre, sur un seul lit, de HA 10 à HA 25."
-  page_rien: "Des barres en bas n'aident que la flexion et la flèche. Pour l'effort tranchant ou l'ancrage, il faut un autre renfort, moins de charge ou un étai."
+  page: "Essaie des barres ajoutées sous la poutre, sur un seul lit, de HA 10 à HA 25, puis du carbone collé : plats dessous, bandes en U près des appuis."
+  page_rien: "Les barres en bas aident la flexion et la flèche ; le carbone, la flexion et l'effort tranchant. Le carbone est aussi refusé si la poutre ne tient pas seule sous les charges réelles. Il faut alors un autre renfort, moins de charge ou un étai."
   barres: "{a} cm² ajoutés, à {d} cm du haut de la poutre"
+  carbone: "Carbone collé"
+  plats: "{n} plat(s) de {l} dessous"
+  bandes: "bandes en U, {l}, de {b} cm tous les {s} cm"
 alertes:
   chapeaux: "Aciers du haut comptés : les appuis reprennent une partie du moment, au plus la moitié. À vérifier sur place : ces barres dépassent dans la travée voisine, et vont assez loin (environ un quart de portée). La flèche reste calculée sans cette aide."
   chapeaux_trop: "Aciers du haut non comptés : trop d'acier sur l'appui pour que le moment se répartisse sans rupture brutale (5.6.2)."
   quart: "Moins d'un quart des barres arrive sur l'appui : c'est le minimum demandé (9.2.1.4)."
   renfort: "Renfort compté comme s'il portait dès le départ. En réalité, il ne reprend que les charges ajoutées après sa pose, sauf si la poutre est déchargée ou étayée pendant les travaux."
+  carbone: "Carbone : calcul d'orientation. L'avis technique demande un dimensionnement par un bureau d'études spécialisé, et un diagnostic du béton : essais d'arrachement d'au moins 1,5 MPa, corrosion traitée d'abord. Sans protection au feu justifiée, il ne compte pas en cas d'incendie. Il ne réduit pas la flèche calculée ici."
+  carbone_barres: "Aciers ajoutés non comptés : la page calcule un seul renfort à la fois, ici le carbone."
+  carbone_large: "Plats trop larges pour la poutre : laisser au bord au moins l'enrobage des aciers, et 5 mm entre deux plats."
+  bandes_pas: "Bandes trop espacées, ou plus larges que leur espacement : {m} cm au plus, de bord à bord suivant."
+  bandes_continuite: "Bandes en U non admises près d'un appui où la poutre est continue : le haut y est tendu, et l'avis technique demande alors d'envelopper toute la poutre."
+  bandes_zone: "Bandes à poser sur {g} m depuis l'appui gauche et {d} m depuis l'appui droit au moins ; au-delà, les cadres suffisent."
+  bandes_inutiles: "Les cadres suffisent seuls : ces bandes ne sont pas nécessaires pour l'effort tranchant."
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   d: "La hauteur utile d doit être inférieure à la hauteur de la poutre."
   hf: "La hauteur totale comprend la dalle : elle doit la dépasser."
@@ -171,6 +197,21 @@ calcul:
   effort_tranchant: "Effort tranchant"
   ancrer: "Traction à ancrer sur l'appui"
   longueur: "Longueur d'ancrage nécessaire"
+  tc: "Renfort en carbone collé (avis techniques 3.3/20-1021 et 3.3/19-1005)"
+  c_section: "Section des plats"
+  c_initial: "Allongement déjà pris dessous, avant collage"
+  c_deformation: "Allongement du carbone à la rupture"
+  c_traction: "Traction dans les plats"
+  c_mrd: "Moment résistant, avec le carbone"
+  c_flexion: "Flexion, avec le carbone"
+  c_decollement: "Cisaillement de la colle en travée"
+  c_longueur: "Longueur pour ancrer les plats"
+  c_ancrage: "Ancrage au bout des plats"
+  c_service: "Contraintes en service"
+  c_bandes: "Résistance des bandes en U"
+  c_vrd: "Tranchant résistant, avec les bandes"
+  c_tranchant: "Effort tranchant, avec les bandes"
+  c_sans: "Poutre seule, sans coefficients"
   t4: "4. Flèches, fluage compris (7.4.3)"
   module: "Module du béton de longue durée"
   fissuration: "Moment de fissuration"
@@ -326,6 +367,29 @@ Une dalle coulée avec la poutre travaille avec elle : elle élargit la zone com
 
 Saisissez le diamètre de barre qui reste, sous « État relevé ». Cliquez sur « Garder comme avant », puis saisissez les barres ajoutées ou la charge réduite. Les deux résultats s'affichent côte à côte. Des étais définitifs ne se calculent pas ici : voir {renvoi:f-db-etai}.
 
+### Une poutre renforcée au carbone
+
+Ouvrez « Renfort : carbone collé ». Deux produits y sont proposés, car ils ne servent pas à la même chose.
+
+- **Des plats rigides collés sous la poutre**, au milieu de la portée. Ils travaillent avec les barres du bas et augmentent le moment résistant.
+- **Des bandes de tissu souple en U près des appuis.** Elles montent sur les deux joues et passent sous la poutre, par-dessus les plats. Elles aident les cadres.
+
+Les avis techniques lus n'admettent les plats rigides qu'en flexion, et ne décrivent pas de bandes collées sur les seules joues : sans retour dessous, elles se décollent plus tôt. C'est pourquoi la page ne propose que le U.
+
+Le carbone ne porte que ce qui arrive après le collage. La page suppose que seules les charges permanentes étaient là ce jour-là : enlevez le stockage avant les travaux. Elle calcule ensuite l'équilibre de la section, tranche par tranche.
+
+[formule] Traction dans les plats | F<sub>f</sub> = A<sub>f</sub> E<sub>fd</sub> ε<sub>f</sub>, avec ε<sub>f</sub> limité à 8 ‰
+
+[formule] Résistance des bandes en U | V<sub>Rd,f</sub> = 2 t<sub>f</sub> (b<sub>f</sub> / s<sub>f</sub>) z<sub>f</sub> σ<sub>f</sub>, avec ε<sub>f</sub> limité à 4 ‰
+
+Le point faible est rarement le carbone : c'est le béton sur lequel il est collé. La page vérifie donc aussi le décollement en travée, l'ancrage au bout des plats et les contraintes en service.
+
+Les contraintes en service bloquent souvent : le béton du haut reste limité à 60 % de sa résistance, et des plats dessous ne le soulagent presque pas. L'avis technique impose cette limite à une poutre renforcée ; la page ne la vérifie pas sans carbone. La charge admissible affichée peut donc baisser quand on ajoute des plats.
+
+**Le carbone peut disparaître**, par le feu, un choc ou une fuite d'eau. La poutre seule doit donc encore porter toutes les charges réelles, sans coefficients. Si cette vérification échoue, le carbone ne convient pas : il faut un renfort qui porte par lui-même.
+
+Restent à justifier par le bureau d'études : le glissement des bandes d'après les essais d'arrachement, la protection au feu, la température (45 °C en pointe, 35 °C en continu), les vibrations et les charges répétées.
+
 ## Ce qu'il faut relever avec soin
 
 - **La hauteur utile d**, du dessus du béton au centre des barres du bas. C'est la mesure qui compte le plus.
@@ -341,9 +405,9 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|
-| Flexion | Alléger ou déplacer la charge ; étayer avec deux étais ; ajouter des aciers dessous ou des profilés |
+| Flexion | Alléger ou déplacer la charge ; étayer avec deux étais ; coller des plats de carbone dessous ; ajouter des aciers dessous ou des profilés |
 | Ancrage | Élargir l'appui ; étayer près de l'appui |
-| Effort tranchant | Éloigner la charge de l'appui ; étayer près de l'appui |
+| Effort tranchant | Éloigner la charge de l'appui ; étayer près de l'appui ; coller des bandes de carbone en U |
 | Flèche | Étaler la charge ; étayer avec deux étais |
 
 Les renforts sont détaillés dans le {renvoi:ch-db-renforts}.

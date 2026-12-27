@@ -9,7 +9,7 @@ if (!seule) {
   console.log("\n| Page | Verdicts « non » | Avec solution | Solutions posées et recalculées | Recherche la plus longue |\n|---|---|---|---|---|"); for (const { s } of S) process.stdout.write(s);
   const rates = S.filter(x => x.code); if (rates.length) { console.error(rates.map(x => x.e || `${x.p} : arrêt`).join("\n")); process.exit(1); } console.log("\nRenforts proposés : contrôle réussi."); process.exit(0);
 }
-let g = 20261227; const al = (a, b) => { g = (g * 16807) % 2147483647; return a + (b - a) * g / 2147483647; }, fautes = [], pire = V => Math.max(...V.map(v => v.taux)), ENTIERS = new Set(["n", "na", "nh", "nr", "br", "nx", "ny", "jx", "jy", "nbout", "o", "oc", "or", "oj", "oh"]);
+let g = 20261227; const al = (a, b) => { g = (g * 16807) % 2147483647; return a + (b - a) * g / 2147483647; }, fautes = [], pire = V => Math.max(...V.map(v => v.taux)), ENTIERS = new Set(["n", "na", "nh", "nr", "np", "br", "nx", "ny", "jx", "jy", "nbout", "o", "oc", "or", "oj", "oh"]);
 const { o } = await jouer(seule), T = textesDe(seule), bornes = Object.fromEntries(Object.values(o.champs).flat().map(c => [c[0], c])); let non = 0, avec = 0, posees = 0, long = 0;
 for (let i = 0; non < CAS && i < 40 * CAS; i++) {
   const mode = o.modes?.[i % (o.modes.length || 1)], choix = {}, E = {};

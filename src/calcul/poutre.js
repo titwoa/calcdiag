@@ -5,6 +5,7 @@ import { appuis as appuisDe, diagV, momentEn, reste } from "./moteur.js";
 import { verifier, admissible, armatures, journal as journalDe } from "./moteur-poutre.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes, derouleUsage } from "./commun.js";
 import { premier } from "./recherche.js";
+import { PLATS, BANDES, largeurs } from "./moteur-carbone.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 export const champs = {
@@ -14,12 +15,16 @@ export const champs = {
   appuis: [["na", "nb", 4, 1, 20], ["la", "cm", 27, 5, 150], ["nh", "nb", 0, 0, 20], ["oh", "mm", 16, 6, 40], ["dh", "cm", 51, 8, 195]],
   etat: [["r", "mm", 0, 0, 40], ["rc", "mm", 0, 0, 16], ["wf", "mm", 0, 0, 20], ["fm", "mm", 0, 0, 200]],
   renfort: [["nr", "nb", 0, 0, 20], ["or", "mm", 16, 6, 40], ["dr", "cm", 58, 8, 220]],
+  carbone: [["np", "nb", 1, 1, 6], ["xp", "cm", 15, 0, 300], ["lb", "cm", 10, 5, 60], ["sb", "cm", 20, 5, 100]],
   charge: [["g", "kN/m", 12, 0, 300, 1], ["q", "kN/m", 7.5, 0, 300], ["Q", "kN", 40, 0, 2000], ["x", "m", 3.6, 0, 20], ["psi2", "", .8, 0, 1]],
   usage: [["Qk", "kN", 0, 0, 50], ["essieu", "kN", 26, 1, 300], ["voie", "m", .85, .3, 3]],
 };
 export default ({ $, t, C }) => {
   let E, mode, ech = 1;
-  const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: E.nr * aire(E.or), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
+  const carbone = () => !!(PLATS[C.plat] || BANDES[C.bande]), enrobage = (h, d) => borne(h - d - E.o / 2000 - E.oc / 1000, .015, .06);
+  // Longueur à garnir de bandes, depuis l'axe de chaque appui (m) : jusqu'où le tranchant dépasse ce que reprennent les cadres seuls, plus la hauteur utile
+  const zones = (I, r) => { const V = diagV(I.L, r.elu), n = V.length - 1, g = V.findIndex(v => v <= r.T.VRd), d = n - V.findLastIndex(v => v >= -r.T.VRd); return [g, d].map(i => i > 0 ? Math.min(I.L / 2, Math.ceil((i * I.L / n + I.d) * 10) / 10) : 0); };
+  const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: carbone() ? 0 : E.nr * aire(E.or), carb: PLATS[C.plat] ? { ...PLATS[C.plat], n: E.np, x0: E.xp / 100 } : null, bande: BANDES[C.bande] ? { ...BANDES[C.bande], b: E.lb / 100, s: E.sb / 100 } : null, enr: enrobage(E.h / 100, E.d / 100), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
 
   const erreurs = I => [...(I.d >= I.h || (I.cg && I.dh >= I.h) ? ["d"] : []), ...(I.hf >= I.h ? ["hf"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
@@ -29,6 +34,8 @@ export default ({ $, t, C }) => {
     s += LG(X(-b + .03), Y(I.d), X(I.L + b - .03), Y(I.d), AC + ' stroke-width="3"');
     if (r.H) for (const [oui, x1, x2] of [[I.cg, -b, .25 * I.L], [I.cd, .75 * I.L, I.L + b]]) if (oui) s += LG(X(x1), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), X(x2), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), AC + ' stroke-width="3"');
     if (I.Asp) s += LG(X(.1), Y(I.dp), X(I.L - .1), Y(I.dp), 'style="stroke:var(--accent)" stroke-width="3"');
+    if (I.carb) s += RC(X(I.carb.x0), Y(I.h), (I.L - 2 * I.carb.x0) * k, 4, 'style="fill:#6b3fa0"');
+    if (I.bande) { const [g, d] = zones(I, r), w = I.bande, haut = r.te ? I.hf : 0, une = x => RC(X(x), Y(haut), w.b * k, (I.h - haut) * kv + 3, 'style="fill:#6b3fa0;stroke:#6b3fa0" fill-opacity=".28" stroke-width=".8"'); for (let x = .05; x < g; x += w.s) s += une(x); for (let x = .05; x < d; x += w.s) s += une(I.L - x - w.b); }
     for (const x of [0, I.L]) s += `<path d="M${X(x)} ${Y(I.h)}l-8 14h16z" fill="#fff" stroke="#16202a"/>`;
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);
     else {
@@ -51,16 +58,19 @@ export default ({ $, t, C }) => {
     s += RC(X(-m + e), Y(e), (I.b - 2 * e) * k, (I.h - 2 * e) * k, `fill="none" ${AC} stroke-width="${ec}" rx="${2 * ec}"`) + `<path d="M${X(-m + e) + 1} ${Y(e) + 2 * ec}l${cr} ${cr}M${X(-m + e) + 2 * ec} ${Y(e) + 1}l${cr} ${cr}" fill="none" ${AC} stroke-width="${ec}" stroke-linecap="round"/>`;
     const ry = o => Math.max(3, o / 2000 * k), rang = (n, z, o, f) => { n = Math.min(n, 10); const l = m - e - oc / 2 - o / 2000; for (let i = 0; i < n; i++) s += `<circle cx="${X(n < 2 ? 0 : -l + 2 * l * i / (n - 1))}" cy="${Y(z)}" r="${ry(o)}" ${f}/>`; };
     rang(E.n, I.d, E.o, 'style="fill:var(--acier)"'); if (I.Asp) rang(E.nr, I.dp, E.or, 'style="fill:var(--accent)"'); if (r.H) rang(E.nh, I.h - I.dh, E.oh, 'fill="#fff" style="stroke:var(--acier)" stroke-width="2"');
+    // Carbone : bande en U sur les joues et dessous, plats collés dessous ; épaisseurs grossies
+    if (I.carb) { const c = I.carb, vide = (I.b - c.n * c.bf) / (c.n + 1); for (let i = 0; i < c.n; i++) s += RC(X(-m + vide + i * (c.bf + vide)), Y(I.h) + 1, c.bf * k, 5, 'style="fill:#6b3fa0"'); }
+    if (I.bande) { const e = I.carb ? 9 : 3, R = 7; s += `<path d="M${X(-m) - 3} ${Y(r.te ? I.hf : 0) + 2}V${Y(I.h) + e - R}q0 ${R} ${R} ${R}H${X(m) + 3 - R}q${R} 0 ${R} ${-R}V${Y(r.te ? I.hf : 0) + 2}" fill="none" style="stroke:#6b3fa0" stroke-width="2.5" stroke-dasharray="9 3"/>`; }
     // Axe neutre, puis cotes : h et x à gauche, d et z à droite
     s += LG(X(-M) - 8, Y(r.R.x), X(M) + 8, Y(r.R.x), `${AC} stroke-width="1.6" stroke-dasharray="7 4"`);
     const g = X(-M), d = X(M), f1 = v => fr(v * 100, 1);
-    s += coteV(Y(0), Y(r.R.x), g - 24, `x = ${f1(r.R.x)}`, g - 4) + coteV(Y(0), Y(I.h), g - 56, `h = ${fr(E.h, 0)}`, g - 28) + coteV(Y(0), Y(r.dm), d + 30, `d = ${f1(r.dm)}`, d + 4) + coteV(Y(r.dm - r.R.z), Y(r.dm), d + 60, `z = ${f1(r.R.z)}`, d + 34) + coteH(X(-m), X(m), Y(I.h) + 26, `b = ${fr(E.b, 0)}`, Y(I.h) + 5);
+    s += coteV(Y(0), Y(r.R.x), g - 24, `x = ${f1(r.R.x)}`, g - 4) + coteV(Y(0), Y(I.h), g - 56, `h = ${fr(E.h, 0)}`, g - 28) + coteV(Y(0), Y(r.dm), d + 30, `d = ${f1(r.dm)}`, d + 4) + coteV(Y(r.dm - r.R.z), Y(r.dm), d + 60, `z = ${f1(r.R.z)}`, d + 34) + coteH(X(-m), X(m), Y(I.h) + 26, `b = ${fr(E.b, 0)}`, Y(I.h) + (carbone() ? 13 : 5));
     const leg = (f, x) => `<span><i style="${f}"></i>${x}</span>`, v = (k, o) => t("vues.coupe." + k, o);
-    $("coupe").innerHTML = SVG(W, Math.max(H, Y(r.dm) + 20), s, "Coupe de la poutre : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("border:0;border-top:3px solid var(--acier);height:0", v("barres", { n: fr(E.n, 0), o: fr(E.o, 0), a: fr(I.As * 1e4), oc: fr(E.oc, 0), s: fr(E.ec, 0) }))}${leg("background:#b3cae5", v("comprime", { x: f1(.8 * r.R.x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(r.R.x) }))}${r.te ? leg("border:0;border-left:1px solid #16202a;width:1px", v(coupee ? "dalle_coupee" : "dalle", { b: fr(r.beff * 100, 0) })) : ""}<span>${v("enrobage", { c: fr(enr * 1000, 0) })}</span></div>`;
+    $("coupe").innerHTML = SVG(W, Math.max(H, Y(r.dm) + 20), s, "Coupe de la poutre : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("border:0;border-top:3px solid var(--acier);height:0", v("barres", { n: fr(E.n, 0), o: fr(E.o, 0), a: fr(I.As * 1e4), oc: fr(E.oc, 0), s: fr(E.ec, 0) }))}${leg("background:#b3cae5", v("comprime", { x: f1(.8 * r.R.x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(r.R.x) }))}${I.carb ? leg("background:#6b3fa0", v("plats", { n: fr(I.carb.n, 0), l: t("listes.plat.v_" + C.plat) })) : ""}${I.bande ? leg("border:0;border-top:3px dashed #6b3fa0;height:0", v("bandes", { b: fr(E.lb, 0), s: fr(E.sb, 0) })) : ""}${r.te ? leg("border:0;border-left:1px solid #16202a;width:1px", v(coupee ? "dalle_coupee" : "dalle", { b: fr(r.beff * 100, 0) })) : ""}<span>${v("enrobage", { c: fr(enr * 1000, 0) })}</span></div>`;
   }
   function grandeurs(I, r) {
     const v = k => t("vues.grandeurs." + k), n = (k, f, x) => `<tr><td>${v(k)}<div class="num">${f}</div></td><td>${x}</td></tr>`, cm = x => `${fr(x * 100, 1)} cm`, kN = x => `${fr(x, 1)} kN`, m = x => `${fr(x, 1)} kN·m`;
-    $("grandeurs").innerHTML = `<div class="deux"><div><table class="grandeurs"><tr><th>${v("efforts")}</th><th></th></tr>` + n("g", "g<sub>tot</sub>", `${fr(r.g, 1)} kN/m`) + n("MEd", "M<sub>Ed</sub>", m(r.MEd)) + n("VEd", "V<sub>Ed</sub>", kN(r.VEd)) + n("d", "d", cm(r.dm)) + n("x", "x", cm(r.R.x)) + n("z", "z", cm(r.R.z)) + `</table></div><div><table class="grandeurs"><tr><th>${v("resistances")}</th><th></th></tr>` + n("MRd", "M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z", m(r.R.MRd)) + n("Mcr", "M<sub>cr</sub>", m(r.Mcr)) + n("VRdc", "V<sub>Rd,c</sub>", kN(r.VRc)) + n("VRds", "V<sub>Rd,s</sub>", kN(r.T.VRds)) + n("VRdmax", "V<sub>Rd,max</sub>", kN(r.T.VRdmax)) + `</table></div></div>`;
+    $("grandeurs").innerHTML = `<div class="deux"><div><table class="grandeurs"><tr><th>${v("efforts")}</th><th></th></tr>` + n("g", "g<sub>tot</sub>", `${fr(r.g, 1)} kN/m`) + n("MEd", "M<sub>Ed</sub>", m(r.MEd)) + n("VEd", "V<sub>Ed</sub>", kN(r.VEd)) + n("d", "d", cm(r.dm)) + n("x", "x", cm(r.R.x)) + n("z", "z", cm(r.R.z)) + `</table></div><div><table class="grandeurs"><tr><th>${v("resistances")}</th><th></th></tr>` + n("MRd", "M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z", m(r.R.MRd)) + (r.cb ? n("MRdc", "M<sub>Rd</sub>", m(r.cb.MRd)) : "") + n("Mcr", "M<sub>cr</sub>", m(r.Mcr)) + n("VRdc", "V<sub>Rd,c</sub>", kN(r.VRc)) + n("VRds", "V<sub>Rd,s</sub>", kN(r.T.VRds)) + (r.bd ? n("VRdf", "V<sub>Rd,f</sub>", kN(r.bd.VRdf)) : "") + n("VRdmax", "V<sub>Rd,max</sub>", kN(r.T.VRdmax)) + `</table></div></div>`;
   }
   const entreBarres = I => { const oc = E.oc / 1000, enr = borne(I.h - I.d - E.o / 2000 - oc, .015, .06); return E.n < 2 ? null : ((I.b - 2 * (enr + oc) - E.o / 1000) / (E.n - 1)) * 1000 - E.o; };
   function pratique(I, r, m) {
@@ -87,17 +97,23 @@ export default ({ $, t, C }) => {
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {
-    choix: { chariot: CHARIOT, pneus: PNEUS, barre: BARRE, forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"] }, plies: ["appuis", "etat", "renfort", "usage"], caches: (E, m, C) => [...cachesUsage(C, m, ["repartie"]), ...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"])],
+    choix: { chariot: CHARIOT, pneus: PNEUS, barre: BARRE, forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"], plat: Object.keys(PLATS), bande: Object.keys(BANDES) }, plies: ["appuis", "etat", "renfort", "carbone", "usage"], choixPlies: { carbone: ["plat", "bande"] }, caches: (E, m, C) => [...cachesUsage(C, m, ["repartie"]), ...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"]), ...(C.plat === "non" ? ["np", "xp"] : []), ...(C.bande === "non" ? ["lb", "sb"] : [])],
     communs: { Qk: "Qk", fck: "fck", fyk: "fyk", barre: "barre", Q: "Q", psi2: "psi2" }, genres: { essieu: "charge", Qk: "charge", L: "portee", h: "epaisseur", d: "d", dh: "d", fck: "beton", fyk: "acier", g: "charge", q: "charge", Q: "charge" }, anciens: (s, choix) => { if (!s.choix?.forme && s.E?.beff > s.E?.b && s.E?.hf > 0) choix.forme = "te"; anciennes(s, choix); },      // relevés d'avant ce choix : la dalle comptait
-    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
+    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]), carbone: liste(t, "plat", Object.keys(PLATS)) + liste(t, "bande", Object.keys(BANDES)) },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; I.x = Math.min(I.x, I.L); [E, mode] = g; return non ? null : verifier(I, 1, { n: 360 }).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
     // Renfort : barres ajoutées sous la poutre, sur un lit, à 4 cm des côtés au moins, avec un vide d'au moins 20 mm ou un diamètre (EN 1992-1-1, 8.2). Une section qui casse sans prévenir est écartée
     renforts(E_, mode_) {
       E = E_; mode = mode_; const I = donnees(), dr = E.nr ? E.dr : E.h + 3, l = E.b * 10 - 80; I.x = Math.min(I.x, I.L);
-      const juger = ({ n, o }) => { const r = verifier({ ...I, Asp: n * aire(o), dp: dr / 100 }); return r.R.plast ? r.V : null; };
-      const dire = ({ n, o }) => ({ nom: `${n} HA ${o}`, detail: t("chercher.barres", { a: fr(n * aire(o) * 1e4), d: fr(dr, 1) }), poids: n * aire(o), E: { nr: n, or: o, dr }, C: {} });
-      return { cles: ["nr", "or", "dr"], essais: [10, 12, 14, 16, 20, 25].map(o => premier(Array.from({ length: Math.min(19, Math.floor(l / (o + Math.max(20, o)))) }, (_, i) => ({ n: i + 2, o })), juger, dire, `HA ${o}`)) };
+      const juger = ({ n, o }) => { const r = verifier({ ...I, carb: null, bande: null, Asp: n * aire(o), dp: dr / 100 }); return r.R.plast ? r.V : null; };
+      const dire = ({ n, o }) => ({ nom: `${n} HA ${o}`, detail: t("chercher.barres", { a: fr(n * aire(o) * 1e4), d: fr(dr, 1) }), poids: n * aire(o), E: { nr: n, or: o, dr }, C: { plat: "non", bande: "non" } });
+      // Carbone : plats seuls, bandes seules, ou les deux, du moins au plus de matière collée
+      const plats = [null, ...Object.keys(PLATS).filter(p => PLATS[p]).flatMap(p => [1, 2, 3, 4].map(np => ({ p, np })))].filter(x => !x || largeurs({ ...I, carb: { ...PLATS[x.p], n: x.np } })), bandes = [null, ...["w230", "w300"].flatMap(w => [[10, 30], [10, 20], [15, 20], [30, 30]].map(([lb, sb]) => ({ w, lb, sb })))];
+      const poids = ({ p, w }) => (p ? p.np * PLATS[p.p].bf * PLATS[p.p].t : 0) * I.L + (w ? BANDES[w.w].t * w.lb / w.sb * (I.b + 2 * I.h) * I.L / 2 : 0), xp = Math.min(E.xp, 15);
+      const jugerC = ({ p, w }) => verifier({ ...I, Asp: 0, carb: p ? { ...PLATS[p.p], n: p.np, x0: xp / 100 } : null, bande: w ? { ...BANDES[w.w], b: w.lb / 100, s: w.sb / 100 } : null }).V;
+      const direC = x => { const { p, w } = x, a = p ? t("chercher.plats", { n: p.np, l: t("listes.plat.v_" + p.p) }) : "", b = w ? t("chercher.bandes", { l: t("listes.bande.v_" + w.w), b: w.lb, s: w.sb }) : ""; return { nom: t("chercher.carbone"), detail: [a, b].filter(Boolean).join(" ; "), poids: poids(x), rang: 1, E: { ...(E.nr ? { nr: 0 } : {}), ...(p ? { np: p.np, xp } : {}), ...(w ? { lb: w.lb, sb: w.sb } : {}) }, C: { plat: p ? p.p : "non", bande: w ? w.w : "non" } }; };
+      const carbones = plats.flatMap(p => bandes.map(w => ({ p, w }))).filter(x => x.p || x.w).sort((a, b) => poids(a) - poids(b));
+      return { cles: ["nr", "or", "dr", "np", "xp", "lb", "sb", "plat", "bande"], essais: [premier(carbones, jugerC, direC, "carbone"), ...[10, 12, 14, 16, 20, 25].map(o => premier(Array.from({ length: Math.min(19, Math.floor(l / (o + Math.max(20, o)))) }, (_, i) => ({ n: i + 2, o })), juger, dire, `HA ${o}`))] };
     },
     champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] },
     calculer(E_, mode_) {
@@ -108,12 +124,12 @@ export default ({ $, t, C }) => {
       const r = verifier(I), asMin = Math.max(0.26 * r.fctm / I.fyk, 0.0013) * I.b * I.d, rw = I.Asw / (I.s * I.b), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk;
       si(!r.R.plast, "trop_acier", { s: fr(r.R.sig, 0) }); si(I.As < asMin, "peu_armee", { a: fr(I.As * 1e4), m: fr(asMin * 1e4) });
       si(rw < rwMin, "peu_cadres", { a: fr(rw * 100), m: fr(rwMin * 100) }); si(I.s > 0.75 * I.d, "cadres_espaces", { a: fr(E.ec, 0), m: fr(75 * I.d, 0) });
-      si(r.VEd <= r.T.VRd && r.VEd > r.T.VRds / r.T.cot && !r.K, "ancrage"); si(C.barre === "relief" && I.fyk < 300, "barre_douteuse"); si(r.H && !r.souple, "chapeaux_trop"); si(r.Ma > 0, "chapeaux"); si(r.K && E.na < E.n / 4, "quart"); si(I.Asp > 0, "renfort"); avis.push(...avisEtat(t, E, [["o", "r"], ["oc", "rc"]], r.f.max));
+      si(r.VEd <= r.VRd && r.VEd > r.T.VRds / r.T.cot && !r.K, "ancrage"); si(C.barre === "relief" && I.fyk < 300, "barre_douteuse"); si(r.H && !r.souple, "chapeaux_trop"); si(r.Ma > 0, "chapeaux"); si(r.K && E.na < E.n / 4, "quart"); si(I.Asp > 0, "renfort"); if (carbone()) { const [g, d] = I.bande ? zones(I, r) : []; si(true, "carbone"); si(E.nr > 0, "carbone_barres"); si(I.carb && !largeurs(I), "carbone_large"); si(I.bande && !r.bd.pas, "bandes_pas", { m: fr(Math.floor((r.bd?.smax || 0) * 100 + 1e-9), 0) }); si(I.bande && r.Ma > 0, "bandes_continuite"); si(I.bande && (g || d), "bandes_zone", { g: fr(g || 0, 1), d: fr(d || 0, 1) }); si(I.bande && !g && !d, "bandes_inutiles"); } avis.push(...avisEtat(t, E, [["o", "r"], ["oc", "rc"]], r.f.max));
       const regle = elevation(I, r); const Z = armatures(I, r); coupe(I, r); grandeurs(I, r); armer(I, r, Z); pratique(I, r, { asMin, rw, rwMin }); deroule(I, r, Z);
       const V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) });
-      $("gP").innerHTML = trace(I.L, r.M, V, r.f.w, r.R.MRd, r.T.VRd, r.f.l250, "kN·m", "kN", r.VRc); lire($("gP"), I.L, r.M, V, r.f.w, "kN·m", "kN", regle);
-      const resume = [elancement(t, E.L, E.h / 100, "poutre"), ["requis", Z.possible ? `${fr(Z.requis * 1e4)} cm²` : "—"], ["releve", `${fr(E.n, 0)} Ø ${fr(E.o, 0)}, ${fr(I.As * 1e4)} cm²`], ["cadres", `Ø ${fr(E.oc, 0)}, ${fr(E.ec, 0)} cm`], ["moment", `${fr(r.MEd, 1)} / ${fr(r.R.MRd, 1)} kN·m`, r.MEd > r.R.MRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.T.VRd, 1)} kN`, r.VEd > r.T.VRd ? "non" : ""]];
-      return { V: r.V, interne: [...section(r.R, r.As, r.dm, I.b, r.beff, r.hf, r.fcd), ["appui", momentEn(I.L, appuisDe(I.L, r.elu)[0], r.elu), 0, "kN·m"]], resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "ponctuelle" ? 0 : 1, lieu: mode === "ponctuelle", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = pas5(borne(d.x + dx / ech, 0, E.L)); } };
+      $("gP").innerHTML = trace(I.L, r.M, V, r.f.w, r.cb ? r.cb.MRd : r.R.MRd, r.VRd, r.f.l250, "kN·m", "kN", r.VRc); lire($("gP"), I.L, r.M, V, r.f.w, "kN·m", "kN", regle);
+      const resume = [elancement(t, E.L, E.h / 100, "poutre"), ["requis", Z.possible ? `${fr(Z.requis * 1e4)} cm²` : "—"], ["releve", `${fr(E.n, 0)} Ø ${fr(E.o, 0)}, ${fr(I.As * 1e4)} cm²`], ["cadres", `Ø ${fr(E.oc, 0)}, ${fr(E.ec, 0)} cm`], ["moment", `${fr(r.MEd, 1)} / ${fr((r.cb || r.R).MRd, 1)} kN·m`, r.MEd > (r.cb || r.R).MRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.VRd, 1)} kN`, r.VEd > r.VRd ? "non" : ""]];
+      return { V: r.V, interne: [...section(r.R, r.As, r.dm, I.b, r.beff, r.hf, r.fcd), ...(r.cb ? [["equilibre", r.cb.u.Fc, r.cb.u.Fs + r.cb.u.Ff, "kN"]] : []), ["appui", momentEn(I.L, appuisDe(I.L, r.elu)[0], r.elu), 0, "kN·m"]], resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "ponctuelle" ? 0 : 1, lieu: mode === "ponctuelle", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = pas5(borne(d.x + dx / ech, 0, E.L)); } };
     },
   };
 };
