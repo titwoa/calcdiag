@@ -1,13 +1,13 @@
 # Site « CalcDiag »
 
-Site Astro : un accueil, puis une page par élément. Les onglets du haut sont les matériaux (ouvrage, sol, pierre, bois, béton armé, acier) ; le menu de gauche donne les éléments du matériau ouvert. Les mêmes sources donnent deux versions :
+Site Astro : un accueil, puis une page par élément. Le menu du haut donne les matériaux (relevé, sol, pierre, bois, béton armé, acier) ; dessous, les éléments du matériau ouvert. Quatre pages les entourent : Aide, Méthode, Participer et À propos (`pages:`, dans `textes/0-site.md` ; composant `Infos.astro`). Les mêmes sources donnent deux versions :
 
 - le site, dans `web/dist/`, à héberger ;
 - `livrables/calcdiag.html`, un seul fichier à onglets, qui s'ouvre sans connexion ; ses liens vers les guides supposent les deux PDF dans le même dossier.
 
 ## Modifier un texte
 
-Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/`, un fichier par onglet ; `0-site.md` contient les mots communs (boutons, verdict) et la page d'accueil, `0-colophon.md` le colophon, `0-glossaire.md` les bulles d'aide. L'en-tête, entre les deux lignes `---`, porte les libellés et les alertes. Le reste est l'explication affichée sous l'outil.
+Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/`, un fichier par onglet ; le rôle des fichiers `0-…` y est donné. L'en-tête, entre les deux lignes `---`, porte les libellés et les alertes. Le reste est l'explication affichée sous l'outil.
 
 - Garder les noms à gauche des deux-points et les mots entre accolades : le programme les cherche.
 - `{renvoi:…}` devient la partie et la page du guide, avec un lien vers le PDF ; `{exemple:…}` devient une valeur calculée.
@@ -29,7 +29,7 @@ Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/
 ## Valeurs communes, doutes et relevé
 
 - Le relevé est gardé dans le navigateur et s'enregistre en JSON (`src/calcul/releve.js`). Un fichier rouvert est trié : seul ce qui a la forme attendue est repris.
-- `communs`, dans le module d'un onglet, relie ses champs aux valeurs de l'onglet Ouvrage. Un champ modifié sur place devient propre à l'onglet.
+- `communs`, dans le module d'un onglet, relie ses champs aux valeurs de la page Relevé. Un champ modifié sur place devient propre à l'onglet.
 - `genres` indique, champ par champ, le doute proposé et la mesure conseillée (`src/calcul/doutes.js`).
 - `evaluer(E, mode)` refait le calcul sans rien dessiner. Les doutes, le bilan et la descente de charges s'en servent.
 
@@ -47,9 +47,14 @@ Le menu, l'accueil, la page et l'onglet de la version hors ligne se créent tout
 
 `src/profils-u.json` contient les 30 profilés UPE et UPN, écrits par `travail/outils/profils_u.py`. Les deux fichiers se refont avec `just profils-site`.
 
+## Règles, relectures et révisions
+
+- `src/regles.ts` rattache chaque ligne de calcul à une règle de `textes/0-regles.md` ; la page, la note et la page Méthode s'en servent.
+- `src/revisions.ts` compte, dans Git, les commits qui ont touché le texte, le calcul ou les moteurs d'une page. C'est sa révision, reprise dans la note et dans les messages des lecteurs. GitHub doit avoir tout l'historique : `fetch-depth: 0`, dans les workflows. Les fichiers communs ne comptent pas : ils changent la version du site.
+
 ## Couleurs, pictogrammes et photos
 
-Chaque matériau a sa couleur, réglée une seule fois dans `src/style.css` (lignes `[data-mat=…]`). Les pictogrammes sont dans `src/icones.js` : un nouvel élément doit y avoir le sien, sinon la construction s'arrête.
+La palette est nommée une seule fois, en tête de `src/style.css`. Le vert, l'ambre et le rouge servent aux verdicts, jamais à un dessin. Un matériau ne se voit qu'à son pictogramme (lignes `[data-mat=…]`). Les pictogrammes sont dans `src/icones.js` : un nouvel élément doit y avoir le sien, sinon la construction s'arrête.
 
 Pour changer une photo : ranger l'original dans `src/images/img-orig/`, en faire une copie de 1 200 pixels de large (`magick original.jpg -resize 1200x -strip -quality 70 src/images/photo-<nom>_c.webp`), puis mettre à jour l'auteur, la licence et la page d'origine dans `textes/0-site.md`, sous `photos`. Ne prendre que des photos dont la licence permet la publication.
 
@@ -74,7 +79,7 @@ Le fichier `.github/workflows/publier.yml` construit et met en ligne le site à 
 1. Sur le compte `titwoa`, renommer le dépôt `regrain.fr` en `titwoa.github.io`, puis vérifier que https://regrain.fr répond toujours. Sans ce changement, le site serait servi à `titwoa.github.io/calcdiag/`.
 2. Sur le même compte, créer le dépôt public `calcdiag`, vide : ni README, ni licence, ils sont déjà ici.
 3. Dans ce dépôt : Settings, Pages, Source : « GitHub Actions ».
-4. Avant chaque envoi, lancer `just web` : GitHub ne refait pas les contrôles de calcul.
+4. Avant chaque envoi, lancer `just web` : GitHub relance `npm run controle`, mais pas la comparaison au programme Python.
 5. Envoyer la branche `main`. Si le premier envoi précède le réglage de l'étape 3, relancer l'action « Publier le site » depuis l'onglet Actions.
 
 GitHub place les dépôts d'un compte sous le domaine de son site principal, celui du dépôt `<compte>.github.io` ([documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)). Relevé le 24 décembre 2026 : regrain.fr est servi par `titwoa/regrain.fr`, dossier `docs/` de la branche `master`.

@@ -17,7 +17,7 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 ### Les demandes et corrections de Regrain
 
 - **L'objet du site** : contrôler des ouvrages existants à partir de mesures, avec leurs doutes, et non dimensionner du neuf.
-- **La mise en page** : données à gauche, schémas au centre, vérifications à droite, explications dessous. Le principe, comme celui de l'accueil, vient de [CalculPro](https://calculpro.fr/) ; les dessins et les couleurs sont propres à ce site.
+- **La mise en page** : données à gauche, schémas au centre, vérifications à droite, explications dessous. Le principe vient de [CalculPro](https://calculpro.fr/) ; les dessins et les couleurs sont propres à ce site.
 - **Les éléments ajoutés** : le dallage sur terre-plein, avec les essais au pressiomètre et au pénétromètre, le plan des joints, trois types de planchers et les panneaux de treillis courants.
 - **Le poteau, repris plusieurs fois** : croix décentrée alors que la charge était centrée, déformée trop forte, saisie difficile à comprendre, graphiques obscurs. Un schéma d'appuis et de forces les remplace.
 - **Les textes** : le calcul courant d'abord, pas à pas, puis les cas particuliers. Les définitions, jugées trop familières, reprennent les termes du calcul de structures.
@@ -26,7 +26,7 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 ### De l'écriture à la mise en ligne
 
 1. **Écrire.** Les textes sont des fichiers Markdown, un par onglet, modifiés dans Visual Studio Code. Les calculs sont en JavaScript.
-2. **Contrôler.** Python compare les calculs du site à ceux des guides.
+2. **Contrôler.** Python compare les calculs du site à ceux des guides. D'autres contrôles, sans Python, sont relancés par GitHub avant chaque publication : ils sont décrits sur la page [Méthode](lien:methode).
 3. **Construire.** Astro assemble les pages. La même source donne aussi un fichier unique, qui s'ouvre sans connexion.
 4. **Essayer.** Microsoft Edge, commandé par un script, ouvre chaque onglet, essaie les listes et les doutes, et produit les notes.
 5. **Garder l'historique.** Git enregistre chaque version des textes et des programmes : ce qui a changé, quand et pourquoi. On peut revenir à tout état antérieur.
@@ -44,6 +44,6 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 | Historique des versions | Git 2.56.1 |
 | Hébergement | GitHub Actions et GitHub Pages |
 
-Les versions ont été relevées le 24 décembre 2026. Polices : Jost et Atkinson Hyperlegible, et Noto Sans pour les lettres grecques des notes, toutes sous licence libre OFL.
+Les versions ont été relevées le 24 décembre 2026. Polices, toutes sous licence libre OFL : IBM Plex Sans pour le site ; Jost, Atkinson Hyperlegible et Noto Sans pour les notes.
 
 Le programme et les textes du site sont sous licence libre EUPL 1.2 (licence publique de l'Union européenne). Les photos, les polices et les deux guides PDF ont leurs propres droits.

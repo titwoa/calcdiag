@@ -10,8 +10,11 @@ Tous les textes du site sont dans ce dossier. Ouvrez un fichier dans VS Code, mo
 | Fichier | Contenu |
 |---|---|
 | `0-site.md` | Accueil, bandeau, pied de page, boutons, mots du verdict, module de questions |
-| `0-participer.md` | Accueil : ce qu'il reste à faire, et comment participer |
-| `0-colophon.md` | Colophon |
+| `0-aide.md` | Page Aide |
+| `0-regles.md` | Page Méthode : règle suivie par chaque ligne de calcul, et ce qui a été lu. Ne jamais renommer un `id` : des notes déjà remises y renvoient |
+| `0-relectures.md` | Registre des relectures par un ingénieur, et fiche à copier |
+| `0-participer.md` | Page Participer : ce qu'il reste à faire, et comment aider |
+| `0-colophon.md` | Page À propos |
 | `0-glossaire.md` | Bulles d'aide au survol |
 | `1-ouvrage.md` à `13-solive.md` | Un fichier par élément. Sa place dans les menus se règle dans `0-site.md`, sous `familles` |
 

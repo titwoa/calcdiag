@@ -4,9 +4,19 @@
 
 **[Ouvrir le site : regrain.fr/calcdiag](https://regrain.fr/calcdiag/)**
 
-![Page d'accueil de CalcDiag : coupe d'un bâtiment, avec le taux de travail de chaque élément](.github/images/accueil.webp)
+![Page d'accueil de CalcDiag : coupe d'un bâtiment, avec un lien vers chaque élément](.github/images/accueil.webp)
 
 > **Aide à la vérification.** Ce site ne remplace pas la note d'un ingénieur structure, et aucun ingénieur n'a encore relu ses calculs. En cas de fissure large, de rouille ou de plancher qui s'affaisse, arrêtez de charger et demandez un avis.
+
+## État du projet
+
+| | |
+|---|---|
+| Relecture par un ingénieur | aucune ; le registre est dans [textes/0-relectures.md](textes/0-relectures.md) |
+| Textes suivis | Eurocodes, éditions anglaises, valeurs conseillées ; annexes nationales françaises non lues |
+| Règle suivie par chaque ligne, et ce qui a été lu | [page Méthode](https://regrain.fr/calcdiag/methode/), d'après [textes/0-regles.md](textes/0-regles.md) |
+| Version | commit et date au pied de chaque page ; chaque page a aussi sa propre révision, reprise dans la note |
+| Écarts volontaires avec les textes | listés sur la page Méthode |
 
 ## Ce que l'on peut vérifier
 
@@ -28,7 +38,8 @@ La descente de charges suit ensuite la charge du plancher jusqu'au sol, et dési
 - **Les défauts connus**, corrigés ou non : [DEFAUTS.md](DEFAUTS.md).
 - **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
 - **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Ce qu'il reste à faire** : la liste est dans [textes/0-participer.md](textes/0-participer.md), et sur la page d'accueil du site.
+- **Ce qu'il reste à faire** : la liste est dans [textes/0-participer.md](textes/0-participer.md), et sur la page Participer du site.
+- **Une relecture** : la fiche à remplir est sur la page Méthode.
 
 ## Lancer le site sur son ordinateur
 
@@ -49,7 +60,7 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 |---|---|
 | `textes/` | Tous les textes, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
 | `src/calcul/` | Les calculs (`moteur-*.js`) et leur affichage |
-| `controles/` | Les cas de référence (dont des valeurs publiées par la validation de code_aster) et les invariants, lancés par `npm run controle` et par GitHub avant toute publication |
+| `controles/` | Les cas de référence (dont des valeurs publiées par la validation de code_aster) les invariants et la relecture des lignes affichées, lancés par `npm run controle` et par GitHub avant toute publication |
 | `src/note/` | La note en PDF, composée par Typst dans le navigateur |
 | `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
 | `public/guides/` | Les deux guides PDF joints au site |
@@ -65,6 +76,6 @@ Le programme et les textes du site sont sous **licence publique de l'Union europ
 Ne sont pas couverts par cette licence :
 
 - les **photos**, de Wikimedia Commons : auteur et licence de chacune dans [textes/0-site.md](textes/0-site.md), sous `photos` ;
-- les **polices**, sous [licence OFL](src/note/polices/OFL.txt) ;
+- les **polices** : celles de la note sous [licence OFL](src/note/polices/OFL.txt), IBM Plex Sans sous licence OFL également ;
 - les **deux guides PDF** de `public/guides/`, qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

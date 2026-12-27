@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Pour citer CalcDiag, indiquez la version (commit et date) écrite au pied de la page ou dans la note."
+title: "CalcDiag"
+abstract: "Vérification d'ouvrages existants (sol, bois, béton armé, acier) d'après des mesures faites sur place. Estimation préliminaire, non relue par un ingénieur structure."
+type: software
+authors:
+  - name: "Contributeurs de CalcDiag"
+url: "https://regrain.fr/calcdiag/"
+repository-code: "https://github.com/titwoa/calcdiag"
+license: EUPL-1.2
