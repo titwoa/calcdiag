@@ -31,5 +31,5 @@ export const infos = Object.entries(site.meta.pages as Record<string, { nom: str
 export const documents = (site.meta.documents as { guide: string; fichier: string; titre: string; texte: string }[]).map((d) => {
   const f = `public/guides/${d.fichier}`;
   if (!existsSync(f)) throw new Error(`Guide absent : web/${f}. Lancer « just guides-site ».`);
-  return { ...d, lien: lienGuide(d.guide), poids: `PDF, ${(statSync(f).size / 1e6).toFixed(1).replace('.', ',')}\u00a0Mo` };
+  return { ...d, lien: lienGuide(d.guide), poids: `${(statSync(f).size / 1e6).toFixed(1).replace('.', ',')}\u00a0Mo` };
 });
