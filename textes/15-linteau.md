@@ -259,6 +259,8 @@ Choisissez « Avec une poutre ». Sa charge est comptée en entier : le mur ne l
 - **La rouille** : diamètre restant, béton éclaté, profondeur carbonatée.
 - **La flèche et les fissures** du linteau.
 
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
+
 ## Que faire si la limite est dépassée ?
 
 Étayer d'abord, si le linteau est fissuré ou très rouillé.

@@ -118,6 +118,7 @@ vues:
     ok: "OK"
     nok: "hors règle"
 resume:
+  elancement: "Portée / hauteur"
   requis: "Acier nécessaire"
   releve: "Relevé"
   cadres: "Cadres"
@@ -333,6 +334,8 @@ Saisissez le diamètre de barre qui reste, sous « État relevé ». Cliquez sur
 - **L'arrivée des barres sur l'appui** : combien y vont, sur quelle longueur, avec ou sans crosse. Les 27 cm de l'exemple sont à remplacer par votre mesure.
 - **La rouille.** Saisir le diamètre qui reste : 16 mm réduits à 14, c'est déjà 23 % d'acier en moins.
 - **La portée.** Compter la distance entre appuis, plus de chaque côté la moitié de l'appui, sans dépasser la moitié de la hauteur de la poutre (Eurocode 2, 5.3.2.2).
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

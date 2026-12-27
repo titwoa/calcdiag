@@ -387,6 +387,8 @@ Une barre rouillée compte avec le diamètre qui reste. Le béton éclaté est r
 - **Les cadres** : trop espacés, ils laissent les barres se tordre. Mesurez aussi leur écart près des planchers et des poutres, où ils doivent être plus serrés.
 - **Les dégâts** : éclats en pied, rouille, choc de chariot.
 
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
+
 ## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |

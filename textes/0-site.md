@@ -18,12 +18,16 @@ pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur struct
 photos_titre: "Les photos"
 photos_texte: "Elles viennent de Wikimedia Commons, ou de visites faites par Regrain, sans indication de lieu. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
 photos_licences: { "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/deed.fr", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
-photos_pages: { ouvrage: fissure, solive: etais, profile: poutrelles, plancher: plafond, linteau: linteau }      # les autres pages prennent la photo de leur matériau
+photos_pages: { ouvrage: fissure, solive: pannes, profile: voutains, plancher: plafond, poutrelles: hourdis, poutre: poutre, mur: moellons, linteau: linteau, poteau: poteau, dallage: dallage, portance: portance, longrine: poutrelles }      # les autres pages prennent la photo de leur matériau
 photos:
   # Photos de visites, tirées de regrain/ : copies sans métadonnées (les originaux portent la position du chantier), originaux hors du dépôt
+  hourdis: { alt: "Plancher vu de dessous : poutrelles en béton et entrevous en béton léger", titre: "Plancher à poutrelles et entrevous, vu de dessous", auteur: "Regrain", licence: "tous droits réservés" }
+  pannes: { alt: "Grosses poutres en bois sous une couverture de tuiles, scellées dans des murs anciens", titre: "Poutres en bois scellées dans les murs", auteur: "Regrain", licence: "tous droits réservés" }
+  voutains: { alt: "Balcon vu de dessous : profilés d'acier et briques entre les profilés, béton fissuré au bord", titre: "Balcon en profilés d'acier et briques, fissuré au bord", auteur: "Regrain", licence: "tous droits réservés" }
+  poutre: { alt: "Poutre en béton fissurée, dont un morceau s'est détaché et laisse voir l'acier rouillé", titre: "Poutre en béton éclatée par la rouille de ses aciers", auteur: "Regrain", licence: "tous droits réservés" }
+  moellons: { alt: "Mur en moellons aux joints dégarnis, à côté de pierres taillées", titre: "Moellons et pierres de taille, joints dégarnis", auteur: "Regrain", licence: "tous droits réservés" }
   pierre: { alt: "Vieux mur en moellons, avec un câble électrique", titre: "Mur ancien en moellons", auteur: "Regrain", licence: "tous droits réservés" }
   fissure: { alt: "Jauge collée en travers d'une fissure de façade", titre: "Jauge posée sur une fissure", auteur: "Regrain", licence: "tous droits réservés" }
-  etais: { alt: "Étais métalliques sous un plafond de lattes ouvert et abîmé", titre: "Plafond ancien étayé", auteur: "Regrain", licence: "tous droits réservés" }
   poutrelles: { alt: "Poutrelle d'acier rouillée au bord d'un plancher de briques", titre: "Poutrelles d'acier rouillées et briques", auteur: "Regrain", licence: "tous droits réservés" }
   linteau: { alt: "Dessous d'un linteau de fenêtre peint, fissuré au droit de l'appui", titre: "Linteau fissuré près de son appui", auteur: "Regrain", licence: "tous droits réservés" }
   plafond: { alt: "Sous-face d'une dalle de béton, avec des traces blanches", titre: "Traces blanches sous une dalle de béton", auteur: "Regrain", licence: "tous droits réservés" }
@@ -32,6 +36,9 @@ photos:
   bois: { alt: "Charpente et poutres apparentes en bois", titre: "Poutres apparentes", auteur: "Michael Browning", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:Rustic_house_ceiling_(Unsplash).jpg" }
   beton: { alt: "Quai couvert par une dalle de béton portée par des poteaux évasés", titre: "Quais couverts de la gare d'Austerlitz, Paris", auteur: "Fred Romero", licence: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Paris_-_Gare_d%27Austerlitz_(23246658931).jpg" }
   acier: { alt: "Deux profilés en I posés au sol, vus en bout", titre: "Profilés en I avant montage", auteur: "W.carter", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:I-beam_raw_material_at_WP_Welding_3.jpg" }
+  poteau: { alt: "Rangées de hauts poteaux ronds en béton, avec des bateaux au pied", titre: "Poteaux en béton sous la piste de l'aéroport de Madère", auteur: "TeWeBs", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:FNC_LPMA_Runway-Extension_underneath.JPG" }
+  dallage: { alt: "Deux personnes coulent du béton sur un treillis d'acier", titre: "Coulage d'un sol en béton armé, New York", auteur: "MTA Capital Construction Mega Projects", licence: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Pouring_the_concrete_floor_slab_along_the_back_of_house_area_of_the_future_LIRR_passenger_concourse._(CM014B,_12-12-2018)_(45591918364).jpg" }
+  portance: { alt: "Engin rouge sur chenilles, avec un mât vertical", titre: "Pénétromètre sur chenilles, pour mesurer la résistance du sol", auteur: "Classiccardinal", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Penetrometre_03.jpg" }
   carottage: { alt: "Carottage d'un ouvrage : la carotteuse est fixée sur la paroi", titre: "Prélèvement d'une carotte de béton", auteur: "USAID Vietnam, CDM Smith", licence: "domaine public", page: "https://commons.wikimedia.org/wiki/File:Collecting_a_concrete_core_sample_of_the_containment_structure_to_analyze_the_insulating_value_after_Phase_1_treatment._(26783265476).jpg" }
   releve: { alt: "Personne casquée agenouillée devant d'anciennes fondations de béton et de brique", titre: "Béton et brique sous la gare centrale d'Amsterdam", auteur: "Fons Heijnsbroek", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:2012.08_-_%27Concrete_%26_old_brick_foundation_under_Central_Station_Amsterdam%27,_urban_photo_of_construction_activities,_Fons_Heijnsbroek_(12101703396).jpg" }
 # Page d'accueil ; la suite du texte est après l'en-tête, le colophon dans 0-colophon.md
@@ -61,6 +68,8 @@ accueil:
   note_image: "Première page de la note de calcul d'une poutre en bois, et le plan de son renfort sur une feuille A3."
 # Pages autour des calculs, dans l'ordre des menus : nom court ; leurs textes sont dans 0-<page>.md (« methode » : 0-regles.md)
 pages:
+  diagnostic: { nom: "Diagnostic" }
+  mesurer: { nom: "Mesurer" }
   aide: { nom: "Aide" }
   methode: { nom: "Méthode" }
   classeurs: { nom: "Classeurs" }
@@ -116,7 +125,7 @@ commun:
     revision: "révision {n} du {j}, commit {c}"
     page: "Cette page"
     regle: "Règle suivie et texte lu"
-    annexe: "Joindre le détail des règles suivies"
+    annexe: "Joindre le détail des règles suivies à la note PDF"
   note:
     portee: "Ce que vaut cette note"
     p_programme: "Programme"
@@ -233,6 +242,8 @@ commun:
     relier: "reprendre la valeur commune ({v})"
     refus: "{n} : la valeur commune sort des limites de cet onglet, elle n'est pas reprise."
   plis: { rempli: "rempli", vide: "facultatif" }
+  # Portée / hauteur, comparée à l'usage : un repère, sans effet sur le verdict
+  reperes: { elance: "élancé", trapu: "trapu", courant: "courant", plage: "usage : {a} à {b}", maxi: "usage : {b} au plus" }
   # Bouton « Chercher un renfort qui convient » ; chaque page ajoute « chercher: page » et « page_rien » dans son fichier
   chercher:
     bouton: "Chercher un renfort qui convient"

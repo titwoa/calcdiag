@@ -80,6 +80,7 @@ vues:
     profile: "Un vrai profilé est moins efficace, et son poids s'ajoute ({renvoi:ch-pp-renforts}). Hors flèche."
 legende: { mur: "mur porteur", poutrelle: "poutrelle", bande: "bande de plancher des poutrelles chargées" }
 resume:
+  elancement: "Portée / hauteur"
   portee: "Portée"
   moment: "Flexion, MEd / MRd"
   tranchant: "Tranchant, VEd / VRd"
@@ -236,6 +237,8 @@ On ne peut pas en choisir une au hasard dans la liste. À hauteur égale (16+4),
 - **L'épaisseur de la dalle de compression**, par un petit sondage.
 - **Le treillis de cette dalle** : un panneau connu se choisit dans la liste, sinon saisir le diamètre et l'espacement des fils.
 - **La contre-flèche ou la flèche actuelle**, au niveau, plancher vide.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

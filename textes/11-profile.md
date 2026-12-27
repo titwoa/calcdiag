@@ -76,6 +76,7 @@ legende:
   points: "croix : semelle comprimée tenue sur le côté"
   continue: "semelle comprimée tenue sur toute la longueur"
 resume:
+  elancement: "Portée / hauteur"
   profil: "Profilé"
   moment: "Flexion, MEd / Mb,Rd"
   tranchant: "Tranchant, VEd / VRd"
@@ -241,6 +242,8 @@ La nuance ne se lit pas à l'œil. Sans document ni essai, choisissez « Autre �
 - **Les appuis** : longueur posée sur le mur, état de la maçonnerie dessous.
 - **Ce qui tient la semelle du haut** : solives, attaches, contreventement.
 - **La rouille**, surtout dans les murs humides et sur les appuis.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

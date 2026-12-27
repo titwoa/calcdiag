@@ -28,8 +28,10 @@ export const textesDe = (id: string) => {
 // Grand écran : les parties d'un texte se placent côte à côte au lieu d'une seule colonne. Un titre h2 qui a au moins deux sous-titres h3 les range en colonnes ; des h2 courts qui se suivent se rangent entre eux. L'ordre de lecture va de gauche à droite, puis vers le bas.
 export function colonnes(html: string) {
   const ranger = (l: string[]) => l.length < 2 ? l.join('') : `<div class="colonnes">${l.map((x) => `<section>${x}</section>`).join('')}</div>`, sorties: string[] = []; let courts: string[] = [];
+  // Un tableau de cinq colonnes ou plus garde toute la largeur ; sur un téléphone, il défile de côté
+  html = html.replace(/<table>[\s\S]*?<\/table>/g, (t) => (t.match(/<th[ >]/g) ?? []).length < 5 ? t : `<div class="table-large tres-large">${t}</div>`);
   for (const partie of html.split(/(?=<h2)/)) {
-    const [tete, ...sous] = partie.split(/(?=<h3)/); if (!sous.length && tete.startsWith('<h2')) { courts.push(tete); continue; }
+    const [tete, ...sous] = partie.split(/(?=<h3)/); if (!sous.length && tete.startsWith('<h2') && !tete.includes('table-large tres-large')) { courts.push(tete); continue; }
     sorties.push(ranger(courts), tete, ranger(sous)); courts = [];
   }
   return [...sorties, ranger(courts)].join('');

@@ -4,12 +4,13 @@
 # termes — « forme | autre forme » : définition. Majuscules et pluriel en « s » sont reconnus seuls. Le terme le plus long l'emporte.
 # symboles — « N_Ed » reconnaît N avec Ed en indice ; « λ » sans indice est aussi reconnu dans les schémas.
 termes:
+  "détail des règles suivies": "Annexe facultative de la note PDF. Case cochée, la note liste chaque règle appliquée par la page (article d'Eurocode, DTU…), ce qu'elle dit en résumé, le texte lu et ses réserves. Le calcul ne change pas."
   "flexion composée": "Sollicitation associant un effort normal N et un moment fléchissant M dans une même section (EN 1992-1-1, 6.1)."
   "compression seule": "Compression centrée : effort normal appliqué au centre de gravité de la section, sans moment fléchissant."
   "flambement": "Instabilité d'un élément comprimé élancé, qui se déforme perpendiculairement à son axe sous l'effort normal."
   "second ordre": "Effets du second ordre : sollicitations additionnelles dues à la déformation de la structure (EN 1992-1-1, 5.8)."
   "élancement limite": "Élancement λlim en deçà duquel les effets du second ordre peuvent être négligés (EN 1992-1-1, 5.8.3.1)."
-  "élancement | élancé": "Rapport de la longueur de flambement au rayon de giration de la section non fissurée : λ = l0 / i."
+  "élancement | élancé": "Rapport de la longueur de flambement au rayon de giration de la section non fissurée : λ = l0 / i. Pour une poutre ou un plancher, le site compare la portée à la hauteur."
   "longueur de flambement": "Longueur efficace l0 : longueur du poteau bi-articulé soumis au même effort normal et ayant la même charge de flambement (EN 1992-1-1, 5.8.3.2)."
   "excentricité | excentrement": "Distance e entre le point d'application de l'effort normal et le centre de gravité de la section : e = M / N."
   "rotule | articulé | articulée": "Liaison qui bloque les translations et laisse la rotation libre ; le moment y est nul."

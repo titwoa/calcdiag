@@ -131,6 +131,10 @@ La page signale plus de 10 mm. C'est un repère : ce qui casse un bâtiment, c'e
 | Pénétromètre (Panda, DPL), calé sur un pressiomètre : pl* = qd / β | Moyen : tout dépend du calage β |
 | Pression admissible écrite dans une étude de sol | Bon, si l'étude concerne cet ouvrage et cette largeur |
 
+### Quand demander un essai
+
+Entrez avec ± la valeur la plus basse, puis la plus haute que le sol peut avoir, d'après une ancienne étude, un forage voisin ([InfoTerre](https://infoterre.brgm.fr), sans frais) ou une fouille. Si la réponse est la même aux deux bouts, un essai de plus n'y changerait rien. Si elle bascule, demandez l'essai au pied de cet appui, et pas une campagne générale. Cette fourchette aide à décider d'un essai ; elle ne le remplace pas pour une charge nouvelle.
+
 ### La terre autour de la semelle
 
 Une semelle enterrée porte mieux, car la terre voisine s'oppose au soulèvement. La page ne compte cette aide que si vous choisissez « restera en place, jamais remuée ». Une tranchée la supprime.
@@ -144,6 +148,8 @@ Un dallage ne se juge pas avec cette page : il répartit la charge sur le sol pa
 - **La largeur et la profondeur** de la semelle, par une fouille. Un ingénieur doit dire où et jusqu'où creuser : une fouille mal placée affaiblit l'appui.
 - **L'essai**, au pied de l'appui étudié, jusqu'à une fois et demie la largeur sous la semelle.
 - **L'eau** : son niveau, et la saison du relevé.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

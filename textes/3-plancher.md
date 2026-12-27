@@ -128,6 +128,7 @@ legende:
   chapeaux_non: "zone où chercher des chapeaux : {l} m depuis l'appui{ly}"
   chapeaux_y: ", {l} m sur les petits côtés"
 resume:
+  elancement: "Dalle, portée / épaisseur"
   requis1: "Porteurs nécessaires"
   releve1: "Porteurs relevés"
   requis2: "Répartition nécessaire"
@@ -372,6 +373,8 @@ Si la dalle ou la poutre continue au-delà de l'appui et que vous avez relevé d
 - Le diamètre, l'espacement et la profondeur des aciers, dans les deux sens.
 - La résistance du béton, sur carottes.
 - La hauteur utile d compte le plus : sur une dalle de 16 cm, un acier 1 cm trop haut enlève environ 8 % de résistance en flexion.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

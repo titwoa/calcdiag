@@ -13,6 +13,8 @@ Tous les textes du site sont dans ce dossier. Ouvrez un fichier dans VS Code, mo
 | `0-aide.md` | Page Aide |
 | `0-regles.md` | Page Méthode : règle suivie par chaque ligne de calcul, et ce qui a été lu. Ne jamais renommer un `id` : des notes déjà remises y renvoient |
 | `0-relectures.md` | Registre des relectures par un ingénieur, et fiche à copier |
+| `0-diagnostic.md` | Page Diagnostic, « Faut-il calculer ? » : désordres, causes, mesures, dimensions courantes |
+| `0-mesurer.md` | Page Mesurer : à quoi sert chaque essai, et quand il est inutile |
 | `0-classeurs.md` | Page Classeurs : fichiers Excel à télécharger, corrections faites et limites |
 | `0-participer.md` | Page Participer : ce qu'il reste à faire, et comment aider |
 | `0-colophon.md` | Page À propos |

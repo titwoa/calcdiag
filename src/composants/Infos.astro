@@ -1,5 +1,5 @@
 ---
-// Les pages autour des calculs : aide, méthode, classeurs, participer, à propos. Textes : textes/0-<page>.md ; la méthode : 0-regles.md et 0-relectures.md. Dans le fichier unique, ce sont des onglets.
+// Les pages autour des calculs : diagnostic, mesurer, aide, méthode, classeurs, participer, à propos. Textes : textes/0-<page>.md ; la méthode : 0-regles.md et 0-relectures.md. Dans le fichier unique, ce sont des onglets.
 import { marked } from 'marked';
 import Classeurs from './Classeurs.astro';
 import Participer from './Participer.astro';
@@ -17,7 +17,7 @@ const pages = (l: Record<string, string>) => Object.keys(l).map((p) => p === 'co
     {id === 'participer' && <Participer />}
     {id === 'colophon' && <article class="colophon"><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colonnes(colophon.html)} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li>{p.page ? <a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : p.titre} : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>}
     {id === 'classeurs' && <Classeurs />}
-    {(id === 'aide' || id === 'classeurs') && <article set:html={colonnes(i.html)} />}
+    {['diagnostic', 'mesurer', 'aide', 'classeurs'].includes(id) && <article set:html={colonnes(i.html)} />}
     {id === 'methode' && <article>
       <Fragment set:html={colonnes(methode.html)} />
       <h2 id="methode-relectures">{r.titre}</h2><p>{r.chapeau} {!r.relectures.length && <strong>{r.aucune}</strong>}</p>

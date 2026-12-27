@@ -251,6 +251,19 @@ Le DTU 13.3 est net : un pénétromètre dynamique repère les couches molles, m
 
 Sans étalon, la page propose des valeurs basses : 2,4 pour un limon, 1,6 pour un sable. Elles viennent d'une seule étude, sur deux sols. Il faut l'écrire dans la note.
 
+### Le sol au juste coût
+
+Une étude de sol complète est longue et chère. Elle n'est utile que si elle peut changer la réponse.
+
+1. **Cherchez ce qui existe déjà** : plans et ancienne étude de sol, forages voisins et carte géologique, consultables sans frais sur [InfoTerre](https://infoterre.brgm.fr), le site du BRGM.
+2. **Mesurez par les trous de carotte** : le pénétromètre donne la résistance du sol, une tarière à main ramène sa nature.
+3. **Calculez deux fois**, avec le sol le plus mou possible, puis le plus raide. Le bouton ± le fait en une fois.
+4. **Comparez.** Si la réponse est la même, un essai de plus n'y changerait rien : écrivez-le dans l'avis. Si elle bascule, faites mesurer la couche qui la fait basculer, et elle seule.
+
+[exemple] Dallage de l'exemple, avec un sol deux fois plus mou, puis deux fois plus raide. Machine : taux de **{exemple:dl_mou}**, puis **{exemple:dl_raide}**. Stockage étalé : **{exemple:dl_smou}**, puis **{exemple:dl_sraide}**. La réponse ne change pas : ici, un essai de plus n'y changerait rien.
+
+Un géotechnicien s'impose dans quatre cas : la réponse bascule et la charge est lourde ; le dallage s'est déjà enfoncé ; le sol est un remblai récent, une argile molle ou de la tourbe ; on prévoit une fondation nouvelle. Demandez alors un diagnostic limité à la question posée (mission G5 de la norme NF P94-500), avec le module E<sub>M</sub> et le coefficient α de chaque couche.
+
 ### Dallage ou plancher ?
 
 | | Dallage | Plancher |
@@ -268,6 +281,8 @@ En cas de doute, percer un petit trou. Un dallage peut aussi cacher un vide, ou 
 - **Les joints** : où ils sont, et s'ils relient les panneaux. Un joint scié sur un treillis continu relie ; un arrêt de coulage lisse, non.
 - **Le sol sous chaque carotte**, au pénétromètre, jusqu'au refus. Un remblai mal tassé le long d'un mur ou d'une tranchée change tout.
 - **Les vides** : un son creux au marteau demande une vérification avant toute charge.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 

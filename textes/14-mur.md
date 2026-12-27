@@ -256,6 +256,8 @@ Il porte aussi ce qui passe au-dessus des fenêtres. Divisez toute cette charge 
 - **Les appuis** : ouvrir un empochement pour mesurer la profondeur, et voir l'état du bois ou de l'acier.
 - **Les attaches** entre plancher et mur.
 
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
+
 ## Que faire si la limite est dépassée ?
 
 « Chercher un renfort » essaie un appui plus grand sous la poutre, et un plancher posé plus loin dans le mur. L'épaisseur de la platine ou du sommier reste à calculer.
