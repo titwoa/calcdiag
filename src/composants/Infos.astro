@@ -1,0 +1,30 @@
+---
+// Les pages autour des calculs : aide, méthode, participer, à propos. Textes : textes/0-<page>.md ; la méthode : 0-regles.md et 0-relectures.md. Dans le fichier unique, ce sont des onglets.
+import { marked } from 'marked';
+import Participer from './Participer.astro';
+import { colophon, elements, infos, lien, relectureDe, seul, site } from '../elements';
+import { methode, regles, relectures } from '../regles';
+import { revisionDe } from '../revisions';
+import { renvoi } from '../textes';
+const { id } = Astro.props as { id: string }, i = infos.find((x) => x.id === id)!, s = site.meta, c = colophon.meta, m = methode.meta, r = relectures.meta;
+const pages = (l: Record<string, string>) => Object.keys(l).map((p) => p === 'commun' ? null : elements.find((e) => e.id === p)!).filter(Boolean) as typeof elements;
+---
+<section class="infos" id={`panneau-${id}`} data-element={seul ? id : undefined} hidden={seul}>
+  <div class="page">
+    {seul ? <h2 class="tete">{i.titre}</h2> : <h1 class="tete">{i.titre}</h1>}
+    {i.chapeau && <p class="intro">{i.chapeau}</p>}
+    {id === 'participer' && <Participer />}
+    {id === 'colophon' && <article class="colophon"><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li><a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>}
+    {id === 'aide' && <article set:html={i.html} />}
+    {id === 'methode' && <article>
+      <Fragment set:html={methode.html} />
+      <h2 id="methode-relectures">{r.titre}</h2><p>{r.chapeau} {!r.relectures.length && <strong>{r.aucune}</strong>}</p>
+      <div class="table-large"><table class="tableau"><thead><tr>{r.colonnes.map((x: string) => <th>{x}</th>)}</tr></thead><tbody>{elements.map((e) => <tr><td><a href={lien(e.id)}>{e.meta.onglet}</a></td><td>{revisionDe(e.id) || '—'}</td><td>{relectureDe(e.id)}</td></tr>)}</tbody></table></div>
+      <details><summary>{r.fiche_titre}</summary><ul>{r.fiche.map((x: string) => <li>{x}</li>)}</ul><p set:html={marked.parseInline(r.envoi)} /></details>
+      <h2 id="methode-ecarts">{m.ecarts_titre}</h2><ul>{regles.filter((x) => x.ecart).map((x) => <li><a href={`#methode-${x.id}`}>{x.nom}</a>. {x.ecart}</li>)}</ul>
+      <h2 id="methode-regles">{m.regles_titre}</h2><p>{m.chapeau}</p>
+      <dl class="etats">{Object.entries(m.etats as Record<string, string>).filter(([k]) => regles.some((x) => x.etat === k)).map(([k, v]) => <div><dt class={`lu-${k}`}>{v}</dt><dd>{m.etats_aide[k]}</dd></div>)}</dl>
+      <div class="table-large"><table class="tableau regles"><thead><tr><th>{m.colonnes.regle}</th><th>{m.colonnes.texte}</th><th>{m.colonnes.etat}</th><th>{m.colonnes.pages}</th></tr></thead><tbody>{regles.map((x) => <tr id={`methode-${x.id}`}><td><b>{x.nom}</b>{x.note && <small>{x.note}</small>}{x.ecart && <small>{x.ecart}</small>}{x.renvoi && <small set:html={renvoi(x.renvoi)} />}</td><td>{x.texte}</td><td class={`lu-${x.etat}`}>{m.etats[x.etat]}</td><td>{pages(x.lignes).map((e) => <a href={lien(e.id)}>{e.meta.onglet}</a>)}</td></tr>)}</tbody></table></div>
+    </article>}
+  </div>
+</section>

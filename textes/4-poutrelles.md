@@ -237,7 +237,7 @@ On ne peut pas en choisir une au hasard dans la liste. À hauteur égale (16+4),
 - **Le treillis de cette dalle** : un panneau connu se choisit dans la liste, sinon saisir le diamètre et l'espacement des fils.
 - **La contre-flèche ou la flèche actuelle**, au niveau, plancher vide.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Charge | Pistes, de la plus simple à la plus lourde |
 |---|---|

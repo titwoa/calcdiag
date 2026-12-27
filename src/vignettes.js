@@ -19,5 +19,5 @@ export function vignette(id, textes) {
   const svg = String(zones[VUE[id]]?.innerHTML || "").match(/<svg[\s\S]*?<\/svg>/)?.[0];
   if (!svg || !r?.V) throw new Error(`Accueil : pas de croquis ou de verdict pour « ${id} »`);
   const taux = Math.max(...r.V.map(v => v.taux));
-  const e = issue(r.V); return { taux: pct(taux), classe: e === "hors" || e === "nonv" ? "juste" : classe(taux), issue: { ok: "OK", nok: "NOK", hors: "hors domaine", nonv: "non vérifié" }[e], svg: svg.replace(/viewBox="[^"]*"/, m => CADRE[id] ? `viewBox="${CADRE[id]}"` : m).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/ data-charge(="[^"]*")?/g, "").replace(/\b(id="|url\(#)([\w-]+)/g, `$1mini-${id}-$2`).replace(/ (tabindex|role|aria-[a-z]+)="[^"]*"/g, m => m.includes("aria-hidden") ? m : "") };
+  const e = issue(r.V); return { taux: pct(taux), classe: e === "hors" || e === "nonv" ? "juste" : classe(taux), issue: { ok: "vérifié", nok: "dépassé", hors: "hors domaine", nonv: "non vérifié" }[e], svg: svg.replace(/viewBox="[^"]*"/, m => CADRE[id] ? `viewBox="${CADRE[id]}"` : m).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/ data-charge(="[^"]*")?/g, "").replace(/\b(id="|url\(#)([\w-]+)/g, `$1mini-${id}-$2`).replace(/ (tabindex|role|aria-[a-z]+)="[^"]*"/g, m => m.includes("aria-hidden") ? m : "") };
 }

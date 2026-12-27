@@ -2,6 +2,7 @@
 # Accueil : ce qu'il reste à faire, et comment participer. Une ligne faite se retire d'ici ; elle reste dans l'historique de Git.
 # Le lien vers GitHub s'affiche quand « avis: ouvert » vaut true dans 0-site.md. Les limites de chaque page sont reprises toutes seules de « Ce que cette page ne vérifie pas ».
 titre: "Ce qu'il reste à faire, et comment participer"
+chapeau: "Ce qui n'est pas vérifié, ce qui manque, et comment aider."
 texte: "Ce site est un travail en cours. Voici ce qui n'est pas encore vérifié, les questions qui restent ouvertes et ce qui manque. Un ingénieur, un artisan ou un curieux peut faire avancer chacune de ces lignes."
 lien: "Voir le projet sur GitHub"
 suivre: "Voir les questions déjà posées"

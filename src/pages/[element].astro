@@ -1,9 +1,11 @@
 ---
-// Une page par élément. Dans le fichier unique, ces pages n'existent pas : ce sont les onglets de l'accueil.
+// Une page par élément, puis les pages autour (aide, méthode, participer, à propos). Dans le fichier unique, ces pages n'existent pas : ce sont les onglets de l'accueil.
 import Gabarit from '../composants/Gabarit.astro';
 import Element from '../composants/Element.astro';
-import { elements, seul } from '../elements';
-export const getStaticPaths = () => seul ? [] : elements.map((e) => ({ params: { element: e.id }, props: e }));
-const e = Astro.props;
+import Infos from '../composants/Infos.astro';
+import { elements, infos, seul } from '../elements';
+export const getStaticPaths = () => seul ? [] : [...elements.map((e) => ({ params: { element: e.id }, props: { e, i: null } })), ...infos.map((i) => ({ params: { element: i.id }, props: { e: null, i } }))];
+const { e, i } = Astro.props as { e: (typeof elements)[number] | null; i: (typeof infos)[number] | null };
 ---
-<Gabarit titre={e.meta.titre} description={e.meta.chapeau} actif={e.id} ids={[e.id]}><Element {...e} /></Gabarit>
+{e ? <Gabarit titre={e.meta.titre} description={e.meta.chapeau} actif={e.id} ids={[e.id]}><Element {...e} /></Gabarit>
+   : <Gabarit titre={i!.titre} description={i!.chapeau} info={i!.id}><Infos id={i!.id} /></Gabarit>}

@@ -238,7 +238,7 @@ La nuance ne se lit pas à l'œil. Sans document ni essai, choisissez « Autre �
 - **Ce qui tient la semelle du haut** : solives, attaches, contreventement.
 - **La rouille**, surtout dans les murs humides et sur les appuis.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

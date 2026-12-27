@@ -1,9 +1,9 @@
 ---
 // Questions et commentaires des internautes. La page prépare le message ; l'internaute l'envoie lui-même sur GitHub. Réglages : « avis » dans textes/0-site.md.
 import { site } from '../elements';
-const { onglet } = Astro.props as { onglet: string }, a = site.meta.avis;
+const { onglet, revision = '' } = Astro.props as { onglet: string; revision?: string }, a = site.meta.avis;
 ---
-<form class="avis-lecteur" data-avis={JSON.stringify({ ...a, onglet })}>
+<form class="avis-lecteur" data-avis={JSON.stringify({ ...a, onglet, rev: revision })}>
   <h2>{a.titre}</h2>
   <p>{a.texte}</p>
   <label>{a.genre}<select>{a.genres.map((g: string) => <option>{g}</option>)}</select></label>

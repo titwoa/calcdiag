@@ -1,5 +1,6 @@
 ---
-titre: "Colophon"
+titre: "À propos et colophon"
+chapeau: "Qui a écrit ce site, comment, avec quels outils et sous quelles licences."
 # La phrase affichée dépend de « avis: ouvert » dans 0-site.md : false avant la mise en ligne, true après.
 etat_avant: "Le site n'est pas encore en ligne. Les étapes 5 et 6 décrivent la publication prévue."
 etat_apres: "Ce site est en ligne, publié par GitHub Pages."

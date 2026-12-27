@@ -11,7 +11,7 @@ const { meta: m } = Astro.props as { meta: Record<string, any> }, f = m.fichier;
   </div>
   <div class="centre">
     <div class="bandeau releve">
-      <button type="button" class="fort" data-id="enregistrer">{f.enregistrer}</button><button type="button" data-id="ouvrir">{f.ouvrir}</button><button type="button" data-id="effacer">{f.effacer}</button>
+      <button type="button" class="fort" data-id="enregistrer">{f.enregistrer}</button><button type="button" data-id="tableur">{f.tableur}</button><button type="button" data-id="ouvrir">{f.ouvrir}</button><button type="button" data-id="effacer">{f.effacer}</button>
       <input type="file" accept=".json,application/json" data-id="fichier" hidden aria-label={f.ouvrir}>
       <span data-id="message" role="status"></span><a class="vers" href="#ouvrage-texte">{site.meta.commun.boutons.explications} ↓</a>
     </div>

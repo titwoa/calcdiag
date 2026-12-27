@@ -10,7 +10,7 @@ const limites = elements.flatMap((e) => { const s = e.sommaire.find((x) => x.tit
 if (limites.length < 10) throw new Error('Accueil : les titres « Ce que cette page ne vérifie pas » ont changé, voir Participer.astro');
 ---
 <section class="participer" id="site-participer">
-  <h2>{p.titre}</h2><p class="intro">{p.texte}</p>
+  <p class="intro">{p.texte}</p>
   <div class="chantiers">{p.groupes.map((g: any) => <div class="chantier"><h3>{g.nom}</h3><p>{g.chapeau}</p><ul>{g.points.map((x: string) => <li set:html={marked.parseInline(x)} />)}</ul></div>)}</div>
   <h3>{p.limites_titre}</h3><p>{p.limites_texte}</p>
   <p class="limites">{limites.map(({ e, href }) => <a href={href} data-mat={familleDe(e.id).id}><Fragment set:html={icone(e.id)} />{e.meta.onglet}</a>)}</p>

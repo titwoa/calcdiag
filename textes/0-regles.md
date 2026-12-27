@@ -20,6 +20,9 @@ etats_aide:
   memoire: "Écrit sans avoir pu lire le texte : à confronter."
   site: "Équilibre, géométrie ou choix du site : aucune norme n'est invoquée."
 ecarts_titre: "Écarts volontaires avec les textes"
+regles_titre: "Chaque règle, et ce qui a été lu"
+titre_page: "Méthode et validation"
+chapeau_page: "Ce que suivent les calculs, comment ils sont contrôlés, et ce que personne n'a encore vérifié."
 regles:
   # ---- Charges
   - { id: "poids-volumiques", nom: "Poids volumiques : béton armé 25 kN/m³, acier 77 kN/m³", texte: "EN 1991-1-1:2002, annexe A, tableaux A.1 et A.4", etat: anglais, lignes: { poutre: "poids", plancher: "poids_de_la_dalle poids_porte_par_la_poutre", poteau: "poids", semelle: "semelle", filante: "semelle", profile: "poids", longrine: "poids", descente: "planchers poutres dessus" } }
@@ -74,3 +77,21 @@ regles:
   - { id: "ec3-boulons", nom: "Éclisse : boulons d'acier, section nette, glissement", texte: "EN 1993-1-8:2005, 3.6 et 3.9 ; EN 1993-1-1:2005, 6.2.5", etat: anglais, lignes: { solive: "moment_eclisse section_plats plat effort_aile boulon_eclisse moment_groupe boulon_ame section_nette glissement masse" } }
   - { id: "ec5-fleches", nom: "Flèches du bois", texte: "EN 1995-1-1:2004+A1:2008, 2.2.3 et 7.2", etat: anglais, lignes: { solive: "fleche_debut fleche_finale" } }
 ---
+
+## Ce que vaut un résultat de ce site
+
+C'est une estimation préliminaire, d'après les Eurocodes et leurs valeurs conseillées. Les annexes nationales françaises n'ont pas été lues : elles peuvent changer des charges, des coefficients et des limites. Un résultat du site ne vaut pas justification réglementaire.
+
+## Comment les calculs sont contrôlés
+
+- **Valeurs de référence** : des exemples résolus, avec leur source, dont des cas publiés par la validation du logiciel code_aster, d'EDF.
+- **Ce qui doit toujours rester vrai** : une charge plus forte ne baisse jamais un taux, plus d'acier ne diminue jamais une résistance. Ces règles sont essayées sur des cas tirés au hasard et sur des cas limites.
+- **Lignes affichées** : un programme relit les formules écrites à l'écran, refait l'opération et compare au résultat affiché.
+- **Pendant votre calcul** : la page contrôle aussi son propre résultat, par exemple l'équilibre d'une section. Si un contrôle échoue, la note n'est pas produite.
+- **Second programme** : sur le poste de l'auteur, les calculs sont comparés à ceux des guides, écrits à part en Python.
+
+Une faute dans les contrôles du dépôt arrête la publication. Les défauts trouvés, corrigés ou non, sont listés dans le fichier [DEFAUTS.md](https://github.com/titwoa/calcdiag/blob/main/DEFAUTS.md).
+
+## Ce que ces contrôles ne prouvent pas
+
+Le site et les programmes de comparaison ont été écrits par la même intelligence artificielle, d'après les mêmes lectures. Une règle mal comprise peut donc se retrouver des deux côtés. Seules la relecture d'un ingénieur et la comparaison à des cas réels peuvent lever ce doute.

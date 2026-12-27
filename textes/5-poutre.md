@@ -142,7 +142,7 @@ alertes:
   peu_armee: "Poutre peu armée : {a} cm², sous le minimum de l'Eurocode 2 ({m}, article 9.2.1.1). La rupture peut suivre de près la première fissure."
   peu_cadres: "Trop peu de cadres : {a} % de la section de béton, pour {m} % au moins (article 9.2.2)."
   cadres_espaces: "Cadres trop espacés : {a} cm, pour {m} cm au plus (article 9.2.2)."
-  ancrage: "Tranchant : OK seulement si les barres du bas sont bien ancrées sur les appuis ({renvoi:f-db-ancrage})."
+  ancrage: "Tranchant : verdict valable seulement si les barres du bas sont bien ancrées sur les appuis ({renvoi:f-db-ancrage})."
   barre_douteuse: "Barres dites à reliefs, mais acier de moins de 300 MPa : c'est plutôt la nuance des barres lisses. Vérifiez sur place."
 calcul_note: "Méthode : {renvoi:ch-db-methode}. Flèches : {renvoi:f-db-els}. Coefficients 1,35 et 1,5 : Eurocode 0."
 calcul:
@@ -330,7 +330,7 @@ Saisissez le diamètre de barre qui reste, sous « État relevé ». Cliquez sur
 - **La rouille.** Saisir le diamètre qui reste : 16 mm réduits à 14, c'est déjà 23 % d'acier en moins.
 - **La portée.** Compter la distance entre appuis, plus de chaque côté la moitié de l'appui, sans dépasser la moitié de la hauteur de la poutre (Eurocode 2, 5.3.2.2).
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

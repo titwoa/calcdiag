@@ -164,7 +164,7 @@ alertes:
   poutre_peu_armee: "Poutre peu armée : {a} cm², sous le minimum de l'Eurocode 2 ({m}, article 9.2.1.1)."
   peu_cadres: "Trop peu de cadres dans la poutre : {a} % de la section de béton, pour {m} % au moins (article 9.2.2)."
   cadres_espaces: "Cadres trop espacés : {a} cm, pour {m} cm au plus (article 9.2.2)."
-  ancrage: "Tranchant de la poutre : OK seulement si les barres du bas sont bien ancrées sur les poteaux. Comptez-les près de l'appui ({renvoi:f-db-ancrage})."
+  ancrage: "Tranchant de la poutre : verdict valable seulement si les barres du bas sont bien ancrées sur les poteaux. Comptez-les près de l'appui ({renvoi:f-db-ancrage})."
   porteurs_espaces: "Porteurs trop espacés sous une charge concentrée : {a} cm, pour {m} cm au plus (article 9.3.1.1)."
   porteurs_ecartes: "Porteurs trop espacés : {a} cm, pour {m} cm au plus (article 9.3.1.1)."
   barre_douteuse: "Barres dites à reliefs, mais acier de moins de 300 MPa : c'est plutôt la nuance des barres lisses. Vérifiez sur place."
@@ -373,7 +373,7 @@ Si la dalle ou la poutre continue au-delà de l'appui et que vous avez relevé d
 - La résistance du béton, sur carottes.
 - La hauteur utile d compte le plus : sur une dalle de 16 cm, un acier 1 cm trop haut enlève environ 8 % de résistance en flexion.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

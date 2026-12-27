@@ -36,10 +36,15 @@ champs:
   fyk: "Acier, fyk"
 aides:
   charges: "Valeurs conseillées par l'Eurocode 1 (tableaux 6.2 et 6.4) et l'Eurocode 0. L'annexe nationale française peut les modifier : elle n'a pas été lue. Une charge pesée ou lue sur une fiche vaut mieux."
+  usage: "Attention : ces charges sont les valeurs conseillées de l'Eurocode, pas celles de l'annexe nationale française, qui n'a pas été lue. En France, certaines peuvent être plus fortes, par exemple pour un commerce. Vérifiez la valeur avant de vous y fier."
   materiaux: "Dates et nuances : {renvoi:f-nuances}. Une date ne prouve pas la nuance : dégagez une barre."
   sol: "Une seule valeur pour tout le bâtiment suppose un sol partout semblable. Les onglets Portance, Dallage, Semelle isolée et Semelle filante la reprennent."
 fichier:
   enregistrer: "Enregistrer le relevé"
+  tableur: "Résultats pour tableur"
+  tableur_vide: "Aucun élément rempli : il n'y a pas encore de résultat à écrire."
+  tableur_ecrit: "Tableau enregistré dans vos téléchargements."
+  tableur_colonnes: ["Élément", "Taux", "Taux au plus bas", "Taux au plus haut", "Réponse", "Valeurs mesurées ou lues", "Valeurs supposées"]
   ouvrir: "Ouvrir un relevé"
   effacer: "Tout effacer"
   enregistre: "Relevé enregistré dans vos téléchargements."
@@ -110,16 +115,16 @@ Peu de valeurs sont sûres dans un ouvrage existant. Sous chaque case, le bouton
 
 Le bouton « Proposer des doutes » remplit des fourchettes types, celles du guide. Ce sont des hypothèses de départ, pas des mesures. La page calcule l'effet de chaque doute pris seul, puis les combine. Pour la plage probable, elle suppose les doutes indépendants et ajoute leurs effets en carré. Ce n'est pas une garantie : des doutes liés entre eux, comme deux mesures faites avec le même appareil mal réglé, peuvent tous se tromper du même côté.
 
-## OK, NOK, ou pas de verdict
+## Vérifié, dépassé, ou pas de verdict
 
 Une vérification peut avoir quatre issues.
 
-- **OK** : l'effet de la charge reste sous la limite, et la formule s'applique.
-- **NOK** : la limite est dépassée.
+- **Vérifié** : l'effet de la charge reste sous la limite, et la formule s'applique.
+- **Dépassé** : la limite est dépassée.
 - **Hors domaine** : la formule ne vaut plus. C'est le cas d'un béton plus faible que C12/15, d'une poutre qui a trop ou trop peu d'acier, ou de cadres trop espacés.
 - **Non vérifié** : la page ne sait pas conclure. C'est le cas de l'ancrage de barres lisses, ou dont on ignore la surface.
 
-Dans les deux derniers cas, le taux est donné pour information, mais la page n'écrit jamais « OK » et ne donne pas de charge admissible. Un taux au-dessus de 1 reste un NOK.
+Dans les deux derniers cas, le taux est donné pour information, mais la page n'écrit jamais « vérifié » et ne donne pas de charge admissible. Un taux au-dessus de 1 reste un dépassement.
 
 ## Le béton, d'après les carottes : pas à pas
 

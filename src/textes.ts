@@ -29,6 +29,9 @@ function blocs(texte: string, meta: any, nom: string) {
     const i = s.indexOf(' | '), n = s.slice(0, i); connu(n); return `<div class="formule"><span class="nom-formule">${n}</span>${enLigne(s.slice(i + 3))}</div>`;
   });
 }
+//   {onglet:nom} : nom court d'une page ; (lien:nom) : adresse d'une page du site
+const onglet = (p: string) => { const n = noms.find((x) => x.replace(/^\d+-/, '') === p); if (!n) throw new Error(`Page inconnue : « ${p} »`); return lire(n).meta.onglet as string; };
+export const renvoi = (cle: string) => { const r = (donnees.renvois as any)[cle]; if (!r) throw new Error(`Renvoi inconnu : « ${cle} »`); return `<a class='pdf' target='_blank' rel='noopener' href='${lienGuide(r.guide)}#page=${r.page}'>guide${N}${r.guide}, partie${N}${r.numero}, page${N}${r.page}</a>`; };
 export function lire(nom: string) {
   const brut = bruts[`../textes/${nom}.md`];
   if (!brut) throw new Error(`Texte introuvable : textes/${nom}.md`);
@@ -37,7 +40,7 @@ export function lire(nom: string) {
     if (r === undefined) throw new Error(`textes/${nom}.md : ${genre} inconnu, « ${cle} »`);
     return genre === 'renvoi' ? `⟦${cle}⟧` : r;
   });
-  const m = insecables(complet).replace(/⟦([\w-]+)⟧/g, (_, cle) => { const r = (donnees.renvois as any)[cle]; return `<a class='pdf' target='_blank' rel='noopener' href='${lienGuide(r.guide)}#page=${r.page}'>guide${N}${r.guide}, partie${N}${r.numero}, page${N}${r.page}</a>`; }).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const m = insecables(complet).replace(/⟦([\w-]+)⟧/g, (_, cle) => renvoi(cle)).replace(/\{onglet:(\w+)\}/g, (_, p) => onglet(p)).replace(/\(lien:(\w+)\)/g, (_, p) => `(${process.env.SEUL ? `#${p}` : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${p}/`})`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`En-tête absent : textes/${nom}.md`);
   // Chaque titre « ## » reçoit une ancre (#poutre-3) ; sous « ## Questions fréquentes », chaque « ### » devient une question dépliable.
   const id = nom.replace(/^\d+-/, ''), sommaire: { ancre: string; titre: string }[] = [];

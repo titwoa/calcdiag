@@ -153,7 +153,7 @@ verifs:
   N: "Compression seule | 6.1"
 alertes:
   favorable: "Le cas le plus sévère est celui du poteau peu chargé : le poids seul, compté à 1,0 (N = {n} kN), avec le même moment. Peu comprimé, un poteau résiste moins bien à la flexion."
-  recoupe: "Les deux méthodes ne sont pas d'accord : la formule française simplifiée donne un taux de {p}. Ne pas s'appuyer sur ce OK sans l'avis d'un ingénieur."
+  recoupe: "Les deux méthodes ne sont pas d'accord : la formule française simplifiée donne un taux de {p}. Ne pas s'appuyer sur ce verdict sans l'avis d'un ingénieur."
   encastre: "Un encastrement parfait n'existe pas : le vrai β est plus grand que celui du schéma. À ne garder que si la semelle ou les poutres bloquent vraiment la rotation ; sinon, choisir des rotules."
   deplacable: "Tête déplaçable : avec β = 1, les poutres et la semelle sont supposées bloquer parfaitement la rotation. Dans un vrai portique, β est plus grand : 1,22 au moins avec la souplesse minimale conseillée par l'Eurocode 2 (5.8.3.2). Cette page ne compte pas les forces horizontales (vent, chocs) : à faire étudier par un ingénieur."
   libre: "Poteau libre en tête : le bâtiment n'est pas tenu par ses murs. Cette page ne compte pas les forces horizontales (vent, chocs) : à faire étudier par un ingénieur."
@@ -381,7 +381,7 @@ Une barre rouillée compte avec le diamètre qui reste. Le béton éclaté est r
 - **Les cadres** : trop espacés, ils laissent les barres se tordre. Mesurez aussi leur écart près des planchers et des poutres, où ils doivent être plus serrés.
 - **Les dégâts** : éclats en pied, rouille, choc de chariot.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

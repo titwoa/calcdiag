@@ -1,6 +1,7 @@
 ---
 // Sous l'outil : les explications, le sommaire, les renvois aux guides et les autres éléments.
-import { chargesDe, elements, familleDe, lien, site } from '../elements';
+import { revisionDe } from '../revisions';
+import { chargesDe, relectureDe, elements, familleDe, lien, site } from '../elements';
 import Photo from './Photo.astro';
 import Documents from './Documents.astro';
 import Avis from './Avis.astro';
@@ -11,7 +12,8 @@ const { id, meta: m, html, sommaire } = Astro.props, mots = site.meta.commun, ca
   <article><Photo nom={familleDe(id).id} credit /><Fragment set:html={html} />
     {cas.length > 0 && <Fragment><h2 id={`${id}-charges`}>{mc.titre}</h2><p>{mc.chapeau}</p>
       <table class="tableau"><thead><tr>{mc.colonnes.map((c: string) => <th>{c}</th>)}</tr></thead><tbody>{cas.map((c) => <tr><td>{c.nom}</td><td class={`cas-${c.etat === '-' ? 'O' : c.etat}`}>{c.mot}</td><td>{c.note}</td></tr>)}</tbody></table></Fragment>}
-    <Avis onglet={m.onglet} /></article>
+    <p class="revision"><b>{mots.version.page}</b> : {revisionDe(id) && `${revisionDe(id)}. `}{relectureDe(id)} <a href={lien('methode')}>{site.meta.pages.methode.nom}</a></p>
+    <Avis onglet={m.onglet} revision={revisionDe(id)} /></article>
   <aside>
     <nav class="carte" aria-label={mots.sommaire}><h3>{mots.sommaire}</h3>{sommaire.map((s) => <a href={`#${s.ancre}`}>{s.titre}</a>)}{cas.length > 0 && <a href={`#${id}-charges`}>{mc.titre}</a>}</nav>
     <div class="carte"><h3>{mots.dans_guide}</h3>{(m.guide ?? []).map((g: string) => <p set:html={g} />)}<Documents court /></div>

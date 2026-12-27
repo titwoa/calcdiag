@@ -390,7 +390,7 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 - **Les entailles et les gros nœuds**, surtout en bas, au milieu.
 - **Le chemin d'accès** : escalier, paliers, longueur qui peut tourner.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

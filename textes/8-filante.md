@@ -310,7 +310,7 @@ Sources : NF P94-261, lue dans le guide du Cerema sur les fondations superficiel
 - **Le sol**, par un essai au pied de la fondation.
 - **Les fissures en escalier** du mur : elles signalent un sol qui cède.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

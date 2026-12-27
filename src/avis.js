@@ -10,7 +10,7 @@ for (const f of document.querySelectorAll("[data-avis]")) {
   const message = () => {
     const texte = zone.value.trim(); if (!texte) { etat.textContent = a.vide; zone.focus(); return null; }
     const taux = propre(page?.querySelector(".verdict .grand")?.textContent), plus = f.querySelector("[type=checkbox]").checked && page ? `\n\n**${a.valeurs}**\n\n${valeurs(page)}${taux ? `\n\n**${a.verdict}** : ${taux}` : ""}` : "";
-    return { titre: `[${a.onglet}] ${propre(texte).slice(0, 70)}`, corps: `**${f.querySelector("select").value}**\n\n${texte}\n\n${a.page} : ${a.onglet}${plus}` };
+    return { titre: `[${a.onglet}] ${propre(texte).slice(0, 70)}`, corps: `**${f.querySelector("select").value}**\n\n${texte}\n\n${a.page} : ${a.onglet}${a.rev ? `\n${a.revision} : ${a.rev}` : ""}${plus}` };
   };
   f.addEventListener("submit", ev => {
     ev.preventDefault(); if (!a.ouvert) return; const m = message(); if (!m) return; etat.textContent = "";

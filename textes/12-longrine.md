@@ -213,7 +213,7 @@ Une dalle pleine partage déjà la charge par ses aciers en travers. Voir l'ongl
 - **La planéité du sol** : un vide sous le profilé annule le partage.
 - **Le poids et les pieds de la machine**, d'après sa fiche.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

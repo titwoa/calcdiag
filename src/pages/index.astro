@@ -3,8 +3,9 @@
 import Gabarit from '../composants/Gabarit.astro';
 import Element from '../composants/Element.astro';
 import Accueil from '../composants/Accueil.astro';
-import { elements, seul } from '../elements';
+import Infos from '../composants/Infos.astro';
+import { elements, infos, seul } from '../elements';
 ---
 {seul
-  ? <Gabarit ids={elements.map((e) => e.id)}><Accueil />{elements.map((e) => <Element {...e} />)}</Gabarit>
+  ? <Gabarit ids={elements.map((e) => e.id)}><Accueil />{elements.map((e) => <Element {...e} />)}{infos.map((i) => <Infos id={i.id} />)}</Gabarit>
   : <Gabarit><Accueil /></Gabarit>}

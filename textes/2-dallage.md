@@ -269,7 +269,7 @@ En cas de doute, percer un petit trou. Un dallage peut aussi cacher un vide, ou 
 - **Le sol sous chaque carotte**, au pénétromètre, jusqu'au refus. Un remblai mal tassé le long d'un mur ou d'une tranchée change tout.
 - **Les vides** : un son creux au marteau demande une vérification avant toute charge.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

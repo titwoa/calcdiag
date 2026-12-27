@@ -145,7 +145,7 @@ Un dallage ne se juge pas avec cette page : il répartit la charge sur le sol pa
 - **L'essai**, au pied de l'appui étudié, jusqu'à une fois et demie la largeur sous la semelle.
 - **L'eau** : son niveau, et la saison du relevé.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

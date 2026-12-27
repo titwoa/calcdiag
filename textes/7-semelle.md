@@ -305,7 +305,7 @@ La pression devient plus forte d'un côté, et la méthode de cette page ne vaut
 - **Le sol**, par un essai au pied de la fondation.
 - **Les signes d'enfoncement** : fissures en escalier, sol creusé autour du poteau.
 
-## Que faire si le verdict est NOK ?
+## Que faire si la limite est dépassée ?
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

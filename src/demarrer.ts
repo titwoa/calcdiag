@@ -5,7 +5,7 @@ import { monter as monterOuvrage } from './calcul/ouvrage.js';
 const fichiers = import.meta.glob(['./calcul/*.js', '!./calcul/moteur*.js', '!./calcul/{commun,releve,onglet,doutes,sol,acier,ouvrage}.js'], { eager: true, import: 'default' }) as Record<string, any>;
 const modules = Object.fromEntries(Object.entries(fichiers).map(([k, v]) => [k.split('/').pop()!.replace('.js', ''), v]));
 const textes = JSON.parse(document.getElementById('textes')!.textContent!), sections = [...document.querySelectorAll<HTMLElement>('[data-element]')], seul = !!document.querySelector('nav[data-seul]'), familles = [...document.querySelectorAll<HTMLAnchorElement>('nav[data-seul] [data-famille]')], prets = new Map<HTMLElement, any>();
-function preparer(s: HTMLElement) { const id = s.dataset.element!; if (id === 'site') return;                     // l'accueil n'a rien à calculer
+function preparer(s: HTMLElement) { const id = s.dataset.element!; if (!textes[id]) return;                       // l'accueil, l'aide et la méthode n'ont rien à calculer
   if (prets.has(s)) return prets.get(s).relire(); prets.set(s, id === 'ouvrage' ? monterOuvrage(s, textes[id], null, id, modules) : monter(s, textes[id], modules[id], id, modules)); }
 function ouvrir() {
   const ancre = location.hash.slice(1), voulu = ancre.split('-')[0], s = sections.find((x) => x.dataset.element === voulu) ?? sections[0];   // #poutre : l'onglet ; #poutre-3 : un titre de ses explications

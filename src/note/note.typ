@@ -57,7 +57,8 @@
 = #d.t_calcul
 #block(below: 4pt, text(gris, d.calcul_note))
 #for g in d.calcul {
-  groupe(g, (39mm, 1fr, 1.15fr, 24mm), (left, left, left, right), g.lignes.map(l => (l.at(0), l.at(1), text(gris, if l.at(2) == none [] else { l.at(2) }), strong(l.at(3)))).flatten())
+  groupe(g, (39mm, 1fr, 1.15fr, 24mm), (left, left, left, right), g.lignes.map(l => { let c(x) = if l.at(4) == none { x } else { table.cell(stroke: (bottom: none), x) }
+    (c(l.at(0)), c(l.at(1)), c(text(gris, if l.at(2) == none [] else { l.at(2) })), c(strong(l.at(3)))) + if l.at(4) != none { (table.cell(colspan: 4, stroke: (top: none), inset: (x: 3pt, top: 0pt, bottom: 2pt), link(l.at(4).lien, text(6.5pt, gris, l.at(4).mot))),) } }).flatten())
 }
 
 #if d.graphes.len() > 0 [
@@ -79,6 +80,11 @@
 #block(breakable: false, width: 100%)[
   = #d.t_portee
   #table(columns: (39mm, 1fr), stroke: (x: none, y: trait), inset: serre, ..d.portee.map(l => (text(gris, l.at(0)), l.at(1))).flatten())
+]
+
+#if d.annexe.len() > 0 [
+  = #d.t_annexe
+  #for (nom, texte, lu, note, lien) in d.annexe { block(breakable: false, above: 6pt, below: 6pt)[#link(lien, strong(nom)) \ #texte #text(gris)[(#lu)]#if note != "" [ \ #text(8pt, note)]] }
 ]
 
 // ---- Feuilles A3 : cadre, dessins, nomenclature, notes et cartouche

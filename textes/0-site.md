@@ -51,8 +51,12 @@ accueil:
   note_points: ["Le verdict et chaque vérification, avec l'article de l'Eurocode", "Vos données, et leurs doutes si vous en avez saisi", "Les formules, avec vos valeurs", "Les efforts et les déformées", "Les dessins cotés, au trait, sur une feuille A3"]
   note_lien: "Ouvrir l'exemple en PDF"
   note_image: "Première page de la note de calcul d'une poutre en bois, et le plan de son renfort sur une feuille A3."
-colophon_lien: "À propos et colophon"
-participer_lien: "Reste à faire, et participer"
+# Pages autour des calculs, dans l'ordre des menus : nom court ; leurs textes sont dans 0-<page>.md (« methode » : 0-regles.md)
+pages:
+  aide: { nom: "Aide" }
+  methode: { nom: "Méthode" }
+  participer: { nom: "Participer" }
+  colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
 documents_texte: "Les deux guides expliquent les méthodes et leurs sources. Les renvois marqués PDF ouvrent le guide à la bonne page."
@@ -79,6 +83,7 @@ avis:
   vide: "Écrivez d'abord votre message."
   lire: "Lire les questions déjà posées"
   page: "Page"
+  revision: "Révision"
   valeurs: "Valeurs saisies"
   verdict: "Taux affiché"
 commun:
@@ -98,10 +103,23 @@ commun:
     texte: "Version du {j}, commit {c}"
     modifie: "avec des modifications non enregistrées"
     inconnue: "Version inconnue"
+    # Révision d'une page : {n} modifications de son texte ou de son calcul, la dernière le {j}, commit {c}
+    revision: "révision {n} du {j}, commit {c}"
+    page: "Cette page"
+    regle: "Règle suivie et texte lu"
+    annexe: "Joindre le détail des règles suivies"
   note:
     portee: "Ce que vaut cette note"
     p_programme: "Programme"
     p_referentiel: "Textes suivis"
+    p_revision: "Page"
+    p_relecture: "Relecture"
+    p_controles: "Contrôles"
+    p_controles_texte: "Avant chaque mise en ligne, le programme est comparé à des valeurs de référence et à des cas tirés au hasard ; une faute arrête la publication. Ces contrôles ne remplacent pas une relecture."
+    p_ecarts: "Écarts volontaires avec les textes"
+    p_empreinte: "Empreinte des données"
+    p_empreinte_texte: "SHA-256 des noms et valeurs du tableau « Données relevées » : {h}"
+    annexe: "Règles suivies et textes lus"
     p_statut: "Estimation préliminaire selon les principes des Eurocodes, valeurs recommandées, hors annexes nationales ; ne vaut pas justification réglementaire."
     p_verifie: "Vérifié"
     p_non_verifie: "Non vérifié ou hors domaine, dans ce calcul"
@@ -219,7 +237,7 @@ commun:
     titre: "Profilé (catalogue ArcelorMittal V2026-3)"
     autre: "Autre : saisir ses cotes"
     autre_court: "Profilé relevé"
-  # État d'une vérification qui n'est ni « OK » ni « NOK »
+  # État d'une vérification qui n'est ni « vérifié » ni « dépassé »
   # Charges prises en compte, page par page : une lettre par page, dans l'ordre de « pages ». C : calculée ; S : à ajouter soi-même ; N : non comptée ; - : sans objet
   cas_charges:
     titre: "Charges comptées et non comptées"
@@ -333,13 +351,16 @@ commun:
   verdict:
     titre: "Verdict"
     taux: "taux de travail le plus élevé"
-    ok: "OK"
-    juste: "OK, marge faible"
-    non_resistance: "NOK : résistance dépassée"
-    non_fleche: "NOK : flèche dépassée"
-    hors: "Pas de verdict : hors du domaine du calcul"
-    nonv: "Pas de verdict : non vérifié"
-    non_deux: "NOK : résistance et flèche dépassées"
+    ok: "Vérifié"
+    juste: "Marge faible"
+    non_resistance: "Dépassé : résistance"
+    non_fleche: "Dépassé : flèche"
+    hors: "Non vérifié : hors du domaine du calcul"
+    nonv: "Non vérifié"
+    non_deux: "Dépassé : résistance et flèche"
+    # Au bout de chaque ligne
+    ligne_ok: "vérifié"
+    ligne_non: "dépassé"
     bloque: "Ce qui bloque"
     limite_mot: "Ce qui limite"
     limite: "Limite"
@@ -353,21 +374,3 @@ commun:
     inconnu_vue: "Choisissez une poutrelle, ou saisissez ses valeurs, pour afficher le résultat."
     mise_en_garde: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure."
 ---
-
-## Questions fréquentes
-
-### Dans quel ordre vérifier un bâtiment ?
-
-De haut en bas, comme descend la charge : le plancher, la poutre, le poteau ou le mur, puis la semelle et le sol. Le plus faible décide pour tous les autres. Un dallage se vérifie à part : il repose directement sur le sol.
-
-### Plancher ou dallage ?
-
-Un plancher passe au-dessus du vide et s'appuie sur des poutres ou des murs. Un dallage est posé sur le sol, qui le porte partout. Les deux se ressemblent vus de dessus, mais ne se calculent pas de la même façon.
-
-### Mes données sont-elles envoyées quelque part ?
-
-Non. Les calculs se font dans votre navigateur, et vos saisies y restent d'une visite à l'autre. Effacer les données du navigateur les efface aussi : enregistrez le relevé dans un fichier, depuis l'onglet Ouvrage, pour le garder ou le transmettre.
-
-### Ce site remplace-t-il un ingénieur structure ?
-
-Non. En cas de fissure large, de rouille, de plancher qui s'affaisse ou de doute sur les mesures, arrêtez de charger et demandez un avis.

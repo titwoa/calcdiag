@@ -7,9 +7,9 @@ import '../style.css';
 import icone from '../images/favicon-regrain.png?inline';                                    // icône du BET Regrain (https://regrain.fr/)
 import Documents from './Documents.astro';
 import { icone as picto } from '../icones.js';
-import { familleDe, familles, glossaire, lien, seul, site, textesDe } from '../elements';
-interface Props { titre?: string; description?: string; actif?: string; ids?: string[] }
-const { titre, description, actif, ids = [] } = Astro.props, s = site.meta;
+import { familleDe, familles, glossaire, infos, lien, seul, site, textesDe } from '../elements';
+interface Props { titre?: string; description?: string; actif?: string; info?: string; ids?: string[] }
+const { titre, description, actif, info, ids = [] } = Astro.props, s = site.meta;
 declare const __VERSION__: { commit: string; date: string; modifie: boolean };
 const V = __VERSION__, dire = s.commun.version, version = V.commit ? dire.texte.replace('{c}', V.commit).replace('{j}', V.date.split('-').reverse().join('/')) + (V.modifie ? `, ${dire.modifie}` : '') : dire.inconnue;
 ---
@@ -30,10 +30,11 @@ const V = __VERSION__, dire = s.commun.version, version = V.commit ? dire.texte.
       {familles.map((f) => f.elements.length
         ? <a href={lien(f.elements[0].id)} data-mat={f.id} data-famille={f.elements.map((e) => e.id).join(' ')} aria-current={actif && familleDe(actif) === f ? 'true' : undefined}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</a>
         : <span title={s.menu_avenir} data-mat={f.id}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</span>)}
+      <span class="autour">{infos.slice(0, 2).map((i) => <a href={lien(i.id)} data-famille={i.id} aria-current={info === i.id ? 'true' : undefined}>{i.nom}</a>)}</span>
     </nav>
   </header>
   <main><slot /></main>
-  <footer><strong>{s.titre}</strong><p>{s.pied}</p>{version && <p class="version">{version}</p>}<div class="docs"><Documents court /><p><a href={seul ? '#site-participer' : `${lien()}#site-participer`}>{s.participer_lien}</a></p><p><a href={seul ? '#site-colophon' : `${lien()}#site-colophon`}>{s.colophon_lien}</a></p></div></footer>
+  <footer><strong>{s.titre}</strong><p>{s.pied}</p>{version && <p class="version">{version}</p>}<div class="docs"><Documents court />{infos.map((i) => <p><a href={lien(i.id)}>{i.nom}</a></p>)}</div></footer>
   {ids.length > 0 && <script is:inline type="application/json" id="glossaire" set:html={JSON.stringify(glossaire).replaceAll('<', '\\u003c')}></script>}
   {ids.length > 0 && <script is:inline type="application/json" id="textes" set:html={JSON.stringify(Object.fromEntries(ids.map((id) => [id, textesDe(id)]))).replaceAll('<', '\\u003c')}></script>}
 </body>
