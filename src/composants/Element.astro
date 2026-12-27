@@ -40,6 +40,7 @@ const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['c
                 {(v.partage || v.trois) && <div><h4>{v.partage}</h4><div data-id="gN" data-dessin></div></div>}
               </div>
             ) : <div data-id={k} data-dessin></div>}
+            {k === 'efforts' && <p class="alerte" data-hors-graphe hidden></p>}
             {k === 'plan' && <div class="legende" data-id="legPlan"></div>}
           </section>
         ))}

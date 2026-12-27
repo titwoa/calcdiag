@@ -241,6 +241,8 @@ commun:
     lie: "valeur commune"
     relier: "reprendre la valeur commune ({v})"
     refus: "{n} : la valeur commune sort des limites de cet onglet, elle n'est pas reprise."
+  # Sous les graphiques M, V et déformée, quand la vérification dépassée ne s'y lit pas
+  hors_graphe: "Dépassement qui ne se lit pas sur ces graphiques : {n}. Ils montrent la flexion, l'effort tranchant et la flèche des pièces, pas leurs assemblages, leurs appuis ni les efforts locaux. Voir le détail dans la colonne des vérifications."
   plis: { rempli: "rempli", vide: "facultatif" }
   # Portée / hauteur, comparée à l'usage : un repère, sans effet sur le verdict
   reperes: { elance: "élancé", trapu: "trapu", courant: "courant", plage: "usage : {a} à {b}", maxi: "usage : {b} au plus" }
@@ -330,6 +332,7 @@ commun:
       linteau_lisse: "Barres lisses : ancrage estimé d'après le BAEL 91 (50 Ø). Il dépend surtout des crochets, à voir par un sondage. À faire juger par un ingénieur."
       linteau_inconnue: "Type de barre inconnu : la page retient la plus longue des deux longueurs d'ancrage, à reliefs ou lisse. Dégager une barre pour le savoir."
       mur_axe: "La charge de la poutre tombe à plus d'un quart de l'épaisseur de l'axe : la règle de l'Eurocode 6 (6.1.3 (4)) ne s'applique plus. Allonger l'appui dans l'épaisseur du mur."
+      carbone_beton: "Béton faible pour du carbone collé : sa traction estimée est sous 1,5 MPa, le minimum demandé pour coller. Seuls des essais d'arrachement sur place peuvent lever ce doute."
       beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
       lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."
       inconnue: "Type de barre inconnu : elles sont peut-être lisses, et l'ancrage calculé vaut pour des barres à reliefs. Dégager une barre pour le savoir."

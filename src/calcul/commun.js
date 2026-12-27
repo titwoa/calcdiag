@@ -31,15 +31,21 @@ export const regles = (t, l) => `<table class="grandeurs"><tr>${["regle", "relev
 export const SVG = (l, h, s, t) => `<svg viewBox="0 0 ${l} ${h}" role="img" aria-label="${t}">${s}<g class="lect"></g></svg>`;    // .lect : règle de lecture, au-dessus du dessin
 
 const G = 14, LARG = 372, BLOCS = { M: [30, 78, false], V: [152, 84, true], w: [278, 46, false] };      // cadre des trois graphiques : haut, hauteur, deux signes
-const echelle = (v, y0, h, deux, min = 0) => { const ext = Math.max(min, Math.abs(maxi(v)), Math.abs(-maxi(v.map(a => -a))), 1e-9), k = (deux ? h / 2 : h) / ext, z = deux ? y0 + h / 2 : y0; return { z, Y: a => z + (deux ? -a : a) * k }; };
+const echelle = (v, y0, h, deux, min = 0) => { const ext = Math.max(min, Math.abs(maxi(v)), Math.abs(-maxi(v.map(a => -a))), 1e-9), k = (deux ? h / 2 : h) / ext, z = deux ? y0 + h / 2 : y0; return { z, ext, Y: a => z + (deux ? -a : a) * k }; };
 // o : { titre, fond } bandeau qui nomme la pièce, dans le dessin pour suivre dans la note ; { ech : { M, V, w } } échelle commune à plusieurs graphiques
 export const trace = (L, M, V, w, MR, VR, lim, uM, uV, VRc, o = {}) => {                                       // VRc : tranchant repris par le béton seul ; au-delà, zone foncée
   const W = 400, g = G, l = LARG, X = i => g + l * i / (M.length - 1); let s = "";
   const un = ([y0, h, deux], v, titre, coul, u, nd, cap, nomCap, min) => {
-    const { z, Y: Yv } = echelle(v, y0, h, deux, min);
+    const { z, ext, Y: Yv } = echelle(v, y0, h, deux, min);
     const im = v.reduce((a, x, i) => Math.abs(x) > Math.abs(v[a]) + 1e-9 ? i : a, 0);
     s += T(g, y0 - 11, titre, 'font-weight="700"') + T(g + l, y0 - 11, `${fr(Math.abs(v[im]), 1)} ${u}, ${nomCap} ${fr(cap, 1)}`, `text-anchor="end" style="fill:var(--${Math.abs(v[im]) > cap ? "rouge" : "discret"})"`);
     s += `<path d="M${g} ${z}L${v.map((a, i) => i % 6 && i !== v.length - 1 ? "" : `${X(i).toFixed(1)} ${Yv(a).toFixed(1)}`).filter(Boolean).join("L")}L${g + l} ${z}Z" fill="${coul}" fill-opacity="${nd ? 0 : .08}" stroke="${coul}" stroke-width="1.6"/>` + (nd ? "" : `<path d="${v.map((a, i) => i % 4 || Math.abs(Yv(a) - z) < 2 ? "" : `M${X(i).toFixed(1)} ${z}V${Yv(a).toFixed(1)}`).join("")}" stroke="${coul}" stroke-width=".6" stroke-opacity=".55"/>`) + LG(g, z, g + l, z, 'stroke-width="1"') + `<circle cx="${X(im)}" cy="${Yv(v[im])}" r="3" fill="${coul}"/>`;
+    // Limite en tirets, si elle entre dans le cadre ; ce qui la dépasse, en rouge
+    if (cap > 0 && cap <= ext) for (const c of deux ? [cap, -cap] : [cap]) {
+      const y = Yv(c).toFixed(1), passe = v.map(a => a * Math.sign(c) > cap ? Yv(a).toFixed(1) : null); if (deux && !passe.some(Boolean)) continue;
+      if (passe.some(Boolean)) s += `<path d="M${g} ${y}${passe.map((p, i) => `L${X(i).toFixed(1)} ${p ?? y}`).join("")}V${y}Z" fill-opacity=".45" style="fill:var(--rouge)"/>`;
+      s += LG(g, y, g + l, y, 'stroke-width="1.3" stroke-dasharray="6 3" style="stroke:var(--rouge)"');
+    }
   };
   un(BLOCS.M, M, "Moment M", "#1f4e79", uM, 0, MR, "résistant", o.ech?.M); un(BLOCS.V, V, "Tranchant V", "#1f4e79", uV, 0, VR, "résistant", o.ech?.V); un(BLOCS.w, w, "Déformée", "#4a5662", "mm", 1, lim, "limite", o.ech?.w);
   if (VRc && V.some(a => Math.abs(a) > VRc)) {
@@ -52,6 +58,8 @@ export const trace = (L, M, V, w, MR, VR, lim, uM, uV, VRc, o = {}) => {        
   if (!o.titre) return SVG(W, 356, s, "Moment, tranchant et déformée");
   return SVG(W, 392, RC(0, -36, W, 26, `fill="${o.fond}"`) + T(g, -18, o.titre, 'font-weight="700" style="fill:#16202a"') + s, `${o.titre} : moment, tranchant et déformée`).replace('viewBox="0 0', 'viewBox="0 -36');
 };
+// Vérifications qui se lisent sur ces graphiques ; les autres (assemblages, appuis, efforts locaux) sont nommées dessous
+const LISIBLES = new Set("M V F A bM bV rM rV wI wF dM dV dF dA pM pV pF pA".split(" "));
 // Règle de lecture : survoler un croquis ou son graphique montre la même abscisse sur les deux, avec M, V et la flèche.
 // croquis : { z : conteneur, X : abscisse (m) -> SVG, y1, y2 : haut et bas de la pièce, W : largeur du SVG }
 export function lire(z, L, M, V, w, uM, uV, croquis, ech = {}) {
@@ -126,7 +134,7 @@ export function monter(racine, textes, faire, id, autres = {}) {
       const b = c.querySelectorAll("[data-borne]"); b.forEach((x, i) => { if (document.activeElement !== x) x.value = d ? dit(d[i]) : ""; }); c.querySelector("[data-origine]").value = or || "";
     }
     for (const s of tous("[data-choix]")) { s.value = C[s.dataset.choix]; const l = s.closest("[data-c]"); if (l) { l.hidden = !v(s.dataset.choix); l.classList.toggle("lie", S.lies.has(s.dataset.choix)); } }
-    for (const g of o.plies || []) { const n = o.champs[g].filter(([k, , v0]) => v(k) && E[k] !== v0).length; un(`[data-pli="${g}"]`).textContent = n ? t("plis.rempli") : t("plis.vide"); un(`[data-groupe="${g}"]`).dataset.vide = n ? "" : "1"; }
+    for (const g of o.plies || []) { const n = o.champs[g].filter(([k, , v0]) => v(k) && E[k] !== v0).length + (o.choixPlies?.[g] || []).filter(k => C[k] !== o.choix[k][0]).length; un(`[data-pli="${g}"]`).textContent = n ? t("plis.rempli") : t("plis.vide"); un(`[data-groupe="${g}"]`).dataset.vide = n ? "" : "1"; }
     $("sansDoute").disabled = !Object.keys(S.doutes).length;
   }
   const $s = k => un(`[data-etat="${k}"]`);
@@ -169,6 +177,7 @@ export function monter(racine, textes, faire, id, autres = {}) {
     const teinte = v => v.etat && v.taux <= 1 ? "juste" : classe(v.taux), ligne = v => { const d = v.u === "MPa" || !v.u ? 2 : 1; return `<div class="ligne"><b class="${teinte(v)}"><span>${pct(v.taux)}</span> <span class="issue">${v.taux > 1 ? t("verdict.ligne_non") : v.etat ? t("etats." + v.etat) : t("verdict.ligne_ok")}</span></b>${nom(v)}<div class="barre ${teinte(v)}"><i style="width:${Math.min(100, v.taux * 100)}%"></i></div><small>${fr(v.a, d)} ${t("verdict.pour")} ${fr(v.b, d)} ${v.u}${art(v) ? ` (${art(v)})` : ""}</small><small class="ecart" data-ecart="${v.id}"></small></div>`; };
     const nu = { t: p.taux, etat: sans ? iss : "", adm: adm && !V.some(v => v.r && v.etat) ? `${bas((adm.tout || adm).val)} ${unite}` : "", cause: minus(complet(p)) }, a = S.avant; bilanNu = nu; const comparer = `<div class="comparer"><h3>${t("comparer.titre")}</h3>${a ? `<table><tr><th></th><th>${t("comparer.avant")}</th><th>${t("comparer.apres")}</th></tr><tr><td>${t("comparer.taux")}</td><td class="${a.etat ? "juste" : classe(a.t)}">${pct(a.t)}${a.etat ? `, ${t("etats." + a.etat)}` : ""}</td><td class="${c}">${pct(p.taux)}${sans ? `, ${t("etats." + iss)}` : ""}</td></tr>${nu.adm || a.adm ? `<tr><td>${t("verdict.admissible")}</td><td>${echappe(a.adm) || "—"}</td><td>${nu.adm || "—"}</td></tr>` : ""}<tr><td>${t("verdict.limite_mot")}</td><td>${echappe(a.cause)}</td><td>${nu.cause}</td></tr></table><button type="button" data-avant="0">${t("comparer.oublier")}</button>` : `<p class="aide">${t("comparer.aide")}</p>`} <button type="button" data-avant="1">${t(a ? "comparer.refaire" : "comparer.garder")}</button></div>`;
     $("verdict").innerHTML = `<button type="button" class="rappel" data-id="rappel"><b class="${c}">${pct(p.taux)}</b> ${t("verdict." + mot)}</button><div class="bandeau-verdict ${c}"><h2>${t("verdict.titre")}</h2><div class="grand ${c}">${pct(p.taux)}</div> <small>${t("verdict.taux")}</small><div class="jauge" aria-hidden="true"><i style="left:${(Math.min(p.taux, 1.5) / 1.5 * 100).toFixed(1)}%"></i></div><span class="puce ${c}">${t("verdict." + mot)}</span><p class="cause">${t(non.length ? "verdict.bloque" : "verdict.limite_mot")} : ${(non.length ? non.sort((a, b) => b.taux - a.taux) : [p]).map(v => minus(complet(v))).join(" ; ")}.</p></div>${V.some(v => v.etat) ? ["hors", "nonv"].filter(e => V.some(v => v.etat === e)).map(e => `<p class="cause">${t("etats.cause_" + e)} : ${V.filter(v => v.etat === e).map(v => minus(complet(v))).join(" ; ")}.</p>`).join("") : ""}${V.manque ? `<p class="cause">${t("etats.cause_nonv")} : ${V.manque}.</p>` : ""}${renforts(p.taux, V)}<div data-id="fourche"></div><p data-id="interne"></p>${[...[...new Set(V.flatMap(v => v.motifs || []))].map(m => t("etats.motifs." + m)), ...avis].map(x => `<p class="alerte">${x}</p>`).join("")}${adms || ""}${groupes.map(g => `<h3>${g ? t("parties." + g) : t("verdict.detail")}</h3>${V.filter(v => !g || v.ou === g).map(ligne).join("")}`).join("")}${comparer}<p class="aide">${t("verdict.mise_en_garde")}</p>`;
+    const ailleurs = non.filter(v => v.d || !LISIBLES.has(v.id)), zg = un("[data-hors-graphe]"); if (zg) { zg.hidden = !ailleurs.length; zg.textContent = ailleurs.length ? t("hors_graphe", { n: ailleurs.map(v => minus(complet(v).replace(/<[^>]+>/g, ""))).join(" ; ") }) : ""; }
     brancherRenforts(); $("rappel").onclick = () => $("verdict").scrollIntoView({ behavior: "smooth" });
     for (const b of tous("[data-avant]")) b.onclick = () => { S.avant = b.dataset.avant === "1" ? nu : null; modifie(); };
   }
