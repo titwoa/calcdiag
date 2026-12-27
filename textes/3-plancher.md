@@ -181,7 +181,7 @@ calcul:
   ce_que_la_dalle_peut: "2. Ce que la dalle peut reprendre"
   resistances_de_calcul: "Résistances de calcul"
   section_d_acier_relevee: "Section d'acier relevée"
-  sigma: "Contrainte de l'acier (3.1.7, 6.1)"
+  sigma: "Contrainte de l'acier"
   moment_resistant: "Moment résistant (6.1)"
   tranchant_resistant: "Tranchant résistant (6.2.2)"
   ce_que_la_charge_demande: "3. Ce que la charge demande à la dalle"
@@ -265,7 +265,7 @@ Le béton comprimé en haut équilibre les aciers tendus en bas, à la distance 
 
 [formule] Moment résistant (6.1) | M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, avec z = d − 0,4 x et x = A<sub>s</sub> σ<sub>s</sub> / (0,8 f<sub>cd</sub>) par mètre
 
-[formule] Contrainte de l'acier (3.1.7, 6.1) | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa
+[formule] Contrainte de l'acier | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa (3.1.7 et 6.1)
 
 En général, l'acier travaille à sa limite f<sub>yd</sub>. S'il y en a trop pour le béton, le béton s'écrase avant : x augmente, l'acier s'allonge moins et σ<sub>s</sub> reste sous f<sub>yd</sub>. La page cherche alors x tel que les deux forces s'équilibrent.
 

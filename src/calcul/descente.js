@@ -12,11 +12,11 @@ export const champs = {
   mur: [["hm", "m", 2.9, .5, 12], ["gm", "kN/m²", 3, .3, 25], ["cb", "m", 5, .1, 100]],
 };
 const PART = { interieur: [1, 1], rive_dalle: [.5, 1], rive_poutre: [1, .5], angle: [.5, .5] }, SOL = ["S", "U", "E"];
-const pire = V => { const p = V.reduce((a, b) => b.taux > a.taux ? b : a), e = issue(V.map(v => ({ ...v, taux: 0 }))); return e === "ok" ? p : { ...p, etat: e, motif: V.find(v => v.motif)?.motif }; };      // le plus chargé, avec l'état le moins sûr du groupe
+const pire = V => { const p = V.reduce((a, b) => b.taux > a.taux ? b : a), e = issue(V.map(v => ({ ...v, taux: 0 }))); return e === "ok" ? p : { ...p, etat: e, motifs: V.flatMap(v => v.motifs || []) }; };      // le plus chargé, avec l'état le moins sûr du groupe
 export default ({ $, t, C, autres = {} }) => {
   // Un autre onglet : son état dans le relevé, son calcul, ses données
   const autre = (r, id) => { const x = sansPage(autres[id]), S = etatDe(r, id, x.o); Object.assign(x.C, S.choix); return { S, taux: f => x.o.evaluer({ ...S.E, ...f }, S.mode), I: () => x.o.entrees({ ...S.E }, S.mode) }; };
-  const un = (id, v, extra) => v && { id, taux: v.taux, a: v.a, b: v.b, u: v.u, r: v.r, etat: v.etat, motif: v.motif, cause: v.id, ...extra };
+  const un = (id, v, extra) => v && { id, taux: v.taux, a: v.a, b: v.b, u: v.u, r: v.r, etat: v.etat, motifs: v.motifs, cause: v.id, ...extra };
   function chaine(E, r = lire()) {
     const sur = C.chaine === "poteau", P = autre(r, sur ? "plancher" : "poutrelles"), I = P.I(), V = P.taux(); if (!V) return null;
     if (sur) {

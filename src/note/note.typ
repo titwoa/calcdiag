@@ -76,6 +76,11 @@
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 6mm, row-gutter: 3mm, ..cases)
 ]
 
+#block(breakable: false, width: 100%)[
+  = #d.t_portee
+  #table(columns: (39mm, 1fr), stroke: (x: none, y: trait), inset: serre, ..d.portee.map(l => (text(gris, l.at(0)), l.at(1))).flatten())
+]
+
 // ---- Feuilles A3 : cadre, dessins, nomenclature, notes et cartouche
 #let fort = 0.7mm + black
 #let fin = 0.18mm + black

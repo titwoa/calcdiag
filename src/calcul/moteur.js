@@ -4,7 +4,7 @@ export const GC = 1.5, GS = 1.15, GG = 1.35, GQ = 1.5, ES = 200000, N = 720;
 
 // État d'une vérification, en plus de son taux : « hors » (hors du domaine des formules) ou « nonv » (non vérifiée). Absent : vérifiée. Un tel résultat n'est jamais « OK » et ne donne pas de charge admissible.
 // cas : [condition, clés des vérifications (null : toutes), état, motif] ; motif : texte commun « etats.motifs », facultatif
-export function qualifier(V, cas) { for (const [si, ids, etat, motif] of cas) if (si) for (const v of V) if ((!ids || ids.includes(v.id)) && v.etat !== "hors") { v.etat = etat; if (motif) v.motif = motif; } return V; }
+export function qualifier(V, cas) { for (const [si, ids, etat, motif] of cas) if (si) for (const v of V) if (!ids || ids.includes(v.id)) { if (v.etat !== "hors") v.etat = etat; if (motif) v.motifs = [...(v.motifs || []), motif]; } return V; }
 export const issue = V => V.some(v => v.taux > 1) ? "nok" : V.some(v => v.etat === "hors") ? "hors" : V.some(v => v.etat) || V.manque ? "nonv" : "ok";
 export const FCK_MIN = 12;                                              // C12/15, plus basse classe du tableau 3.1
 export const lisses = I => (I.barre || "relief") !== "relief", asMin = (fctm, fyk, b, d) => Math.max(0.26 * fctm / fyk, 0.0013) * b * d;       // 9.2.1.1

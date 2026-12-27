@@ -39,6 +39,15 @@ function legende(leg, texte, coupe) {                               // légende 
   }).filter(Boolean);
 }
 
+// Ce que vaut la note : version du programme, textes suivis, ce qui est vérifié ou non, origine des valeurs
+function portee(racine, t, verifs) {
+  const v = __VERSION__, N = k => t("note." + k), brut = n => [...n.childNodes].filter(x => x.nodeType === 3 || x.classList?.contains("terme")).map(x => x.textContent).join("").trim(), noms = l => l.length ? l.map(n => brut(n)).join(" ; ") : N("p_rien");
+  const juge = n => ["OK", "NOK"].includes(n.querySelector("b .issue").textContent), titre = [...racine.querySelectorAll("h2")].find(h => /^Ce que cette page ne (vérifie|fait) pas/.test(h.textContent)), jamais = []; for (let n = titre?.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) if (n.tagName === "UL") jamais.push(...[...n.children].map(x => x.textContent.trim().replace(/\s+/g, " ")));
+  const o = {}; for (const c of racine.querySelectorAll(".saisie .case")) if (!c.closest("[hidden]") && !c.closest("fieldset[data-vide='1']")) { const s = c.querySelector("[data-origine]"), k = s?.value ? s.selectedOptions[0].textContent.trim() : N("p_sans_origine"); (o[k] ??= []).push(c.querySelector(".nom").textContent.trim()); }
+  const version = v.commit ? t("version.texte", { c: v.commit, j: v.date.split("-").reverse().join("/") }) + (v.modifie ? `, ${t("version.modifie")}` : "") : t("version.inconnue");
+  return [[N("p_programme"), `${N("site")}, ${N("adresse")}. ${version}.`], [N("p_referentiel"), `${t("normes")}. ${N("p_statut")}`], [N("p_verifie"), noms(verifs.filter(juge))], [N("p_non_verifie"), noms(verifs.filter(n => !juge(n)))], ...(jamais.length ? [[N("p_jamais"), jamais.join(" ")]] : []),
+    [N("p_origines"), Object.entries(o).map(([k, l]) => `${k} (${l.length}) : ${l.join(", ")}`).join(". ") + "."]];
+}
 export async function note(racine, t, plan) {
   const q = s => racine.querySelector(s), id = s => q(`[data-id="${s}"]`), txt = n => n?.textContent.trim() ?? "", styles = getComputedStyle(document.documentElement), fichiers = [];
   const classe = n => ["ok", "juste", "non"].find(c => n.classList.contains(c)) || "ok", V = id("verdict"), vis = n => !n.closest("[hidden]");
@@ -67,6 +76,7 @@ export async function note(racine, t, plan) {
     normes: ch(t("normes")), fiche: ch(t("note.fiche")), suivant: ch(t("note.suivant")), origine: ch(t("note.avis_site")), sous_site: ch(t("note.sous_site")), mots: dico(Object.fromEntries(["feuille", "format", "echelles", "echelles_plan", "cotes_plan", "notes", "nomenclature", "date", "avis_plan"].map(k => [k, ch(t("note." + k))]))),
     echelle: String(!!plan?.solive),
     site: ch(t("note.site")), adresse: ch(/^(127\.|localhost|\[::1\])/.test(location.hostname) || !location.hostname ? t("note.adresse") : new URL(import.meta.env.BASE_URL, location.origin).href), /* en ligne : adresse réelle du site ; sur le poste : celle de 0-site.md */ titre: ch(txt(q(".titre h1, .titre h2"))), date: ch(new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), page: ch(t("note.page")), cadre: liste([ch(t("note.ouvrage")), ch(t("note.releve"))]),
+    t_portee: ch(t("note.portee")), portee: liste(portee(racine, t, [...V.querySelectorAll(".ligne")].filter(n => !n.closest(".comparer"))).map(l => liste(l.map(ch)))),
     t_verdict: ch(t("verdict.titre")), t_donnees: ch(t("note.donnees")), t_graphes: ch(t("note.graphes")), t_calcul: ch(t("calcul_titre")),
     classe: ch(classe(V.querySelector(".grand"))), taux: ch(txt(V.querySelector(".grand"))), mot: ch(txt(V.querySelector(".puce"))), cause: ch(txt(V.querySelector(".puce + p"))), adm: liste(adm ? [ch(`${txt(adm.children[0])} : ${txt(adm.children[1])}`), ...[...adm.children].slice(2).map(x => ch(txt(x)))] : []),
     verifs: liste(verifs), avis: liste([...V.querySelectorAll(".alerte")].map(x => ch(txt(x)))), donnees: liste(donnees), graphes: liste(graphes), planches: liste(planches), plan: dico({ titre: ch(P.titre), entete: liste(P.entete.map(ch)), lignes: liste(P.nomenclature.map(l => liste(l.map(ch)))), notes: liste(P.notes.map(ch)) }), calcul_note: ch(txt(q('[data-vue="calcul"] > .aide'))), calcul: liste(calcul.map(([titre, l]) => dico({ titre, lignes: liste(l) }))), pied: ch(txt(document.querySelector("footer p"))) });

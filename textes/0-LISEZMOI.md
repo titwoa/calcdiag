@@ -13,7 +13,7 @@ Tous les textes du site sont dans ce dossier. Ouvrez un fichier dans VS Code, mo
 | `0-participer.md` | Accueil : ce qu'il reste à faire, et comment participer |
 | `0-colophon.md` | Colophon |
 | `0-glossaire.md` | Bulles d'aide au survol |
-| `1-ouvrage.md` à `12-longrine.md` | Un fichier par élément. Sa place dans les menus se règle dans `0-site.md`, sous `familles` |
+| `1-ouvrage.md` à `13-solive.md` | Un fichier par élément. Sa place dans les menus se règle dans `0-site.md`, sous `familles` |
 
 ## Les deux parties d'un fichier
 

@@ -19,12 +19,13 @@
 
 La descente de charges suit ensuite la charge du plancher jusqu'au sol, et désigne l'élément le plus faible.
 
-- **Doutes chiffrés** : chaque mesure peut avoir une valeur basse et une valeur haute. La réponse est alors oui, non, ou « mesurez d'abord ».
+- **Doutes chiffrés** : chaque mesure peut avoir une valeur basse et une valeur haute. La réponse est alors oui, non, « à confirmer », ou « mesurez d'abord ».
 - **Note de calcul en PDF** : verdict, formules, articles des Eurocodes, graphiques et dessins cotés sur une feuille A3.
 - **Rien n'est envoyé** : les calculs se font dans le navigateur, et les saisies y restent.
 
 ## Participer
 
+- **Les défauts connus**, corrigés ou non : [DEFAUTS.md](DEFAUTS.md).
 - **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
 - **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Ce qu'il reste à faire** : la liste est dans [textes/0-participer.md](textes/0-participer.md), et sur la page d'accueil du site.
@@ -40,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `dist/`.
+L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `dist/` ; `npm run controle` vérifie les calculs.
 
 ## Ce que contient le dépôt
 
@@ -48,6 +49,7 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 |---|---|
 | `textes/` | Tous les textes, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
 | `src/calcul/` | Les calculs (`moteur-*.js`) et leur affichage |
+| `controles/` | Les cas de référence et les invariants, lancés par `npm run controle` et par GitHub avant toute publication |
 | `src/note/` | La note en PDF, composée par Typst dans le navigateur |
 | `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
 | `public/guides/` | Les deux guides PDF joints au site |

@@ -1,0 +1,41 @@
+name: Erreur de calcul
+description: Un taux, une formule ou un verdict qui paraît faux
+title: "[Calcul] "
+body:
+  - type: markdown
+    attributes:
+      value: "Tout est public : ne donnez ni nom, ni adresse, ni plan d'un client, ni copie d'une norme. Regardez d'abord si le défaut est déjà dans [DEFAUTS.md](https://github.com/titwoa/calcdiag/blob/main/DEFAUTS.md)."
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: "Poutre, Semelle filante…"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "Au pied de chaque page et dans la note en PDF : « Version du …, commit … »"
+    validations:
+      required: true
+  - type: textarea
+    id: entrees
+    attributes:
+      label: Valeurs saisies
+      description: "Toutes celles qui diffèrent de l'exemple d'ouverture, avec leur unité."
+    validations:
+      required: true
+  - type: textarea
+    id: obtenu
+    attributes:
+      label: Résultat affiché
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu, et pourquoi
+      description: "Calcul à la main, autre logiciel, ou article de la norme (le numéro, pas le texte)."
+    validations:
+      required: true

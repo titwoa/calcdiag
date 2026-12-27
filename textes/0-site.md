@@ -93,7 +93,22 @@ commun:
   treillis:
     titre: "Panneau de treillis soudé"
     releve: "Aciers relevés sur place"
+  # Version du programme, au pied des pages et dans la note ; {c} : commit, {j} : date
+  version:
+    texte: "Version du {j}, commit {c}"
+    modifie: "avec des modifications non enregistrées"
+    inconnue: "Version inconnue"
   note:
+    portee: "Ce que vaut cette note"
+    p_programme: "Programme"
+    p_referentiel: "Textes suivis"
+    p_statut: "Estimation préliminaire selon les principes des Eurocodes, valeurs recommandées, hors annexes nationales ; ne vaut pas justification réglementaire."
+    p_verifie: "Vérifié"
+    p_non_verifie: "Non vérifié ou hors domaine, dans ce calcul"
+    p_jamais: "Jamais vérifié par cette page"
+    p_origines: "Origine des valeurs saisies"
+    p_sans_origine: "Non précisée"
+    p_rien: "rien"
     attente: "Préparation…"
     site: "CalcDiag"
     # Adresse du lien « CalcDiag » quand la note est faite sur le poste ; en ligne, le site met la sienne

@@ -23,7 +23,7 @@ groupes:
       - "**Un cas réel** : comparer le verdict à une note de calcul faite par un bureau d'études, ou à un essai de chargement."
       - "**Renfort d'une poutre en bois** : a-t-on la place de passer la clé dans le creux du U ? Les têtes des boulons d'âme gênent-elles contre le bois ?"
       - "**Limites de flèche** : lesquelles retenir pour un ouvrage ancien qui a déjà fléchi ?"
-      - "**Mur en maçonnerie** : quelle diffusion retenir sous une charge concentrée ? La page conseille celle d'un mur sans armatures."
+      - "**Mur en maçonnerie** : quelle diffusion retenir sous une charge concentrée ? Les pages comptent 30° sur la moitié haute du mur, d'après l'Eurocode 6 (6.1.3), et rien de plus en dessous."
   - nom: "À améliorer"
     chapeau: "Ce que le site ne sait pas encore faire."
     points:
@@ -39,12 +39,12 @@ participer_titre: "Comment participer"
 participer:
   - nom: "Poser une question, signaler une erreur"
     mot: "une « Issue »"
-    texte: "Le plus simple, sans rien connaître à la programmation. Sous chaque page, « Une question, un commentaire ? » prépare le message, avec vos valeurs si vous le voulez. Il faut un compte GitHub gratuit. Le message est public."
+    texte: "Le plus simple, sans rien connaître à la programmation. Sous chaque page, « Une question, un commentaire ? » prépare le message, avec vos valeurs si vous le voulez. Il faut un compte GitHub gratuit. Le message est public. Les défauts déjà connus sont listés dans le fichier DEFAUTS.md."
   - nom: "Corriger un texte"
     mot: "une « Pull Request »"
     texte: "Tous les textes sont dans le dossier « textes », un fichier par page. Sur GitHub, ouvrez le fichier, cliquez sur le crayon, corrigez, puis proposez la modification. Rien ne change sur le site avant relecture."
   - nom: "Modifier un calcul"
     mot: "une « Issue », puis une « Pull Request »"
-    texte: "Parlons-en d'abord. Donnez l'article de la norme et un exemple résolu, avec ses nombres. Chaque calcul est refait par un second programme, indépendant : la modification n'est acceptée que si les deux concordent."
+    texte: "Parlons-en d'abord. Donnez l'article de la norme et un exemple résolu, avec ses nombres. Chaque calcul est refait par un second programme, écrit à part, et GitHub relance des cas de référence : la modification n'est acceptée que si tout concorde."
 regle: "Ne joignez ni nom, ni adresse, ni plan d'un client, ni copie d'une norme : tout est public, et les normes sont protégées par le droit d'auteur. Citez l'article et reformulez."
 ---

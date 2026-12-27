@@ -155,7 +155,7 @@ calcul:
   resistances: "Résistances de calcul"
   section: "Section d'acier relevée"
   axe: "Axe neutre et bras de levier"
-  sigma: "Contrainte de l'acier (3.1.7, 6.1)"
+  sigma: "Contrainte de l'acier"
   mrd: "Moment résistant"
   chapeaux: "Moment repris par les appuis"
   flexion: "Flexion"
@@ -228,7 +228,7 @@ Le béton comprimé en haut équilibre les barres tendues en bas. On en tire la 
 
 [formule] Axe neutre et bras de levier | x = A<sub>s</sub> σ<sub>s</sub> / (0,8 b f<sub>cd</sub>) &nbsp;&nbsp; z = d − 0,4 x
 
-[formule] Contrainte de l'acier (3.1.7, 6.1) | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa
+[formule] Contrainte de l'acier | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa (3.1.7 et 6.1)
 
 En général, l'acier travaille à sa limite f<sub>yd</sub>. S'il y en a trop pour le béton, le béton s'écrase avant : x augmente, l'acier s'allonge moins et σ<sub>s</sub> reste sous f<sub>yd</sub>. La page cherche alors x tel que les deux forces s'équilibrent.
 
