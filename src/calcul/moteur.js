@@ -2,15 +2,17 @@
 // Unités : kN, m, kN/m² ; contraintes en MPa. Aucun accès à la page : contrôlé hors navigateur par controle_web.py.
 export const GC = 1.5, GS = 1.15, GG = 1.35, GQ = 1.5, ES = 200000, N = 720;
 
+// Flexion simple, diagramme rectangulaire (3.1.7 (3)), acier tendu seul. sig : contrainte de l'acier (MPa), compatible avec l'allongement que permet le béton (0,0035 au bord comprimé, 6.1) ; plast : l'acier atteint fyd
 export function flexionTe(As, d, b, beff, hf, fcd, fyd) {
-  const F = As * fyd * 1000, f = fcd * 1000;
-  let x = F / (0.8 * beff * f), z, ame = false;
-  if (0.8 * x <= hf || beff === b) z = d - 0.4 * x;
-  else {
-    const Ft = (beff - b) * hf * f, ya = (F - Ft) / (b * f);
-    z = (Ft * (d - hf / 2) + (F - Ft) * (d - ya / 2)) / F; x = ya / 0.8; ame = true;
+  const f = fcd * 1000, Ft = (beff - b) * hf * f, table = x => beff === b || 0.8 * x <= hf + 1e-12;
+  let F = As * fyd * 1000, x = F / (0.8 * beff * f); if (!table(x)) x = (F - Ft) / (b * f) / 0.8;
+  const plast = 0.0035 * (d - x) >= fyd / ES * x;
+  if (!plast) {                                                        // trop d'acier : 0,8 x béton = As × 0,0035 Es (d − x) / x, équation du second degré en x
+    const E = As * 0.0035 * ES * 1000, racine = (a, c) => (-c + Math.sqrt(c * c + 4 * a * E * d)) / (2 * a);
+    x = racine(0.8 * beff * f, E); if (!table(x)) x = racine(0.8 * b * f, E + Ft); F = E * (d - x) / x;
   }
-  return { F, x, z, MRd: F * z, ame, xd: x / d };
+  const ame = !table(x), Fa = F - Ft, z = ame ? (Ft * (d - hf / 2) + Fa * (d - 0.4 * x)) / F : d - 0.4 * x;
+  return { F, x, z, MRd: F * z, ame, xd: x / d, plast, sig: F / As / 1000 };
 }
 export const kEc2 = d => Math.min(2, 1 + Math.sqrt(0.2 / d));
 export const vminEc2 = (k, fck) => 0.035 * k ** 1.5 * Math.sqrt(fck);

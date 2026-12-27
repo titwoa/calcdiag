@@ -1,0 +1,20 @@
+[
+  {
+    "id": "poutre-trop-armee",
+    "page": "Poutre",
+    "source": "Revue du 27 décembre 2026, A1. Équilibre fait à la main : 0,8 b fcd x² + As × 700 MPa × (x − d) = 0, avec fcd = 8 MPa, donne x = 35,5 cm et MRd = 204,5 kN·m.",
+    "moteur": "poutre",
+    "fonction": "verifier",
+    "entrees": { "L": 7.2, "b": 0.25, "h": 0.55, "hf": 0, "beff": 0.25, "d": 0.502, "As": 0.00196350, "Asw": 0.000100531, "s": 0.2, "fck": 12, "fyk": 500, "g": 12, "q": 7.5, "Q": 0, "x": 0, "psi2": 0.8, "mode": "repartie", "na": 4, "n": 4, "phi": 0.025, "la": 0.6, "crosse": 0, "cg": 0, "cd": 0, "Asp": 0 },
+    "attendus": { "R.MRd": [204.5, 0.005], "R.x": [0.355, 0.005], "MEd": [207.9, 0.002] }
+  },
+  {
+    "id": "poutre-exemple",
+    "page": "Poutre",
+    "source": "Exemple affiché à l'ouverture, acier plastifié. À la main : x = 12,57 cm² × 434,8 / (0,8 × 25 × 16,7) = 16,4 cm ; MRd = 238,5 kN·m.",
+    "moteur": "poutre",
+    "fonction": "verifier",
+    "entrees": { "L": 7.2, "b": 0.25, "h": 0.55, "hf": 0, "beff": 0.25, "d": 0.502, "As": 0.00125664, "Asw": 0.000100531, "s": 0.2, "fck": 25, "fyk": 500, "g": 12, "q": 7.5, "Q": 0, "x": 0, "psi2": 0.8, "mode": "repartie", "na": 4, "n": 4, "phi": 0.02, "la": 0.27, "crosse": 0, "cg": 0, "cd": 0, "Asp": 0 },
+    "attendus": { "R.MRd": [238.5, 0.002], "R.x": [0.164, 0.003], "MEd": [207.9, 0.002] }
+  }
+]

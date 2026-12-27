@@ -139,7 +139,7 @@ alertes:
   d: "La hauteur utile d doit être inférieure à la hauteur de la poutre."
   hf: "La hauteur totale comprend la dalle : elle doit la dépasser."
   ramenee: "La charge sort de la poutre : elle est ramenée sur l'appui."
-  trop_acier: "Trop d'acier pour ce béton : l'acier n'atteint pas sa limite, le moment résistant affiché est trop favorable."
+  trop_acier: "Trop d'acier pour ce béton : il s'écraserait, sans prévenir, avant que l'acier n'atteigne sa limite. Le moment résistant en tient compte : l'acier n'y travaille qu'à {s} MPa."
   peu_armee: "Poutre peu armée : {a} cm², sous le minimum de l'Eurocode 2 ({m}, article 9.2.1.1). La rupture peut suivre de près la première fissure."
   peu_cadres: "Trop peu de cadres : {a} % de la section de béton, pour {m} % au moins (article 9.2.2)."
   cadres_espaces: "Cadres trop espacés : {a} cm, pour {m} cm au plus (article 9.2.2)."
@@ -156,6 +156,7 @@ calcul:
   resistances: "Résistances de calcul"
   section: "Section d'acier relevée"
   axe: "Axe neutre et bras de levier"
+  sigma: "Contrainte de l'acier (3.1.7, 6.1)"
   mrd: "Moment résistant"
   chapeaux: "Moment repris par les appuis"
   flexion: "Flexion"
@@ -226,9 +227,13 @@ On divise d'abord les résistances par un coefficient de sécurité.
 
 Le béton comprimé en haut équilibre les barres tendues en bas. On en tire la hauteur comprimée x, puis le bras de levier z, la distance entre les deux forces.
 
-[formule] Axe neutre et bras de levier | x = A<sub>s</sub> f<sub>yd</sub> / (0,8 b f<sub>cd</sub>) &nbsp;&nbsp; z = d − 0,4 x
+[formule] Axe neutre et bras de levier | x = A<sub>s</sub> σ<sub>s</sub> / (0,8 b f<sub>cd</sub>) &nbsp;&nbsp; z = d − 0,4 x
 
-[formule] Moment résistant | M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z
+[formule] Contrainte de l'acier (3.1.7, 6.1) | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa
+
+En général, l'acier travaille à sa limite f<sub>yd</sub>. S'il y en a trop pour le béton, le béton s'écrase avant : x augmente, l'acier s'allonge moins et σ<sub>s</sub> reste sous f<sub>yd</sub>. La page cherche alors x tel que les deux forces s'équilibrent.
+
+[formule] Moment résistant | M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z
 
 [exemple] A<sub>s</sub> = {exemple:po_As} cm² ; x = {exemple:po_x} cm ; z = {exemple:po_z} m ; M<sub>Rd</sub> = **{exemple:po_MRd} kN·m**. Taux : {exemple:po_MEd} / {exemple:po_MRd} = **{exemple:po_tM}**.
 
@@ -370,4 +375,4 @@ Il sert surtout à choisir les aciers d'une poutre neuve. Ici, les aciers sont c
 
 ### Une poutre peut-elle avoir trop d'acier ?
 
-Oui. Le béton s'écraserait alors avant que l'acier ne s'allonge, sans prévenir. La page affiche une alerte dans ce cas.
+Oui. Le béton s'écraserait alors avant que l'acier n'atteigne sa limite, sans prévenir. Ajouter des barres n'apporte presque plus rien. Le calcul en tient compte : il réduit la contrainte de l'acier, et la page affiche une alerte.

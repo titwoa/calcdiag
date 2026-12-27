@@ -159,7 +159,7 @@ alertes:
   trop_longue: "La charge est plus longue que la poutre."
   trop_large: "La charge est plus large que l'entraxe des poutres : cas non traité."
   ramenee: "La position saisie sort du plancher : la charge est ramenée au bord."
-  trop_acier: "Trop d'acier pour ce béton : l'acier n'atteint pas sa limite, le moment résistant affiché est trop favorable."
+  trop_acier: "Trop d'acier pour ce béton : il s'écraserait, sans prévenir, avant que l'acier n'atteigne sa limite. Le moment résistant en tient compte : l'acier n'y travaille qu'à {s} MPa."
   dalle_peu_armee: "Dalle peu armée : {a} cm²/m, sous le minimum de l'Eurocode 2 ({m}, article 9.2.1.1). La rupture peut suivre de près la première fissure."
   poutre_peu_armee: "Poutre peu armée : {a} cm², sous le minimum de l'Eurocode 2 ({m}, article 9.2.1.1)."
   peu_cadres: "Trop peu de cadres dans la poutre : {a} % de la section de béton, pour {m} % au moins (article 9.2.2)."
@@ -181,6 +181,7 @@ calcul:
   ce_que_la_dalle_peut: "2. Ce que la dalle peut reprendre"
   resistances_de_calcul: "Résistances de calcul"
   section_d_acier_relevee: "Section d'acier relevée"
+  sigma: "Contrainte de l'acier (3.1.7, 6.1)"
   moment_resistant: "Moment résistant (6.1)"
   tranchant_resistant: "Tranchant résistant (6.2.2)"
   ce_que_la_charge_demande: "3. Ce que la charge demande à la dalle"
@@ -262,7 +263,11 @@ On majore les charges, par sécurité (ELU). Le moment est le plus fort au milie
 
 Le béton comprimé en haut équilibre les aciers tendus en bas, à la distance z.
 
-[formule] Moment résistant (6.1) | M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z, avec z = d − 0,4 x et x = A<sub>s</sub> f<sub>yd</sub> / (0,8 f<sub>cd</sub>) par mètre
+[formule] Moment résistant (6.1) | M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, avec z = d − 0,4 x et x = A<sub>s</sub> σ<sub>s</sub> / (0,8 f<sub>cd</sub>) par mètre
+
+[formule] Contrainte de l'acier (3.1.7, 6.1) | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa
+
+En général, l'acier travaille à sa limite f<sub>yd</sub>. S'il y en a trop pour le béton, le béton s'écrase avant : x augmente, l'acier s'allonge moins et σ<sub>s</sub> reste sous f<sub>yd</sub>. La page cherche alors x tel que les deux forces s'équilibrent.
 
 [exemple] A<sub>s</sub> = {exemple:dr_As} cm²/m ; z = {exemple:dr_z} m ; M<sub>Rd</sub> = {exemple:da_MRd} kN·m/m. Taux : {exemple:dr_M} / {exemple:da_MRd} = **{exemple:dr_tM}**.
 
@@ -288,7 +293,7 @@ La poutre reçoit la moitié de chaque travée voisine. La dalle coulée avec el
 
 [formule] Largeur de dalle qui aide la poutre (5.3.2.1) | b<sub>eff</sub> = b + 2 × le plus petit de 0,2 b<sub>i</sub> + 0,1 L<sub>p</sub>, de 0,2 L<sub>p</sub> et de b<sub>i</sub>, avec b<sub>i</sub> = l<sub>n</sub> / 2
 
-[formule] Moment résistant | M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z, comparé à M<sub>Ed</sub> = (1,35 g<sub>p</sub> + 1,5 q e) L<sub>p</sub>² / 8
+[formule] Moment résistant | M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, comparé à M<sub>Ed</sub> = (1,35 g<sub>p</sub> + 1,5 q e) L<sub>p</sub>² / 8
 
 [formule] Tranchant résistant (6.2.3) | V<sub>Rd</sub> = le plus petit de V<sub>Rd,s</sub> (les cadres) et V<sub>Rd,max</sub> (le béton entre les fissures)
 

@@ -1,5 +1,5 @@
 // plancher.js — onglet « Plancher » : saisie, croquis, calcul déroulé. Les textes sont dans textes/3-plancher.md.
-import { ES, diagV, reste } from "./moteur.js";
+import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armaturesDalle } from "./moteur-plancher.js";
 import { plaque } from "./moteur-plaque.js";
 import { fr, pct, aire, T, LG, RC, SVG, coteH, coteV, trace, lire, tableau, borne, pas5, treillis, liste, avisEtat, brisee, repere, survoler } from "./commun.js";
@@ -29,9 +29,9 @@ export default ({ $, t, C, recalculer }) => {
     return l.map(k => t("alertes." + k));
   }
   function avis(I, r) {
-    const R = r.R, l = [], si = (c, k, v) => c && l.push(t("alertes." + k, v)), lim = 0.0035 / (0.0035 + R.fyd / ES), asMin = (d, b) => Math.max(0.26 * R.fctm / I.fyk, 0.0013) * b * d, rw = I.Asw / (I.s * I.bw), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk, eMax = Math.min(2 * E.h, 25);
+    const R = r.R, l = [], si = (c, k, v) => c && l.push(t("alertes." + k, v)), asMin = (d, b) => Math.max(0.26 * R.fctm / I.fyk, 0.0013) * b * d, rw = I.Asw / (I.s * I.bw), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk, eMax = Math.min(2 * E.h, 25);
     si(mode !== "repartie" && (Math.abs(I.x - E.x) > 1e-6 || Math.abs(I.y - E.y) > 1e-6), "ramenee");
-    si(R.d.xd > lim || R.p.xd > lim, "trop_acier");
+    si(!R.d.plast || !R.p.plast, "trop_acier", { s: fr(Math.min(R.d.sig, R.p.sig), 0) });
     si(I.As < asMin(I.d, 1), "dalle_peu_armee", { a: fr(I.As * 1e4), m: fr(asMin(I.d, 1) * 1e4) });
     si(I.Asp < asMin(I.dp, I.bw), "poutre_peu_armee", { a: fr(I.Asp * 1e4), m: fr(asMin(I.dp, I.bw) * 1e4) });
     si(rw < rwMin, "peu_cadres", { a: fr(rw * 100), m: fr(rwMin * 100) });
@@ -155,7 +155,8 @@ export default ({ $, t, C, recalculer }) => {
     h3(t("calcul.ce_que_la_dalle_peut"));
     li(t("calcul.resistances_de_calcul"), "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", `${f1(I.fck)} / 1,5 ; ${fr(I.fyk, 0)} / 1,15`, `${f1(R.fcd)} et ${fr(R.fyd, 0)} MPa`);
     li(t("calcul.section_d_acier_relevee"), "A<sub>s</sub> = (π Ø² / 4) / espacement", `Ø ${fr(E.o1, 0)} tous les ${f1(E.e1)} cm`, `${cm2(I.As)} cm²/m`);
-    li(t("calcul.moment_resistant"), "M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z, avec z = d − 0,4 x", `${f1(R.d.F)} kN × ${fr(R.d.z, 3)} m`, `${f1(R.d.MRd)} kN·m/m`);
+    li(t("calcul.sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", R.d.plast ? "" : `x / d = ${fr(R.d.xd, 2)}`, `${fr(R.d.sig, 0)} MPa`);
+    li(t("calcul.moment_resistant"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, avec z = d − 0,4 x", `${f1(R.d.F)} kN × ${fr(R.d.z, 3)} m`, `${f1(R.d.MRd)} kN·m/m`);
     li(t("calcul.tranchant_resistant"), "V<sub>Rd,c</sub> = max(0,12 k (100 ρ f<sub>ck</sub>)<sup>1/3</sup> ; v<sub>min</sub>) d", `max(${fr(R.v.v, 3)} ; ${fr(R.v.vmin, 3)}) MPa × ${fr(I.d, 3)} m ; ${fr(E.anc, 0)} % des porteurs comptés dans ρ`, `${f1(R.v.VRd)} kN/m`);
     h3(t("calcul.ce_que_la_charge_demande"));
     const p = D.plaque;
@@ -173,7 +174,8 @@ export default ({ $, t, C, recalculer }) => {
     if (r.po) li(t("calcul.poinconnement"), "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), u<sub>1</sub> à 2 d de la platine", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(r.po.d, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, pct(r.po.taux));
     h3(t("calcul.la_poutre"));
     li(t("calcul.largeur_de_dalle_qui_aide"), "b<sub>eff</sub> = b + 2 min(0,2 b<sub>i</sub> + 0,1 L<sub>p</sub> ; 0,2 L<sub>p</sub> ; b<sub>i</sub>)", `${f2(I.bw)} + 2 × ${fr(R.bei, 3)}`, `${f2(R.beff)} m`);
-    li(t("calcul.moment_resistant_2"), "M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z", `${cm2(I.Asp)} cm² ; ${f1(R.p.F)} kN × ${fr(R.p.z, 3)} m ; axe neutre dans ${R.p.ame ? "l'âme" : "la dalle"}`, `${f1(R.p.MRd)} kN·m`);
+    li(t("calcul.sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", R.p.plast ? "" : `x / d = ${fr(R.p.xd, 2)}`, `${fr(R.p.sig, 0)} MPa`);
+    li(t("calcul.moment_resistant_2"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", `${cm2(I.Asp)} cm² ; ${f1(R.p.F)} kN × ${fr(R.p.z, 3)} m ; axe neutre dans ${R.p.ame ? "l'âme" : "la dalle"}`, `${f1(R.p.MRd)} kN·m`);
     li(t("calcul.tranchant_resistant_2"), "V<sub>Rd</sub> = min(V<sub>Rd,s</sub> ; V<sub>Rd,max</sub>), cot θ = 2,5", `min(${f1(R.pv.VRds)} ; ${f1(R.pv.VRdmax)}) kN ; avec des bielles à 45°, les cadres seuls : ${f1(R.pv.VRds / R.pv.cot)} kN`, `${f1(R.pv.VRd)} kN`);
     if (P.reac) li(t("calcul.part_de_la_charge_sur"), "chaque pied se partage entre deux poutres, selon sa distance", `${f1(P.reac)} kN, non pondérés, par rangée de pieds`, `${f1(P.reac * r.rangs.length)} kN`);
     if (P.S) li(t("calcul.part_de_l_ilot_sur"), "largeur équivalente × charge de l'îlot", `${f2(P.S)} m × ${f1(r.qs)} kN/m²`, `${f1(P.S * r.qs)} kN/m`);

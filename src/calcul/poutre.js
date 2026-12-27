@@ -1,5 +1,5 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
-import { ES, diagV, reste } from "./moteur.js";
+import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armatures } from "./moteur-poutre.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles } from "./commun.js";
 
@@ -82,7 +82,8 @@ export default ({ $, t, C }) => {
     li(c("resistances"), "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", "", `${f1(r.fcd)} et ${fr(r.fyd, 0)} MPa`);
     li(c("section"), "A<sub>s</sub> = n π Ø² / 4", `${fr(E.n, 0)} Ø ${fr(I.phi * 1000, 1)}${I.Asp ? ` + ${fr(E.nr, 0)} Ø ${fr(E.or, 0)} ajoutés, d moyen ${fr(r.dm * 100, 1)} cm` : ""}`, `${f2(r.As * 1e4)} cm²`);
     li(c("axe"), "x, puis z", `x = ${fr(r.R.x * 100, 1)} cm ; x / d = ${f2(r.R.xd)}`, `z = ${fr(r.R.z, 3)} m`);
-    li(c("mrd"), "M<sub>Rd</sub> = A<sub>s</sub> f<sub>yd</sub> z", `${f1(r.R.F)} kN × ${fr(r.R.z, 3)} m`, `${f1(r.R.MRd)} kN·m`);
+    li(c("sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", r.R.plast ? "" : `x / d = ${fr(r.R.xd, 2)}`, `${fr(r.R.sig, 0)} MPa`);
+    li(c("mrd"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", `${f1(r.R.F)} kN × ${fr(r.R.z, 3)} m`, `${f1(r.R.MRd)} kN·m`);
     if (r.Ma > 0) li(c("chapeaux"), "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(r.H.MRd)} ; …) ; x / d = ${f2(r.H.xd)}`, `${f1(r.Ma)} kN·m`);
     li(c("flexion"), "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(r.MEd)} / ${f1(r.R.MRd)}`, tx("M"));
     h3(c("t3"));
@@ -114,8 +115,8 @@ export default ({ $, t, C }) => {
       const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v));
       if (l.length) return { bloque: l };
       if (mode === "ponctuelle" && I.x > I.L) { I.x = I.L; avis.push(t("alertes.ramenee")); }
-      const r = verifier(I), lim = 0.0035 / (0.0035 + r.fyd / ES), asMin = Math.max(0.26 * r.fctm / I.fyk, 0.0013) * I.b * I.d, rw = I.Asw / (I.s * I.b), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk;
-      si(r.R.xd > lim, "trop_acier"); si(I.As < asMin, "peu_armee", { a: fr(I.As * 1e4), m: fr(asMin * 1e4) });
+      const r = verifier(I), asMin = Math.max(0.26 * r.fctm / I.fyk, 0.0013) * I.b * I.d, rw = I.Asw / (I.s * I.b), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk;
+      si(!r.R.plast, "trop_acier", { s: fr(r.R.sig, 0) }); si(I.As < asMin, "peu_armee", { a: fr(I.As * 1e4), m: fr(asMin * 1e4) });
       si(rw < rwMin, "peu_cadres", { a: fr(rw * 100), m: fr(rwMin * 100) }); si(I.s > 0.75 * I.d, "cadres_espaces", { a: fr(E.ec, 0), m: fr(75 * I.d, 0) });
       si(r.VEd <= r.T.VRd && r.VEd > r.T.VRds / r.T.cot && !r.K, "ancrage"); si(r.K && I.fyk < 300, "lisses"); si(r.H && !r.souple, "chapeaux_trop"); si(r.Ma > 0, "chapeaux"); si(r.K && E.na < E.n / 4, "quart"); si(I.Asp > 0, "renfort"); avis.push(...avisEtat(t, E, [["o", "r"], ["oc", "rc"]], r.f.max)); si(I.fck < 12, "beton_faible");
       const regle = elevation(I, r); const Z = armatures(I, r); coupe(I, r); grandeurs(I, r); armer(I, r, Z); pratique(I, r, { asMin, rw, rwMin }); deroule(I, r, Z);
