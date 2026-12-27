@@ -34,7 +34,7 @@
 #for a in d.avis { block(width: 100%, stroke: (left: 2pt + teinte.juste), inset: (left: 6pt, y: 1.5pt), above: 4pt, below: 4pt, a) }
 
 #if d.doute != none {
-  let c = (passe: teinte.ok, refus: teinte.non, doute: teinte.juste).at(d.doute.issue)
+  let c = (passe: teinte.ok, refus: teinte.non, improbable: teinte.non, probable: teinte.juste, doute: teinte.juste).at(d.doute.issue)
   block(width: 100%, stroke: (left: 2pt + c), inset: (left: 6pt, y: 2pt))[#text(gris, d.doute.titre + " : ") #text(weight: "bold", fill: c, d.doute.mot) \ #d.doute.texte.join(" ")
     #if d.doute.effets.len() > 0 { table(columns: (1fr, auto), stroke: (x: none, y: trait), inset: serre, align: (left, right), ..d.doute.effets.flatten()) }]
 }

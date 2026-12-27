@@ -1,6 +1,7 @@
 // onglet.js — l'état d'un onglet, sans la page : valeurs, choix, doutes, liens avec les valeurs communes ; et son bilan. Sert aux onglets, à l'ouvrage et à la descente de charges.
 import { fourchette } from "./doutes.js";
 import { ORIGINES } from "./releve.js";
+export const COULEUR = { passe: "ok", refus: "non", improbable: "non", probable: "juste", doute: "juste" };                       // réponse avec les doutes -> couleur
 export const plats = o => Object.values(o.champs).flat();
 const dedans = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
 export function etatDe(releve, id, o) {

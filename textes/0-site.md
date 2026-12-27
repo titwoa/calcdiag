@@ -43,7 +43,7 @@ accueil:
     - nom: "Saisir"
       textes: ["Choisissez un matériau en haut, puis un élément à gauche. Les valeurs de l'onglet Ouvrage servent ensuite partout.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
     - nom: "Vérifier"
-      textes: ["Le verdict donne le taux de travail et la charge admissible. Avec des doutes, la réponse est oui, non, ou « mesurez d'abord ».", "La descente de charges suit la charge jusqu'au sol et désigne l'élément le plus faible."]
+      textes: ["Le verdict donne le taux de travail et la charge admissible. Avec des doutes, la réponse est oui, non, « à confirmer » ou « mesurez d'abord ».", "La descente de charges suit la charge jusqu'au sol et désigne l'élément le plus faible."]
     - nom: "Justifier"
       textes: ["La note de calcul reprend vos données, les formules et les schémas.", "Le relevé s'enregistre dans un fichier, à garder ou à transmettre."]
   note_titre: "Une note de calcul pour chaque élément"
@@ -123,7 +123,7 @@ commun:
     doutes: "Doutes"
     comparer: "Avant et après renfort"
     origine: "Doute et origine"
-  # Doutes : une valeur au plus bas et au plus haut, un verdict à trois issues
+  # Doutes : une valeur au plus bas et au plus haut, un verdict à cinq réponses
   doutes:
     proposer: "± Proposer des doutes"
     effacer: "Effacer"
@@ -133,12 +133,19 @@ commun:
     origine: "D'où vient la valeur ?"
     aucun: "Aucun doute saisi : le verdict suppose toutes les valeurs exactes. Le bouton ± règle une valeur, « Proposer des doutes » les remplit toutes."
     passe: "Oui, malgré les doutes"
+    probable: "Oui, probablement : à confirmer par une mesure"
+    improbable: "Non, probablement : à confirmer par une mesure"
     refus: "Non, même dans le cas favorable"
     mesurez: "Mesurez d'abord"
     court_passe: "oui"
     court_refus: "non"
+    court_probable: "oui, à confirmer"
+    court_improbable: "non, à confirmer"
     court_doute: "à mesurer"
     plage: "Taux de {b} à {h} ({v})."
+    extreme_probable: "Si toutes les valeurs sont défavorables en même temps : {t}. La charge ne passerait alors pas."
+    extreme_improbable: "Si toutes les valeurs sont favorables en même temps : {t}. La charge passerait alors."
+    impossible: "calcul impossible"
     deja_non: "Avec les valeurs saisies, la réponse est déjà non : la mesure peut la confirmer ou l'inverser."
     suffit: "Si la mesure confirme la valeur saisie, les autres doutes ne changent plus la réponse."
     insuffisant: "Cette mesure seule ne suffira pas : il faudra lever aussi les suivantes."

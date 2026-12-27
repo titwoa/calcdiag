@@ -3,7 +3,7 @@ import { carottes } from "./moteur-ouvrage.js";
 import { proposer } from "./doutes.js";
 import { fr, pct, classe, echappe } from "./commun.js";
 import { lire, ecrire, maj, vide, nettoyer, enMemoire, ORIGINES } from "./releve.js";
-import { bilan } from "./onglet.js";
+import { bilan, COULEUR } from "./onglet.js";
 import donnees from "../donnees.json";
 
 // [clé, unité, mini, maxi, genre de doute]
@@ -34,7 +34,7 @@ export function monter(racine, textes, faire, id, autres) {
   function bilanTous() {
     const r = lire(), nom = x => textes.elements[x], ids = Object.keys(textes.elements).filter(x => autres[x]), faits = ids.filter(x => r.onglets[x]), lignes = [];
     for (const x of faits) { let b; try { b = bilan(r, x, (o) => autres[x]({ ...o, autres })); } catch { b = null; } const p = b?.V ? b.pire : null, or = b ? Object.values(b.S.origines) : []; lignes.push({ x, p, f: b?.f, mes: or.filter(o => o !== "suppose").length, sup: or.filter(o => o === "suppose").length, propres: b ? [...b.S.libres].filter(k => b.o.communs?.[k] && r.communs[b.o.communs[k]] !== undefined).length : 0 }); }
-    const lien = x => `<a href="${textes.liens[x]}">${nom(x)}</a>`, issue = l => l.f ? `<span class="puce ${{ passe: "ok", refus: "non", doute: "juste" }[l.f.verdict]}">${t("doutes.court_" + l.f.verdict)}</span>` : l.p ? `<span class="puce ${classe(l.p.taux)}">${l.p.taux > 1 ? "NOK" : "OK"}</span>` : "—";
+    const lien = x => `<a href="${textes.liens[x]}">${nom(x)}</a>`, issue = l => l.f ? `<span class="puce ${COULEUR[l.f.verdict]}">${t("doutes.court_" + l.f.verdict)}</span>` : l.p ? `<span class="puce ${classe(l.p.taux)}">${l.p.taux > 1 ? "NOK" : "OK"}</span>` : "—";
     $("bilan").innerHTML = lignes.length ? `<table class="tableau"><tr><th>${t("bilan.element")}</th><th>${t("bilan.taux")}</th><th>${t("bilan.plage")}</th><th>${t("bilan.issue")}</th><th>${t("bilan.origines")}</th></tr>${lignes.map(l => `<tr><td>${lien(l.x)}</td><td class="nb">${l.p ? pct(l.p.taux) : "—"}</td><td class="nb">${l.f ? `${pct(l.f.chef.bas)} … ${pct(l.f.chef.haut)}` : "—"}</td><td>${issue(l)}</td><td>${t("bilan.compte", { m: l.mes, s: l.sup })}${l.propres ? ` ${t("bilan.propres", { n: l.propres })}` : ""}</td></tr>`).join("")}</table>` : `<p>${t("bilan.vide")}</p>`;
     const reste = ids.filter(x => !r.onglets[x]), pire = lignes.filter(l => l.p).sort((a, b) => b.p.taux - a.p.taux)[0];
     $("verdict").innerHTML = `<h2>${t("resume.titre")}</h2><div class="grand">${faits.length}<small> / ${ids.length}</small></div><div>${t("resume.remplis")}</div>${pire ? `<p class="fourche ${pire.p.taux > 1 ? "refus" : "passe"}"><strong>${t("resume.faible")}</strong><br>${lien(pire.x)} : ${pct(pire.p.taux)}</p>` : ""}${reste.length ? `<h3>${t("resume.reste")}</h3><ul class="liens">${reste.map(x => `<li>${lien(x)}</li>`).join("")}</ul>` : ""}<h3>${t("resume.communs")}</h3><p>${Object.keys(r.communs).length ? t("resume.nombre", { n: Object.keys(r.communs).length }) : t("resume.aucun")}</p><p class="aide">${t("verdict.mise_en_garde")}</p>`;

@@ -99,13 +99,15 @@ Une charge répartie en kN/m² vaut pour les planchers et le dallage. La poutre 
 
 ## Les doutes
 
-Peu de valeurs sont sûres dans un ouvrage existant. Sous chaque case, le bouton ± permet de dire : au plus bas, au plus haut, et d'où vient la valeur. Chaque onglet donne alors une réponse parmi trois.
+Peu de valeurs sont sûres dans un ouvrage existant. Sous chaque case, le bouton ± permet de dire : au plus bas, au plus haut, et d'où vient la valeur. La page calcule deux plages : la plus probable, où les doutes ne tombent pas tous du même côté, et la plus large, où toutes les valeurs sont mauvaises, ou bonnes, en même temps. Chaque onglet donne alors une réponse parmi cinq.
 
-- **Oui, malgré les doutes** : même avec les valeurs défavorables, la charge passe.
+- **Oui, malgré les doutes** : même avec toutes les valeurs défavorables en même temps, la charge passe.
+- **Oui, probablement : à confirmer par une mesure** : la charge passe dans la plage probable, mais pas si tout est défavorable en même temps. La page donne ce taux extrême.
 - **Non, même dans le cas favorable** : inutile de mesurer davantage, il faut alléger ou renforcer.
+- **Non, probablement : à confirmer par une mesure** : la charge ne passerait que si tout était favorable en même temps.
 - **Mesurez d'abord** : la réponse dépend d'une valeur mal connue. La page dit laquelle, et comment la mesurer.
 
-Le bouton « Proposer des doutes » remplit des fourchettes types, celles du guide. Ce sont des hypothèses de départ, pas des mesures. La page calcule l'effet de chaque doute pris seul, puis les combine : elle suppose qu'ils ne sont pas tous défavorables en même temps.
+Le bouton « Proposer des doutes » remplit des fourchettes types, celles du guide. Ce sont des hypothèses de départ, pas des mesures. La page calcule l'effet de chaque doute pris seul, puis les combine. Pour la plage probable, elle suppose les doutes indépendants et ajoute leurs effets en carré. Ce n'est pas une garantie : des doutes liés entre eux, comme deux mesures faites avec le même appareil mal réglé, peuvent tous se tromper du même côté.
 
 ## Le béton, d'après les carottes : pas à pas
 

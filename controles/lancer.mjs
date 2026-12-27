@@ -2,6 +2,8 @@
 // 1. Cas de référence : controles/cas.json, entrées et résultats attendus, avec leur source. 2. Invariants : ce qui doit rester vrai pour toute donnée, sur des cas tirés au hasard et aux limites.
 import { readFileSync } from "node:fs";
 import * as m from "../src/calcul/moteur.js";
+import * as poutre from "../src/calcul/moteur-poutre.js";
+import { fourchette } from "../src/calcul/doutes.js";
 
 const lignes = [], fautes = [];
 const noter = (page, quoi, x, ref, tol) => { const e = ref ? Math.abs(x / ref - 1) : Math.abs(x), bon = e <= tol; lignes.push({ page, quoi, x, ref, e, bon }); if (!bon || !Number.isFinite(x)) fautes.push(`${page}, ${quoi} : ${x} au lieu de ${ref}`); };
@@ -23,6 +25,20 @@ for (let i = 0; i < 4000; i++) {                                         // sect
   vrai("Flexion", "x < d", r.x > 0 && r.x < d, `x = ${r.x} ; ${cas}`);
   vrai("Flexion", "équilibre béton-acier", Math.abs(Fc / Fs - 1) < 1e-6, `${Fc} et ${Fs} kN ; ${cas}`);
   const plus = m.flexionTe(As * 1.02, d, b, beff, hf, fcd, fyd); vrai("Flexion", "plus d'acier ne diminue pas MRd", plus.MRd >= r.MRd * (1 - 1e-9), cas);
+}
+
+// ---- 3. Les doutes : « Oui, malgré les doutes » seulement si le pire cas passe aussi (revue du 27 décembre 2026, A2)
+{
+  const A = d => Math.PI * d * d / 4, base = { n: 4, L: 7.2, b: .25, h: 55, hf: 0, beff: 0, d: 50.2, fck: 25, fyk: 500, g: 12, q: 6 };
+  const I = E => ({ ...E, h: E.h / 100, d: E.d / 100, As: 4 * A(.02), Asw: 2 * A(.008), s: .2, Q: 0, x: 0, psi2: .8, mode: "repartie", na: 4, phi: .02, la: .4, crosse: 0, cg: 0, cd: 0, Asp: 0 });
+  const f = fourchette(E => poutre.verifier(I(E)).V, base, { d: [49.2, 51.2], h: [54.5, 55.5], fck: [20, 27], fyk: [400, 500], g: [10.8, 13.2] }), M = f.detail.M;
+  noter("Doutes", "poutre q = 6, flexion probable", M.haut, .99, .006); noter("Doutes", "poutre q = 6, flexion au pire", M.pire, 1.10, .006);
+  vrai("Doutes", "poutre q = 6, réponse", f.verdict === "probable", `${f.verdict} au lieu de probable`);
+  for (let i = 0; i < 2000; i++) {
+    const E = { a: al(.3, 1.4), b: al(.5, 1.5), c: al(.5, 1.5) }, D = Object.fromEntries(Object.entries(E).map(([k, v]) => [k, [v * al(.7, 1), v * al(1, 1.3)]])), ev = e => [{ id: "M", taux: e.a * e.b / e.c }], r = fourchette(ev, E, D), d = r.chef; n += 2;
+    let haut = 0, bas = 99; for (const x of D.a) for (const y of D.b) for (const z of D.c) { haut = Math.max(haut, x * y / z); bas = Math.min(bas, x * y / z); }
+    vrai("Doutes", "oui : le pire cas passe", r.verdict !== "passe" || haut <= 1 + 1e-9, haut); vrai("Doutes", "non : le meilleur cas ne passe pas", r.verdict !== "refus" || bas > 1 - 1e-9, bas);
+  }
 }
 
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);
