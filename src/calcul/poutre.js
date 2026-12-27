@@ -24,7 +24,7 @@ export default ({ $, t, C }) => {
     let s = RC(X(-b), Y(0), (I.L + 2 * b) * k, I.h * kv, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + (r.te ? LG(X(-b), Y(I.hf), X(I.L + b), Y(I.hf), 'stroke-width=".8" stroke-dasharray="6 3"') : "");
     for (let x = I.s / 2; x < I.L; x += I.s) s += LG(X(x), Y(.03), X(x), Y(I.h - .025), AC + ' stroke-width="1"');
     s += LG(X(-b + .03), Y(I.d), X(I.L + b - .03), Y(I.d), AC + ' stroke-width="3"');
-    if (r.H) for (const [oui, a, b] of [[I.cg, -b, .25 * I.L], [I.cd, .75 * I.L, I.L + b]]) if (oui) s += LG(X(a), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), X(b), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), AC + ' stroke-width="3"');
+    if (r.H) for (const [oui, x1, x2] of [[I.cg, -b, .25 * I.L], [I.cd, .75 * I.L, I.L + b]]) if (oui) s += LG(X(x1), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), X(x2), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), AC + ' stroke-width="3"');
     if (I.Asp) s += LG(X(.1), Y(I.dp), X(I.L - .1), Y(I.dp), 'style="stroke:var(--accent)" stroke-width="3"');
     for (const x of [0, I.L]) s += `<path d="M${X(x)} ${Y(I.h)}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);

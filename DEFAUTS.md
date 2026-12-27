@@ -32,3 +32,9 @@ Trouvés le même jour, en cherchant les charges que le site ne comptait pas :
 | Poids compté à 1,0 au lieu de 1,35 quand il aide. Un poteau peu chargé avec un moment, ou une semelle décalée sous un mur, peut être plus sollicité ainsi | Poteau, semelle filante | Dangereux dans ces deux cas |
 | Chariot élévateur qui roule, et charge ponctuelle de l'usage (Qk) : à demander dans « Circulation et charge ponctuelle » | Dallage (chariot), planchers, poutre, profilé, solive (Qk) | Dangereux si la charge existe et n'était pas saisie |
 | Réduction ψ₀ quand planchers et toiture sont chargés ensemble : au choix, le défaut reste « tout en entier » | Descente de charges | Prudent |
+
+Trouvé le même jour par le nouveau contrôle des lignes affichées (`controles/affichage.mjs`) :
+
+| Ce qui était faux | Page | Sens de l'erreur |
+|---|---|---|
+| La page s'arrêtait, sans verdict, dès que des barres du haut étaient saisies sur une poutre continue | Poutre | Aucun résultat affiché |
