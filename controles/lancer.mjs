@@ -134,9 +134,10 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
     const r = poutre.verifier(I), c = r.cb, fcd = I.fck / 1.5, fyd = 500 / 1.15, Ed = 165000 / (1.1 * 1.05), acier = e => Math.max(-fyd, Math.min(fyd, 2e5 * e)), pr = e => fcd * (e >= .002 ? 1 : 1 - (1 - e / .002) ** 2);
     // Allongement initial : section fissurée sous g seul, module de longue durée
     const lin = (E, M, ei, sansCarbone) => { const J = sansCarbone ? { ...I, carb: { ...carb, n: 0 } } : I, eq = ec => { const x = dich(x => tranches(J, te, ec, x, e => E * e, e => 2e5 * e, Ed, ei).N, .001, h * .999); return { x, ec, ...tranches(J, te, ec, x, e => E * e, e => 2e5 * e, Ed, ei) }; }; return eq(dich(ec => eq(ec).M - M, 1e-7, .01)); };
-    if (i < 24) { const E = r.E, M0 = r.g * I.L ** 2 / 8, s0 = lin(E, M0, 0, true); proche("allongement initial", c.ei, s0.ec * (h / s0.x - 1), 3e-3); const s1 = lin(r.Ecm, (r.g + r.q) * I.L ** 2 / 8, (e => e.ec * (h / e.x - 1))(lin(r.Ecm, M0, 0, true))); proche("contrainte du béton en service", c.serv[0][1], s1.sc, 4e-3); }
+    if (i < 24) { const E = r.E, M0 = r.g * I.L ** 2 / 8, s0 = lin(E, M0, 0, true); proche("allongement initial", c.ei, s0.ec * (h / s0.x - 1), 3e-3); const s1 = lin(r.Ecm, r.q * I.L ** 2 / 8, 0); proche("contrainte du béton en service", c.serv[0][1], s0.sc + s1.sc, 4e-3); }
     const ecDe = x => Math.min(.0035, (.008 + c.ei) / (h / x - 1)), x = dich(x => tranches(I, te, ecDe(x), x, pr, acier, Ed, c.ei).N, .001, h * .99), u = tranches(I, te, ecDe(x), x, pr, acier, Ed, c.ei); faits++;
     proche("moment résistant", c.MRd, u.M, 2e-3); n++; vrai("Carbone", "le carbone ne diminue pas la flexion", !c.plast || c.MRd >= r.R.MRd * .985, `${c.MRd} contre ${r.R.MRd}`);
+    const bare = poutre.verifier({ ...I, carb: null }).f; n++; vrai("Carbone", "flèche entre poutre nue et charges permanentes seules", r.f.max <= bare.max * (1 + 1e-9) && r.f.max >= bare.vide * (1 - 1e-9) && r.f.ajout <= bare.ajout * (1 + 1e-6), `${r.f.max}, nue ${bare.max}, vide ${bare.vide}`);
     const ft = .21 * I.fck ** (2 / 3), lm = .7 * Math.sqrt(Ed * carb.t * 1000 / ft), kb = 1.06 * Math.sqrt((2 - carb.bf / b) / (1 + carb.bf / .4)); proche("longueur d'ancrage", c.lmax * 1000, lm, 1e-9); proche("effort d'ancrage", c.Tmax, .5 * kb * carb.bf * 1000 * Math.sqrt(Ed * carb.t * 1000 * ft) / 1000, 1e-9);
     if (c.dec) { dec++; const pu = 1.35 * r.g + 1.5 * r.q, y0 = Math.sqrt(2 * (r.MEd - c.y.M) / pu); proche("longueur où l'acier est à sa limite", c.dec.dx, y0, .03); proche("cisaillement de la colle", c.dec.tau, carb.t * (c.e.sf - c.y.sf) / c.dec.dx + 7.8 * (1.1 - c.y.M / r.MEd) * ft, 1e-9); }
     const W = { ...BANDES[i % 3 ? "w230" : "w300"], b: .1, s: .2 }, v = poutre.verifier({ ...I, bande: W }).bd, Et = 220000 / 1.32 * W.t * 1000, z = Math.min(.9 * d, h - (te ? .12 : 0) - .7 * Math.sqrt(Et / ft) / 3000), e = Math.min(.0156 / 1.5 / 2, .5 * Math.sqrt(ft / Et), .004); proche("bandes", v.VRdf, 2 * W.t * .5 * z * e * 220000 / 1.32 * 1000, 1e-9); n++; vrai("Carbone", "bandes sous la limite du béton", v.VRd <= r.T.VRdmax && v.VRd >= r.T.VRd - 1e-9, `${v.VRd}`);
@@ -145,6 +146,19 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
     const plus = poutre.verifier({ ...I, q: I.q * 1.1 }); for (const k of ["M", "N", "S", "R", "D"]) { const a = r.V.find(v => v.id === k), b = plus.V.find(v => v.id === k); if (a && b) { n++; vrai("Carbone", `taux ${k} croissant`, b.taux >= a.taux * (1 - 1e-6), `${b.taux} après ${a.taux}`); } }
   }
   vrai("Carbone", "cas essayés", faits === 160 && dec > 10, `${faits} sections, ${dec} avec décollement`);
+}
+
+// ---- 8 ter. Poutre en béton entre deux U : partage refait à part, avec la section fissurée résolue par dichotomie
+{
+  const cat = JSON.parse(readFileSync(new URL("../src/profils-u.json", import.meta.url), "utf8")), proche = (quoi, a, b, tol) => { n++; vrai("Moise", quoi, Math.abs(a - b) <= tol * Math.max(1e-9, Math.abs(b)), `${a} au lieu de ${b}`); };
+  for (let i = 0; i < 300; i++) {
+    const h = al(.4, .8), b = al(.2, .4), d = h - .05, p = cat[i % cat.length], q = al(2, 30), ponct = i % 3 === 0, I = { mode: ponct ? "ponctuelle" : "repartie", L: al(4, 9), b, h, d, hf: 0, beff: 0, n: 4, phi: .02, As: 4 * Math.PI * .02 ** 2 / 4, na: 4, la: .3, Asw: 1e-4, s: .15, fck: al(20, 40), fyk: 500, g: al(2, 12), q: ponct ? 0 : q, Q: ponct ? q * 3 : 0, x: 0, psi2: .5 }; I.x = I.L / 2;
+    const U = { h: p.h / 1000, I: p.Iy * 1e-8, W: p.Wel * 1e-6, Av: p.Avz * 1e-4, G: p.G, fy: 235 }, r = poutre.verifier({ ...I, U }), lourde = poutre.verifier({ ...I, g: I.g + 2 * p.G * 9.81 / 1000 }), t = (V, id) => V.find(v => v.id === id).taux;
+    const EI = E => { let a = 0, z = d; const N = 2e5 / E * I.As; for (let k = 0; k < 60; k++) { const x = (a + z) / 2; b * x * x / 2 < N * (d - x) ? a = x : z = x; } return E * (b * a ** 3 / 3 + N * (d - a) ** 2); }, u = 2 * 210000 * U.I, add = ponct ? 1.5 * I.Q * I.L / 4 : 1.5 * q * I.L ** 2 / 8, part = E => u / (u + EI(E));
+    proche("moment resté dans la poutre", r.Mb, lourde.MEd - part(r.Ecm) * add, 1e-6); proche("taux des U en flexion", t(r.V, "U"), part(r.E) * add / (2 * U.W * 235e3), 1e-6); proche("effort tranchant inchangé", t(r.V, "V"), t(lourde.V, "V"), 1e-9);
+    const c = ponct ? I.Q * .5 * I.L ** 3 / 48 : 5 * q * .5 * I.L ** 4 / 384, eb = c / lourde.f.ajout; proche("flèche ajoutée partagée", r.f.ajout, c / (eb + u), .004); n++; vrai("Moise", "flèche entre à vide et sans U", r.f.max >= lourde.f.vide - 1e-9 && r.f.max <= lourde.f.max + 1e-9, `${r.f.max}`);
+    for (const e of poutre.journal({ ...I, U }, r)) if (e.refaire) { const w = [].concat(e.refaire()); n++; vrai("Moise", `journal, étape ${e.cle}`, w.every((y, j) => Math.abs(y - e.res[j][0]) <= 1e-9 * Math.max(1, Math.abs(y))), `${w} au lieu de ${e.res.map(y => y[0])}`); }
+  }
 }
 
 // ---- 9. Mur en maçonnerie : ce qui doit rester vrai

@@ -332,6 +332,7 @@ commun:
       linteau_lisse: "Barres lisses : ancrage estimé d'après le BAEL 91 (50 Ø). Il dépend surtout des crochets, à voir par un sondage. À faire juger par un ingénieur."
       linteau_inconnue: "Type de barre inconnu : la page retient la plus longue des deux longueurs d'ancrage, à reliefs ou lisse. Dégager une barre pour le savoir."
       mur_axe: "La charge de la poutre tombe à plus d'un quart de l'épaisseur de l'axe : la règle de l'Eurocode 6 (6.1.3 (4)) ne s'applique plus. Allonger l'appui dans l'épaisseur du mur."
+      moise_continu: "U moisés sur une poutre continue : le partage de la charge est calculé pour une travée simple. À faire juger par un ingénieur."
       carbone_beton: "Béton faible pour du carbone collé : sa traction estimée est sous 1,5 MPa, le minimum demandé pour coller. Seuls des essais d'arrachement sur place peuvent lever ce doute."
       beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
       lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."

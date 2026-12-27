@@ -98,7 +98,7 @@ export function deformee(L, diag, s, Mcr, E) {             // flèche (mm) : cou
 // Les deux flèches d'une poutre isostatique : cas de longue durée, charge permanente g, section s, moment de fissuration Mcr, module E
 export function fleches(L, cas, g, s, Mcr, E) {
   const w = deformee(L, diagM(L, cas), s, Mcr, E), w0 = deformee(L, diagM(L, { u: g, P: [], r: [] }), s, Mcr, E);
-  return { w, max: maxi(w), vide: maxi(w0), ajout: maxi(w.map((x, i) => x - w0[i])), l250: L * 4, l500: L * 2 };
+  return { w, w0, max: maxi(w), vide: maxi(w0), ajout: maxi(w.map((x, i) => x - w0[i])), l250: L * 4, l500: L * 2 };
 }
 export const pire = V => V.reduce((a, b) => b.taux > a.taux ? b : a);
 // Plus grand multiplicateur k pour lequel verif(k) garde tous ses taux sous 1 : { val, cause (identifiant de la vérification) }

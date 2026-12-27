@@ -47,9 +47,9 @@ export function flexion(I, r) {
   V.push(tl >= tT || lt <= 0 ? { id: "N", taux: Math.min(99, tl), a: COUVRE * 100, b: Math.max(0, lt) * 100, u: "cm", r: 1 } : { id: "N", taux: Math.min(99, tT), a: a.Ff, b: Tk, u: "kN", r: 1 });
   if (u.M <= 1.15 * MEd) V.push({ id: "Z", taux: Math.min(99, (.002 + ey) / Math.max(u.es, 1e-6)), a: (.002 + ey) * 1000, b: u.es * 1000, u: "‰", r: 1 });
   const res = { Af, ei, M0, u, y, e, a, dec, taulim, lt, al, lmax, kb, Tmax, Tk, x0: c.x0, MRd: u.M, plast, xa: Math.min(p.g, L - p.d), ft, Ed: PLAT.Ed, elim: lim, epsd: PLAT.eps, V };
-  {                                                                        // contraintes en service (2.3.7.3.4) : béton au module de courte durée, ou de longue durée sous charges quasi permanentes ; aciers et carbone au module de longue durée
-    const el = (E, M) => solveur(g(initial(E)), elastique(E), 1e9).pour(M, .05 / I.h), Mc = moment(1, 1, 1), Mq = moment(1, I.psi2, I.psi2), c1 = el(r.Ecm, Mc), c2 = el(Elong, Mq), c3 = el(Elong, Mc);
-    res.serv = [["bc", c1.ec * r.Ecm, .6 * I.fck], ["bq", c2.ec * Elong, .45 * I.fck], ["ac", c3.ss, .8 * I.fyk], ["cc", c3.sf, Math.min(.9 * .8 * I.fyk, .65 * PLAT.fd)]]; const w = res.serv.reduce((a, b) => b[1] / b[2] > a[1] / a[2] ? b : a);
+  {                                                                        // contraintes en service (2.3.7.3.4) : béton : charges permanentes, déjà là au collage, au module de longue durée, puis le reste au module de courte durée ; quasi permanentes, aciers et carbone : module de longue durée
+    const el = (E, M) => solveur(g(initial(E)), elastique(E), 1e9).pour(M, .05 / I.h), Mc = moment(1, 1, 1), Mq = moment(1, I.psi2, I.psi2), neuf = Math.max(0, Mc - M0), c1 = neuf > 0 ? solveur(g(0), elastique(r.Ecm), 1e9).pour(neuf, .05 / I.h) : { ec: 0 }, s0 = section(I.As, I.d, r.beff, I.b, hs, I.h, ES / Elong), sc0 = M0 * s0.x2 / s0.I2 / 1000, c2 = el(Elong, Mq), c3 = el(Elong, Mc);
+    res.serv = [["bc", sc0 + c1.ec * r.Ecm, .6 * I.fck], ["bq", c2.ec * Elong, .45 * I.fck], ["ac", c3.ss, .8 * I.fyk], ["cc", c3.sf, Math.min(.9 * .8 * I.fyk, .65 * PLAT.fd)]]; const w = res.serv.reduce((a, b) => b[1] / b[2] > a[1] / a[2] ? b : a);
     V.push({ id: "S", taux: w[1] / w[2], a: w[1], b: w[2], u: "MPa", r: 1 });
   }
   return res;

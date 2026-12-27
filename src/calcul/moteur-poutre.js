@@ -2,20 +2,21 @@
 import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantCadres, tranchantSans, fluage, section, reprise, ancrage, appuis, diagM, maxi, fleches, cherche } from "./moteur.js";
 import { resume, ROUE, CARRE } from "./moteur-usage.js";
 import { flexion, tranchant, sansRenfort, largeurs, fctk, FTK_MIN } from "./moteur-carbone.js";
+import { moise, profils, fleche, loge, gU } from "./moteur-moise.js";
 
 // I : L, b, h, hf, beff, d, s, x en m ; As, Asw en m² ; g (hors poids propre), q en kN/m ; Q en kN ; k : multiplicateur de la charge étudiée
-// Facultatifs : cg, cd (1 : la poutre continue à gauche, à droite), Ash, dh (chapeaux) ; na, phi, la, crosse (barres du bas à l'appui) ; Asp, dp (aciers ajoutés) ; carb { bf, t, n, x0 } (plats de carbone collés dessous), bande { t, b, s } (tissu en U), enr (enrobage des cadres)
+// Facultatifs : cg, cd (1 : la poutre continue à gauche, à droite), Ash, dh (chapeaux) ; na, phi, la, crosse (barres du bas à l'appui) ; Asp, dp (aciers ajoutés) ; carb { bf, t, n, x0 } (plats de carbone collés dessous), bande { t, b, s } (tissu en U), enr (enrobage des cadres) ; U { h, I, W, Av, G, fy } (deux U moisés, sans appui sur les murs)
 export function verifier(I, k = 1, o = {}) {
   const te = I.beff > I.b && I.hf > 0, beff = te ? I.beff : I.b, hf = te ? I.hf : 0, n = o.n || N, L = I.L;
   const fcd = I.fck / GC, fyd = I.fyk / GS, fctm = 0.3 * I.fck ** (2 / 3), Ecm = 22000 * ((I.fck + 8) / 10) ** 0.3;
-  const plus = I.Asp > 0, pp = 25 * I.b * (I.h - hf + (plus ? Math.max(0, I.dp + .04 - I.h) : 0)), g = pp + I.g, ponct = I.mode === "ponctuelle", q = ponct ? I.q : I.q * k, Q = ponct ? I.Q * k : 0;
+  const plus = I.Asp > 0, pp = 25 * I.b * (I.h - hf + (plus ? Math.max(0, I.dp + .04 - I.h) : 0)), g = pp + I.g + gU(I), ponct = I.mode === "ponctuelle", q = ponct ? I.q : I.q * k, Q = ponct ? I.Q * k : 0;
   const As = I.As + (plus ? I.Asp : 0), dm = plus ? (I.As * I.d + I.Asp * I.dp) / As : I.d;                    // aciers ajoutés : même acier, à plein, une fois le béton durci
   const R = flexionTe(As, dm, I.b, beff, te ? hf : I.h, fcd, fyd), T = tranchantCadres(I.Asw, I.s, I.b, I.d, I.fck, fcd, fyd);
   const cas = (gg, a, b) => ({ u: gg * g + a * q, P: Q ? [[b * Q, I.x]] : [], r: [] }), elu = cas(GG, GQ, GQ), qp = cas(1, I.psi2, I.psi2);
   const H = I.Ash > 0 && (I.cg || I.cd) ? flexionTe(I.Ash, I.dh, I.b, I.b, I.h, fcd, fyd) : null, souple = H && H.xd <= .25;      // 5.6.2 : rotation possible sans calcul si x/d ≤ 0,25
   const { m: Ma, M } = reprise(diagM(L, elu, n), souple ? H.MRd : 0, I.cg, I.cd), [Ag, Ad] = appuis(L, elu), dV = ((I.cg || 0) - (I.cd || 0)) * Ma / L, MEd = maxi(M), VEd = Math.max(Ag + dV, Ad - dV);
-  const base = { H, souple, Ma, As, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, g, q, Q, R, T, elu, M, MEd, VEd }, cb = I.carb ? flexion(I, base) : null, bd = I.bande ? tranchant(I, base) : null, VRd = bd ? bd.VRd : T.VRd;
-  const V = [...(cb ? cb.V : [{ id: "M", taux: MEd / R.MRd, a: MEd, b: R.MRd, u: "kN·m", r: 1 }]), { id: "V", taux: VEd / VRd, a: VEd, b: VRd, u: "kN", r: 1 }, ...(cb || bd ? [sansRenfort(I, base)] : [])];
+  const base = { H, souple, Ma, As, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, g, q, Q, R, T, elu, M, MEd, VEd }, cb = I.carb ? flexion(I, base) : null, bd = I.bande ? tranchant(I, base) : null, VRd = bd ? bd.VRd : T.VRd, um = I.U ? moise(I, base) : null, Mb = um ? maxi(um.M) : MEd;
+  const V = [...(cb ? cb.V : [{ id: "M", taux: Mb / R.MRd, a: Mb, b: R.MRd, u: "kN·m", r: 1 }]), { id: "V", taux: VEd / VRd, a: VEd, b: VRd, u: "kN", r: 1 }, ...(cb || bd ? [sansRenfort(I, base)] : [])];
   const Vs = Math.max(I.cg ? 0 : Ag + dV, I.cd ? 0 : Ad - dV), K = I.na && Vs > 0 ? ancrage(Vs, T, I.na, I.phi, I.la, I.fck, fyd, I.crosse) : null;
   if (K) V.push({ id: "K", taux: K.taux, a: K.lbd * 100, b: I.la * 100, u: "cm", r: 1 });
   const VRc = tranchantSans((I.na && I.n ? Math.min(1, I.na / I.n) : 1) * I.As, I.b, I.d, I.fck).VRd;          // béton seul (6.2.2), avec les barres qui arrivent sur l'appui
@@ -23,15 +24,23 @@ export function verifier(I, k = 1, o = {}) {
     const calcul = (Q, q, x) => verifier({ ...I, mode: "ponctuelle", Q, q, x }, 1, { n: 120, sansFleche: true, mobile: true }).V;
     if (I.chariot) V.push(...resume("h", [L / 2, ROUE / 2].map(x => calcul(I.chariot.phi * I.chariot.axe, q, x)))); if (I.Qk > 0 && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(x => calcul(I.Qk, 0, x))));
   }
-  const r = { V, cb, bd, VRd, H, souple, VRc, Ma, K, As, dm, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
-  if (!o.sansFleche) {
+  const r = { V, um, Mb, cb, bd, VRd, H, souple, VRc, Ma, K, As, dm, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
+  if (um || !o.sansFleche) {
     const perim = beff + (te ? beff - I.b : 0) + 2 * (I.h - hf) + (te ? 0 : I.b), h0 = 2 * (beff * hf + I.b * (I.h - hf)) / perim * 1000;   // te : dessus et dessous de dalle, joues, sans le dessous de l'âme
     const phi = fluage(I.fck, h0), E = Ecm / (1 + phi), hs = te ? hf : 0;
     const s0 = section(As, dm, beff, I.b, hs, I.h, ES / Ecm), s = section(As, dm, beff, I.b, hs, I.h, ES / E);
+    if (um) { um.S = profils(I, um, E * s.I2); V.push(...um.S.V); }
+    if (!o.sansFleche) {
     r.phi = phi; r.E = E; r.s = s; r.Mcr = fctm * 1000 * s0.I1 / (I.h - s0.x1); r.f = fleches(L, qp, g, s, r.Mcr, E);
+    if (cb) {                                                              // carbone : la flèche des charges permanentes est déjà prise sans lui ; il ne raidit que pour la suite, compté en section d'acier équivalente
+      const eq = cb.Af * cb.Ed / ES, A = As + eq, dc = (As * dm + eq * I.h) / A, fc = fleches(L, qp, g, section(A, dc, beff, I.b, hs, I.h, ES / E), r.Mcr, E), sans = r.f, vides = fleches(L, { u: g, P: [], r: [] }, g, s, r.Mcr, E).w, videc = fleches(L, { u: g, P: [], r: [] }, g, section(A, dc, beff, I.b, hs, I.h, ES / E), r.Mcr, E).w;
+      const w = fc.w.map((x, i) => vides[i] + x - videc[i]); r.f = { ...sans, w, max: maxi(w), ajout: fc.ajout, sans: sans.max };
+    }
+    if (um) r.f = fleche(I, r, um);
     V.push({ id: "F", taux: r.f.max / r.f.l250, a: r.f.max, b: r.f.l250, u: "mm", r: 0 }, { id: "A", taux: r.f.ajout / r.f.l500, a: r.f.ajout, b: r.f.l500, u: "mm", r: 0 });
+    }
   }
-  qualifier(V, [[I.fck < FCK_MIN, null, "hors", "beton"], [!(cb || R).plast || As < asMin(fctm, I.fyk, I.b, dm) || cb && !largeurs(I), ["M"], "hors"], [bd && (!bd.pas || !bd.suit || Ma > 0), ["V"], "hors"], [(cb || bd) && fctk(I.fck) < FTK_MIN, [cb ? "M" : "V"], "nonv", "carbone_beton"], [cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["V"], "hors"], [lisses(I), [K ? "K" : "V"], "nonv", I.barre]]);
+  qualifier(V, [[um && !loge(I), ["U"], "hors"], [um && (I.cg || I.cd), ["U"], "nonv", "moise_continu"], [I.fck < FCK_MIN, null, "hors", "beton"], [!(cb || R).plast || As < asMin(fctm, I.fyk, I.b, dm) || cb && !largeurs(I), ["M"], "hors"], [bd && (!bd.pas || !bd.suit || Ma > 0), ["V"], "hors"], [(cb || bd) && fctk(I.fck) < FTK_MIN, [cb ? "M" : "V"], "nonv", "carbone_beton"], [cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["V"], "hors"], [lisses(I), [K ? "K" : "V"], "nonv", I.barre]]);
   return r;
 }
 // Journal du calcul, lu par la page, par la note et par les contrôles. Une étape : { cle (nom : calcul.cle ; règle : textes/0-regles.md), f (formule), app (application, {x} : valeur de e), e : { x: [valeur, décimales] }, res : [[valeur, décimales, unité]], refaire }
@@ -42,7 +51,7 @@ export function journal(I, r) {
   const rapport = (cle, f, id, a, b, d = 1, u = "") => pas(cle, f, `{a} / {b}${u}`, { a: [a, d], b: [b, d] }, taux(id), () => a / b);
   titre("t1");
   pas("poids", r.te ? "25 b (h − h<sub>f</sub>)" : "25 b h", `25 × {b} × {h}${I.Asp ? ", et le béton ajouté sous la poutre" : ""}`, { b: [I.b, 2], h: [I.h - r.hf, 2] }, [[r.pp, 2, "kN/m"]], I.Asp ? null : () => 25 * I.b * (I.h - r.hf));
-  pas("permanent", "g<sub>tot</sub>", "{p} + {g}", { p: [r.pp, 2], g: [I.g, 2] }, [[r.g, 2, "kN/m"]], () => r.pp + I.g);
+  pas("permanent", "g<sub>tot</sub>", I.U ? "{p} + {g} + {u}" : "{p} + {g}", { p: [r.pp, 2], g: [I.g, 2], u: [gU(I), 2] }, [[r.g, 2, "kN/m"]], () => r.pp + I.g + (I.U ? 2 * I.U.G * .00981 : 0));
   if (P) pas("moment", "M<sub>Ed</sub>, avec 1,35 g<sub>tot</sub> + 1,5 q et 1,5 Q", "{u} kN/m sur {L} m, et {Q} kN à {x} m", { u: [r.elu.u, 1], L: [I.L, 2], Q: [GQ * r.Q, 1], x: [I.x, 2] }, [[r.MEd, 1, "kN·m"]]);
   else pas("moment", `M<sub>Ed</sub> = (1,35 g<sub>tot</sub> + 1,5 q) L² / 8${r.Ma > 0 ? ", moins la part des appuis" : ""}`, `{u} × {L}² / 8${r.Ma > 0 ? " = {m} kN·m, moins la part des chapeaux" : ""}`, { u: [r.elu.u, 1], L: [I.L, 2], m: [r.elu.u * I.L ** 2 / 8, 1] }, [[r.MEd, 1, "kN·m"]], r.Ma > 0 ? null : () => (GG * r.g + GQ * r.q) * I.L ** 2 / 8);
   pas("tranchant", "V<sub>Ed</sub>, à l'appui le plus chargé", "", {}, [[r.VEd, 1, "kN"]], P || r.Ma > 0 ? null : () => (GG * r.g + GQ * r.q) * I.L / 2);
@@ -54,7 +63,7 @@ export function journal(I, r) {
   pas("bras", R.ame ? "z, entre l'acier et la résultante du béton" : "z = d − 0,4 x", R.ame ? "" : "{d} − 0,4 × {x}", { d: [r.dm, 3], x: [R.x, 3] }, [[R.z, 3, "m"]], R.ame ? null : () => r.dm - .4 * R.x);
   pas("mrd", "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", "{A} cm² × {s} MPa × {z} m", { A: [r.As * 1e4, 2], s: [R.sig, 0], z: [R.z, 3] }, [[R.MRd, 1, "kN·m"]], () => r.As * R.sig * 1000 * R.z);
   if (r.Ma > 0) pas("chapeaux", "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", "M<sub>Rd</sub> des chapeaux : {m} kN·m ; x / d = {k}", { m: [r.H.MRd, 1], k: [r.H.xd, 2] }, [[r.Ma, 1, "kN·m"]]);
-  const cb = r.cb, bd = r.bd; if (!cb) rapport("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", "M", r.MEd, R.MRd);
+  const cb = r.cb, bd = r.bd, um = r.um; if (!cb && !um) rapport("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", "M", r.MEd, R.MRd);
   titre("t3");
   pas("cadres", "V<sub>Rd,s</sub> = (A<sub>sw</sub> / s) 0,9 d f<sub>yd</sub> × 2,5", "{A} cm² / {s} m × 0,9 × {d} m × {f} MPa × 2,5", { A: [I.Asw * 1e4, 2], s: [I.s, 2], d: [I.d, 3], f: [r.fyd, 0] }, [[T.VRds, 1, "kN"]], () => I.Asw / I.s * .9 * I.d * r.fyd * 1000 * 2.5);
   pas("bielles", "V<sub>Rd,max</sub> = b 0,9 d ν<sub>1</sub> f<sub>cd</sub> / (2,5 + 0,4), ν<sub>1</sub> = 0,6 (1 − f<sub>ck</sub> / 250)", "{b} m × 0,9 × {d} m × {n} × {f} MPa / 2,9", { b: [I.b, 3], d: [I.d, 3], n: [.6 * (1 - I.fck / 250), 3], f: [r.fcd, 2] }, [[T.VRdmax, 1, "kN"]], () => I.b * .9 * I.d * .6 * (1 - I.fck / 250) * r.fcd * 1000 / 2.9);
@@ -62,6 +71,17 @@ export function journal(I, r) {
   if (K) {
     pas("ancrer", "F<sub>Ed</sub> = V<sub>Ed</sub> cot θ / 2 (9.2.1.4)", "cot θ = {c}", { c: [K.cot, 2] }, [[K.F, 1, "kN"]]);
     pas("longueur", "l<sub>bd</sub> = Ø σ<sub>sd</sub> / (4 f<sub>bd</sub>), au moins l<sub>b,min</sub> (8.4.4)", "σ<sub>sd</sub> = {s} MPa ; f<sub>bd</sub> = {f} MPa ; {l} cm pour {a}", { s: [K.sig, 0], f: [K.fbd, 2], l: [K.lbd * 100, 0], a: [I.la * 100, 0] }, taux("K"), () => Math.max(Math.max(I.crosse ? .7 * I.phi * K.sig / (4 * K.fbd) : I.phi * K.sig / (4 * K.fbd), K.lmin) / I.la, K.sig / r.fyd));
+  }
+  if (um) {
+    const S = um.S, U = I.U; titre("tu");
+    pas("u_acier", "2 E I des U", "2 × 210 GPa × {i} cm⁴", { i: [U.I * 1e8, 0] }, [[um.EIu, 1, "MN·m²"]], () => 2 * 210000 * U.I);
+    pas("u_beton", "E I de la poutre fissurée", "béton jeune ; béton flué", {}, [[um.EIb, 1, "MN·m²"], [S.EIl, 1, "MN·m²"]]);
+    pas("u_part", "part des U = 2 E I<sub>U</sub> / (2 E I<sub>U</sub> + E I<sub>poutre</sub>)", "{u} / ({u} + {b}) ; {u} / ({u} + {l})", { u: [um.EIu, 1], b: [um.EIb, 1], l: [S.EIl, 1] }, [[um.p, 2, ""], [S.p, 2, ""]], () => [um.EIu / (um.EIu + um.EIb), um.EIu / (um.EIu + S.EIl)]);
+    pas("u_moment", "M<sub>Ed</sub> resté dans la poutre", "{m} kN·m avec toute la charge", { m: [r.MEd, 1] }, [[r.Mb, 1, "kN·m"]]);
+    rapport("u_flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>, poutre", "M", r.Mb, R.MRd);
+    rapport("u_profil", "M / (2 W<sub>el</sub> f<sub>y</sub>), dans les U", "U", S.M, S.MRd);
+    rapport("u_tranchant", "V / (2 A<sub>v</sub> f<sub>y</sub> / √3), dans les U", "W", S.bout, S.VRd);
+    pas("u_bout", "effort à rendre à la poutre, à chaque bout", "{p} × {v} kN", { p: [S.p, 2], v: [um.Va, 1] }, [[S.bout, 1, "kN"]], () => S.p * um.Va);
   }
   if (cb || bd) titre("tc");
   if (cb) {

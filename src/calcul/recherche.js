@@ -10,7 +10,7 @@ export function* premier(liste, juger, dire, serie) {
 // Classe les solutions, sans répéter deux fois la même
 export function classer(l) {
   const vus = new Set(), bons = l.filter(s => s && !s.rien).sort((a, b) => (a.rang || 0) - (b.rang || 0) || a.poids - b.poids).filter(s => { const c = JSON.stringify([s.E, s.C, s.vers]); return !vus.has(c) && vus.add(c); }), rates = l.filter(s => s?.rien).sort((a, b) => a.taux - b.taux);
-  return { bons, mieux: rates[0] || null };
+  return { bons, mieux: rates[0] || null, rates };
 }
 export function toutDeSuite({ essais }) { return classer(essais.map(g => { let r; do r = g.next(); while (!r.done); return r.value; })); }
 // Dans la page : par tranches de 25 ms, pour ne pas la figer ; continuer() rend faux dès qu'une donnée change
