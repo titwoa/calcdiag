@@ -77,13 +77,13 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
 // ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
 {
   const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
-  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
+  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur", "linteau"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
   for (const [id, faire] of Object.entries(pages)) {
     const { o, C } = sansPage(x => faire({ ...x, autres: pages }));
     for (const mode of o.modes || [""]) {
       const S = etatDe(vide(), id, o); S.mode = mode; o.surMode?.(S.E, mode); Object.assign(C, S.choix); const V = o.evaluer(S.E, mode); T[`${id}${mode && ", " + mode}`] = Object.fromEntries(V.map(v => [v.id, [+v.taux.toPrecision(8), v.etat || ""]]));
       const M = await import(`../src/calcul/moteur-${{ profile: "acier", solive: "bois", descente: "ouvrage" }[id] || id}.js`); if (!M.admissible || !o.entrees || ["solive", "profile", "dallage", "longrine"].includes(id)) continue;
-      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
+      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { linteau: { repartie: "q", ponctuelle: "PQ" }, poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
       if (val > 0) { const t = k => Math.max(...M.verifier(I.P?.Q >= 0 ? { ...I, P: { ...I.P, Q: val * k } } : { ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
     }
   }
@@ -133,6 +133,21 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
     vrai("Mur", "une charge d'exploitation plus forte n'aide pas", x(W.verifier({ ...I, NQf: I.NQf + 5, NQs: I.NQs + 5 })) >= x(r) * (1 - 1e-9), cas); vrai("Mur", "mur abîmé : jamais vérifié", m.issue(W.verifier({ ...I, sain: false }).V) !== "ok", cas);
     if (I.P) { const l = W.longueurAppui(I, I.pb); if (l > .02) { const q = W.appui({ ...I, lb: l }, r.f); n++; vrai("Mur", "longueur d'appui juste suffisante", Math.abs((m.GG * I.P.G + m.GQ * I.P.Q) / q.NRd - 1) < 1e-6 || q.beta === 1, `${l} ; ${cas}`); } }
   }
+}
+
+// ---- 11. Linteau : ce qui doit rester vrai
+{
+  const Y = await import("../src/calcul/moteur-linteau.js"), pire = r => Math.max(...r.V.filter(v => v.r).map(v => v.taux)), T = r => r.V.filter(v => "MVKC".includes(v.id)).map(v => v.taux);
+  for (let i = 0; i < 1500; i++) {
+    const h = al(.15, .6), L0 = al(.6, 5), I = { mode: i % 2 ? "ponctuelle" : "repartie", L0, a: al(.1, .5), b: al(.15, .5), h, d: h - al(.03, .06), n: 1 + i % 6, phi: al(.008, .025), phic: i % 5 ? al(.005, .01) : 0, br: 2, s: al(.08, .4), la: al(.08, .5), crosse: i % 3 ? 0 : 1, fck: al(12, 40), fyk: al(215, 500), barre: ["relief", "lisse", "inconnue"][i % 3], tm: al(.2, .6), hm: al(0, 8), gm: al(15, 25), decharge: i % 4 ? "triangle" : "hauteur", g: al(0, 30), q: al(0, 30), PG: al(0, 30), PQ: al(0, 60), x: al(0, 1) * L0, psi2: al(0, .8), matiere: ["brique", "pierre", "connue"][i % 3], joint: i % 2 === 0, fb: al(5, 40), fm: al(.5, 10), fk: al(.5, 5), gM: al(1.5, 3), Lt: al(.6, 3), Hp: al(1.5, 3) }, r = Y.verifier(I, 1, { n: 120 }), cas = JSON.stringify(I); n++;
+    const W = r.C.r.reduce((s, [p, a, b]) => s + p * (b - a), r.C.u * r.L); vrai("Linteau", "les bandes du triangle redonnent son poids", Math.abs(W - r.C.W) < 1e-6, `${W} ; ${r.C.W}`);
+    const H = Y.verifier({ ...I, decharge: "hauteur" }, 1, { n: 120 }), Tr = Y.verifier({ ...I, decharge: "triangle" }, 1, { n: 120 }); vrai("Linteau", "tout le mur pèse au moins autant que le triangle", H.C.W >= Tr.C.W - 1e-9 && H.MEd >= Tr.MEd - 1e-9, cas);
+    const plus = Y.verifier({ ...I, q: I.q + 5, PQ: I.PQ + 5 }, 1, { n: 120 }); vrai("Linteau", "plus de charge n'aide pas", T(plus).every((x, j) => x >= T(r)[j] * (1 - 1e-9)), cas);
+    vrai("Linteau", "la rouille n'aide pas en flexion", Y.verifier({ ...I, perte: .002 }, 1, { n: 120 }).R.MRd <= r.R.MRd + 1e-9, cas); if (I.barre !== "relief") vrai("Linteau", "barres lisses ou inconnues : jamais vérifié", m.issue(r.V) !== "ok", cas); vrai("Linteau", "barre inconnue : au moins aussi sévère", Y.verifier({ ...I, barre: "inconnue" }, 1, { n: 120 }).K.lbd >= Y.verifier({ ...I, barre: "relief" }, 1, { n: 120 }).K.lbd - 1e-12, cas);
+    const use = Y.verifier({ ...I, perte: .001 }, 1, { n: 120 }); if (use.faible === r.faible) vrai("Linteau", "la rouille n'aide pas l'ancrage", use.K.lbd >= r.K.lbd - 1e-12, cas);      // des cadres qui ne comptent plus changent la règle : V d / z au lieu de V cot θ / 2
+    if (i % 5 === 0) { const P = Y.perteLimite(I), X = p => Y.tauxPerte(I, p).taux; if (P?.id) vrai("Linteau", "perte limite : juste avant et juste après", X(P.p) <= 1 + 1e-9 && X(P.p + 2e-6) > 1, `${P.p} ; ${cas}`); }
+  }
+  const K = Y.carbonatation(20, 25, 40); vrai("Linteau", "carbonatation : 20 mm en 25 ans, 40 mm à 100 ans", Math.abs(K.K - 4) < 1e-9 && Math.abs(K.restant - 75) < 1e-9, JSON.stringify(K));
 }
 
 // ---- 10. Dessin des murs : hauteurs et joints entre les valeurs relevées, extrêmes compris ; aucun bloc hors du mur

@@ -270,7 +270,7 @@ Il porte aussi ce qui passe au-dessus des fenêtres. Divisez toute cette charge 
 ## Ce que cette page ne vérifie pas
 
 - Le vent, la poussée des terres, d'une voûte ou d'une charpente, et le séisme.
-- Les arcs et les voûtes, les linteaux au-dessus des ouvertures.
+- Les arcs et les voûtes. Un linteau en béton armé a sa propre page, Linteau.
 - Un mur libre en haut, ou un plancher qui n'est pas attaché au mur.
 - Les saignées, les conduits de cheminée, les murs creux.
 - L'eau, le gel et le feu.

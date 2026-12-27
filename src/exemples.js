@@ -21,6 +21,8 @@ import { champs as cProfile } from "./calcul/profile.js";
 import { champs as cLongrine } from "./calcul/longrine.js";
 import { profilDe } from "./calcul/acier.js";
 import { champs as cMur } from "./calcul/mur.js";
+import { champs as cLinteau } from "./calcul/linteau.js";
+import { verifier as verLinteau, perteLimite } from "./calcul/moteur-linteau.js";
 import { verifier as verMur } from "./calcul/moteur-mur.js";
 import { largeur as largPortance, verifier as verPortance } from "./calcul/moteur-portance.js";
 import { E as EA, admissible as admAcier, verifier as verAcier } from "./calcul/moteur-acier.js";
@@ -51,6 +53,7 @@ const ac = { ...val(cProfile), pe: 0 }, Ac = { mode: "repartie", L: ac.L, ...pro
 const lg = val(cLongrine), Lo = { ...P, ...lg, mode: "machine", chi: P.chi, ht: P.ht, hf: P.hf, I: P.I, plat: lg.plat / 100, ...profilDe(lg, libre) }, rg = verLongrine(Lo), EIp = rg.Ecm * 1000 * Lo.I, EIl = EA * 1000 * rg.S.Iy;
 const so = regler(eSolive(val(cSolive), "repartie").I), so0 = verBois({ ...so, R: null }), so1 = verBois(so), soE = X => verBois({ ...so, R: { ...so.R, X: { ...so.R.X, ...X } } }).V.filter(v => v.ou === "eclisse").reduce((a, v) => Math.max(a, v.taux), 0), soM = mesureBois(so, 0, 0);
 const mr = val(cMur), Mu = { t: mr.t / 100, h: mr.h, Lw: mr.Lw, w: 0, matiere: "brique", joint: true, fb: mr.fb, fm: mr.fm, gM: mr.gM, gm: mr.gm, plancher: "bois", sain: true, NGs: mr.NGs, NQs: mr.NQs, NGf: mr.NGf, NQf: mr.NQf, a: mr.a / 100, lb: mr.lb / 100, pb: mr.pb / 100, a1: mr.a1, s: mr.s, P: null }, rm = verMur(Mu), rmP = verMur({ ...Mu, P: { G: mr.PG, Q: mr.PQ } });
+const lt = val(cLinteau), Li = { ...lt, mode: "repartie", a: lt.a / 100, b: lt.b / 100, h: lt.h / 100, d: lt.d / 100, phi: lt.o / 1000, phic: lt.oc / 1000, s: lt.ec / 100, la: lt.la / 100, crosse: 0, barre: "relief", tm: lt.tm / 100, decharge: "triangle", matiere: "brique", joint: true }, rli = verLinteau(Li), rli2 = verLinteau({ ...Li, decharge: "hauteur" });
 const defauts = Object.fromEntries(Object.entries({ poutre: cPoutre, plancher: cDalle, poutrelles: cPoutrelles, semelle: cSemelle }).flatMap(([n, c]) => Object.entries(val(c)).map(([k, v]) => [`c_${n}_${k}`, fr(v, String(v).split(".")[1]?.length ?? 0)])));      // {exemple:c_poutre_L} : valeur affichée à l'ouverture
 const controles = Object.fromEntries(Object.entries(donnees.controles).flatMap(([k, [n, e]]) => [[`n_${k}`, fr(n, 0)], [`e_${k}`, e]]));
 export const exemples = {
@@ -83,6 +86,7 @@ export const exemples = {
   so_M0: f1(so0.MEd), so_s0: f1(so0.bM.a), so_f: f1(so0.bM.b), so_t0M: f2(so0.bM.taux), so_w0: f1(so0.fin), so_lF: f1(so0.limF), so_t0: f2(max(so0)), so_d: f1(soM.debut), so_l: f1(soM.long), so_ri: fr(100 * so1.ri, 0), so_rf: fr(100 * so1.rf, 0), so_tM: f2(so1.bM.taux), so_tR: f2(de(so1, "rM").taux), so_FB: f2(so1.FB), so_FR: f2(so1.FRd), so_tB: f2(de(so1, "lB").taux),
   so_lr: f2(so1.D.lr), so_P: fr(so1.D.P, 0), so_p: fr(so1.D.poids, 0), so_nf: so1.X.nf, so_nw: so1.X.nw, so_xM: f1(so1.X.M), so_xN: f1(so1.X.N), so_x6: f2(soE({})), so_x4: f2(soE({ nuP: "S235" })), so_xa: f2(soE({ plats: "deux" })), so_w: f1(so1.fin), so_t: f2(max(so1)),
   mu_fk: f2(rm.f.fk), mu_fd: f2(rm.f.fd), mu_ef: f1(rm.ef * 100), mu_el: f1(rm.el), mu_phiT: f2(rm.T.phi), mu_phiM: f2(rm.M.phi), mu_tT: f2(de(rm, "T").taux), mu_tM: f2(de(rm, "M").taux), mu_tB: f2(de(rm, "B").taux), mu_beta: f2(rmP.C.beta), mu_tC: f2(de(rmP, "C").taux),
+  li_L: f2(rli.L), li_ht: f2(rli.C.ht), li_W: f1(rli.C.W), li_W2: f1(rli2.C.W), li_M: f1(rli.MEd), li_MR: f1(rli.R.MRd), li_tM: f2(de(rli, "M").taux), li_V: f1(rli.VEd), li_Vc: f1(rli.VRc), li_tV: f2(de(rli, "V").taux), li_lb: f1(rli.K.lbd * 100), li_tK: f2(de(rli, "K").taux), li_tC: f2(de(rli, "C").taux), li_p: f1(perteLimite(Li).p * 1000),
   dalle_seule: bas(lo), dalle_poutre: bas(admDalle(D).tout.val),
   poutrelles_bureaux: bas(admPoutrelles({ ...P, mode: "repartie", psi2: .3 }).tout.val), poutrelles_pied: bas(admPoutrelles({ ...P, mode: "pied", q: 0 }).resistance.val),
   dta_mini: fr(Math.min(...m164)), dta_maxi: fr(Math.max(...m164)),

@@ -24,6 +24,7 @@
 |---|---|
 | Sol | Portance sous une fondation |
 | Bois | Poutre ou solive, et son renfort par des profilés en U ou du Kerto |
+| Béton armé, maçonnerie | Linteau au-dessus d'une ouverture |
 | Pierre, brique | Mur sous un plancher, appui d'une poutre |
 | Béton armé | Dallage, plancher à dalle pleine, plancher à poutrelles-hourdis, poutre, poteau, semelle isolée, semelle filante |
 | Acier | Poutre en profilé, longrine de répartition |

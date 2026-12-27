@@ -25,5 +25,14 @@
     "fonction": "verifier",
     "entrees": { "t": 0.5, "h": 3.5, "Lw": 5, "w": 0, "matiere": "brique", "joint": true, "fb": 12, "fm": 2, "gM": 3, "gm": 20, "plancher": "bois", "sain": true, "NGs": 40, "NQs": 5, "NGf": 3, "NQf": 10, "a": 0.2, "lb": 0.2, "pb": 0.25, "a1": 2, "s": 4, "P": { "G": 10, "Q": 30 } },
     "attendus": { "f.fk": [3.085, 0.002], "f.fd": [1.028, 0.002], "C.beta": [1.5, 0.0001], "C.le": [2.221, 0.001], "C.NRd": [77.1, 0.002], "C.NEd": [58.5, 0.0001], "B.NEd": [154.1, 0.002], "B.phi": [0.9, 0.0001] }
+  },
+  {
+    "id": "linteau-brique",
+    "page": "Linteau",
+    "source": "Exemple affiché à l'ouverture. À la main : L = 1,80 + 0,25 = 2,05 m ; ht = 1,025 × 1,732 = 1,775 m ; W = 0,5 × 2,05 × 1,775 × 0,40 × 20 = 14,56 kN ; MEd = 1,35 × (14,56 × 2,05 / 6 + 10,5 × 2,05² / 8) + 1,5 × 8 × 2,05² / 8 = 20,46 kN·m ; VEd = (1,35 × (14,56 + 21,53) + 1,5 × 16,4) / 2 = 36,66 kN ; x = 6,158 × 434,8 / (0,8 × 40 × 13,33) = 6,28 cm ; MRd = 6,158e-4 × 434 800 × (0,21 − 0,4 × 0,0628) = 49,5 kN·m.",
+    "moteur": "linteau",
+    "fonction": "verifier",
+    "entrees": { "mode": "repartie", "L0": 1.8, "a": 0.25, "b": 0.4, "h": 0.25, "d": 0.21, "n": 4, "phi": 0.014, "phic": 0.006, "br": 2, "s": 0.15, "la": 0.22, "crosse": 0, "fck": 20, "fyk": 500, "barre": "relief", "tm": 0.4, "hm": 3, "gm": 20, "decharge": "triangle", "g": 8, "q": 8, "PG": 0, "PQ": 0, "x": 0.9, "psi2": 0.3, "matiere": "brique", "joint": true, "fb": 12, "fm": 2, "fk": 1.5, "gM": 3, "Lt": 1.2, "Hp": 2.1 },
+    "attendus": { "L": [2.05, 0.0001], "C.ht": [1.775, 0.001], "C.W": [14.56, 0.001], "MEd": [20.46, 0.001], "VEd": [36.66, 0.001], "R.MRd": [49.5, 0.002] }
   }
 ]

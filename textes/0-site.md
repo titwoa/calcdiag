@@ -6,9 +6,9 @@ sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, aci
 familles:
   - { id: ouvrage, nom: "Relevé", elements: [ouvrage, descente] }
   - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
-  - { id: pierre, nom: "Pierre, brique", elements: [mur], voir: [filante, descente] }
+  - { id: pierre, nom: "Pierre, brique", elements: [mur], voir: [linteau, filante, descente] }
   - { id: bois, nom: "Bois", elements: [solive], voir: [profile] }
-  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante], voir: [portance, longrine] }
+  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante, linteau], voir: [portance, longrine] }
   - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles, solive] }
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
@@ -18,13 +18,14 @@ pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur struct
 photos_titre: "Les photos"
 photos_texte: "Elles viennent de Wikimedia Commons, ou de visites faites par Regrain, sans indication de lieu. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
 photos_licences: { "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/deed.fr", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
-photos_pages: { ouvrage: fissure, solive: etais, profile: poutrelles, plancher: plafond }      # les autres pages prennent la photo de leur matériau
+photos_pages: { ouvrage: fissure, solive: etais, profile: poutrelles, plancher: plafond, linteau: linteau }      # les autres pages prennent la photo de leur matériau
 photos:
   # Photos de visites, tirées de regrain/ : copies sans métadonnées (les originaux portent la position du chantier), originaux hors du dépôt
   pierre: { alt: "Vieux mur en moellons, avec un câble électrique", titre: "Mur ancien en moellons", auteur: "Regrain", licence: "tous droits réservés" }
   fissure: { alt: "Jauge collée en travers d'une fissure de façade", titre: "Jauge posée sur une fissure", auteur: "Regrain", licence: "tous droits réservés" }
   etais: { alt: "Étais métalliques sous un plafond de lattes ouvert et abîmé", titre: "Plafond ancien étayé", auteur: "Regrain", licence: "tous droits réservés" }
   poutrelles: { alt: "Poutrelle d'acier rouillée au bord d'un plancher de briques", titre: "Poutrelles d'acier rouillées et briques", auteur: "Regrain", licence: "tous droits réservés" }
+  linteau: { alt: "Dessous d'un linteau de fenêtre peint, fissuré au droit de l'appui", titre: "Linteau fissuré près de son appui", auteur: "Regrain", licence: "tous droits réservés" }
   plafond: { alt: "Sous-face d'une dalle de béton, avec des traces blanches", titre: "Traces blanches sous une dalle de béton", auteur: "Regrain", licence: "tous droits réservés" }
   ouvrage: { alt: "Pièce d'une maison ancienne en travaux : mur de brique, plafond à poutres", titre: "Rez-de-chaussée en travaux, Leyde (Pays-Bas)", auteur: "Sergé Technau, RCE", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Interieur_begane_grond,_overzicht_van_de_voorkamer_tijdens_verbouwing_-_Leiden_-_20410931_-_RCE.jpg" }
   sol: { alt: "Anciennes fondations de brique dégagées, avec un ouvrier", titre: "Anciennes fondations sous la gare centrale d'Amsterdam", auteur: "Fons Heijnsbroek", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:2012.08_-_%27Old_%26_new_foundation_constructions_under_Central_Station_Amsterdam%27,_urban_photo_of_construction_activities,_Fons_Heijnsbroek_(12101321055).jpg" }
@@ -271,28 +272,28 @@ commun:
     chapeau: "Une charge non comptée n'est pas une charge nulle : si elle existe chez vous, le résultat de cette page ne suffit pas."
     colonnes: ["Charge", "Cette page", "Précision"]
     etats: { C: "Calculée", S: "À ajouter vous-même", N: "Non comptée", "-": "Sans objet" }
-    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur"
+    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur linteau"
     lignes:
-      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCC", ""]
-      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSS", ""]
-      - ["Cloisons mobiles", "SSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
-      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCS", ""]
-      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-S", "dallage : cas « Un pied »"]
-      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCS", ""]
-      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNS", "classes FL 1 à FL 6, effet dynamique compris"]
-      - ["Freinage du chariot", "NNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
-      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCS", ""]
-      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCN", "sans réduction, tout est ajouté en entier : c'est prudent"]
-      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NC", "poteau avec un moment, semelle filante décalée"]
-      - ["Travées chargées une sur deux", "-NNNS---NNNSN", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
-      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNN", ""]
-      - ["Poussée des terres et de l'eau", "N---NNNN---NN", ""]
-      - ["Température et retrait empêchés", "NNNNNNNNNNNNN", ""]
-      - ["Chocs et vibrations", "NNNNNNNNNNNNN", ""]
-      - ["Fatigue", "NNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
-      - ["Incendie", "NNNNNNNNNNNNN", ""]
-      - ["Séisme", "NNNNNNNNNNNNN", ""]
-      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNN", "génie civil : hors du site"]
+      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCCC", ""]
+      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSSS", ""]
+      - ["Cloisons mobiles", "SSSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
+      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCSC", ""]
+      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-SS", "dallage : cas « Un pied »"]
+      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCSC", ""]
+      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNSS", "classes FL 1 à FL 6, effet dynamique compris"]
+      - ["Freinage du chariot", "NNNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
+      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCSS", ""]
+      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCNN", "sans réduction, tout est ajouté en entier : c'est prudent"]
+      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NCN", "poteau avec un moment, semelle filante décalée"]
+      - ["Travées chargées une sur deux", "-NNNS---NNNSNN", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
+      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNNN", ""]
+      - ["Poussée des terres et de l'eau", "N---NNNN---NNN", ""]
+      - ["Température et retrait empêchés", "NNNNNNNNNNNNNN", ""]
+      - ["Chocs et vibrations", "NNNNNNNNNNNNNN", ""]
+      - ["Fatigue", "NNNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
+      - ["Incendie", "NNNNNNNNNNNNNN", ""]
+      - ["Séisme", "NNNNNNNNNNNNNN", ""]
+      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNNN", "génie civil : hors du site"]
   # Contrôles faits par la page à chaque calcul (src/calcul/moteur-interne.js)
   interne:
     oui: "Contrôles internes : {n} faits, aucun en échec."
@@ -312,6 +313,10 @@ commun:
     cause_nonv: "Non vérifié"
     motifs:
       mur_abime: "Mur fissuré, bombé, creux, ou d'état inconnu : le calcul suppose un mur sain. En chercher la cause d'abord."
+      linteau_haut: "Linteau trop haut pour sa portée : sous trois fois la hauteur, l'Eurocode 2 (5.3.1 (3)) ne parle plus de poutre, et ces formules ne sont plus sûres."
+      linteau_cadres: "Cadres absents, trop rares ou trop espacés (9.2.2). L'Eurocode 2 ne l'admet que pour un linteau secondaire de 2 m au plus, dont le béton suffit seul (6.2.1 (4))."
+      linteau_lisse: "Barres lisses : ancrage estimé d'après le BAEL 91 (50 Ø). Il dépend surtout des crochets, à voir par un sondage. À faire juger par un ingénieur."
+      linteau_inconnue: "Type de barre inconnu : la page retient la plus longue des deux longueurs d'ancrage, à reliefs ou lisse. Dégager une barre pour le savoir."
       mur_axe: "La charge de la poutre tombe à plus d'un quart de l'épaisseur de l'axe : la règle de l'Eurocode 6 (6.1.3 (4)) ne s'applique plus. Allonger l'appui dans l'épaisseur du mur."
       beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
       lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."
