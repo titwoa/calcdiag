@@ -2,7 +2,7 @@
 import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armaturesDalle } from "./moteur-plancher.js";
 import { plaque } from "./moteur-plaque.js";
-import { fr, pct, aire, T, LG, RC, SVG, coteH, coteV, trace, lire, tableau, borne, pas5, treillis, liste, avisEtat, brisee, repere, survoler } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, coteH, coteV, trace, lire, tableau, borne, pas5, treillis, liste, avisEtat, brisee, repere, survoler, BARRE, anciennes } from "./commun.js";
 import { treillis as panneaux } from "../donnees.json";
 
 export const champs = {
@@ -15,7 +15,7 @@ export const champs = {
 };
 export default ({ $, t, C, recalculer }) => {
   let E, mode, ech = 1; const maille = treillis({ $, t }, panneaux, ["o1", "e1", "o2", "e2"], recalculer);
-  const donnees = () => ({ mode, o1: reste(E.o1, E.r1), e1: E.e1 / 100, o2: E.o2, e2: E.e2 / 100, cotes: +C.cotes, cont: +C.cont, Ah: E.o3 ? aire(E.o3) * 100 / E.e3 : 0, dh: E.d3 / 100, Ahp: E.nh * aire(E.oh), dhp: E.dh / 100, e: E.e, Lp: E.Lp, h: E.h / 100, chape: E.chape / 100, grev: E.grev, bw: E.bw / 100, hp: E.hp / 100, fck: E.fck, fyk: E.fyk, As: aire(reste(E.o1, E.r1)) * 100 / E.e1, d: E.d / 100, anc: E.anc / 100, Asr: aire(E.o2) * 100 / E.e2, dr: E.dr / 100, Asp: E.np * aire(reste(E.op, E.rp)), dp: E.dp / 100, Asw: 2 * aire(reste(E.oc, E.rc)), s: E.ec / 100, q: E.q, Q: E.Q, plat: E.plat / 100, a: E.a, c: E.c, lx: E.lx, ly: E.ly, qs: E.qs, x: E.x, y: E.y, psi2: E.psi2 });
+  const donnees = () => ({ mode, o1: reste(E.o1, E.r1), e1: E.e1 / 100, o2: E.o2, e2: E.e2 / 100, cotes: +C.cotes, cont: +C.cont, Ah: E.o3 ? aire(E.o3) * 100 / E.e3 : 0, dh: E.d3 / 100, Ahp: E.nh * aire(E.oh), dhp: E.dh / 100, e: E.e, Lp: E.Lp, h: E.h / 100, chape: E.chape / 100, grev: E.grev, bw: E.bw / 100, hp: E.hp / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, As: aire(reste(E.o1, E.r1)) * 100 / E.e1, d: E.d / 100, anc: E.anc / 100, Asr: aire(E.o2) * 100 / E.e2, dr: E.dr / 100, Asp: E.np * aire(reste(E.op, E.rp)), dp: E.dp / 100, Asw: 2 * aire(reste(E.oc, E.rc)), s: E.ec / 100, q: E.q, Q: E.Q, plat: E.plat / 100, a: E.a, c: E.c, lx: E.lx, ly: E.ly, qs: E.qs, x: E.x, y: E.y, psi2: E.psi2 });
   const demi = I => I.mode === "machine" ? (I.c + I.plat) / 2 : I.mode === "pied" ? I.plat / 2 : I.ly / 2;
   const D4 = I => I.cotes === 4;
   function erreurs(I) {
@@ -39,7 +39,7 @@ export default ({ $, t, C, recalculer }) => {
     si(r.PV.tV <= 1 && r.PV.VEd > R.pv.VRds / R.pv.cot, "ancrage");
     si((mode === "machine" || mode === "pied") && E.e1 > eMax, "porteurs_espaces", { a: fr(E.e1, 0), m: fr(eMax, 0) });
     si(mode === "repartie" && E.e1 > Math.min(3 * E.h, 40), "porteurs_ecartes", { a: fr(E.e1, 0), m: fr(Math.min(3 * E.h, 40), 0) });
-    si(I.fck < 12, "beton_faible"); si(I.cotes === 4, "quatre_cotes"); si(I.cotes === 4 && I.Lp > 2.5 * R.L, "allongee");
+    si(C.barre === "relief" && I.fyk < 300, "barre_douteuse"); si(I.cotes === 4, "quatre_cotes"); si(I.cotes === 4 && I.Lp > 2.5 * R.L, "allongee");
     si(mode === "machine" && r.D.files?.some(f => !f.deux || !f.deuxV), "pieds_ecartes");
     si(D4(I) && I.Ah > 0, "chapeaux_quatre"); si((R.Hd && !R.Hd.souple) || (R.Hp && !R.Hp.souple), "chapeaux_trop"); si(r.D.Ma > 0 || r.P.Ma > 0, "chapeaux");
     return [...l, ...avisEtat(t, E, [["o1", "r1"], ["op", "rp"], ["oc", "rc"]], Math.max(r.D.f.max, r.P.f.max))];
@@ -198,9 +198,9 @@ export default ({ $, t, C, recalculer }) => {
     champs, modes: ["repartie", "machine", "pied", "ilot"],
     visible: { repartie: ["q", "psi2"], machine: ["Q", "plat", "a", "c", "x", "y", "q", "psi2"], pied: ["Q", "plat", "x", "y", "q", "psi2"], ilot: ["qs", "lx", "ly", "x", "y", "q", "psi2"] },
     surMode: (E, mode) => { if (mode === "repartie" && !E.q) E.q = 2.5; if (mode !== "repartie" && E.q === 2.5) E.q = 0; },
-    choix: { cotes: ["2", "4"], cont: ["0", "1", "2"] }, plies: ["appuis", "etat"], caches: (E, m, C) => [...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(E.o3 ? [] : ["e3", "d3"])],
-    communs: { fck: "fck", fyk: "fyk", q: "q", Q: "Q", plat: "plat", psi2: "psi2" }, genres: { e: "portee", Lp: "portee", h: "epaisseur", d: "d", dp: "d", d3: "d", dh: "d", grev: "revetement", fck: "beton", fyk: "acier", Q: "charge", qs: "charge", q: "charge" },
-    aides: { geometrie: liste(t, "cotes", ["2", "4"]), aciers: maille.html, appuis: liste(t, "cont", ["0", "1", "2"]) },
+    choix: { barre: BARRE, cotes: ["2", "4"], cont: ["0", "1", "2"] }, plies: ["appuis", "etat"], caches: (E, m, C) => [...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(E.o3 ? [] : ["e3", "d3"])],
+    communs: { fck: "fck", fyk: "fyk", barre: "barre", q: "q", Q: "Q", plat: "plat", psi2: "psi2" }, genres: { e: "portee", Lp: "portee", h: "epaisseur", d: "d", dp: "d", d3: "d", dh: "d", grev: "revetement", fck: "beton", fyk: "acier", Q: "charge", qs: "charge", q: "charge" },
+    anciens: anciennes, aides: { materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "cotes", ["2", "4"]), aciers: maille.html, appuis: liste(t, "cont", ["0", "1", "2"]) },
     remise: () => maille.remise(), branche({ poser }) { maille.branche(poser); },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), m = demi(I), non = erreurs(I).length; if (!non && mode !== "repartie") { I.x = borne(I.x, 0, I.e); I.y = borne(I.y, m, I.Lp - m); } [E, mode] = g; return non ? null : verifier(I, 1, { n: 360 }).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },

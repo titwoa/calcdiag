@@ -1,5 +1,5 @@
 // moteur-plancher.js — dalle en béton armé sur poutres en té, sous charge répartie, machine, pied ou îlot.
-import { GC, GS, GG, GQ, ES, N, flexionTe, tranchantSans, tranchantCadres, reprise, poinconnement, fluage, section, appuis, diagM, maxi, deformee, fleches, cherche } from "./moteur.js";
+import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantSans, tranchantCadres, reprise, poinconnement, fluage, section, appuis, diagM, maxi, deformee, fleches, cherche } from "./moteur.js";
 import { plaque, deuxSens } from "./moteur-plaque.js";
 
 // Files de charges : [{Q, bm, bx}] ; largeur entre bm et bx qui égalise flexion porteuse et flexion transversale
@@ -125,6 +125,8 @@ export function verifier(I, k = 1, o = {}) {
       { id: id + "F", ou, taux: f.max / f.l250, a: f.max, b: f.l250, u: "mm", r: 0 },
       { id: id + "A", ou, taux: f.ajout / f.l500, a: f.ajout, b: f.l500, u: "mm", r: 0 });
   }
+  qualifier(V, [[I.fck < FCK_MIN, null, "hors", "beton"], [!R.d.plast || I.As < asMin(R.fctm, I.fyk, 1, I.d), ["dM"], "hors"], [!R.t.plast, ["dT"], "hors"], [!R.p.plast || I.Asp < asMin(R.fctm, I.fyk, I.bw, I.dp), ["pM"], "hors"],
+    [cadresFaibles(I.Asw, I.s, I.bw, I.dp, I.fck, I.fyk), ["pV"], "hors"], [lisses(I), ["dV", "pV"], "nonv", I.barre]]);
   return { R, V, D, DV, P, PV, po, am, travees, poutres, files, rangs, q, Q, qs };
 }
 

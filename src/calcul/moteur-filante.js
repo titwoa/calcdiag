@@ -1,5 +1,5 @@
 // moteur-filante.js — semelle filante sous un mur, pour 1 m de long : sol, bielles ou console, béton non armé, charge décalée.
-import { GC, GS, GG, GQ, flexionTe, tranchantSans, cherche } from "./moteur.js";
+import { qualifier, FCK_MIN, lisses, GC, GS, GG, GQ, flexionTe, tranchantSans, cherche } from "./moteur.js";
 import { portance, betonSeul } from "./moteur-sol.js";
 import { enfoncement, mini, nappes } from "./moteur-semelle.js";
 
@@ -22,6 +22,7 @@ export function verifier(I, k = 1) {
     const l = deb + .15 * I.t, R = flexionTe(I.As, I.d, 1, 1, I.h, fcd, fyd), v = tranchantSans(I.As, 1, I.d, I.fck), VEd = pd * Math.max(0, deb - I.d); M = { MEd: pd * l * l / 2, l, R }; T = { VEd, v };
     V.push({ id: "M", taux: M.MEd / R.MRd, a: M.MEd, b: R.MRd, u: "kN·m/m", r: 1 }, { id: "V", taux: VEd / v.VRd, a: VEd, b: v.VRd, u: "kN/m", r: 1 });
   }
+  qualifier(V, [[I.fck < FCK_MIN, ["C", "X", "M", "V"], "hors", "beton"], [M && !M.R.plast, ["M"], "hors"], [lisses(I), ["X", "M", "V"], "nonv", I.barre]]);
   return { V, fcd, fyd, Ld: I.P ? Ld : 0, NG, NQ, NEd, Nser, pp, terre, p, pu, pd, e, ie, ieu, deb, rigide, Td, Rd, C, M, T, G, ter, ...enfoncement(I, ter, I.B, Math.max(1, I.L / I.B), (NG + (I.psi2 ?? 1) * NQ + W) / I.B, (I.N0 || 0) > 0 ? (I.N0 + W) / I.B : 0) };
 }
 export const admissible = I => cherche(k => verifier({ ...I, NQ: 1 }, k).V);

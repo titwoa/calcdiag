@@ -132,7 +132,6 @@ verifs:
 alertes:
   chapeaux: "Aciers du haut comptés : les appuis reprennent une partie du moment, au plus la moitié. À vérifier sur place : ces barres dépassent dans la travée voisine, et vont assez loin (environ un quart de portée). La flèche reste calculée sans cette aide."
   chapeaux_trop: "Aciers du haut non comptés : trop d'acier sur l'appui pour que le moment se répartisse sans rupture brutale (5.6.2)."
-  lisses: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et seulement avec des crosses : à faire juger par un ingénieur."
   quart: "Moins d'un quart des barres arrive sur l'appui : c'est le minimum demandé (9.2.1.4)."
   renfort: "Renfort compté comme s'il portait dès le départ. En réalité, il ne reprend que les charges ajoutées après sa pose, sauf si la poutre est déchargée ou étayée pendant les travaux."
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
@@ -144,7 +143,7 @@ alertes:
   peu_cadres: "Trop peu de cadres : {a} % de la section de béton, pour {m} % au moins (article 9.2.2)."
   cadres_espaces: "Cadres trop espacés : {a} cm, pour {m} cm au plus (article 9.2.2)."
   ancrage: "Tranchant : OK seulement si les barres du bas sont bien ancrées sur les appuis ({renvoi:f-db-ancrage})."
-  beton_faible: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules sortent de leur domaine."
+  barre_douteuse: "Barres dites à reliefs, mais acier de moins de 300 MPa : c'est plutôt la nuance des barres lisses. Vérifiez sur place."
 calcul_note: "Méthode : {renvoi:ch-db-methode}. Flèches : {renvoi:f-db-els}. Coefficients 1,35 et 1,5 : Eurocode 0."
 calcul:
   t1: "1. Ce que la charge demande"

@@ -20,7 +20,7 @@ const K = 4.4934, APPUIS = {
 };
 export default ({ $, t, C }) => {
   let E, ech = 1;
-  const donnees = () => ({ b: E.b / 100, h: E.h / 100, H: E.H, beta: APPUIS[C.appuis].beta, depl: C.appuis === "ed" || C.appuis === "el", nx: Math.round(E.nx), ny: Math.round(E.ny), o: E.o, phi: reste(E.o, E.r) / 1000, ep: E.ep / 100, ej: E.ej / 100, jx: Math.round(E.jx), jy: Math.round(E.jy), pj: E.oj / 1000, cj: E.cj / 100, c: E.c / 100, fck: E.fck, fyk: E.fyk, phief: E.phief, NG: E.NG, NQ: E.NQ, M: E.M, ex: E.ex / 100 });
+  const donnees = () => ({ b: E.b / 100, h: E.h / 100, H: E.H, beta: APPUIS[C.appuis].beta, depl: C.appuis === "ed" || C.appuis === "el", nx: Math.round(E.nx), ny: Math.round(E.ny), o: E.o, phi: reste(E.o, E.r) / 1000, oc: E.oc, sc: E.ec / 100, ep: E.ep / 100, ej: E.ej / 100, jx: Math.round(E.jx), jy: Math.round(E.jy), pj: E.oj / 1000, cj: E.cj / 100, c: E.c / 100, fck: E.fck, fyk: E.fyk, phief: E.phief, NG: E.NG, NQ: E.NQ, M: E.M, ex: E.ex / 100 });
 
   // À gauche le poteau et ses barres, à droite le schéma de calcul : forces, appuis, forme du pli
   function elevation(I, r) {

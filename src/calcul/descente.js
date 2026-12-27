@@ -1,4 +1,5 @@
 // descente.js — onglet « Descente de charges » : reprend les autres onglets, additionne ce qui descend et cherche le maillon faible. Textes : textes/9-descente.md.
+import { issue } from "./moteur.js";
 import { surPoteau, surMur, niveaux } from "./moteur-ouvrage.js";
 import { fr, pct, T, LG, RC, SVG, tableau, liste, classe } from "./commun.js";
 import { lire, maj } from "./releve.js";
@@ -11,11 +12,11 @@ export const champs = {
   mur: [["hm", "m", 2.9, .5, 12], ["gm", "kN/m²", 3, .3, 25]],
 };
 const PART = { interieur: [1, 1], rive_dalle: [.5, 1], rive_poutre: [1, .5], angle: [.5, .5] }, SOL = ["S", "U", "E"];
-const pire = V => V.reduce((a, b) => b.taux > a.taux ? b : a);
+const pire = V => { const p = V.reduce((a, b) => b.taux > a.taux ? b : a), e = issue(V.map(v => ({ ...v, taux: 0 }))); return e === "ok" ? p : { ...p, etat: e, motif: V.find(v => v.motif)?.motif }; };      // le plus chargé, avec l'état le moins sûr du groupe
 export default ({ $, t, C, autres = {} }) => {
   // Un autre onglet : son état dans le relevé, son calcul, ses données
   const autre = (r, id) => { const x = sansPage(autres[id]), S = etatDe(r, id, x.o); Object.assign(x.C, S.choix); return { S, taux: f => x.o.evaluer({ ...S.E, ...f }, S.mode), I: () => x.o.entrees({ ...S.E }, S.mode) }; };
-  const un = (id, v, extra) => v && { id, taux: v.taux, a: v.a, b: v.b, u: v.u, r: v.r, cause: v.id, ...extra };
+  const un = (id, v, extra) => v && { id, taux: v.taux, a: v.a, b: v.b, u: v.u, r: v.r, etat: v.etat, motif: v.motif, cause: v.id, ...extra };
   function chaine(E, r = lire()) {
     const sur = C.chaine === "poteau", P = autre(r, sur ? "plancher" : "poutrelles"), I = P.I(), V = P.taux(); if (!V) return null;
     if (sur) {
@@ -33,12 +34,12 @@ export default ({ $, t, C, autres = {} }) => {
     const l = [un("poutrelle", pire(V), { onglet: "poutrelles" }), { id: "mur", taux: null, onglet: null, passe: [D.NG, D.NQ] }, un("filante", vF && pire(vF.filter(v => !SOL.includes(v.id))), { onglet: "filante", passe: [D.NG, D.NQ] }), un("sol", vF && pire(vF.filter(v => SOL.includes(v.id))), { onglet: "filante" })];
     return { l, D, N: niveaux(D, donnees), I, u: "kN/m", report: { filante: { NG: D.NG, NQ: D.NQ } }, exemples: [["poutrelles", P], ["filante", Fi]].filter(x => !x[1].S.touche).map(x => x[0]) };
   }
-  const calcules = R => R.l.filter(x => x && x.taux != null);
+  const calcules = R => { const V = R.l.filter(x => x && x.taux != null), trous = R.l.filter(x => x && x.taux == null); if (trous.length) V.manque = trous.map(x => t("verifs." + x.id).split("|")[0].trim().toLowerCase()).join(" ; "); return V; };       // un maillon non calculé, comme le mur : pas de « OK » pour la chaîne
   function dessin(R) {
     const faible = pire(calcules(R)), W = 760, h = 58, pas = 92, x0 = 150, l = 330; let y = 14, s = "";
     const couleur = { ok: ["#e6f1ec", "#2e7d5b"], juste: ["#fdf1dc", "#9a6200"], non: ["#fbe9e9", "#b52a2a"], rien: ["#e9ecea", "#5f6b65"] };
     R.l.forEach((x, i) => {
-      if (!x) return; const [f, c] = couleur[x.taux == null ? "rien" : classe(x.taux)], fort = x === faible;
+      if (!x) return; const [f, c] = couleur[x.taux == null ? "rien" : x.etat && x.taux <= 1 ? "juste" : classe(x.taux)], fort = x === faible;
       if (i) s += LG(x0 + l / 2, y - pas + h, x0 + l / 2, y - 4, 'stroke-width="2"') + `<path d="M${x0 + l / 2 - 5} ${y - 12}l5 9l5 -9" fill="none" stroke="#1d2521" stroke-width="2"/>`;
       if (x.passe) s += T(x0 + l / 2 + 14, y - 12, t("vues.chaine.passe", { g: fr(x.passe[0], 0), q: fr(x.passe[1], 0), u: R.u }), 'style="fill:var(--rouge)"');
       s += RC(x0, y, l, h, `rx="6" fill="${f}" stroke="${c}" stroke-width="${fort ? 3.4 : 1.4}"`) + T(x0 + 16, y + 25, t("verifs." + x.id).split("|")[0], 'font-weight="700"') + T(x0 + 16, y + 45, x.taux == null ? t("vues.chaine.non_calcule") : `${fr(x.a, 1)} ${t("verdict.pour")} ${fr(x.b, 1)} ${x.u}`) + (x.taux == null ? "" : `<text x="${x0 + l - 16}" y="${y + 38}" font-size="24" font-weight="700" text-anchor="end" fill="${c}">${pct(x.taux)}</text>`);

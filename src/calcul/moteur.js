@@ -2,6 +2,14 @@
 // Unités : kN, m, kN/m² ; contraintes en MPa. Aucun accès à la page : contrôlé hors navigateur par controle_web.py.
 export const GC = 1.5, GS = 1.15, GG = 1.35, GQ = 1.5, ES = 200000, N = 720;
 
+// État d'une vérification, en plus de son taux : « hors » (hors du domaine des formules) ou « nonv » (non vérifiée). Absent : vérifiée. Un tel résultat n'est jamais « OK » et ne donne pas de charge admissible.
+// cas : [condition, clés des vérifications (null : toutes), état, motif] ; motif : texte commun « etats.motifs », facultatif
+export function qualifier(V, cas) { for (const [si, ids, etat, motif] of cas) if (si) for (const v of V) if ((!ids || ids.includes(v.id)) && v.etat !== "hors") { v.etat = etat; if (motif) v.motif = motif; } return V; }
+export const issue = V => V.some(v => v.taux > 1) ? "nok" : V.some(v => v.etat === "hors") ? "hors" : V.some(v => v.etat) || V.manque ? "nonv" : "ok";
+export const FCK_MIN = 12;                                              // C12/15, plus basse classe du tableau 3.1
+export const lisses = I => (I.barre || "relief") !== "relief", asMin = (fctm, fyk, b, d) => Math.max(0.26 * fctm / fyk, 0.0013) * b * d;       // 9.2.1.1
+export const cadresFaibles = (Asw, s, b, d, fck, fyk) => Asw / (s * b) < 0.08 * Math.sqrt(fck) / fyk || s > 0.75 * d;                         // 9.2.2
+
 // Flexion simple, diagramme rectangulaire (3.1.7 (3)), acier tendu seul. sig : contrainte de l'acier (MPa), compatible avec l'allongement que permet le béton (0,0035 au bord comprimé, 6.1) ; plast : l'acier atteint fyd
 export function flexionTe(As, d, b, beff, hf, fcd, fyd) {
   const f = fcd * 1000, Ft = (beff - b) * hf * f, table = x => beff === b || 0.8 * x <= hf + 1e-12;

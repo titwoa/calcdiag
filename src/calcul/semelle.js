@@ -1,7 +1,7 @@
 // semelle.js — onglet « Semelle ». Les textes sont dans textes/7-semelle.md.
 import { reste } from "./moteur.js";
 import { verifier, admissible, armatures, dimensions, mini, nombre, BORD } from "./moteur-semelle.js";
-import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, liste, avisEtat, briseeH, repere, survoler, regles } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, liste, avisEtat, briseeH, repere, survoler, regles, BARRE, anciennes } from "./commun.js";
 import { champsSol, choixSol, communsSol, genresSol, cachesSol, aideSol, terrain, dessinSol, legendeSol, derouleSol, avisSol } from "./sol.js";
 
 export const champs = {
@@ -14,7 +14,7 @@ export const champs = {
 };
 export default ({ $, t, C }) => {
   let E;
-  const donnees = () => ({ A: E.A, B: E.B, h: E.h / 100, a: E.a / 100, b: E.b / 100, ht: E.ht / 100, gt: 18, AsA: aire(reste(E.oA, E.rA)) * 100 / E.eA, AsB: aire(reste(E.oB, E.rB)) * 100 / E.eB, dA: E.dA / 100, dB: E.dB / 100, fck: E.fck, fyk: E.fyk, nue: C.arme === "0", N0: E.N0, psi2: E.psi2, ...terrain(E, C), NG: E.NG, NQ: E.NQ });
+  const donnees = () => ({ A: E.A, B: E.B, h: E.h / 100, a: E.a / 100, b: E.b / 100, ht: E.ht / 100, gt: 18, AsA: aire(reste(E.oA, E.rA)) * 100 / E.eA, AsB: aire(reste(E.oB, E.rB)) * 100 / E.eB, dA: E.dA / 100, dB: E.dB / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, nue: C.arme === "0", N0: E.N0, psi2: E.psi2, ...terrain(E, C), NG: E.NG, NQ: E.NQ });
 
   const ecr = x => fr(x * 100, Math.abs(x * 100 - Math.round(x * 100)) < .01 ? 0 : 1), cm2 = x => `${fr(x * 1e4)} cm²/m`, lits = I => { const A = { k: "A", o: E.oA, e: E.eA, n: nombre(I.B, E.eA / 100), As: I.AsA, d: I.dA }, B = { k: "B", o: E.oB, e: E.eB, n: nombre(I.A, E.eB / 100), As: I.AsB, d: I.dB }; return I.dA >= I.dB ? [A, B] : [B, A]; };      // lit 1 : au plus près du sol
   const theta = (d, S) => S.deb > 0 ? Math.atan(d / S.deb) * 180 / Math.PI : 90, leg = (f, x, lit) => `<span${lit ? ` data-lit="${lit}"` : ""}>${f ? `<i style="${f}"></i>` : ""}${x}</span>`;
@@ -96,8 +96,8 @@ export default ({ $, t, C }) => {
   }
   const erreurs = I => [...(!I.nue && (I.dA >= I.h || I.dB >= I.h) ? ["d"] : []), ...(I.a > I.A || I.b > I.B ? ["poteau"] : [])].map(k => t("alertes." + k));
   return {
-    champs, choix: { arme: ["1", "0"], ...choixSol }, plies: ["etat"], communs: { fck: "fck", fyk: "fyk", psi2: "psi2", ...communsSol }, aides: { aciers: liste(t, "arme", ["1", "0"]), sol: aideSol(t) },
-    caches: (E, m, C) => [...cachesSol(C), ...(C.arme === "0" ? ["oA", "eA", "dA", "oB", "eB", "dB", "rA", "rB", "fyk"] : [])],
+    champs, choix: { barre: BARRE, arme: ["1", "0"], ...choixSol }, plies: ["etat"], communs: { fck: "fck", fyk: "fyk", barre: "barre", psi2: "psi2", ...communsSol }, anciens: anciennes, aides: { materiaux: liste(t, "barre", BARRE), aciers: liste(t, "arme", ["1", "0"]), sol: aideSol(t) },
+    caches: (E, m, C) => [...cachesSol(C), ...(C.arme === "0" ? ["oA", "eA", "dA", "oB", "eB", "dB", "rA", "rB", "fyk", "barre"] : [])],
     genres: { A: "fouille", B: "fouille", h: "fouille_cm", dA: "fouille_cm", dB: "fouille_cm", ht: "fouille_cm", fck: "beton", fyk: "acier", NG: "charge", NQ: "charge", ...genresSol },
     evaluer(E_) { const g = E; E = E_; const I = donnees(); E = g; return erreurs(I).length ? null : verifier(I).V; }, entrees(E_) { E = E_; return donnees(); },
     calculer(E_) {

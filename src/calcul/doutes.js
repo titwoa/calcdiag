@@ -2,10 +2,10 @@
 // evaluer(E) -> liste de vérifications { id, taux }, ou null si les données sont impossibles ; doutes : { clé: [bas, haut] }
 const borner = t => Number.isFinite(t) ? Math.min(t, 99) : 99;
 const table = V => V && Object.fromEntries(V.map(v => [v.id, borner(v.taux)]));
-// Réponse : passe (même le pire cas), refus (même le meilleur cas), probable ou improbable (la fourchette probable tient d'un seul côté de 1, pas le cas extrême), doute (elle est à cheval)
+// Réponse : passe (même le pire cas), refus (même le meilleur cas), probable ou improbable (la fourchette probable tient d'un seul côté de 1, pas le cas extrême), doute (elle est à cheval) ; sans : un cas essayé est hors domaine ou non vérifié, et rien ne montre que la charge ne passe pas
 export function fourchette(evaluer, E, doutes) {
-  const cles = Object.keys(doutes), base = table(evaluer(E)); if (!base || !cles.length) return null;
-  const memo = new Map(), avec = o => { const c = JSON.stringify(o); if (!memo.has(c)) memo.set(c, table(evaluer({ ...E, ...o }))); return memo.get(c); }, exclus = [];
+  let sans = false; const voir = V => { if (V && (V.manque || V.some(v => v.etat))) sans = true; return table(V); }, cles = Object.keys(doutes), base = voir(evaluer(E)); if (!base || !cles.length) return null;
+  const memo = new Map(), avec = o => { const c = JSON.stringify(o); if (!memo.has(c)) memo.set(c, voir(evaluer({ ...E, ...o }))); return memo.get(c); }, exclus = [];
   const seuls = cles.map(k => { const [b, h] = doutes[k], r = { k, b: avec({ [k]: b }), h: avec({ [k]: h }) }; if (!r.b || !r.h) { exclus.push(k); return null; } return r; }).filter(Boolean);
   const ids = Object.keys(base).filter(id => seuls.every(s => id in s.b && id in s.h));
   const res = ids.map(id => {
@@ -18,7 +18,8 @@ export function fourchette(evaluer, E, doutes) {
     return { id, t, bas, haut: h, pire, mieux, verdict, effets: effets.filter(e => e.haut - e.bas > .005), decisif, suffit: haut(effets.filter(e => e !== decisif)) <= 1 };
   });
   const rang = { refus: 4, improbable: 3, doute: 2, probable: 1, passe: 0 }, haut = r => r.verdict === "probable" ? r.pire : r.haut, chef = res.reduce((a, b) => rang[b.verdict] > rang[a.verdict] || (rang[b.verdict] === rang[a.verdict] && haut(b) > haut(a)) ? b : a);
-  return { verdict: chef.verdict === "passe" && exclus.length ? "probable" : chef.verdict, chef, detail: Object.fromEntries(res.map(r => [r.id, r])), exclus };
+  const verdict = chef.verdict === "passe" && exclus.length ? "probable" : chef.verdict;
+  return { verdict: sans && rang[verdict] < 3 ? "sans" : verdict, chef, detail: Object.fromEntries(res.map(r => [r.id, r])), exclus };
 }
 // Doute proposé quand rien n'est mesuré : hypothèses du guide (feuille Projet du relevé), à remplacer par une mesure
 const autour = (b, h) => v => [v - b, v + h], fois = (b, h) => v => [v * b, v * h];

@@ -167,7 +167,7 @@ alertes:
   ancrage: "Tranchant de la poutre : OK seulement si les barres du bas sont bien ancrées sur les poteaux. Comptez-les près de l'appui ({renvoi:f-db-ancrage})."
   porteurs_espaces: "Porteurs trop espacés sous une charge concentrée : {a} cm, pour {m} cm au plus (article 9.3.1.1)."
   porteurs_ecartes: "Porteurs trop espacés : {a} cm, pour {m} cm au plus (article 9.3.1.1)."
-  beton_faible: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules sortent de leur domaine."
+  barre_douteuse: "Barres dites à reliefs, mais acier de moins de 300 MPa : c'est plutôt la nuance des barres lisses. Vérifiez sur place."
   pieds_ecartes: "Pieds écartés : la dalle est vérifiée pied par pied là où leurs zones d'appui ne se rejoignent pas."
 listes:
   cotes: { titre: "Appuis de la dalle", v_2: "Dalle portée sur 2 côtés (les poutres)", v_4: "Dalle portée sur 4 côtés" }

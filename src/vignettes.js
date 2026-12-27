@@ -1,5 +1,6 @@
 // vignettes.js — à la construction : fait calculer et dessiner chaque onglet sur son exemple d'ouverture, sans navigateur. Donne à l'accueil le croquis et le taux de chaque élément.
 import { classe, pct } from "./calcul/commun.js";
+import { issue } from "./calcul/moteur.js";
 import { etatDe } from "./calcul/onglet.js";
 import { vide } from "./calcul/releve.js";
 const fichiers = import.meta.glob(["./calcul/*.js", "!./calcul/moteur*.js", "!./calcul/{commun,releve,onglet,doutes,sol,acier,ouvrage}.js"], { eager: true, import: "default" });
@@ -18,5 +19,5 @@ export function vignette(id, textes) {
   const svg = String(zones[VUE[id]]?.innerHTML || "").match(/<svg[\s\S]*?<\/svg>/)?.[0];
   if (!svg || !r?.V) throw new Error(`Accueil : pas de croquis ou de verdict pour « ${id} »`);
   const taux = Math.max(...r.V.map(v => v.taux));
-  return { taux: pct(taux), classe: classe(taux), passe: taux <= 1, svg: svg.replace(/viewBox="[^"]*"/, m => CADRE[id] ? `viewBox="${CADRE[id]}"` : m).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/ data-charge(="[^"]*")?/g, "").replace(/\b(id="|url\(#)([\w-]+)/g, `$1mini-${id}-$2`).replace(/ (tabindex|role|aria-[a-z]+)="[^"]*"/g, m => m.includes("aria-hidden") ? m : "") };
+  const e = issue(r.V); return { taux: pct(taux), classe: e === "hors" || e === "nonv" ? "juste" : classe(taux), issue: { ok: "OK", nok: "NOK", hors: "hors domaine", nonv: "non vérifié" }[e], svg: svg.replace(/viewBox="[^"]*"/, m => CADRE[id] ? `viewBox="${CADRE[id]}"` : m).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace(/ data-charge(="[^"]*")?/g, "").replace(/\b(id="|url\(#)([\w-]+)/g, `$1mini-${id}-$2`).replace(/ (tabindex|role|aria-[a-z]+)="[^"]*"/g, m => m.includes("aria-hidden") ? m : "") };
 }

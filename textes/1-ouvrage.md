@@ -109,6 +109,17 @@ Peu de valeurs sont sûres dans un ouvrage existant. Sous chaque case, le bouton
 
 Le bouton « Proposer des doutes » remplit des fourchettes types, celles du guide. Ce sont des hypothèses de départ, pas des mesures. La page calcule l'effet de chaque doute pris seul, puis les combine. Pour la plage probable, elle suppose les doutes indépendants et ajoute leurs effets en carré. Ce n'est pas une garantie : des doutes liés entre eux, comme deux mesures faites avec le même appareil mal réglé, peuvent tous se tromper du même côté.
 
+## OK, NOK, ou pas de verdict
+
+Une vérification peut avoir quatre issues.
+
+- **OK** : l'effet de la charge reste sous la limite, et la formule s'applique.
+- **NOK** : la limite est dépassée.
+- **Hors domaine** : la formule ne vaut plus. C'est le cas d'un béton plus faible que C12/15, d'une poutre qui a trop ou trop peu d'acier, ou de cadres trop espacés.
+- **Non vérifié** : la page ne sait pas conclure. C'est le cas de l'ancrage de barres lisses, ou dont on ignore la surface.
+
+Dans les deux derniers cas, le taux est donné pour information, mais la page n'écrit jamais « OK » et ne donne pas de charge admissible. Un taux au-dessus de 1 reste un NOK.
+
 ## Le béton, d'après les carottes : pas à pas
 
 La plus petite carotte ne donne pas la résistance du béton, la moyenne non plus.

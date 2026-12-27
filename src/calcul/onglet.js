@@ -1,7 +1,8 @@
 // onglet.js — l'état d'un onglet, sans la page : valeurs, choix, doutes, liens avec les valeurs communes ; et son bilan. Sert aux onglets, à l'ouvrage et à la descente de charges.
 import { fourchette } from "./doutes.js";
+import { issue } from "./moteur.js";
 import { ORIGINES } from "./releve.js";
-export const COULEUR = { passe: "ok", refus: "non", improbable: "non", probable: "juste", doute: "juste" };                       // réponse avec les doutes -> couleur
+export const COULEUR = { passe: "ok", refus: "non", improbable: "non", probable: "juste", sans: "juste", doute: "juste" };                       // réponse avec les doutes -> couleur
 export const plats = o => Object.values(o.champs).flat();
 const dedans = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
 export function etatDe(releve, id, o) {
@@ -33,5 +34,5 @@ export function bilan(releve, id, faire, forcer) {
   const { o, C } = sansPage(faire), S = etatDe(releve, id, o); Object.assign(S.E, forcer); Object.assign(C, S.choix);
   const V = o.evaluer(S.E, S.mode); if (!V) return { S, o, V: null };
   const D = doutesUtiles(o, S); for (const k of Object.keys(forcer || {})) delete D[k];
-  return { S, o, C, V, pire: V.reduce((a, b) => b.taux > a.taux ? b : a), f: fourchette(E => o.evaluer(E, S.mode), S.E, D) };
+  return { S, o, C, V, pire: V.reduce((a, b) => b.taux > a.taux ? b : a), issue: issue(V), f: fourchette(E => o.evaluer(E, S.mode), S.E, D) };
 }

@@ -1,5 +1,5 @@
 // moteur-semelle.js — semelle isolée existante, centrée sous un poteau : sol, bielles ou béton non armé, poinçonnement (6.4.4).
-import { GC, GS, GG, GQ, kEc2, vminEc2, cherche } from "./moteur.js";
+import { qualifier, FCK_MIN, lisses, GC, GS, GG, GQ, kEc2, vminEc2, cherche } from "./moteur.js";
 import { portance, tassement, betonSeul, GAM } from "./moteur-sol.js";
 
 // I : A, B (semelle), a, b (poteau), h, dA, dB, ht (terre au-dessus) en m ; AsA, AsB en m²/m ; NG, NQ en kN en pied de poteau
@@ -19,6 +19,7 @@ export function verifier(I, k = 1) {
   }
   const C = betonSeul(Math.max(X.deb, Y.deb), I.h, pd, I.fck);
   const V = [...G.V, ...(I.nue ? [{ id: "C", ...C }] : [{ id: "X", taux: X.T / X.R, a: X.T, b: X.R, u: "kN", r: 1 }, { id: "Y", taux: Y.T / Y.R, a: Y.T, b: Y.R, u: "kN", r: 1 }, { id: "P", taux: P.taux, a: P.vEd, b: P.vRd, u: "MPa", r: 1 }])];
+  qualifier(V, [[I.fck < FCK_MIN, ["C", "X", "Y", "P"], "hors", "beton"], [lisses(I), ["X", "Y"], "nonv", I.barre]]);
   return { V, fcd, fyd, S, NEd, Nser, pp, terre, p, pd, pu, X, Y, rigide, d, rho, k: kk, v0, P, G, C, ter, ...enfoncement(I, ter, petit, grand / petit, (I.NG + (I.psi2 ?? 1) * NQ + pp + terre) / S, (I.N0 || 0) > 0 ? (I.N0 + pp + terre) / S : 0) };
 }
 // Tassement sous la charge de longue durée, et ce qui s'ajoute à la charge déjà portée

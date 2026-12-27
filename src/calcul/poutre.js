@@ -1,7 +1,7 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
 import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armatures } from "./moteur-poutre.js";
-import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes } from "./commun.js";
 
 export const champs = {
   geometrie: [["L", "m", 7.2, 1, 20], ["b", "cm", 25, 8, 100], ["h", "cm", 55, 12, 200], ["beff", "cm", 224, 0, 600], ["hf", "cm", 16, 0, 60]],
@@ -14,7 +14,7 @@ export const champs = {
 };
 export default ({ $, t, C }) => {
   let E, mode, ech = 1;
-  const donnees = () => ({ mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: E.nr * aire(E.or), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
+  const donnees = () => ({ mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: E.nr * aire(E.or), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
 
   const erreurs = I => [...(I.d >= I.h || (I.cg && I.dh >= I.h) ? ["d"] : []), ...(I.hf >= I.h ? ["hf"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
@@ -104,9 +104,9 @@ export default ({ $, t, C }) => {
     $("calcul").innerHTML = html();
   }
   return {
-    choix: { forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"] }, plies: ["appuis", "etat", "renfort"], caches: (E, m, C) => [...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"])],
-    communs: { fck: "fck", fyk: "fyk", Q: "Q", psi2: "psi2" }, genres: { L: "portee", h: "epaisseur", d: "d", dh: "d", fck: "beton", fyk: "acier", g: "charge", q: "charge", Q: "charge" }, anciens: (s, choix) => { if (!s.choix?.forme && s.E?.beff > s.E?.b && s.E?.hf > 0) choix.forme = "te"; },      // relevés d'avant ce choix : la dalle comptait
-    aides: { geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
+    choix: { barre: BARRE, forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"] }, plies: ["appuis", "etat", "renfort"], caches: (E, m, C) => [...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"])],
+    communs: { fck: "fck", fyk: "fyk", barre: "barre", Q: "Q", psi2: "psi2" }, genres: { L: "portee", h: "epaisseur", d: "d", dh: "d", fck: "beton", fyk: "acier", g: "charge", q: "charge", Q: "charge" }, anciens: (s, choix) => { if (!s.choix?.forme && s.E?.beff > s.E?.b && s.E?.hf > 0) choix.forme = "te"; anciennes(s, choix); },      // relevés d'avant ce choix : la dalle comptait
+    aides: { materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; I.x = Math.min(I.x, I.L); [E, mode] = g; return non ? null : verifier(I, 1, { n: 360 }).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
     champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] },
@@ -118,7 +118,7 @@ export default ({ $, t, C }) => {
       const r = verifier(I), asMin = Math.max(0.26 * r.fctm / I.fyk, 0.0013) * I.b * I.d, rw = I.Asw / (I.s * I.b), rwMin = 0.08 * Math.sqrt(I.fck) / I.fyk;
       si(!r.R.plast, "trop_acier", { s: fr(r.R.sig, 0) }); si(I.As < asMin, "peu_armee", { a: fr(I.As * 1e4), m: fr(asMin * 1e4) });
       si(rw < rwMin, "peu_cadres", { a: fr(rw * 100), m: fr(rwMin * 100) }); si(I.s > 0.75 * I.d, "cadres_espaces", { a: fr(E.ec, 0), m: fr(75 * I.d, 0) });
-      si(r.VEd <= r.T.VRd && r.VEd > r.T.VRds / r.T.cot && !r.K, "ancrage"); si(r.K && I.fyk < 300, "lisses"); si(r.H && !r.souple, "chapeaux_trop"); si(r.Ma > 0, "chapeaux"); si(r.K && E.na < E.n / 4, "quart"); si(I.Asp > 0, "renfort"); avis.push(...avisEtat(t, E, [["o", "r"], ["oc", "rc"]], r.f.max)); si(I.fck < 12, "beton_faible");
+      si(r.VEd <= r.T.VRd && r.VEd > r.T.VRds / r.T.cot && !r.K, "ancrage"); si(C.barre === "relief" && I.fyk < 300, "barre_douteuse"); si(r.H && !r.souple, "chapeaux_trop"); si(r.Ma > 0, "chapeaux"); si(r.K && E.na < E.n / 4, "quart"); si(I.Asp > 0, "renfort"); avis.push(...avisEtat(t, E, [["o", "r"], ["oc", "rc"]], r.f.max));
       const regle = elevation(I, r); const Z = armatures(I, r); coupe(I, r); grandeurs(I, r); armer(I, r, Z); pratique(I, r, { asMin, rw, rwMin }); deroule(I, r, Z);
       const V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) });
       $("gP").innerHTML = trace(I.L, r.M, V, r.f.w, r.R.MRd, r.T.VRd, r.f.l250, "kN·m", "kN", r.VRc); lire($("gP"), I.L, r.M, V, r.f.w, "kN·m", "kN", regle);

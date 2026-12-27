@@ -2,7 +2,7 @@
 import { reste, GG, GQ } from "./moteur.js";
 import { verifier, admissible, armatures, largeur, PENTE } from "./moteur-filante.js";
 import { mini } from "./moteur-semelle.js";
-import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, liste, avisEtat, brisee, briseeH, nappe, regles } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, liste, avisEtat, brisee, briseeH, nappe, regles, BARRE, anciennes } from "./commun.js";
 import { champsSol, choixSol, communsSol, genresSol, cachesSol, aideSol, terrain, dessinSol, legendeSol, derouleSol, avisSol } from "./sol.js";
 
 export const champs = {
@@ -16,7 +16,7 @@ export const champs = {
 };
 export default ({ $, t, C }) => {
   let E;
-  const donnees = () => ({ B: E.B, t: E.t / 100, h: E.h / 100, d: E.d / 100, ht: E.ht / 100, gt: 18, ex: E.ex / 100, L: E.L, As: aire(reste(E.o, E.r)) * 100 / E.eo, fck: E.fck, fyk: E.fyk, nue: C.arme === "0", N0: E.N0, psi2: E.psi2, ...terrain(E, C), NG: E.NG, NQ: E.NQ, P: E.PG + E.PQ > 0 ? { G: E.PG, Q: E.PQ, a: E.pa / 100, H: E.pH, c: E.pc, L: E.L, mur: C.mur } : null });
+  const donnees = () => ({ B: E.B, t: E.t / 100, h: E.h / 100, d: E.d / 100, ht: E.ht / 100, gt: 18, ex: E.ex / 100, L: E.L, As: aire(reste(E.o, E.r)) * 100 / E.eo, fck: E.fck, fyk: E.fyk, barre: C.barre, nue: C.arme === "0", N0: E.N0, psi2: E.psi2, ...terrain(E, C), NG: E.NG, NQ: E.NQ, P: E.PG + E.PQ > 0 ? { G: E.PG, Q: E.PQ, a: E.pa / 100, H: E.pH, c: E.pc, L: E.L, mur: C.mur } : null });
   const erreurs = I => [...(!I.nue && I.d >= I.h ? ["d"] : []), ...(I.t > I.B ? ["mur"] : []), ...(I.ex > (I.B - I.t) / 2 + 1e-9 ? ["ex"] : []), ...(I.P && 2 * Math.min(I.P.c, I.L / 2) < I.P.a ? ["bout"] : [])].map(k => t("alertes." + k));
 
   const cm2 = x => `${fr(x * 1e4)} cm²/m`, ecr = x => fr(x * 100, Math.abs(x * 100 - Math.round(x * 100)) < .01 ? 0 : 1);
@@ -94,8 +94,8 @@ export default ({ $, t, C }) => {
     $("calcul").innerHTML = html();
   }
   return {
-    champs, choix: { arme: ["1", "0"], mur: ["arme", "seul"], ...choixSol }, plies: ["etat", "ponctuelle"], communs: { fck: "fck", fyk: "fyk", psi2: "psi2", ...communsSol }, aides: { aciers: liste(t, "arme", ["1", "0"]), ponctuelle: liste(t, "mur", ["arme", "seul"]), sol: aideSol(t) },
-    caches: (E, m, C) => [...cachesSol(C), ...(C.arme === "0" ? ["o", "eo", "d", "r", "fyk"] : [])],
+    champs, choix: { barre: BARRE, arme: ["1", "0"], mur: ["arme", "seul"], ...choixSol }, plies: ["etat", "ponctuelle"], communs: { fck: "fck", fyk: "fyk", barre: "barre", psi2: "psi2", ...communsSol }, anciens: anciennes, aides: { materiaux: liste(t, "barre", BARRE), aciers: liste(t, "arme", ["1", "0"]), ponctuelle: liste(t, "mur", ["arme", "seul"]), sol: aideSol(t) },
+    caches: (E, m, C) => [...cachesSol(C), ...(C.arme === "0" ? ["o", "eo", "d", "r", "fyk", "barre"] : [])],
     genres: { B: "fouille", h: "fouille_cm", d: "fouille_cm", ht: "fouille_cm", fck: "beton", fyk: "acier", NG: "charge", NQ: "charge", PG: "charge", PQ: "charge", pH: "portee", ...genresSol },
     evaluer(E_) { const g = E; E = E_; const I = donnees(); E = g; return erreurs(I).length ? null : verifier(I).V; }, entrees(E_) { E = E_; return donnees(); },
     calculer(E_) {

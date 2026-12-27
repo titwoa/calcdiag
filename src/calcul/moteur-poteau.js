@@ -1,5 +1,5 @@
 // moteur-poteau.js — poteau rectangulaire relevé : flexion composée (6.1) et second ordre par la courbure nominale (5.8.8).
-import { GC, GS, GG, GQ, ES } from "./moteur.js";
+import { qualifier, GC, GS, GG, GQ, ES } from "./moteur.js";
 
 // Lits d'acier dans la direction étudiée : [profondeur (m), section (m²)] ; na barres sur les deux faces extrêmes, nb d'une face à l'autre
 const lits = (h, c, na, nb, A) => Array.from({ length: nb }, (_, i) => [c + (h - 2 * c) * i / (nb - 1), (i === 0 || i === nb - 1 ? na : 2) * A]);
@@ -43,8 +43,10 @@ export function verifier(I0, k = 1) {
   const X = direction(I, NEd, I.M + NEd * (I.ex || 0), I.b, I.h, I.nx, I.ny, m, I.neufX), Y = direction(I, NEd, 0, I.h, I.b, I.ny, I.nx, m, I.neufY);
   const Ac = I.b * I.h, sc = Math.min(m.fyd, 0.002 * ES), NRd = (Ac * m.fcd + X.As * sc) * 1000, D = Y.taux > X.taux ? Y : X;
   const V = [{ id: "X", taux: X.taux, a: X.MEd, b: X.MRd, u: "kN·m", r: 1 }, { id: "Y", taux: Y.taux, a: Y.MEd, b: Y.MRd, u: "kN·m", r: 1 }, { id: "N", taux: NEd / NRd, a: NEd, b: NRd, u: "kN", r: 1 }];
+  qualifier(V, [[X.As > 0.04 * Ac, null, "hors"], [I.sc && I.sc > pasCadres(I) || I.oc && I.oc < Math.max(6, I.phi * 250), null, "hors"]]);
   return { V, I, ...m, pp, NEd, NRd, Ac, As: X.As, sc, X, Y, D, AsMin: Math.max(0.1 * NEd / m.fyd / 1000, 0.002 * Ac), AsMax: 0.04 * Ac };
 }
+export const pasCadres = I => Math.min(20 * I.phi, .4, I.b, I.h);      // 9.5.3 (3), en m
 // Second avis : formule des Recommandations professionnelles françaises (5.8.5 (1)), d'après la feuille 111 de H. Thonier. null hors de son domaine : rotules, tête tenue (depl : tête qui se déplace), charge centrée, deux lits de barres, λ ≤ 120
 export function recoupe(I0) {
   const r = verifier(I0), I = r.I, D = r.Y.lam > r.X.lam ? r.Y : r.X, nb = D === r.X ? I.ny : I.nx;

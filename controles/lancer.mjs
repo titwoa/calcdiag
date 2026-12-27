@@ -41,6 +41,14 @@ for (let i = 0; i < 4000; i++) {                                         // sect
   }
 }
 
+// ---- 4. Les états : jamais « OK » si une vérification de résistance sort du domaine ou n'est pas faite (A3, A5)
+{
+  const cas = JSON.parse(readFileSync(new URL("cas.json", import.meta.url), "utf8")).find(c => c.id === "poutre-exemple").entrees, etat = (quoi, plus, voulu) => { const r = m.issue(poutre.verifier({ ...cas, q: 1, la: .6, ...plus }).V); n++; vrai("États", quoi, r === voulu, `${r} au lieu de ${voulu}`); };
+  etat("poutre courante", {}, "ok"); etat("béton de 11 MPa", { fck: 11 }, "hors"); etat("trop d'acier", { As: .0045 }, "hors"); etat("presque pas d'acier", { As: 1e-4, L: 1 }, "hors"); etat("cadres trop espacés", { s: .4 }, "hors"); etat("trop peu de cadres", { Asw: 1e-5, L: 1 }, "hors");
+  etat("barres lisses", { barre: "lisse" }, "nonv"); etat("barres inconnues, acier de 500 MPa", { barre: "inconnue" }, "nonv"); etat("barres à reliefs, acier de 235 MPa", { fyk: 235, L: 4 }, "ok"); etat("lisses et trop chargée", { barre: "lisse", q: 90 }, "nok");
+  const f = fourchette(E => poutre.verifier({ ...cas, q: 1, la: .6, ...E }).V, { fck: 14 }, { fck: [10, 16] }); vrai("États", "doute qui sort du domaine", f.verdict === "sans", f.verdict);
+}
+
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);
 console.log("| Page | Grandeur | Obtenu | Attendu | Écart |\n|---|---|---|---|---|"); for (const l of lignes) console.log(`| ${l.page} | ${l.quoi} | ${nb(l.x)} | ${nb(l.ref)} | ${(l.e * 100).toFixed(2).replace(".", ",")} %${l.bon ? "" : " NON"} |`);
 console.log(`\n${lignes.length} valeurs de référence, ${n} invariants.`);

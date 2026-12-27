@@ -135,16 +135,19 @@ commun:
     passe: "Oui, malgré les doutes"
     probable: "Oui, probablement : à confirmer par une mesure"
     improbable: "Non, probablement : à confirmer par une mesure"
+    sans: "Pas de réponse : le calcul ne couvre pas tous les cas"
     refus: "Non, même dans le cas favorable"
     mesurez: "Mesurez d'abord"
     court_passe: "oui"
     court_refus: "non"
+    court_sans: "pas de réponse"
     court_probable: "oui, à confirmer"
     court_improbable: "non, à confirmer"
     court_doute: "à mesurer"
     plage: "Taux de {b} à {h} ({v})."
     extreme_probable: "Si toutes les valeurs sont défavorables en même temps : {t}. La charge ne passerait alors pas."
     extreme_improbable: "Si toutes les valeurs sont favorables en même temps : {t}. La charge passerait alors."
+    extreme_sans: "Avec les valeurs saisies ou avec leurs doutes, une vérification sort du domaine du calcul ou n'est pas faite : aucune conclusion n'est possible sans mesure ou sans ingénieur."
     impossible: "calcul impossible"
     deja_non: "Avec les valeurs saisies, la réponse est déjà non : la mesure peut la confirmer ou l'inverser."
     suffit: "Si la mesure confirme la valeur saisie, les autres doutes ne changent plus la réponse."
@@ -199,7 +202,19 @@ commun:
     titre: "Profilé (catalogue ArcelorMittal V2026-3)"
     autre: "Autre : saisir ses cotes"
     autre_court: "Profilé relevé"
+  # État d'une vérification qui n'est ni « OK » ni « NOK »
+  etats:
+    hors: "hors domaine"
+    nonv: "non vérifié"
+    sans_charge: "Pas de charge admissible : une vérification de résistance manque ou sort du domaine du calcul."
+    cause_hors: "Hors du domaine du calcul"
+    cause_nonv: "Non vérifié"
+    motifs:
+      beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
+      lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."
+      inconnue: "Type de barre inconnu : elles sont peut-être lisses, et l'ancrage calculé vaut pour des barres à reliefs. Dégager une barre pour le savoir."
   listes:
+    barre: { titre: "Surface des barres", v_relief: "À reliefs (crantées, nervurées)", v_lisse: "Lisses", v_inconnue: "Inconnue" }
     nuance: { titre: "Nuance d'acier", v_S235: "S235", v_S275: "S275", v_S355: "S355", v_autre: "Autre : saisir fy" }
     methode: { titre: "Ce que l'on sait du sol", v_pressio: "Essai au pressiomètre", v_penetro: "Pénétromètre, calé sur un pressiomètre", v_etude: "Pression admissible d'une étude de sol" }
     nature: { titre: "Nature du sol", v_argile: "Argile ou limon", v_sable: "Sable ou grave", v_craie: "Craie", v_marne: "Marne ou roche altérée" }
@@ -250,6 +265,8 @@ commun:
     juste: "OK, marge faible"
     non_resistance: "NOK : résistance dépassée"
     non_fleche: "NOK : flèche dépassée"
+    hors: "Pas de verdict : hors du domaine du calcul"
+    nonv: "Pas de verdict : non vérifié"
     non_deux: "NOK : résistance et flèche dépassées"
     bloque: "Ce qui bloque"
     limite_mot: "Ce qui limite"

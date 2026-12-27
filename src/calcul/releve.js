@@ -9,7 +9,7 @@ const mots = x => Object.fromEntries(Object.entries(objet(x)).filter(([k, v]) =>
 const communs = x => ({ ...nombres(x), ...mots(x) });
 const paires = x => Object.fromEntries(Object.entries(objet(x)).filter(([k, v]) => nom(k) && Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1]));
 const onglet = x => ({ E: nombres(x.E), mode: texte(x.mode, 20), choix: mots(x.choix), doutes: paires(x.doutes), origines: mots(x.origines), libres: (Array.isArray(x.libres) ? x.libres : []).filter(k => typeof k === "string" && nom(k)),
-  ...(x.avant ? { avant: { t: +objet(x.avant).t || 0, adm: texte(objet(x.avant).adm), cause: texte(objet(x.avant).cause), haut: Number.isFinite(objet(x.avant).haut) ? x.avant.haut : null } } : {}) });
+  ...(x.avant ? { avant: { t: +objet(x.avant).t || 0, etat: ["hors", "nonv"].includes(objet(x.avant).etat) ? x.avant.etat : "", adm: texte(objet(x.avant).adm), cause: texte(objet(x.avant).cause), haut: Number.isFinite(objet(x.avant).haut) ? x.avant.haut : null } } : {}) });
 // Ne garde d'un fichier que ce qui a la forme attendue ; les bornes de chaque champ sont vérifiées par l'onglet
 export function nettoyer(x) {
   if (objet(x).format !== FORMAT || x.version !== 1) return null;
