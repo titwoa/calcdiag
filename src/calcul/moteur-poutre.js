@@ -2,11 +2,12 @@
 import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantCadres, tranchantSans, fluage, section, reprise, ancrage, appuis, diagM, maxi, fleches, cherche } from "./moteur.js";
 import { resume, ROUE, CARRE } from "./moteur-usage.js";
 import { flexion, tranchant, sansRenfort, largeurs, fctk, FTK_MIN } from "./moteur-carbone.js";
-import { moise, profils, fleche, loge, gU } from "./moteur-moise.js";
+import { moise, profils, fleche, loge, gU, colle, combinaisons, ECLISSE } from "./moteur-moise.js";
 
 // I : L, b, h, hf, beff, d, s, x en m ; As, Asw en m² ; g (hors poids propre), q en kN/m ; Q en kN ; k : multiplicateur de la charge étudiée
-// Facultatifs : cg, cd (1 : la poutre continue à gauche, à droite), Ash, dh (chapeaux) ; na, phi, la, crosse (barres du bas à l'appui) ; Asp, dp (aciers ajoutés) ; carb { bf, t, n, x0 } (plats de carbone collés dessous), bande { t, b, s } (tissu en U), enr (enrobage des cadres) ; U { h, I, W, Av, G, fy } (deux U moisés, sans appui sur les murs)
+// Facultatifs : cg, cd (1 : la poutre continue à gauche, à droite), Ash, dh (chapeaux) ; na, phi, la, crosse (barres du bas à l'appui) ; Asp, dp (aciers ajoutés) ; carb { bf, t, n, x0 } (plats de carbone collés dessous), bande { t, b, s } (tissu en U), enr (enrobage des cadres) ; U { h, I, W, Av, G, fy } (deux U moisés, sans appui sur les murs), R (leurs attaches, voir moteur-moise.js)
 export function verifier(I, k = 1, o = {}) {
+  if (I.U && I.R && !(I.R.X.nf && I.R.X.nw)) I = regler(I, k);
   const te = I.beff > I.b && I.hf > 0, beff = te ? I.beff : I.b, hf = te ? I.hf : 0, n = o.n || N, L = I.L;
   const fcd = I.fck / GC, fyd = I.fyk / GS, fctm = 0.3 * I.fck ** (2 / 3), Ecm = 22000 * ((I.fck + 8) / 10) ** 0.3;
   const plus = I.Asp > 0, pp = 25 * I.b * (I.h - hf + (plus ? Math.max(0, I.dp + .04 - I.h) : 0)), g = pp + I.g + gU(I), ponct = I.mode === "ponctuelle", q = ponct ? I.q : I.q * k, Q = ponct ? I.Q * k : 0;
@@ -29,7 +30,7 @@ export function verifier(I, k = 1, o = {}) {
     const perim = beff + (te ? beff - I.b : 0) + 2 * (I.h - hf) + (te ? 0 : I.b), h0 = 2 * (beff * hf + I.b * (I.h - hf)) / perim * 1000;   // te : dessus et dessous de dalle, joues, sans le dessous de l'âme
     const phi = fluage(I.fck, h0), E = Ecm / (1 + phi), hs = te ? hf : 0;
     const s0 = section(As, dm, beff, I.b, hs, I.h, ES / Ecm), s = section(As, dm, beff, I.b, hs, I.h, ES / E);
-    if (um) { um.S = profils(I, um, E * s.I2); V.push(...um.S.V); }
+    if (um) { um.S = profils(I, { ...base, VRc }, um, E * s.I2); um.colle = { ici: colle(I, base, Ecm), milieu: colle(I, base, Ecm, I.h / 2), libre: um.EIu + um.EIb }; V.push(...um.S.V); }
     if (!o.sansFleche) {
     r.phi = phi; r.E = E; r.s = s; r.Mcr = fctm * 1000 * s0.I1 / (I.h - s0.x1); r.f = fleches(L, qp, g, s, r.Mcr, E);
     if (cb) {                                                              // carbone : la flèche des charges permanentes est déjà prise sans lui ; il ne raidit que pour la suite, compté en section d'acier équivalente
@@ -40,9 +41,17 @@ export function verifier(I, k = 1, o = {}) {
     V.push({ id: "F", taux: r.f.max / r.f.l250, a: r.f.max, b: r.f.l250, u: "mm", r: 0 }, { id: "A", taux: r.f.ajout / r.f.l500, a: r.f.ajout, b: r.f.l500, u: "mm", r: 0 });
     }
   }
-  qualifier(V, [[um && !loge(I), ["U"], "hors"], [um && (I.cg || I.cd), ["U"], "nonv", "moise_continu"], [I.fck < FCK_MIN, null, "hors", "beton"], [!(cb || R).plast || As < asMin(fctm, I.fyk, I.b, dm) || cb && !largeurs(I), ["M"], "hors"], [bd && (!bd.pas || !bd.suit || Ma > 0), ["V"], "hors"], [(cb || bd) && fctk(I.fck) < FTK_MIN, [cb ? "M" : "V"], "nonv", "carbone_beton"], [cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["V"], "hors"], [lisses(I), [K ? "K" : "V"], "nonv", I.barre]]);
+  qualifier(V, [[um && !loge(I), ["U"], "hors"], [um && cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["lS"], "hors"], [um && (I.cg || I.cd), ["U"], "nonv", "moise_continu"], [I.fck < FCK_MIN, null, "hors", "beton"], [!(cb || R).plast || As < asMin(fctm, I.fyk, I.b, dm) || cb && !largeurs(I), ["M"], "hors"], [bd && (!bd.pas || !bd.suit || Ma > 0), ["V"], "hors"], [(cb || bd) && fctk(I.fck) < FTK_MIN, [cb ? "M" : "V"], "nonv", "carbone_beton"], [cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["V"], "hors"], [lisses(I), [K ? "K" : "V"], "nonv", I.barre]]);
   return r;
 }
+// Nombres de boulons d'éclisse laissés au choix du site (0) : les moins nombreux qui conviennent, sinon les meilleurs
+export function regler(I, k = 1) {
+  const avec = ([nf, nw]) => ({ ...I, R: { ...I.R, X: { ...I.R.X, nf, nw } } }), l = combinaisons(I.R); let m = null;
+  for (const c of l) { const J = avec(c), r = verifier(J, k, { sansFleche: true, n: 120 }); if (!r.um.S.X) return J; const t = maxi(r.V.filter(v => ECLISSE.has(v.d || v.id)).map(v => v.taux)); if (t <= 1) return J; if (!m || t < m.t - 1e-9) m = { t, J }; }
+  return m.J;
+}
+// Même U, éclisse à d'autres places et avec d'autres nombres de boulons par aile : taux de l'éclisse seule
+export const placer = (I, places, nombres) => places.map(p => { const f = nf => { const r = verifier({ ...I, R: { ...I.R, eclisse: "oui", pmax: 1e9, pos: p, X: { ...I.R.X, nf, nw: 0 } } }, 1, { sansFleche: true, n: 120, sansQk: true }), S = r.um.S; return { nw: S.X.nw, taux: maxi(S.V.filter(v => ECLISSE.has(v.id) && (v.id !== "xG" || v.taux > 1)).map(v => v.taux)), part: S.X.M / (S.M / 2) }; }, l = nombres.map(f); return { p, part: l[0].part, l }; });
 // Journal du calcul, lu par la page, par la note et par les contrôles. Une étape : { cle (nom : calcul.cle ; règle : textes/0-regles.md), f (formule), app (application, {x} : valeur de e), e : { x: [valeur, décimales] }, res : [[valeur, décimales, unité]], refaire }
 // « refaire » recalcule le résultat d'après la formule écrite, sans passer par « verifier » : controles/lancer.mjs compare les deux sur des poutres tirées au hasard.
 export function journal(I, r) {
@@ -79,9 +88,30 @@ export function journal(I, r) {
     pas("u_part", "part des U = 2 E I<sub>U</sub> / (2 E I<sub>U</sub> + E I<sub>poutre</sub>)", "{u} / ({u} + {b}) ; {u} / ({u} + {l})", { u: [um.EIu, 1], b: [um.EIb, 1], l: [S.EIl, 1] }, [[um.p, 2, ""], [S.p, 2, ""]], () => [um.EIu / (um.EIu + um.EIb), um.EIu / (um.EIu + S.EIl)]);
     pas("u_moment", "M<sub>Ed</sub> resté dans la poutre", "{m} kN·m avec toute la charge", { m: [r.MEd, 1] }, [[r.Mb, 1, "kN·m"]]);
     rapport("u_flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>, poutre", "M", r.Mb, R.MRd);
-    rapport("u_profil", "M / (2 W<sub>el</sub> f<sub>y</sub>), dans les U", "U", S.M, S.MRd);
+    if (I.R) pas("u_perce", "W d'un U percé, un trou par section", "W entier : {w} cm³", { w: [U.W * 1e6, 1] }, [[S.W * 1e6, 1, "cm³"]]);
+    rapport("u_profil", "M / (2 W f<sub>y</sub>), dans les U", "U", S.M, S.MRd);
     rapport("u_tranchant", "V / (2 A<sub>v</sub> f<sub>y</sub> / √3), dans les U", "W", S.bout, S.VRd);
     pas("u_bout", "effort à rendre à la poutre, à chaque bout", "{p} × {v} kN", { p: [S.p, 2], v: [um.Va, 1] }, [[S.bout, 1, "kN"]], () => S.p * um.Va);
+    if (I.R) {
+      const B = S.B, F = um.F, R = I.R, X = S.X, mm = 1000; titre("tl");
+      pas("u_trous", "trou du bas à 2 cm au-dessus des barres, au moins", "dessus des barres à {l} mm du dessus de la poutre ; U posé à {y} mm", { l: [R.lit * mm, 0], y: [F.y0 * mm, 0] }, [[F.haut * mm, 0, "mm"], [F.bas * mm, 0, "mm"]]);
+      pas("u_pression", "√(A<sub>c1</sub> / A<sub>c0</sub>) f<sub>cd</sub>, avec A<sub>c1</sub> / A<sub>c0</sub> = 3", "√3 × {f} MPa", { f: [I.fck / 1.5, 2] }, [[B.q / R.db, 1, "MPa"]], () => Math.sqrt(3) * I.fck / 1.5);
+      pas("u_goujon", "F<sup>2</sup> / 2q + F e = M<sub>p</sub>, avec M<sub>p</sub> = f<sub>yd</sub> d<sub>s</sub>³ / 6", "q = {q} N/mm ; e = {e} mm ; M<sub>p</sub> = {m} N·m", { q: [B.q, 0], e: [B.e, 2], m: [B.Mp / mm, 0] }, [[B.Fc, 1, "kN"]], () => Math.min(B.q * I.b * 500, B.q * (Math.sqrt(B.e ** 2 + 2 * B.Mp / B.q) - B.e)) / 1000);
+      pas("u_boulon", "min(béton et flexion ; α<sub>v</sub> f<sub>ub</sub> A<sub>s</sub> / 1,25 ; pression sur l'âme du U)", "min({c} ; {a} ; {p})", { c: [B.Fc, 1], a: [B.Fa, 1], p: [B.Fp, 1] }, [[B.FRd, 1, "kN"]], () => Math.min(B.Fc, B.Fa, B.Fp));
+      rapport("u_courant", "effort d'un boulon courant, par joue / F<sub>Rd</sub>", "lB", S.FB, B.FRd);
+      rapport("u_bouts", "effort d'un boulon des bouts, par joue / F<sub>Rd</sub>", "lE", S.Fe, B.FRd);
+      pas("u_suspentes", "part des cadres prise par V<sub>Ed</sub> + effort des bouts / (A<sub>sw</sub> / s × l<sub>z</sub> f<sub>yd</sub>)", "{t} + {v} / {f} ; l<sub>z</sub> = {z} cm", { t: [S.tV, 2], v: [S.bout, 1], f: [S.Fs, 1], z: [S.lz * 100, 1] }, taux("lS"), () => S.tV + S.bout / S.Fs);
+      pas("u_colle", "E I si rien ne glissait, pour comparer", "boulons seuls : {a} MN·m² ; collé, U à mi-hauteur : {b} MN·m²", { a: [um.colle.libre, 1], b: [um.colle.milieu, 1] }, [[um.colle.ici, 1, "MN·m²"]]);
+      if (X) {
+        titre("te");
+        pas("moment_eclisse", "M d'un U, au bord de l'éclisse", "éclisse à {z} m ; V = {v} kN", { z: [X.z, 2], v: [X.V, 1] }, [[X.M, 1, "kN·m"]]);
+        pas("effort_aile", "contrainte moyenne × section nette du plat d'aile", "", {}, [[X.N, 1, "kN"]]);
+        rapport("plat", "contrainte la plus forte / f<sub>y</sub> des plats", "xP", X.sig, X.fp, 0, " MPa");
+        rapport("boulon_eclisse", "effort par boulon d'aile / F<sub>Rd</sub>", "xB", X.F, X.FRd);
+        rapport("boulon_ame", "effort par boulon d'âme / F<sub>Rd</sub>", "xW", X.Fa, X.FaRd);
+        rapport("section_nette", "M / (W<sub>net</sub> f<sub>y</sub>), U percé", "xN", X.M, X.MnRd);
+      }
+    }
   }
   if (cb || bd) titre("tc");
   if (cb) {

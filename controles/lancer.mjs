@@ -161,6 +161,30 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
   }
 }
 
+// ---- 8 quater. Attaches des deux U : boulon dans le béton, trous, suspentes, éclisse et collage refaits à part
+{
+  const cat = JSON.parse(readFileSync(new URL("../src/profils-u.json", import.meta.url), "utf8")), bois = await import("../src/calcul/moteur-bois.js"), proche = (quoi, a, b, tol) => { n++; vrai("Attaches", quoi, Math.abs(a - b) <= tol * Math.max(1e-9, Math.abs(b)), `${a} au lieu de ${b}`); }, dit = (quoi, ok, x = "") => { n++; vrai("Attaches", quoi, ok, String(x)); }; let eclisses = 0;
+  for (let i = 0; i < 160; i++) {
+    const h = al(.45, .9), b = al(.2, .4), d = h - .05, te = i % 2, hf = te ? .12 : 0, beff = te ? 1 : 0, p = cat.filter(p => p.h / 1000 < h - hf - .1 && p.h >= 160)[i % 9], q = al(5, 25), ponct = i % 3 === 0, D = [14, 16, 18, 20][i % 4], cl = ["c46", "c56", "c68", "c88", "c109"][i % 5], sb = al(.3, .7), nbout = 2 + i % 4, L = al(4, 9); if (!p) continue;
+    const S0 = bois.enU(p), I = { mode: ponct ? "ponctuelle" : "repartie", L, b, h, d, hf, beff, n: 4, phi: .02, As: 4 * Math.PI * .02 ** 2 / 4, na: 4, la: .3, Asw: 1e-4, s: .15, fck: al(20, 40), fyk: 500, g: al(2, 12), q: ponct ? 2 : q, Q: ponct ? q * 3 : 0, x: L * al(.2, .8), psi2: .5, U: { ...S0, G: p.G, fy: 235 }, R: { S: S0, n: 2, appui: "poutre", nuance: "S235", db: D, clb: cl, sb, nbout, lit: d - .01, eclisse: "auto", pos: .33, pmax: 60, X: { plats: i % 4 ? "bas" : "deux", nf: 0, nw: 0, d: 16, cl: "c88", nuP: "S355", ta: 12, tp: 12, p1: 70, serrage: i % 7 ? "ajuste" : "jeu", mu: .3 } } };
+    const r = poutre.verifier(I), S = r.um.S, F = r.um.F, t = id => S.V.find(v => v.id === id).taux;
+    // Boulon : profondeur de béton écrasé x trouvée par dichotomie, moment du boulon égal à sa résistance plastique
+    const fub = { c46: 400, c56: 500, c68: 600, c88: 800, c109: 1000 }[cl], fy = { c46: .6, c56: .6, c68: .8, c88: .8, c109: .9 }[cl] * fub, As = { 14: 115, 16: 157, 18: 192, 20: 245 }[D], Mp = fy / 1.25 * (4 * As / Math.PI) ** 1.5 / 6, pr = Math.sqrt(3) * I.fck / 1.5 * D; let lo = 0, hi = b * 500; for (let k = 0; k < 60; k++) { const x = (lo + hi) / 2; pr * x * (p.tw / 2 + x / 2) < Mp ? lo = x : hi = x; }
+    const FR = Math.min(pr * lo, ({ c46: .6, c56: .6, c68: .5, c88: .6, c109: .5 })[cl] * fub * As / 1.25, 2.5 * Math.min(1, fub / 360) * 360 * D * p.tw / 1.25) / 1000, Va = ponct ? Math.max(1.5 * I.Q * (L - I.x) / L, 1.5 * I.Q * I.x / L) + 1.5 * I.q * L / 2 : 1.5 * q * L / 2;
+    proche("résistance d'un boulon", S.B.FRd, FR, 1e-6); proche("boulons des bouts", t("lE"), S.p * Va / 2 / nbout / FR, 1e-6);
+    // Trous : au-dessus des barres, dans l'âme du U ; U dans la hauteur de la poutre
+    const rt = (D + (D >= 16 ? 2 : 1)) / 2000; if (t("lD") <= 1) dit("trous au-dessus des barres et hors des congés", F.bas + rt <= I.R.lit - .02 + 1e-9 && F.haut >= F.y0 + (p.tf + p.r + D) / 1000 - 1e-9 && F.bas <= F.y0 + (p.h - p.tf - p.r - D) / 1000 + 1e-9 && F.y0 + p.h / 1000 <= h + 1e-9, JSON.stringify(F));
+    const xs = S.trous_bois.xs, bt = xs.slice(0, nbout); dit("boulons rangés, symétriques, sans vide", xs.every((x, j) => (!j || x > xs[j - 1]) && Math.abs(x + xs.at(-1 - j) - L) < 1e-6) && S.trous_bois.large <= Math.max(sb, S.vide + .1) + 1e-6, `${S.trous_bois.large} pour ${sb} et ${S.vide}`);
+    const c = d - (F.haut + F.bas) / 2, lz = Math.min(.06, c) + bt.at(-1) - bt[0] + c, cad = 1e-4 / .15 * lz * 500 / 1.15 * 1000; proche("cadres des bouts", t("lS"), S.p * Va / cad + (r.VEd > r.VRc ? r.VEd / r.T.VRds : 0), 1e-6);
+    // Collage : la même section, découpée en 4 000 tranches, U ramenés à une bande de même aire et de même inertie
+    { const E = r.Ecm, A = 2 * p.A * 1e-4, y = F.y0 + p.h / 2000, bt2 = z => te && z < hf ? beff : b; let u = 0, v = h; const N = 4000; for (let k = 0; k < 50; k++) { const x = (u + v) / 2; let s = 0; for (let j = 0; j < N; j++) { const z = x * (j + .5) / N; s += bt2(z) * x / N * (x - z); } s < 2e5 / E * I.As * (d - x) + 2.1e5 / E * A * (y - x) ? u = x : v = x; } let J = 0; for (let j = 0; j < N; j++) { const z = u * (j + .5) / N; J += bt2(z) * u / N * (u - z) ** 2; } proche("rigidité collée", r.um.colle.ici, E * J + 2e5 * I.As * (d - u) ** 2 + 2.1e5 * (A * (y - u) ** 2 + 2 * p.Iy * 1e-8), 2e-3); dit("un collage raidit", r.um.colle.ici >= r.um.colle.libre * .999, `${r.um.colle.ici} contre ${r.um.colle.libre}`); }
+    if (S.X) { eclisses++; const X = S.X, m = z => (1.5 * I.q * z * (L - z) / 2 + (ponct ? 1.5 * I.Q * (z <= I.x ? z * (L - I.x) : I.x * (L - z)) / L : 0)) * S.p / 2, a = X.z - X.long / 2000, e = X.z + X.long / 2000; let mx = 0; for (let j = 0; j <= 400; j++) mx = Math.max(mx, m(Math.min(L, Math.max(0, a + (e - a) * j / 400)))); proche("moment à l'éclisse", X.M, mx, 4e-3); dit("aucun boulon sous l'éclisse", S.D.x.every(z => xs.slice(nbout, -nbout).every(x => Math.abs(x - z) >= X.long / 2000 - 1e-6)) || L < 5); dit("pièces plus légères que le U entier", S.D.poids < p.G * L); }
+    const fixe = { ...I, R: { ...I.R, X: { ...I.R.X, nf: S.X?.nf || 3, nw: S.X?.nw || 4 } } }, r1 = poutre.verifier(fixe), r2 = poutre.verifier({ ...fixe, q: I.q * 1.2, Q: I.Q * 1.2 }); for (const v of r1.um.S.V) { const w = r2.um.S.V.find(w => w.id === v.id); dit(`taux ${v.id} croissant`, w.taux >= v.taux * (1 - 1e-9), `${w.taux} après ${v.taux}`); }
+    for (const e of poutre.journal(I, r)) if (e.refaire) { const w = [].concat(e.refaire()); dit(`journal, étape ${e.cle}`, w.every((y, j) => Math.abs(y - e.res[j][0]) <= 1e-9 * Math.max(1, Math.abs(y))), `${w} au lieu de ${e.res.map(y => y[0])}`); }
+  }
+  dit("des éclisses essayées", eclisses > 40, eclisses);
+}
+
 // ---- 9. Mur en maçonnerie : ce qui doit rester vrai
 {
   const W = await import("../src/calcul/moteur-mur.js"), x = r => W.taux(r);

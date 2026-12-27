@@ -158,7 +158,7 @@ vues:
     texte: "Taux de l'éclisse seule, pour le même U et la même charge."
     place: "Place"
     part: "Moment à transmettre"
-    boulons: "boulons"
+    boulons: "boulons par aile"
     p5: "au cinquième"
     p4: "au quart"
     p3: "au tiers"

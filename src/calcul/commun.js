@@ -18,7 +18,7 @@ export const RC = (x, y, l, h, o = "") => `<rect x="${x}" y="${y}" width="${Math
 // Cotes à barres obliques, lignes de rappel décalées de l'objet
 export function coteH(x1, x2, y, s, rappel) { const f = 'stroke-width=".8"', b = x => LG(x - 4, y + 4, x + 4, y - 4, 'stroke-width="1.4"'), petit = x2 - x1 < s.length * 6.5; return LG(x1 - 6, y, x2 + 6, y, f) + b(x1) + b(x2) + (rappel ? LG(x1, y - Math.sign(y - rappel) * -5, x1, rappel, f) + LG(x2, y - Math.sign(y - rappel) * -5, x2, rappel, f) : "") + (petit ? T(x2 + 9, y - 3, s) : T((x1 + x2) / 2, y - 5, s, 'text-anchor="middle"')); }
 export function coteV(y1, y2, x, s, rappel) {
-  if (y2 - y1 < s.length * 7) return coteV(y1, y2, x, "", rappel) + T(x, y1 - 12, s, 'text-anchor="middle"');   // cote courte : texte au-dessus
+  if (s && y2 - y1 < s.length * 7) return coteV(y1, y2, x, "", rappel) + T(x, y1 - 12, s, 'text-anchor="middle"');   // cote courte : texte au-dessus
   const f = 'stroke-width=".8"', b = y => LG(x - 4, y + 4, x + 4, y - 4, 'stroke-width="1.4"'), m = (y1 + y2) / 2; return LG(x, y1 - 6, x, y2 + 6, f) + b(y1) + b(y2) + (rappel ? LG(x + Math.sign(x - rappel) * 5, y1, rappel, y1, f) + LG(x + Math.sign(x - rappel) * 5, y2, rappel, y2, f) : "") + `<text transform="translate(${x - 5} ${m}) rotate(-90)" font-size="13" fill="#16202a" text-anchor="middle">${s}</text>`; }
 // Ligne brisée : la matière continue au-delà, le dessin est coupé là
 export const brisee = (x, y1, y2) => { const m = (y1 + y2) / 2, a = Math.min(6, (y2 - y1) / 8); return `<path d="M${x} ${y1}V${m - 2 * a}L${x - a} ${m - a}L${x + a} ${m + a}L${x} ${m + 2 * a}V${y2}" fill="none" stroke="#16202a" stroke-width="1"/>`; };

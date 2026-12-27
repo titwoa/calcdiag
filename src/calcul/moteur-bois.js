@@ -10,7 +10,8 @@ export const KMOD = { permanent: [.6, .6, .5], long: [.7, .7, .55], moyen: [.8, 
 // Classes de boulons (EN 1993-1-8, tableaux 3.1 et 3.4) : fub, αv filetage dans le plan de cisaillement, précontrainte permise (3.1.2)
 export const BOULONS = { c46: [400, .6], c56: [500, .6], c68: [600, .5], c88: [800, .6, 1], c109: [1000, .5, 1] };
 export const FU = { S235: 360, S275: 430, S355: 490 }, AS = { 14: 115, 16: 157, 18: 192, 20: 245 }, GM = 1.3, GL = 1.2, G2 = 1.25, KCR = .67;
-const PES = 9.81 / 1000, haut5 = v => Math.ceil(v / 5 - 1e-9) * 5, trou = d => d + (d >= 16 ? 2 : 1);
+const PES = 9.81 / 1000, haut5 = v => Math.ceil(v / 5 - 1e-9) * 5;
+export const trou = d => d + (d >= 16 ? 2 : 1);
 
 // Un U du catalogue, en m et kN
 export const enU = p => ({ ...p, genre: "U", h: p.h / 1000, b: p.b / 1000, tw: p.tw / 1000, tf: p.tf / 1000, r: p.r / 1000, d: p.d / 1000, I: p.Iy * 1e-8, W: p.Wel * 1e-6, Av: p.Avz * 1e-4, m: p.G });

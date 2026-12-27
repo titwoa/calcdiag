@@ -3,7 +3,7 @@ onglet: "Poutre"
 titre: "Poutre"
 normes: "Eurocode 0 (EN 1990) ; Eurocode 2 (EN 1992-1-1)"
 chapeau: "Une poutre rectangulaire ou en té, simple ou continue."
-groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Appuis : ancrage et continuité", etat: "État relevé", renfort: "Renfort : aciers ajoutés", carbone: "Renfort : carbone collé", moise: "Renfort : deux U moisés", charge: "Charge à étudier" }
+groupes: { geometrie: "Géométrie", aciers: "Aciers relevés", materiaux: "Matériaux", appuis: "Appuis : ancrage et continuité", etat: "État relevé", renfort: "Renfort : aciers ajoutés", carbone: "Renfort : carbone collé", moise: "Renfort : deux U moisés", eclisse: "Éclisse des U", charge: "Charge à étudier" }
 modes: { repartie: "Répartie", ponctuelle: "Concentrée" }
 unites: { repartie: "kN/m", ponctuelle: "kN" }
 champs:
@@ -37,7 +37,13 @@ champs:
   xp: "Bout des plats, depuis l'axe de l'appui"
   lb: "Bandes : largeur"
   sb: "Bandes : espacement, de bord à bord suivant"
-  eb: "Boulons : espacement"
+  eb: "Boulons : espacement, au plus"
+  nbout: "Boulons à chaque bout"
+  pmax: "Poids maximal d'une pièce"
+  pos: "Place de l'éclisse, en part de la portée"
+  ta: "Épaisseur du plat d'âme"
+  tp: "Épaisseur des plats d'aile"
+  p1: "Écart entre boulons d'aile"
   g: "Charge permanente, hors poids de la poutre"
   q: "Charge d'exploitation"
   q_autour: "Exploitation répartie"
@@ -51,10 +57,21 @@ aides:
   etat: "Ø restant : mesurer la barre la plus rongée, au pied à coulisse, après brossage. Saisir 0 si elle est saine."
   renfort: "Barres scellées ou enrobées sous la poutre, supposées parfaitement liées et de même nuance que les anciennes. d peut dépasser la hauteur de la poutre si elles sont dessous. Leur liaison au béton se calcule à part."
   carbone: "Plats rigides collés sous la poutre, pour la flexion. Bandes de tissu souple en U près des appuis, pour l'effort tranchant : elles montent sur les deux joues et passent sous la poutre, par-dessus les plats. Les aciers ajoutés ne se comptent pas en même temps."
-  moise: "Deux U boulonnés à travers la poutre, dos contre les joues. Ils ne reposent pas sur les murs. Ils portent une part des charges posées après eux, selon leur raideur ; la poutre garde ses charges permanentes."
+  moise: "Deux U boulonnés à travers la poutre, dos contre les joues, le plus bas possible. Les trous passent au-dessus des barres du bas : leur hauteur se déduit de d et de Ø. Les U s'arrêtent au bord des murs, sans s'y poser. Ils portent une part des charges posées après eux ; la poutre garde ses charges permanentes."
+  eclisse: "Pour couper des U trop lourds. Compter de quoi monter chaque pièce à la main. « Au besoin » : le site prend le plus petit nombre de boulons qui convient."
 listes:
   profilU: { titre: "Un U sur chaque joue (catalogue ArcelorMittal V2026-3)", v_non: "Aucun" }
   nuanceU: { titre: "Nuance des U", v_S235: "S235", v_S275: "S275", v_S355: "S355" }
+  vis: { titre: "Boulons à travers la poutre", v_14: "M14", v_16: "M16", v_18: "M18", v_20: "M20" }
+  clb: { titre: "Classe de ces boulons et de leur écrou", v_c46: "4.6, écrou 5", v_c56: "5.6, écrou 5", v_c68: "6.8, écrou 6", v_c88: "8.8, écrou 8", v_c109: "10.9, écrou 10" }
+  coupe: { titre: "Couper chaque U en plusieurs pièces", v_auto: "Si une pièce est trop lourde", v_oui: "Toujours", v_non: "Jamais" }
+  plats: { titre: "Plats de l'éclisse", v_bas: "Âme et aile du bas", v_deux: "Âme et deux ailes" }
+  nf: { titre: "Boulons en ligne par aile, par côté", v_auto: "Au besoin", v_3: "3", v_4: "4", v_5: "5", v_6: "6" }
+  nw: { titre: "Boulons d'âme, par côté", v_auto: "Au besoin", v_4: "4", v_6: "6", v_8: "8", v_10: "10", v_12: "12" }
+  diam: { titre: "Boulons de l'éclisse", v_14: "M14", v_16: "M16", v_18: "M18", v_20: "M20" }
+  cle: { titre: "Classe du boulon et de l'écrou", v_c46: "4.6, écrou 5", v_c56: "5.6, écrou 5", v_c68: "6.8, écrou 6", v_c88: "8.8, écrou 8", v_c109: "10.9, écrou 10" }
+  nuanceP: { titre: "Nuance des plats", v_S235: "S235", v_S275: "S275", v_S355: "S355" }
+  serrage: { titre: "Trous et serrage", v_ajuste: "Trous percés ensemble, sans jeu", v_precontraint: "Boulons précontraints, contact brossé", v_jeu: "Trous courants, avec jeu" }
   plat: { titre: "Plats sous la poutre", v_non: "Aucun", v_p50: "50 × 1,2 mm", v_p80: "80 × 1,2 mm", v_p100: "100 × 1,2 mm", v_p120: "120 × 1,4 mm", v_p150: "150 × 1,2 mm" }
   bande: { titre: "Bandes en U près des appuis", v_non: "Aucune", v_w230: "tissu de 230 g/m²", v_w300: "tissu de 300 g/m²" }
   forme: { titre: "Section", v_rect: "Rectangulaire, sans dalle", v_te: "En té, liée à une dalle" }
@@ -64,6 +81,11 @@ vues:
   elev:
     titre: "Élévation"
     texte: "Charges non pondérées, hors charge permanente. En charge concentrée, faites glisser la flèche. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche à cet endroit."
+    u: "{n}, un sur chaque joue"
+    eclisse: "éclisse"
+    autre: "éclisse du U de l'autre joue"
+    barres: "barres du bas, derrière le U"
+    boulons: "M{d} tous les {s} cm au plus et {n} à chaque bout, alternés à {h} et {b} mm du dessus"
   coupe:
     titre: "Coupe"
     texte: "Au milieu de la portée. Cotes en cm."
@@ -71,7 +93,7 @@ vues:
     comprime: "béton comprimé, 0,8 x = {x} cm"
     neutre: "axe neutre, x = {x} cm"
     enrobage: "enrobage des cadres : {c} mm, déduit de h et de d"
-    profils: "un {n} sur chaque joue, boulons tous les {s} cm, en quinconce"
+    profils: "un {n} sur chaque joue ; boulons à {h} et {b} cm du dessus, alternés"
     plats: "carbone dessous : {n} plat(s) de {l} (épaisseur grossie)"
     plats_2: "carbone dessous : {n} plat(s) de {l} de large, en deux couches (épaisseur grossie)"
     bandes: "bandes en U de {b} cm, tous les {s} cm, près des appuis"
@@ -81,6 +103,42 @@ vues:
     titre: "Ce que subit la poutre"
     texte: "Moments et tranchants pondérés (ELU) ; déformées de longue durée. En bleu foncé : là où le tranchant dépasse ce que reprend le béton seul, V<sub>Rd,c</sub>. Les cadres doivent y reprendre tout l'effort (6.2.1)."
     poutre: "Portée {L} m"
+  attaches:
+    titre: "Les boulons à travers la poutre"
+    texte: "Efforts pondérés (ELU), par boulon et par joue, sauf pour les cadres."
+    demande: "Demandé"
+    admis: "Admis"
+    courant: "Boulon courant"
+    bouts: "Boulon des bouts : il rend à la poutre l'effort des U"
+    cadres: "Cadres des bouts : effort tranchant, plus l'effort rendu en bas de la poutre"
+    files: "Écart en hauteur entre les deux files : au moins, puis possible"
+    detail: "Un boulon M{m} classe {k}, écrou classe {e}, porte {c} kN par la pression du béton et sa propre flexion, {a} kN en cisaillement, {p} kN par la pression sur l'âme du U : on garde le plus petit. En tout, {n} boulons. Aux bouts, l'effort tranchant occupe déjà {t} % des cadres ; {l} cm de cadres aident à remonter l'effort des U."
+  joint:
+    titre: "L'éclisse"
+    texte: "Vue de côté, cotes en mm. Elle rend au U la continuité perdue à la coupe."
+    entier: "Le U reste d'une seule pièce : {p} kg, pour {m} au plus."
+    effort: "À {z} m d'un appui, ce U demande M = {m} kN·m et V = {v} kN"
+    bas: "Plat du bas : {n} kN, que les boulons d'âme rendent ; plat d'âme : {a} kN·m et V"
+    deux: "Plats d'aile : {n} kN chacun ; plat d'âme : {a} kN·m et V"
+    legende: "De chaque côté de la coupe : {nf} boulons en ligne par aile et {nw} dans l'âme, M{d} classe {cl}, écrou classe {ec}. À droite, coupe au droit d'un boulon ; la poutre est contre le dos du U."
+  percage:
+    titre: "Plan de perçage"
+    texte: "Plats vus à plat, cotes en mm. Le trait d'axe vertical marque l'aboutage."
+    ame: "Plat d'âme : {n} × {hp} × {ta}, long de {l}, {nu} ; {t} trous Ø {d0} pour M{d}"
+    aile: "Plat d'aile : {n} × {b} × {tp}, long de {l}, {nu} ; {t} trous Ø {d0} pour M{d}"
+    u: "Sur le U : premier trou à {x} mm du bout coupé, pour un jeu de {j} mm entre les deux bouts. Âme : files à {a} mm du dessus et du dessous. Aile : file à {e} mm du dos du U."
+    total: "En tout : {t} boulons M{d} classe {cl}, écrous classe {ec}, et {m} kg de plats par éclisse. Percer U et plats ensemble."
+  places:
+    titre: "Où couper, et avec combien de boulons ?"
+    texte: "Taux de l'éclisse seule, pour le même U et la même charge."
+    place: "Place"
+    part: "Moment à transmettre"
+    boulons: "boulons par aile"
+    p5: "au cinquième"
+    p4: "au quart"
+    p3: "au tiers"
+    p2: "au milieu"
+    note2: "Boulons par côté de la coupe : par aile, puis dans l'âme. Le moment est pris au bord de l'éclisse. Si chaque U n'a qu'une coupe, les croiser : l'une à gauche, l'autre à droite, pour ne jamais affaiblir les deux U au même endroit."
   grandeurs:
     titre: "Efforts et grandeurs de calcul"
     texte: "Efforts pondérés (ELU)."
@@ -142,6 +200,7 @@ resume:
   cadres: "Cadres"
   moment: "MEd / MRd"
   tranchant: "VEd / VRd"
+  pieces: "U à monter"
 verifs:
   M: "Flexion | 6.1"
   V: "Effort tranchant | 6.2.3"
@@ -150,6 +209,17 @@ verifs:
   K: "Ancrage des barres du bas | 8.4.4 et 9.2.1.4"
   U: "Flexion des U | EN 1993-1-1, 6.2.5"
   W: "Effort tranchant des U | EN 1993-1-1, 6.2.6"
+  lB: "Boulons courants des U | EN 1992-1-1, 6.7 ; EN 1993-1-8, 3.6"
+  lE: "Boulons des bouts des U | EN 1992-1-1, 6.7 ; EN 1993-1-8, 3.6"
+  lD: "Place des trous, au-dessus des barres | EN 1993-1-8, tableau 3.3"
+  lS: "Cadres aux bouts des U | 6.2.1 (9) et 9.2.5"
+  xB: "Éclisse : boulons des ailes | EN 1993-1-8, 3.6"
+  xW: "Éclisse : boulons de l'âme | EN 1993-1-8, 3.6"
+  xP: "Éclisse : plats, contrainte la plus forte | EN 1993-1-1, 6.2.5"
+  xV: "Éclisse : plat d'âme, effort tranchant | EN 1993-1-1, 6.2.6"
+  xN: "Éclisse : U percé | trous déduits"
+  xS: "Éclisse : glissement en service | EN 1993-1-8, 3.9"
+  xG: "Éclisse : place pour les boulons | EN 1993-1-8, tableau 3.3"
   D: "Carbone : décollement en travée | avis 3.3/20-1021"
   N: "Carbone : ancrage au bout des plats | avis 3.3/20-1021"
   Z: "Carbone : allongement des barres avant rupture | avis 3.3/20-1021"
@@ -160,7 +230,8 @@ chercher:
   page_rien: "Les barres en bas et les U moisés aident la flexion et la flèche ; le carbone, la flexion et l'effort tranchant. Le carbone est aussi refusé si la poutre ne tient pas seule sous les charges réelles. Il faut alors un autre renfort, moins de charge ou un étai."
   barres: "{a} cm² ajoutés, à {d} cm du haut de la poutre ; à sceller et à enrober sous la poutre, plus difficile à poser"
   barres_autant: "une sous chaque barre relevée, {a} cm² ajoutés, à {d} cm du haut de la poutre ; à sceller et à enrober sous la poutre, plus difficile à poser"
-  profils: "un sur chaque joue, {m} kg/m, {t} kg chacun ; boulons traversants à justifier"
+  profils: "un sur chaque joue, {m} kg/m, d'une seule pièce de {t} kg ; boulons M{d}, dont {n} à chaque bout"
+  profils_coupes: "un sur chaque joue, {m} kg/m, en {k} pièces de {t} kg au plus, éclissées ; boulons M{d}, dont {n} à chaque bout"
   carbone: "Carbone collé"
   plats: "{n} plat(s) de {l} dessous"
   plats_2: "{n} plat(s) de {l} dessous, en deux couches"
@@ -183,8 +254,17 @@ alertes:
   renfort: "Renfort compté comme s'il portait dès le départ. En réalité, il ne reprend que les charges ajoutées après sa pose, sauf si la poutre est déchargée ou étayée pendant les travaux."
   carbone: "Carbone : calcul d'orientation. L'avis technique demande un dimensionnement par un bureau d'études spécialisé, et un diagnostic du béton : essais d'arrachement d'au moins 1,5 MPa, corrosion traitée d'abord. Sans protection au feu justifiée, il ne compte pas en cas d'incendie. Il ne réduit la flèche que pour les charges ajoutées après le collage."
   un_seul: "La page calcule un seul renfort à la fois : les U d'abord, sinon le carbone, sinon les barres ajoutées. Les autres saisies ne sont pas comptées."
-  moise: "U moisés : les boulons traversants ne sont pas vérifiés ici. Ils doivent transmettre {f} kN par file en travée, plus une charge concentrée s'il y en a une, et {v} kN à chaque bout. À justifier : acier du boulon, béton au bord du trou, et percement sans couper barres ni cadres (repérage au Ferroscan). L'effort tranchant de la poutre n'est pas soulagé. Chaque U pèse {t} kg : prévoir la manutention ou une éclisse."
-  moise_haut: "U trop haut : {h} cm au plus sous la dalle, avec 2 cm de jeu."
+  moise: "U moisés : l'effort tranchant de la poutre n'est pas soulagé. Repérer barres et cadres avant de percer (Ferroscan), et déplacer un trou plutôt que de couper un acier. Trous nettoyés, puis scellés sur toute la longueur : le calcul suppose le boulon en plein contact avec le béton."
+  moise_colle: "Un collage structurel entre les U et la poutre, en plus des boulons, renforcerait l'assemblage : sans glissement, la rigidité passerait de {a} à {b} MN·m² (béton jeune). C'est là que la position basse compte : à mi-hauteur, elle ne serait que de {m} MN·m². Ce gain n'est pas compté : la colle demande un béton sain, des essais d'arrachement, une protection au feu et une étude à part."
+  moise_haut: "Ce U n'a pas la place : {h} cm au plus sous la dalle, avec 2 cm de jeu, et deux files de trous au-dessus des barres."
+  moise_remonte: "U remonté de {x} cm par rapport au dessous de la poutre : il le faut pour percer à {j} cm au moins au-dessus des barres, hors des congés du U."
+  moise_cadres: "Les cadres des bouts ne peuvent pas remonter l'effort que les U rendent en bas de la poutre. Mettre plus de boulons à chaque bout, pour intéresser plus de cadres, ou poser les U sur les murs, ce que cette page ne calcule pas."
+  moise_comprime: "La file du haut perce le béton comprimé : sceller ces trous avec soin, au mortier sans retrait ou à la résine."
+  moise_tetes: "Éclisse : les têtes des boulons d'âme sont du côté du béton. Prévoir des têtes fraisées ou un calage derrière le U, non calculés ; un calage épais ferait plier davantage les boulons."
+  lourd: "Une pièce pèse {p} kg, plus que les {m} kg voulus : la prévoir à plusieurs, avec un treuil, ou choisir un renfort plus léger."
+  jeu: "Avec {d} mm de jeu, les trous laissent l'éclisse tourner avant de travailler : jusqu'à {w} mm de flèche en plus. Percer les pièces ensemble, ou précontraindre les boulons."
+  precontrainte: "Boulons précontraints : il faut des boulons prévus pour cela (EN 14399), une clé dynamométrique et des surfaces brossées, sans peinture. Frottement supposé : 0,3."
+  classe_precontrainte: "Seuls les boulons 8.8 et 10.9 peuvent être précontraints : changer de classe ou de serrage."
   carbone_large: "Plats trop larges pour la poutre : laisser au bord au moins l'enrobage des aciers, et 5 mm entre deux plats."
   bandes_pas: "Bandes trop espacées, ou plus larges que leur espacement : {m} cm au plus, de bord à bord suivant."
   bandes_continuite: "Bandes en U non admises près d'un appui où la poutre est continue : le haut y est tendu, et l'avis technique demande alors d'envelopper toute la poutre."
@@ -231,6 +311,23 @@ calcul:
   u_profil: "Flexion des U"
   u_tranchant: "Effort tranchant des U"
   u_bout: "Effort des boulons, à chaque bout"
+  tl: "Boulons à travers la poutre"
+  te: "Éclisse des U"
+  u_perce: "Module d'un U, trou déduit"
+  u_trous: "Hauteur des deux files de trous"
+  u_pression: "Pression admise sous le boulon"
+  u_goujon: "Boulon plié contre le béton"
+  u_boulon: "Résistance d'un boulon, par joue"
+  u_courant: "Boulon courant"
+  u_bouts: "Boulon des bouts"
+  u_suspentes: "Cadres aux bouts des U"
+  u_colle: "Rigidité avec un collage, non comptée"
+  moment_eclisse: "Moment à transmettre par une éclisse"
+  effort_aile: "Effort du plat d'aile"
+  plat: "Plats de l'éclisse"
+  boulon_eclisse: "Boulons des ailes"
+  boulon_ame: "Boulons de l'âme"
+  section_nette: "U percé, à l'éclisse"
   tc: "Renfort en carbone collé (avis techniques 3.3/20-1021 et 3.3/19-1005)"
   c_section: "Section des plats"
   c_initial: "Allongement déjà pris dessous, avant collage"
@@ -435,6 +532,29 @@ Ouvrez « Renfort : deux U moisés ». Un U est boulonné contre chaque joue. Le
 On pourrait croire que des U sont trop souples pour une poutre en béton. Ce n'est pas le cas s'ils sont assez hauts : le béton fissuré, puis flué, perd beaucoup de sa raideur. En revanche, ils ne corrigent pas la flèche déjà prise sous les charges permanentes : ils ne réduisent que celle qui s'ajoute après leur pose.
 
 La poutre est vérifiée avec la plus petite part des U (béton jeune, plus raide), les U avec la plus grande (béton flué, plus souple).
+
+**Où placer les U ?** En bas, avec tous les trous au-dessus des barres existantes. La page place la file basse à 2 cm au moins au-dessus des barres, et remonte le U s'il le faut.
+
+- Avec des boulons seuls, chaque U plie autour de son propre axe et glisse un peu contre le béton. Le partage de la charge ne dépend alors pas de la hauteur du U. Le bas garde deux avantages : le haut de la poutre, comprimé, est moins percé, et la dalle ne gêne pas.
+- Si la liaison empêche ce glissement, les U travaillent comme des barres ajoutées en bas de la poutre, et la position basse devient bien plus efficace. **Un collage structurel, en plus des boulons, renforcerait donc l'assemblage.** La page affiche la rigidité qu'on atteindrait, sans la compter.
+
+**Les boulons à travers la poutre.** Le boulon s'appuie sur le béton et plie. Il cède quand il se plie et que le béton s'écrase dessous.
+
+[formule] Boulon plié contre le béton | F² / 2q + F e = M<sub>p</sub>
+
+- q : la pression du béton sur le boulon, √3 f<sub>cd</sub> fois son diamètre (Eurocode 2, 6.7).
+- e : la moitié de l'épaisseur de l'âme du U.
+- M<sub>p</sub> : le moment qui plie le boulon.
+
+L'acier du boulon et l'âme du U sont vérifiés à part (Eurocode 3, partie 1-8).
+
+**Aux deux bouts**, les U rendent leur charge à la poutre, en poussant vers le bas. Les cadres doivent la remonter, en plus de l'effort tranchant (Eurocode 2, 6.2.1 (9) et 9.2.5). C'est souvent ce qui limite ce renfort. Mettre plus de boulons à chaque bout étale l'effort sur plus de cadres.
+
+**Des U trop lourds** se coupent en plusieurs pièces, reliées par des éclisses : même calcul que pour une poutre en bois. La page donne le nombre de boulons, les plats et le plan de perçage.
+
+Restent à justifier par le bureau d'études : les têtes des boulons d'âme contre le béton, la protection au feu et à la rouille, les charges répétées.
+
+[voir] « Les boulons à travers la poutre », « L'éclisse » et « Plan de perçage », au centre.
 
 ## Ce qu'il faut relever avec soin
 
