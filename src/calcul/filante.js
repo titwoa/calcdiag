@@ -1,4 +1,5 @@
 // filante.js — onglet « Semelle filante », pour 1 m de mur. Les textes sont dans textes/8-filante.md.
+import { section } from "./moteur-interne.js";
 import { reste, GG, GQ, PENTE, MURS, hauteurDiffusion, etalee } from "./moteur.js";
 import { verifier, admissible, armatures, largeur } from "./moteur-filante.js";
 import { mini } from "./moteur-semelle.js";
@@ -105,7 +106,7 @@ export default ({ $, t, C }) => {
       if (I.ex) avis.push(t("alertes.decalee")); if (r.fav) avis.push(t("alertes.favorable")); if (I.P) avis.push(t("alertes.concentree")); avis.push(...avisSol(t, r, E, C));
       const Z = armatures(I, r), G = largeur(I); long(I, r); coupe(I, r, Z); armer(I, r, Z); grandeurs(I, r, G); pratique(I, r); $("sol").innerHTML = dessinSol(t, r) + `<div class="conclusion">${legendeSol(t, r)}</div>`; deroule(I, r, Z, G);
       const resume = [["B", `${fr(I.B)} m`], ["h", `${fr(E.h, 0)} cm`], ["travers", I.nue ? t("resume.sans") : `Ø ${fr(E.o, 0)}, ${fr(E.eo, 0)} cm`], ["pression", `${fr(r.p / r.ie, 0)} / ${fr(r.G.adm, 0)} kPa`, r.V.some(v => "SU".includes(v.id) && v.taux > 1) ? "non" : ""], ...(G ? [["utile", `${fr(G.B)} m`]] : [])];
-      return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites.filante"), decimales: 0 };
+      return { V: r.V, interne: [["sol", r.p * I.B, r.Nser + r.pp + r.terre, "kN/m"], ...(r.M ? section(r.M.R, I.As, I.d, 1, 1, I.h, r.fcd) : [])], resume, avis, adm: admissible(I), unite: t("unites.filante"), decimales: 0 };
     },
   };
 };

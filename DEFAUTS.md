@@ -38,3 +38,4 @@ Trouvé le même jour par le nouveau contrôle des lignes affichées (`controles
 | Ce qui était faux | Page | Sens de l'erreur |
 |---|---|---|
 | La page s'arrêtait, sans verdict, dès que des barres du haut étaient saisies sur une poutre continue | Poutre | Aucun résultat affiché |
+| La formule écrite pour la charge d'exploitation et la neige oubliait la majoration de continuité, pourtant bien comptée dans le résultat | Descente de charges | Aucun : le résultat était juste |

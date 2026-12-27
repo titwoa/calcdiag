@@ -13,16 +13,18 @@ registerHooks({ load: (url, ctx, suite) => {                             // comm
 const dossier = new URL("../textes/", import.meta.url), entete = f => load(readFileSync(new URL(f, dossier), "utf8").replaceAll("\r\n", "\n").match(/^---\n([\s\S]*?)\n---/)[1]);
 const site = entete("0-site.md").commun, fichiers = readdirSync(dossier).filter(f => /^[1-9]\d*-/.test(f));
 export const PAGES = fichiers.map(f => f.replace(/^\d+-|\.md$/g, "")).filter(p => p !== "ouvrage");
+const regles = entete("0-regles.md").regles;
+export const reglesDe = id => Object.fromEntries(["commun", id].flatMap(p => regles.flatMap(r => (r.lignes[p] || "").split(" ").filter(Boolean).map(k => [k, r.id]))));
 export const textesDe = id => { const m = entete(fichiers.find(f => f.endsWith(`-${id}.md`))), j = k => ({ ...site[k], ...m[k] }); return { ...site, ...m, listes: j("listes"), champs: j("champs"), groupes: j("groupes"), aides: j("aides") }; };
 
 // Faux éléments de page : tout y est permis, seul innerHTML est gardé
 const faux = () => { const o = { innerHTML: "", dataset: {}, style: {} }; return new Proxy(function () {}, { get: (_, k) => k in o ? o[k] : k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? [][Symbol.iterator] : k === "length" ? 0 : faux(), set: (_, k, v) => (o[k] = v, true), apply: () => faux() }); };
 globalThis.document ??= faux(); const modules = {};
 export async function jouer(id, champs = {}, choix = {}, mode) {
-  const textes = textesDe(id), boites = {}, $ = k => boites[k] ??= faux(), t = (cle, v = {}) => { const x = cle.split(".").reduce((o, k) => o?.[k], textes); if (x == null) throw new Error(`Texte absent : ${cle}`); return String(x).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); };
+  const textes = textesDe(id), boites = {}, $ = k => boites[k] ??= faux(), t = (cle, v = {}) => { const x = cle.split(".").reduce((o, k) => o?.[k], textes); if (x == null) throw new Error(`Texte absent : ${cle}`); return String(x).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }; t.regles = reglesDe(id);
   if (id === "descente") for (const p of PAGES) modules[p] ??= (await import(`../src/calcul/${p}.js`)).default;
   const faire = (await import(`../src/calcul/${id}.js`)).default, C = {}, o = faire({ $, t, C, textes, autres: modules, recalculer() {} }), S = etatDe(vide(), id, o); Object.assign(C, S.choix, choix); if (mode) { S.mode = mode; o.surMode?.(S.E, mode); }
-  const r = o.calculer({ ...S.E, ...champs }, S.mode); return { r, o, S, html: r.bloque ? "" : $("calcul").innerHTML };
+  const E = { ...S.E, ...champs }, r = o.calculer(E, S.mode); return { r, o, S, E, html: r.bloque ? "" : $("calcul").innerHTML };
 }
 export const lignesDe = html => [...html.matchAll(/<tr data-cle="([^"]+)"(?: data-regle="([^"]*)")?><td>([\s\S]*?)<\/td><td>([\s\S]*?)<div class="num">([\s\S]*?)<\/div><\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(([, cle, regle, nom, f, num, res]) => ({ cle, regle, nom, f, num, res }));
 

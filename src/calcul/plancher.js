@@ -1,4 +1,5 @@
 // plancher.js — onglet « Plancher » : saisie, croquis, calcul déroulé. Les textes sont dans textes/3-plancher.md.
+import { section } from "./moteur-interne.js";
 import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armaturesDalle } from "./moteur-plancher.js";
 import { plaque } from "./moteur-plaque.js";
@@ -215,7 +216,7 @@ export default ({ $, t, C, recalculer }) => {
       const Z = armaturesDalle(I, r, panneaux); plan(I, r); bande(I, r, Z); survoler($("plan"), $("legPlan"), $("bande")); grandeurs(I, r, Z); armer(I, r, Z); const rC = coupe(I, r), rE = elevation(I, r); graphes(I, r, rC, rE); deroule(I, r, Z);
       const ponctuel = mode === "machine" || mode === "pied";
       const c = S => S.requis === null ? "—" : `${fr(S.requis * 1e4)} cm²/m`, resume = [["requis1", c(Z.X)], ["releve1", `Ø ${fr(E.o1, 0)}, ${fr(E.e1, 0)} cm`], ["requis2", c(Z.Y)], ["releve2", `Ø ${fr(E.o2, 0)}, ${fr(E.e2, 0)} cm`], ["moment", `${fr(r.D.MEd, 1)} / ${fr(r.R.d.MRd, 1)} kN·m/m`, r.D.tM > 1 ? "non" : ""], ["poutre", `${fr(r.P.MEd, 1)} / ${fr(r.R.p.MRd, 1)} kN·m`, r.P.tM > 1 ? "non" : ""]];
-      return { V: r.V, resume, groupes: ["dalle", "poutre"], avis: avis(I, r), adm: admissible(I), unite: t("unites." + mode), decimales: ponctuel ? 0 : 1, lieu: true, depart: { x: I.x, y: I.y },
+      return { V: r.V, interne: [...section(r.R.d, I.As, I.d, 1, 1, I.h, r.R.fcd), ...section(r.R.p, I.Asp, I.dp, I.bw, r.R.beff, I.h, r.R.fcd)], resume, groupes: ["dalle", "poutre"], avis: avis(I, r), adm: admissible(I), unite: t("unites." + mode), decimales: ponctuel ? 0 : 1, lieu: true, depart: { x: I.x, y: I.y },
         glisser: (E, d, dx, dy) => { E.x = pas5(borne(d.x + dx / ech, 0, E.e)); E.y = borne(pas5(d.y - dy / ech), m, E.Lp - m); } };
     },
   };

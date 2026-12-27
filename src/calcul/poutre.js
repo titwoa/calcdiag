@@ -1,5 +1,6 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
-import { diagV, reste } from "./moteur.js";
+import { section } from "./moteur-interne.js";
+import { appuis as appuisDe, diagV, momentEn, reste } from "./moteur.js";
 import { verifier, admissible, armatures, journal as journalDe } from "./moteur-poutre.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes, derouleUsage } from "./commun.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
@@ -103,7 +104,7 @@ export default ({ $, t, C }) => {
       const V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) });
       $("gP").innerHTML = trace(I.L, r.M, V, r.f.w, r.R.MRd, r.T.VRd, r.f.l250, "kN·m", "kN", r.VRc); lire($("gP"), I.L, r.M, V, r.f.w, "kN·m", "kN", regle);
       const resume = [["requis", Z.possible ? `${fr(Z.requis * 1e4)} cm²` : "—"], ["releve", `${fr(E.n, 0)} Ø ${fr(E.o, 0)}, ${fr(I.As * 1e4)} cm²`], ["cadres", `Ø ${fr(E.oc, 0)}, ${fr(E.ec, 0)} cm`], ["moment", `${fr(r.MEd, 1)} / ${fr(r.R.MRd, 1)} kN·m`, r.MEd > r.R.MRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.T.VRd, 1)} kN`, r.VEd > r.T.VRd ? "non" : ""]];
-      return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "ponctuelle" ? 0 : 1, lieu: mode === "ponctuelle", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = pas5(borne(d.x + dx / ech, 0, E.L)); } };
+      return { V: r.V, interne: [...section(r.R, r.As, r.dm, I.b, r.beff, r.hf, r.fcd), ["appui", momentEn(I.L, appuisDe(I.L, r.elu)[0], r.elu), 0, "kN·m"]], resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "ponctuelle" ? 0 : 1, lieu: mode === "ponctuelle", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = pas5(borne(d.x + dx / ech, 0, E.L)); } };
     },
   };
 };

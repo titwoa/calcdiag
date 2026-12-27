@@ -248,6 +248,17 @@ commun:
       - ["Incendie", "NNNNNNNNNNNN", ""]
       - ["Séisme", "NNNNNNNNNNNN", ""]
       - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNN", "génie civil : hors du site"]
+  # Contrôles faits par la page à chaque calcul (src/calcul/moteur-interne.js)
+  interne:
+    oui: "Contrôles internes : {n} faits, aucun en échec."
+    echec: "Contrôle interne en échec : {n}. Faute probable du programme : ne vous fiez pas à ce résultat, et signalez-le. La note est bloquée."
+    nombres: "un taux n'est pas un nombre"
+    equilibre: "le béton comprimé n'équilibre pas l'acier"
+    axe: "l'axe neutre sort de la section"
+    appui: "le moment n'est pas nul sur l'appui"
+    sol: "la pression du sol n'équilibre pas la charge"
+    reactions: "les réactions n'équilibrent pas les charges"
+    croissance: "plus de charge donne un taux plus faible"
   etats:
     hors: "hors domaine"
     nonv: "non vérifié"

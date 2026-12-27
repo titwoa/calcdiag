@@ -108,7 +108,7 @@ export default ({ $, t, C }) => {
       avis.push(...avisSol(t, r, E, C));
       const Z = armatures(I, r), G = dimensions(I); plan(I, r); coupe(I, r, Z); survoler($("plan"), $("legPlan"), $("coupe")); armer(I, r, Z); grandeurs(I, r, G); pratique(I, r, Z); $("sol").innerHTML = dessinSol(t, r) + `<div class="conclusion">${legendeSol(t, r)}</div>`; deroule(I, r, Z, G);
       const L = lits(I), resume = [["dims", `${fr(I.A)} × ${fr(I.B)} m`], ["h", `${fr(E.h, 0)} cm`], ...(I.nue ? [["nue", t("resume.sans")]] : L.map((l, i) => [i ? "lit2" : "lit1", `${l.n} Ø ${fr(l.o, 0)}`])), ["pression", `${fr(r.p, 0)} / ${fr(r.G.adm, 0)} kPa`, r.p > r.G.adm ? "non" : ""], ...(G ? [["utile", `${fr(G.A)} × ${fr(G.B)} m`]] : [])];
-      return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites.semelle"), decimales: 0 };
+      return { V: r.V, interne: [["sol", r.p * I.A * I.B, r.Nser + r.pp + r.terre, "kN"]], resume, avis, adm: admissible(I), unite: t("unites.semelle"), decimales: 0 };
     },
   };
 };

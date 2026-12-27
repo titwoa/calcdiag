@@ -87,7 +87,7 @@ export default ({ $, t, C, recalculer }) => {
       plan(I, r); coupe(I, r); longueurs(I); deroule(I, r, seul);
       const V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutrelle", { L: fr(I.L) }); $("gP").innerHTML = trace(I.L, r.M, V.filter((_, i) => i % 3 === 0), r.w.filter((_, i) => i % 3 === 0), I.MRdu, r.VRd, r.lim, "kN·m", "kN"); lire($("gP"), I.L, r.M, V.filter((_, i) => i % 3 === 0), r.w.filter((_, i) => i % 3 === 0), "kN·m", "kN");
       const resume = [["longrine", `${nomProfil(t, E)}, ${fr(I.Lr, 1)} m`], ["reaction", `${fr(maxi(r.R), 1)} kN`], ["avec", pct(tp), classe(tp) === "non" ? "non" : ""], ...(seul == null ? [] : [["sans", pct(seul), seul > 1 ? "non" : ""]]), ["moment", `${fr(r.ML, 1)} / ${fr(r.red.chi * r.Mc, 0)} kN·m`]];
-      return { V: r.V, groupes: ["poutrelle", "longrine"], resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: 1, lieu: true, depart: { y: I.y }, glisser: (E, d, dx) => { E.y = borne(pas5(d.y + dx / ech), demi(I) + .05, E.L - demi(I) - .05); } };
+      return { V: r.V, interne: [["reactions", r.G.R[0].reduce((a, b) => a + b, 0), r.pieds.reduce((a, p) => a + p[0], 0) + r.S.g * I.Lr, "kN"]], groupes: ["poutrelle", "longrine"], resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: 1, lieu: true, depart: { y: I.y }, glisser: (E, d, dx) => { E.y = borne(pas5(d.y + dx / ech), demi(I) + .05, E.L - demi(I) - .05); } };
     },
   };
 };
