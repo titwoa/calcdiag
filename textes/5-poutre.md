@@ -129,6 +129,10 @@ verifs:
   F: "Flèche totale | 7.4.1 (4), L/250"
   A: "Flèche ajoutée | 7.4.1 (5), L/500"
   K: "Ancrage des barres du bas | 8.4.4 et 9.2.1.4"
+chercher:
+  page: "Essaie des barres ajoutées sous la poutre, sur un seul lit, de HA 10 à HA 25."
+  page_rien: "Des barres en bas n'aident que la flexion et la flèche. Pour l'effort tranchant ou l'ancrage, il faut un autre renfort, moins de charge ou un étai."
+  barres: "{a} cm² ajoutés, à {d} cm du haut de la poutre"
 alertes:
   chapeaux: "Aciers du haut comptés : les appuis reprennent une partie du moment, au plus la moitié. À vérifier sur place : ces barres dépassent dans la travée voisine, et vont assez loin (environ un quart de portée). La flèche reste calculée sans cette aide."
   chapeaux_trop: "Aciers du haut non comptés : trop d'acier sur l'appui pour que le moment se répartisse sans rupture brutale (5.6.2)."

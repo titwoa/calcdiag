@@ -1,6 +1,7 @@
 // poteau.js — onglet « Poteau ». Les textes sont dans textes/6-poteau.md.
 import { reste } from "./moteur.js";
 import { verifier, admissible, pliReel, recoupe, armatures } from "./moteur-poteau.js";
+import { premier } from "./recherche.js";
 import { fr, pct, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, borne, liste, avisEtat } from "./commun.js";
 
 export const champs = {
@@ -127,6 +128,13 @@ export default ({ $, t, C }) => {
     champs, choix: { appuis: ["rr", "er", "ee", "ed", "el"] }, aides: { geometrie: liste(t, "appuis", ["rr", "er", "ee", "ed", "el"]) }, plies: ["decalage", "reglages", "etat", "renfort"], communs: { fck: "fck", fyk: "fyk" }, caches: E => E.ej ? [] : ["jx", "jy", "oj", "cj"],
     genres: { b: "epaisseur", h: "epaisseur", H: "portee", c: "d", fck: "beton", fyk: "acier", NG: "charge", NQ: "charge", M: "moment" },
     evaluer(E_) { const g = E; E = E_; const I = donnees(); E = g; return erreurs(I).length ? null : verifier(I).V; }, entrees(E_) { E = E_; return donnees(); },
+    // Renfort : béton ajouté sur chaque face, avec le moins de barres neuves qui convienne ; barres à 30 cm au plus (choix du site), section d'acier entre les limites de l'EN 1992-1-1, 9.5.2
+    renforts(E_) {
+      E = E_; const I = donnees(), cj = E.ej ? E.cj : 4, barres = (l, ej) => Math.max(2, Math.ceil((l + 2 * ej - 2 * cj) / 30 - 1e-9) + 1), aire = x => (2 * (x.jx + x.jy) - 4) * Math.PI * x.oj ** 2 / 400;
+      const juger = x => { const r = verifier({ ...I, ej: x.ej / 100, jx: x.jx, jy: x.jy, pj: x.oj / 1000, cj: cj / 100 }); return r.As < r.AsMin || r.As > r.AsMax ? null : r.V; };
+      const dire = x => ({ nom: t("chercher.chemise", { e: x.ej, n: 2 * (x.jx + x.jy) - 4, o: x.oj }), detail: t("chercher.coupe", { b: fr(E.b + 2 * x.ej, 0), h: fr(E.h + 2 * x.ej, 0), a: fr(aire(x), 1) }), poids: x.ej, E: { ...x, cj }, C: {} });
+      return { max: 3, cles: ["ej", "jx", "jy", "oj", "cj"], essais: [8, 10, 12, 15, 20, 25, 30].filter(ej => cj + 1.6 <= ej).map(ej => premier([0, 1, 2].flatMap(p => [12, 14, 16, 20, 25].map(oj => ({ ej, jx: Math.min(10, barres(E.b, ej) + p), jy: Math.min(10, barres(E.h, ej) + p), oj }))).filter(x => cj + x.oj / 20 <= ej).sort((a, b) => aire(a) - aire(b)), juger, dire, t("chercher.epaisseur", { e: ej }))) };
+    },
     calculer(E_) {
       E = E_; const I0 = donnees(), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)), l = erreurs(I0);
       if (l.length) return { bloque: l };

@@ -15,7 +15,7 @@ const site = entete("0-site.md").commun, fichiers = readdirSync(dossier).filter(
 export const PAGES = fichiers.map(f => f.replace(/^\d+-|\.md$/g, "")).filter(p => p !== "ouvrage");
 const regles = entete("0-regles.md").regles;
 export const reglesDe = id => Object.fromEntries(["commun", id].flatMap(p => regles.flatMap(r => (r.lignes[p] || "").split(" ").filter(Boolean).map(k => [k, r.id]))));
-export const textesDe = id => { const m = entete(fichiers.find(f => f.endsWith(`-${id}.md`))), j = k => ({ ...site[k], ...m[k] }); return { ...site, ...m, listes: j("listes"), champs: j("champs"), groupes: j("groupes"), aides: j("aides") }; };
+export const textesDe = id => { const m = entete(fichiers.find(f => f.endsWith(`-${id}.md`))), j = k => ({ ...site[k], ...m[k] }); return { ...site, ...m, listes: j("listes"), chercher: j("chercher"), champs: j("champs"), groupes: j("groupes"), aides: j("aides") }; };
 
 // Faux éléments de page : tout y est permis, seul innerHTML est gardé
 const faux = () => { const o = { innerHTML: "", dataset: {}, style: {} }; return new Proxy(function () {}, { get: (_, k) => k in o ? o[k] : k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? [][Symbol.iterator] : k === "length" ? 0 : faux(), set: (_, k, v) => (o[k] = v, true), apply: () => faux() }); };

@@ -92,6 +92,13 @@ verifs:
   H: "Flexion et déversement du profilé | EN 1993-1-1, 6.3.2.2"
   C: "Effort tranchant du profilé | EN 1993-1-1, 6.2.6"
   W: "Âme sous un pied | EN 1993-1-5, 6"
+chercher:
+  page: "Essaie tout le catalogue IPE et HE, et des longueurs jusqu'à 12 m. Essaie aussi de rapprocher la machine d'un mur, et de la porter par des profilés de mur à mur qui ne touchent pas le plancher."
+  page_rien: "Il faut moins de charge par pied, ou un autre emplacement."
+  mur: "Profilés de mur à mur"
+  mur_nom: "de mur à mur"
+  deplacer: "Machine centrée à {y} m du mur gauche"
+  deplacer_detail: "déplacée de {d} m, longrines inchangées"
 alertes:
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   cotes: "Ces cotes ne forment pas un profilé : vérifier h, b, les épaisseurs, le congé et la rouille."

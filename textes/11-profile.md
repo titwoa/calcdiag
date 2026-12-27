@@ -89,6 +89,10 @@ verifs:
   R: "Âme sur l'appui | EN 1993-1-5, 6"
   F: "Flèche totale | 7.2.1"
   A: "Flèche ajoutée | 7.2.1"
+chercher:
+  page: "Essaie de tenir la semelle comprimée, puis tout le catalogue IPE et HE, dans la même nuance."
+  page_rien: "Il faut moins de charge, une portée plus courte ou un appui de plus."
+  tenue: "semelle comprimée à tenir sur toute la longueur"
 alertes:
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   cotes: "Ces cotes ne forment pas un profilé : vérifier h, b, les épaisseurs, le congé et la rouille."

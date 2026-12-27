@@ -37,6 +37,14 @@ Le **taux de travail** compare ce que l'on demande à l'élément à ce qu'il pe
 
 Avec des valeurs basses et hautes, la page refait le calcul avec les unes et les autres. Elle répond oui, non, « à confirmer » ou « mesurez d'abord ». Elle classe aussi les doutes : le premier de la liste est la mesure à faire en priorité.
 
+## Chercher un renfort
+
+Quand le verdict est « Dépassé », cinq pages proposent « Chercher un renfort qui convient » : poutre et poteau en béton, poutre en bois, poutre en profilé, longrine de répartition. La page essaie les renforts qu'elle sait calculer et garde ceux dont le taux ne dépasse pas 1.
+
+« Essayer » remplit la saisie avec ce renfort et garde le résultat précédent comme « avant ». Si rien ne suffit, la page dit ce qui bloque encore.
+
+La recherche ne connaît ni la place disponible, ni le prix, ni la pose. Elle ne compte pas vos doutes : regardez le verdict après avoir essayé un renfort.
+
 ## Lire le calcul
 
 Le bouton « Note de calcul » remplace les schémas par les formules, avec vos valeurs. Sous chaque ligne, un lien donne la règle suivie, et dit si son texte a été lu, dans quelle langue et dans quelle édition. Tout est réuni sur la page [Méthode](lien:methode).

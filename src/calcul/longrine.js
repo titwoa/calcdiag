@@ -2,10 +2,12 @@
 import { diagV, maxi } from "./moteur.js";
 import { verifier, admissible, selonLongueur } from "./moteur-longrine.js";
 import { verifier as sansLongrine } from "./moteur-poutrelles.js";
-import { E as MODULE } from "./moteur-acier.js";
+import { E as MODULE, limite, proprietes } from "./moteur-acier.js";
 import { fr, pct, classe, T, LG, RC, SVG, fleches, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee } from "./commun.js";
 import { champs as cPoutrelles, CLES } from "./poutrelles.js";
-import { champsProfil, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil } from "./acier.js";
+import { champsProfil, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, parSerie, cotesDe, COTES } from "./acier.js";
+import { premier } from "./recherche.js";
+import profile, { champs as cProfile } from "./profile.js";
 import donneesSite from "../donnees.json";
 
 const { dta } = donneesSite;
@@ -77,6 +79,20 @@ export default ({ $, t, C, recalculer }) => {
     branche({ poser }) { brancherProfils($, poser, recalculer); $("montage").onchange = ev => { const m = dta[ev.target.value]; C.montage = ev.target.value === "inconnue" ? "inconnue" : "connu"; if (m) poser(Object.fromEntries(CLES.map(k => [k, m[k]]))); recalculer(); }; },
     evaluer(E_, mode_) { if (C.montage === "inconnue" || C.talon === "abime") return null; const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; I.y = borne(I.y, demi(I) + .05, I.L - demi(I) - .05); [E, mode] = g; if (non) return null; const r = verifier(I, 1, { pas: 120 }); return !r || r.C.classe > 3 ? null : r.V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
+    // Profilés posés de mur à mur, le long des poutrelles, sans toucher le plancher : la recherche de la page Poutre en profilé, avec les mêmes pieds. Le plancher doit encore porter sa charge répartie
+    // Renfort : autre profilé, autre longueur, ou les deux ; la longueur va jusqu'à 12 m, comme le graphique des longueurs
+    renforts(E_, mode_) {
+      E = E_; mode = mode_; const I = donnees(), n = mode === "machine" ? 2 : 1, ici = E.Lr, nuance = C.nuance, fy = E.fy, mini = Math.max(2 * I.chi, mode === "pied" ? 0 : I.c); I.y = borne(I.y, demi(I) + .05, I.L - demi(I) - .05);
+      const longueurs = [...new Set([ici, ...Array.from({ length: 41 }, (_, i) => Math.ceil((mini + .3 * i) * 10 - 1e-6) / 10)])].filter(l => l >= mini && l <= Math.max(12, ici)).sort((a, b) => a - b), S = parSerie(), tous = S.flatMap(s => s.liste);
+      const juger = ({ p, Lr, pe = 0 }) => { const J = { ...I, P: p.P, pe: pe / 1000, fy: limite(nuance, p.tf / 1000, fy), Lr }, r = verifier(J, 1, { pas: 120 }); if (!r || r.C.classe > 3) return null; return maxi(r.V.map(v => v.taux)) > 1 ? r.V : verifier(J).V; };
+      const dire = ({ p, Lr, pe = 0 }) => ({ nom: `${n > 1 ? "2 " : ""}${p.nom}, ${fr(Lr, 1)} m`, detail: t("chercher.masses", { m: fr(p.m, 0), t: fr(p.m * Lr, 0) }), poids: n * p.m * Lr, E: { ...cotesDe(p), Lr, pe }, C: {} });
+      const croiser = (l, L) => l.flatMap(p => L.map(Lr => ({ p, Lr }))).sort((a, b) => a.p.m * a.Lr - b.p.m * b.Lr), meme = { ...Object.fromEntries(COTES.map(k => [k, E[k]])), nom: nomProfil(t, E), P: I.P, m: proprietes(I.P, I.pe).g / 9.81 * 1000 }, pe = E.pe;
+      const sol = maxi(sansLongrine({ ...I, Q: 1e-6, mode: "pied", As: 0, dt: .02 }, 1, { pas: 360 }).V.filter(v => v.id !== "T").map(v => v.taux)), CP = { chariot: "non", pneus: "pneus", nuance, tenue: "libre" }, mP = mode === "machine" ? "machine" : "pied", nP = mode === "pied" ? 1 : 2, P = profile({ $: () => null, t: (k, v) => /^(chercher|profils)\./.test(k) ? t(k, v) : k, C: CP, recalculer() {} });
+      const EP = { ...Object.fromEntries(Object.values(cProfile).flat().map(c => [c[0], c[2]])), L: I.L, g: 0, q: 0, Q: I.Q, plat: E.plat, x: I.y - demi(I), c: mode === "machine" ? I.a : 1, fy };
+      function* mur(g) { let s; for (;;) { const r = g.next(); if (r.done) { s = r.value; break; } yield; } return !s || s.rien ? null : { ...s, serie: t("chercher.mur"), nom: `${nP > 1 ? "2 " : ""}${s.nom}, ${t("chercher.mur_nom")}`, poids: nP * s.poids * I.L, E: {}, C: {}, vers: { page: "profile", mode: mP, E: { ...EP, ...s.E }, C: CP } }; }
+      const bouge = Array.from({ length: Math.ceil(I.L / .05) }, (_, i) => i + 1).flatMap(i => [I.y - .05 * i, I.y + .05 * i]).filter(y => y >= demi(I) + .05 && y <= I.L - demi(I) - .05).map(y => Math.round(y * 100) / 100), deplacer = premier(bouge, y => { const J = { ...I, y }, r = verifier(J, 1, { pas: 120 }); return !r || r.C.classe > 3 ? null : r.V.some(v => v.taux > 1) ? r.V : verifier(J).V; }, y => ({ nom: t("chercher.deplacer", { y: fr(y) }), detail: t("chercher.deplacer_detail", { d: fr(Math.abs(y - I.y)) }), poids: 0, E: { y }, C: {} }), t("chercher.meme_profile"));
+      return { cles: ["h", "b", "tw", "tf", "r", "pe", "Lr", "y"], essais: [deplacer, ...(sol <= 1 && I.Q > 0 && EP.x >= 0 ? P.renforts(EP, mP).essais.slice(1).map(mur) : []), premier(longueurs.filter(l => l > ici).map(Lr => ({ p: meme, Lr, pe })), juger, dire, t("chercher.meme_profile")), premier(croiser(tous, [ici]), juger, dire, t("chercher.meme_longueur")), ...S.map(s => premier(croiser(s.liste, longueurs), juger, dire, s.serie))] };
+    },
     calculer(E_, mode_) {
       E = E_; mode = mode_; const memes = dta.findIndex(m => CLES.every(k => Math.abs(m[k] - E[k]) < 1e-9)), choix = C.montage === "inconnue" ? "inconnue" : memes < 0 ? "autre" : String(memes); $("montage").value = choix; suivreProfil($, E);
       if (C.talon === "abime") return { bloque: t("talon_abime") }; if (choix === "inconnue") return { bloque: t("inconnue") };

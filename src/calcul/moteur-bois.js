@@ -140,11 +140,17 @@ export function regler(I) {
   for (const c of L) { const J = avec(...c), t = pireEcl(verifier(J, 1, { sansFleche: 1 })); if (t <= 1) return J; if (!m || t < m.t - 1e-9) m = { t, J }; } return m.J;
 }
 export function admissible(I) { const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, sansQk: true }).V, 18); return { resistance: max(true), tout: max(false) }; }
-// Renforts qui conviennent : le plus léger de chaque série, pour une pièce puis deux ; boulons d'éclisse choisis par regler(). R0 : réglages communs du renfort
+// Un renfort à l'essai, boulons d'éclisse choisis par regler() : V, ses vérifications. R0 : réglages communs du renfort
+export function essayer(I, R0, S, n) {
+  const J = { ...I, R: { ...R0, S, n, X: { ...R0.X, nf: R0.X.nf || 3, nw: R0.X.nw || 4 } } }, r0 = verifier(J); if (r0.V.some(v => v.ou !== "eclisse" && v.taux > 1)) return { V: r0.V, taux: pireDe(r0) };
+  const K = regler({ ...J, R: { ...J.R, X: R0.X } }), r = verifier(K); return { S, n, V: r.V, nf: r.D.x.length ? K.R.X.nf : 0, nw: K.R.X.nw, pieces: r.D.n * n, poids: r.D.poids, m: S.m * n, taux: pireDe(r) };
+}
+export const renfortsU = (I, liste, serie) => liste.filter(p => p.nom.startsWith(serie) && p.h / 1000 <= I.h).sort((a, b) => a.G - b.G).map(enU), renfortsK = (I, epaisseurs, hk) => epaisseurs.map(e => enK(e / 1000, Math.min(hk, I.h)));
+// Renforts qui conviennent : le plus léger de chaque série, pour une pièce puis deux
 export function proposer(I, R0, liste, epaisseurs, hk) {
-  const L = [], essai = (S, n) => { const J = { ...I, R: { ...R0, S, n, X: { ...R0.X, nf: R0.X.nf || 3, nw: R0.X.nw || 4 } } }, r0 = verifier(J); if (r0.V.some(v => v.ou !== "eclisse" && v.taux > 1)) return null; const K = regler({ ...J, R: { ...J.R, X: R0.X } }), r = verifier(K), taux = pireDe(r); return taux > 1 ? null : { S, n, nf: r.D.x.length ? K.R.X.nf : 0, nw: K.R.X.nw, pieces: r.D.n * n, poids: r.D.poids, m: S.m * n, taux }; };
-  for (const serie of ["UPE", "UPN"]) for (const n of [1, 2]) L.push({ serie, n, ...liste.filter(p => p.nom.startsWith(serie) && p.h / 1000 <= I.h).sort((a, b) => a.G - b.G).reduce((t, p) => t || essai(enU(p), n), null) });
-  for (const n of [1, 2]) L.push({ serie: "Kerto-S", n, ...epaisseurs.reduce((t, e) => t || essai(enK(e / 1000, Math.min(hk, I.h)), n), null) }); return L;
+  const L = [], premier = (l, n) => { for (const S of l) { const x = essayer(I, R0, S, n); if (x.taux <= 1) return x; } return null; };
+  for (const serie of ["UPE", "UPN"]) for (const n of [1, 2]) L.push({ serie, n, ...premier(renfortsU(I, liste, serie), n) });
+  for (const n of [1, 2]) L.push({ serie: "Kerto-S", n, ...premier(renfortsK(I, epaisseurs, hk), n) }); return L;
 }
 // Même U, éclisse à d'autres places et avec d'autres nombres de boulons par aile : taux de l'éclisse seule
 export const placer = (I, places, nombres) => places.map(p => { const f = nf => { const J = regler({ ...I, R: { ...I.R, eclisse: "oui", pmax: 1e9, pos: p, X: { ...I.R.X, nf, nw: 0 } } }), r = verifier(J, 1, { sansFleche: 1 }); return { nw: J.R.X.nw, taux: maxi(r.V.filter(v => v.ou === "eclisse" && (v.id !== "xG" || v.taux > 1)).map(v => v.taux)), part: r.X.M / r.Mr }; }, l = nombres.map(f); return { p, part: l[0].part, l }; });

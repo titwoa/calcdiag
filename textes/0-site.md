@@ -220,6 +220,22 @@ commun:
     relier: "reprendre la valeur commune ({v})"
     refus: "{n} : la valeur commune sort des limites de cet onglet, elle n'est pas reprise."
   plis: { rempli: "rempli", vide: "facultatif" }
+  # Bouton « Chercher un renfort qui convient » ; chaque page ajoute « chercher: page » et « page_rien » dans son fichier
+  chercher:
+    bouton: "Chercher un renfort qui convient"
+    attente: "Recherche en cours…"
+    titre: "Renforts qui conviennent"
+    poser: "Essayer"
+    pose: "En place"
+    ouvrir: "Ouvrir"
+    remplacer: "La page Poutre en profilé est déjà remplie. Remplacer sa saisie par ce renfort ?"
+    rien: "Aucun renfort essayé ne suffit."
+    mieux: "Le meilleur essai, {n}, arrive à un taux de {t}. Ce qui bloque : {c}."
+    note: "Du plus léger au plus lourd, d'après les calculs de cette page. « Essayer » remplit la saisie et garde le résultat précédent comme « avant »."
+    doutes: "Vos doutes ne sont pas comptés dans cette recherche : ils le sont dans le verdict, une fois le renfort essayé."
+    masses: "{m} kg/m, {t} kg par profilé"
+    meme_profile: "Même profilé"
+    meme_longueur: "Même longueur"
   comparer:
     titre: "Avant et après renfort"
     aide: "Gardez le résultat actuel, puis changez les données (renfort, charge) : les deux s'affichent côte à côte."

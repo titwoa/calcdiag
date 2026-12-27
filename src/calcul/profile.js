@@ -2,7 +2,8 @@
 import { diagM, diagV } from "./moteur.js";
 import { verifier, admissible, proposer, limite, E as MODULE } from "./moteur-acier.js";
 import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, derouleUsage } from "./commun.js";
-import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil } from "./acier.js";
+import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil, parSerie, cotesDe } from "./acier.js";
+import { premier } from "./recherche.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 export const champs = {
@@ -81,6 +82,12 @@ export default ({ $, t, C, recalculer }) => {
     aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, geometrie: listeProfils(t), appuis: liste(t, "tenue", ["libre", "points", "continue"]) }, branche({ poser }) { brancherProfils($, poser, recalculer); },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = fauxProfil(E) || mode === "machine" && I.c >= I.L; I.x = borne(I.x, demi(I), I.L - demi(I)); [E, mode] = g; if (non) return null; const r = verifier(I, 1, { n: 120 }); return r.C.classe > 3 ? null : r.V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
+    // Renfort : tenir la semelle comprimée du même profilé, ou le remplacer par un profilé neuf, sans rouille
+    renforts(E_, mode_) {
+      E = E_; mode = mode_; const I = donnees(), nuance = C.nuance, fy = E.fy, nom = nomProfil(t, E); I.x = borne(I.x, demi(I), I.L - demi(I));
+      const voir = J => { const r = verifier(J, 1, { n: 120 }); return r.C.classe > 3 ? null : r.V.some(v => v.taux > 1) ? r.V : verifier(J).V; }, juger = p => voir({ ...I, P: p.P, pe: 0, fy: limite(nuance, p.tf / 1000, fy) }), dire = p => ({ nom: p.nom, detail: t("chercher.masses", { m: fr(p.m, 0), t: fr(p.m * I.L, 0) }), poids: p.m, E: { ...cotesDe(p), pe: 0, fm: 0 }, C: {} });
+      return { cles: ["h", "b", "tw", "tf", "r", "pe", "fm", "tenue"], essais: [...(C.tenue === "continue" ? [] : [premier([0], () => voir({ ...I, tenue: "continue" }), () => ({ nom, detail: t("chercher.tenue"), poids: 0, E: {}, C: { tenue: "continue" } }), t("chercher.meme_profile"))]), ...parSerie().map(s => premier(s.liste, juger, dire, s.serie))] };
+    },
     calculer(E_, mode_) {
       E = E_; mode = mode_; suivreProfil($, E); const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
       if (mode !== "repartie") { const x = borne(I.x, demi(I), I.L - demi(I)); si(Math.abs(x - I.x) > 1e-6, "ramenee"); I.x = x; }

@@ -3,6 +3,7 @@ import { section } from "./moteur-interne.js";
 import { appuis as appuisDe, diagV, momentEn, reste } from "./moteur.js";
 import { verifier, admissible, armatures, journal as journalDe } from "./moteur-poutre.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes, derouleUsage } from "./commun.js";
+import { premier } from "./recherche.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 export const champs = {
@@ -90,6 +91,13 @@ export default ({ $, t, C }) => {
     aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; I.x = Math.min(I.x, I.L); [E, mode] = g; return non ? null : verifier(I, 1, { n: 360 }).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
+    // Renfort : barres ajoutées sous la poutre, sur un lit, à 4 cm des côtés au moins, avec un vide d'au moins 20 mm ou un diamètre (EN 1992-1-1, 8.2). Une section qui casse sans prévenir est écartée
+    renforts(E_, mode_) {
+      E = E_; mode = mode_; const I = donnees(), dr = E.nr ? E.dr : E.h + 3, l = E.b * 10 - 80; I.x = Math.min(I.x, I.L);
+      const juger = ({ n, o }) => { const r = verifier({ ...I, Asp: n * aire(o), dp: dr / 100 }); return r.R.plast ? r.V : null; };
+      const dire = ({ n, o }) => ({ nom: `${n} HA ${o}`, detail: t("chercher.barres", { a: fr(n * aire(o) * 1e4), d: fr(dr, 1) }), poids: n * aire(o), E: { nr: n, or: o, dr }, C: {} });
+      return { cles: ["nr", "or", "dr"], essais: [10, 12, 14, 16, 20, 25].map(o => premier(Array.from({ length: Math.min(19, Math.floor(l / (o + Math.max(20, o)))) }, (_, i) => ({ n: i + 2, o })), juger, dire, `HA ${o}`)) };
+    },
     champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] },
     calculer(E_, mode_) {
       E = E_; mode = mode_;

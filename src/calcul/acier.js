@@ -1,5 +1,5 @@
 // acier.js — ce que partagent les onglets de profilés : liste du catalogue, nuance, section dessinée. Textes : « listes.nuance » et « profils » de 0-site.md.
-import { limite } from "./moteur-acier.js";
+import { limite, proprietes } from "./moteur-acier.js";
 import { fr, LG, RC, coteH, coteV, liste } from "./commun.js";
 import catalogue from "../profils.json";
 export { catalogue };
@@ -8,6 +8,9 @@ export const champsProfil = [["h", "mm", HEB300.h, 60, 1200], ["b", "mm", HEB300
 export const trouver = E => catalogue.findIndex(p => COTES.every(k => Math.abs(p[k] - E[k]) < 1e-9));
 export const nomProfil = (t, E) => catalogue[trouver(E)]?.nom || t("profils.autre_court");
 const serie = p => p.nom.startsWith("IPE") ? "IPE" : `HE ${p.nom.split(" ")[2]}`, series = [...new Set(catalogue.map(serie))];
+// Le catalogue par série, du plus léger au plus lourd ; m : masse en kg/m
+export const parSerie = () => series.map(s => ({ serie: s, liste: catalogue.filter(p => serie(p) === s).map(p => ({ ...p, P: { h: p.h / 1000, b: p.b / 1000, tw: p.tw / 1000, tf: p.tf / 1000, r: p.r / 1000 } })).map(p => ({ ...p, m: proprietes(p.P).g / 9.81 * 1000 })).sort((a, b) => a.m - b.m) }));
+export const cotesDe = p => Object.fromEntries(COTES.map(k => [k, p[k]]));
 export const listeProfils = t => `<label class="choix large"><span class="nom">${t("profils.titre")}</span><select data-id="profil">${series.map(s => `<optgroup label="${s}">${catalogue.map((p, i) => serie(p) === s ? `<option value="${i}">${p.nom}</option>` : "").join("")}</optgroup>`).join("")}<option value="autre">${t("profils.autre")}</option></select></label>` + liste(t, "nuance", NUANCE);
 export const brancherProfils = ($, poser, recalculer) => { $("profil").onchange = ev => { const p = catalogue[ev.target.value]; if (p) poser(Object.fromEntries(COTES.map(k => [k, p[k]]))); recalculer(); }; };
 export const suivreProfil = ($, E) => { const i = trouver(E); $("profil").value = i < 0 ? "autre" : String(i); };

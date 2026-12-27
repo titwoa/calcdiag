@@ -211,6 +211,15 @@ verifs:
   xG: "Place pour les boulons | EN 1993-1-8, tableau 3.3"
   wI: "Flèche au début | 7.2"
   wF: "Flèche finale | 7.2"
+chercher:
+  page: "Essaie des U (UPE, UPN) et du Kerto-S moisés, d'un côté ou des deux, sans dépasser la hauteur du bois. Pour un U coupé, essaie aussi d'autres places d'éclisse. Les renforts des deux côtés viennent en premier."
+  page_rien: "Essayer une nuance d'acier plus forte, une poutre soulagée par des étais ou un renfort posé sur les murs. Sinon, il faut moins de charge ou un appui de plus."
+  un_cote: "un côté"
+  deux_cotes: "deux côtés"
+  piece: "une pièce de {p} kg"
+  pieces: "{n} pièces de {p} kg"
+  eclisse: "éclisse à {p} % de la portée, {f} boulons par aile et {w} dans l'âme"
+  plats: ", plats des deux côtés"
 alertes:
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   cotes: "Il ne reste plus de bois sain : vérifier les dimensions et l'épaisseur abîmée."

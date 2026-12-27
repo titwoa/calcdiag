@@ -151,6 +151,12 @@ verifs:
   X: "Compression et flambement, vers le haut de la coupe | 6.1 et 5.8.8"
   Y: "Compression et flambement, vers le côté de la coupe | 6.1 et 5.8.8"
   N: "Compression seule | 6.1"
+chercher:
+  page: "Essaie du béton ajouté sur chaque face, de 8 à 30 cm, avec des barres neuves HA 12 à HA 25."
+  page_rien: "Il faut moins de charge, un appui de plus, ou l'étude d'un autre renfort."
+  epaisseur: "{e} cm par face"
+  chemise: "{e} cm de béton par face, {n} HA {o}"
+  coupe: "poteau de {b} × {h} cm, {a} cm² de barres neuves"
 alertes:
   favorable: "Le cas le plus sévère est celui du poteau peu chargé : le poids seul, compté à 1,0 (N = {n} kN), avec le même moment. Peu comprimé, un poteau résiste moins bien à la flexion."
   recoupe: "Les deux méthodes ne sont pas d'accord : la formule française simplifiée donne un taux de {p}. Ne pas s'appuyer sur ce verdict sans l'avis d'un ingénieur."
