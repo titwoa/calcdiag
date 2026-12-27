@@ -28,7 +28,7 @@ groupes:
   - nom: "À améliorer"
     chapeau: "Ce que le site ne sait pas encore faire."
     points:
-      - "**Pierre et brique** : la famille est au menu, mais encore vide."
+      - "**Pierre et brique** : la page Mur ne traite ni les arcs, ni les voûtes, ni les poussées."
       - "**Planchers en bois** complets, et non une seule poutre."
       - "**Semelle décalée** : la rotation, et la poussée sur le mur."
       - "**Mur en béton armé** : sa résistance, ses armatures, plusieurs charges concentrées proches."

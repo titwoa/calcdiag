@@ -77,14 +77,14 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
 // ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
 {
   const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
-  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
+  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
   for (const [id, faire] of Object.entries(pages)) {
     const { o, C } = sansPage(x => faire({ ...x, autres: pages }));
     for (const mode of o.modes || [""]) {
       const S = etatDe(vide(), id, o); S.mode = mode; o.surMode?.(S.E, mode); Object.assign(C, S.choix); const V = o.evaluer(S.E, mode); T[`${id}${mode && ", " + mode}`] = Object.fromEntries(V.map(v => [v.id, [+v.taux.toPrecision(8), v.etat || ""]]));
       const M = await import(`../src/calcul/moteur-${{ profile: "acier", solive: "bois", descente: "ouvrage" }[id] || id}.js`); if (!M.admissible || !o.entrees || ["solive", "profile", "dallage", "longrine"].includes(id)) continue;
-      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : "Q");
-      if (val > 0) { const t = k => Math.max(...M.verifier({ ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
+      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
+      if (val > 0) { const t = k => Math.max(...M.verifier(I.P?.Q >= 0 ? { ...I, P: { ...I.P, Q: val * k } } : { ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
     }
   }
   if (process.argv.includes("--figer")) { writeFileSync(f, JSON.stringify(T, null, 1) + "\n"); console.log(`Témoins écrits : ${Object.keys(T).length} cas.`); }
@@ -117,6 +117,18 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
     for (const p of poutre.journal(I, r)) { if (!p.refaire) continue; faites++; const v = [].concat(p.refaire()); n++; vrai("Poutre", `journal, étape ${p.cle}`, v.every((x, j) => Math.abs(x - p.res[j][0]) <= 1e-9 * Math.max(1, Math.abs(x))), `${v} au lieu de ${p.res.map(x => x[0])}`); }
   }
   vrai("Poutre", "journal", faites > 15000, `${faites} étapes refaites`);
+}
+
+// ---- 9. Mur en maçonnerie : ce qui doit rester vrai
+{
+  const W = await import("../src/calcul/moteur-mur.js"), x = r => W.taux(r);
+  for (let i = 0; i < 3000; i++) {
+    const t = al(.1, 1), Lw = al(.5, 10), lb = al(.05, .4), I = { t, h: al(1, 6), Lw, w: i % 4 ? 0 : al(0, .05), matiere: ["brique", "pierre", "connue"][i % 3], joint: i % 2 === 0, fb: al(3, 80), fm: al(.3, 12), fk: al(.5, 8), gM: al(1.5, 3), gm: 20, plancher: i % 2 ? "beton" : "bois", sain: true, NGs: al(1, 200), NQs: al(0, 60), NGf: al(0, 30), NQf: al(0, 60), a: al(.2, 1) * t, lb, pb: al(.3, 1) * t, a1: al(0, Lw - lb), s: al(.5, 6), P: i % 5 ? { G: al(0, 80), Q: al(1, 120) } : null }, r = W.verifier(I), cas = `cas ${i}`; n += 7;
+    vrai("Mur", "réductions entre 0 et 1", [r.T, r.M, r.B].every(z => z.phi > 0 && z.phi <= .9 + 1e-9), cas); vrai("Mur", "mi-hauteur plus sévère que la seule excentricité", r.M.phi <= W.phiTete(r.M.e, t) + 1e-12, cas); if (r.C) vrai("Mur", "majoration entre 1 et 1,5", r.C.beta >= 1 && r.C.beta <= 1.5 && r.C.le <= Math.max(Lw, lb) + 1e-9, `${r.C.beta} ; ${cas}`);
+    vrai("Mur", "un mortier plus fort n'augmente pas le taux", x(W.verifier({ ...I, fm: I.fm * 1.2 })) <= x(r) * (1 + 1e-9), cas); vrai("Mur", "un défaut d'aplomb n'aide pas", x(W.verifier({ ...I, w: (I.w || 0) + .02 })) >= x(r) * (1 - 1e-9), cas);
+    vrai("Mur", "une charge d'exploitation plus forte n'aide pas", x(W.verifier({ ...I, NQf: I.NQf + 5, NQs: I.NQs + 5 })) >= x(r) * (1 - 1e-9), cas); vrai("Mur", "mur abîmé : jamais vérifié", m.issue(W.verifier({ ...I, sain: false }).V) !== "ok", cas);
+    if (I.P) { const l = W.longueurAppui(I, I.pb); if (l > .02) { const q = W.appui({ ...I, lb: l }, r.f); n++; vrai("Mur", "longueur d'appui juste suffisante", Math.abs((m.GG * I.P.G + m.GQ * I.P.Q) / q.NRd - 1) < 1e-6 || q.beta === 1, `${l} ; ${cas}`); } }
+  }
 }
 
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);

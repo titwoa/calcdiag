@@ -7,7 +7,7 @@ import Ouvrage from './Ouvrage.astro';
 import Suite from './Suite.astro';
 type Props = (typeof elements)[number];
 const { id, meta: m } = Astro.props, mots = site.meta.commun;
-const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['coupe', 'efforts'], semelle: ['grandeurs', 'pratique'], filante: ['grandeurs', 'pratique'], profile: ['coupe', 'efforts'], solive: ['coupe', 'partage'] } as Record<string, string[]>)[id] ?? [];       // vues placées côte à côte
+const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['coupe', 'efforts'], semelle: ['grandeurs', 'pratique'], filante: ['grandeurs', 'pratique'], profile: ['coupe', 'efforts'], solive: ['coupe', 'partage'], mur: ['sensible', 'appuis'] } as Record<string, string[]>)[id] ?? [];       // vues placées côte à côte
 ---
 <section class="element" id={`panneau-${id}`} data-element={id} data-mat={familleDe(id).id} aria-label={seul ? m.titre : undefined} hidden={seul}>
   <div class="poste"><Menu id={id} />

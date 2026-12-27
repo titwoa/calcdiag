@@ -7,7 +7,7 @@ const LARGEUR = (s, c) => String(s).length * c * .53;               // largeur a
 
 // Motifs de hachures, communs à toute la feuille : -m pour les dessins en mm, -w pour les croquis repris de la page, à l'échelle de la feuille. Un seul trait par bande, au milieu, et une bande plus longue que la feuille : aucun raccord ne coupe le trait
 const motif = (id, k, pas, a, o = "") => `<pattern id="${id}" y="${-600 * k}" width="${pas * k}" height="${1200 * k}" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M${pas * k / 2} 0V${1200 * k}" stroke="#000" stroke-width="${FIN * k}" ${o}/></pattern>`;
-const jeu = (x, k) => motif("acier-" + x, k, 1.1, 45) + motif("acier2-" + x, k, 1.1, -45) + motif("beton-" + x, k, 2.6, 45) + motif("bois-" + x, k, 2, 80) + motif("lvl-" + x, k, .7, 0) + `<pattern id="sol-${x}" width="${3 * k}" height="${3 * k}" patternUnits="userSpaceOnUse"><circle cx="${.8 * k}" cy="${.8 * k}" r="${.16 * k}"/><circle cx="${2.2 * k}" cy="${2.1 * k}" r="${.1 * k}"/></pattern>`;
+const jeu = (x, k) => motif("acier-" + x, k, 1.1, 45) + motif("acier2-" + x, k, 1.1, -45) + motif("beton-" + x, k, 2.6, 45) + motif("bois-" + x, k, 2, 80) + motif("lvl-" + x, k, .7, 0) + motif("maconnerie-" + x, k, 1.6, 45) + `<pattern id="sol-${x}" width="${3 * k}" height="${3 * k}" patternUnits="userSpaceOnUse"><circle cx="${.8 * k}" cy="${.8 * k}" r="${.16 * k}"/><circle cx="${2.2 * k}" cy="${2.1 * k}" r="${.1 * k}"/></pattern>`;
 export const defs = (k = 1) => `<defs>${jeu("m", 1)}${jeu("w", 1 / k)}</defs>`;
 // Épaisseur d'un trait de la page (en px) sur la feuille, en mm : coupé, FORT ; vu, .25 ; cotes et lignes brisées, FIN ; aciers, plus épais. Écrite @mm@, puis ramenée à l'échelle du croquis par feuille()
 const trait = (px, tirets) => px < 1.05 ? FIN : px < 1.45 ? .25 : px < 1.75 ? (tirets ? .3 : FORT) : Math.min(1.1, px * .3), mm = x => `@${r3(x)}@`;
@@ -65,7 +65,7 @@ function poser(D, l, h, ecart) {
 export const feuille = (D, P, l, h, k = 1) => { const bas = Math.max(...D.map((d, i) => P[i].y + d.h)), dy = Math.min(6, (h - bas) / 2); return `<svg xmlns="http://www.w3.org/2000/svg" width="${l}mm" height="${h}mm" viewBox="0 0 ${l} ${h}" font-family="Atkinson Hyperlegible, Noto Sans">${defs(k)}${D.map((d, i) => `<g transform="translate(${r3(P[i].x)} ${r3(P[i].y + dy)})">${d.svg.replace(/@([\d.]+)@/g, (_, x) => r3(x / k))}</g>`).join("")}</svg>`; };
 
 // ---- Croquis de la page repris au trait : couleurs ôtées, matières hachurées dans les coupes ------------------------
-const MATIERE = { e8ebee: "beton", cfd5dc: "beton", b7c0c9: "beton", "8a95a0": "beton", "a9c3db": "acier", d3e0ec: "acier", "7fa6c9": "acier", "1f4e79": "acier", e3cfa4: "bois", cfa96b: "bois", e6dcc6: "sol", f3ead9: "sol", d9cbae: "sol", efe3c9: "sol", f5ecdc: "sol" };
+const MATIERE = { efc9b0: "maconnerie", e8ebee: "beton", cfd5dc: "beton", b7c0c9: "beton", "8a95a0": "beton", "a9c3db": "acier", d3e0ec: "acier", "7fa6c9": "acier", "1f4e79": "acier", e3cfa4: "bois", cfa96b: "bois", e6dcc6: "sol", f3ead9: "sol", d9cbae: "sol", efe3c9: "sol", f5ecdc: "sol" };
 export const matiere = c => { const m = String(c || "").match(/#([0-9a-f]{6})/i); return m && MATIERE[m[1].toLowerCase()]; };
 export function autrait(svg, hachures) {
   const c = svg.cloneNode(true); c.querySelector(".lect")?.remove(); c.querySelectorAll("image, title").forEach(x => x.remove());

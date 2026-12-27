@@ -18,6 +18,7 @@ const F = 'fill="var(--mat-vif)"', N = 'fill="none"', D = {
   poutre: `<path d="M3 10h26v7H3z" ${F}/><path d="M6 17l-3 6h6zM26 17l-3 6h6z" fill="#fff"/><path d="M16 2v5M13.500 5L16 7.500L18.500 5" ${N}/>`,
   poteau: `<path d="M12 7h8v18h-8z" ${F}/><path d="M7 3h18v4H7zM7 25h18v4H7z" fill="#fff"/><path d="M12 12h8M12 16h8M12 20h8" ${N}/>`,
   semelle: `<path d="M12.500 4h7v13H28v8H4v-8h8.500z" ${F}/><path d="M7 21.500h18" ${N}/>`,
+  mur: `<path d="M9 3h14v26H9z" fill="#fff"/><path d="M9 7.500h14M9 12h14M9 16.500h14M9 21h14M9 25.500h14M16 3v4.500M13 7.500V12M19 7.500V12M16 12v4.500M13 16.500V21M19 16.500V21M16 21v4.500" ${N} stroke-width="1.300"/><path d="M23 9.500h7v5h-7z" ${F}/>`,
   filante: `<path d="M4 5h24v13H4z" fill="#fff"/><path d="M4 9.300h24M4 13.600h24M12 5v4.300M20 5v4.300M8 9.300v4.300M16 9.300v4.300M24 9.300v4.300M12 13.600V18M20 13.600V18" ${N} stroke-width="1.300"/><path d="M2.500 18h27v8h-27z" ${F}/>`,
   profile: `<path d="M6 5h20v5h-7.500v12H26v5H6v-5h7.500V10H6z" ${F}/>`,
   longrine: `<path d="M3 8h26v9H3z" ${F}/><path d="M3 11h26M3 14h26" ${N}/><path d="M5 20h4v6H5zM14 20h4v6h-4zM23 20h4v6h-4z" fill="#fff"/>`,

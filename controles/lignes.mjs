@@ -30,7 +30,7 @@ export const lignesDe = html => [...html.matchAll(/<tr data-cle="([^"]+)"(?: dat
 
 // ---- Calcul d'une expression affichée, unités comprises (ramenées aux kN et aux m)
 const U = { "kN·m²": 1, "kN·m/m": 1, "kN·m": 1, "kN/m²": 1, "kN/m³": 1, "kN/m": 1, kN: 1, kPa: 1, MPa: 1e3, GPa: 1e6, "cm²/m": 1e-4, "cm⁴": 1e-8, "cm³": 1e-6, "cm²": 1e-4, "m²": 1, mm: 1e-3, cm: 1e-2, m: 1 };
-const nettoyer = s => s.replace(/<sup>2\/3<\/sup>/g, "^(2/3)").replace(/<[^>]+>/g, "").replace(/[\u00a0\u202f]/g, " ").trim();
+const nettoyer = s => s.replace(/<sup>2\/3<\/sup>/g, "^(2/3)").replace(/<sup>(\d[\d,]*)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "").replace(/[\u00a0\u202f]/g, " ").trim();
 function lecteur(texte, k) {                                           // k : décalage de chaque nombre, en demi-unité du dernier chiffre affiché
   let s = texte.replace(/(\d) (?=\d{3}(?!\d))/g, "$1"), rang = 0; const unites = Object.keys(U).join("|"), vus = [];
   const jeton = () => { s = s.trimStart(); const m = s.match(/^(\d+(?:,\d+)?|[×/+−()^]|min\(|max\(|;|√|π|²|³|⁴)/); if (!m) return null; return m[1]; }, avancer = j => { s = s.slice(j.length); };

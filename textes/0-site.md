@@ -6,7 +6,7 @@ sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, aci
 familles:
   - { id: ouvrage, nom: "Relevé", elements: [ouvrage, descente] }
   - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
-  - { id: pierre, nom: "Pierre" }
+  - { id: pierre, nom: "Pierre, brique", elements: [mur], voir: [filante, descente] }
   - { id: bois, nom: "Bois", elements: [solive], voir: [profile] }
   - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante], voir: [portance, longrine] }
   - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles, solive] }
@@ -21,6 +21,7 @@ photos_licences: { "CC0": "https://creativecommons.org/publicdomain/zero/1.0/dee
 photos_pages: { ouvrage: fissure, solive: etais, profile: poutrelles, plancher: plafond }      # les autres pages prennent la photo de leur matériau
 photos:
   # Photos de visites, tirées de regrain/ : copies sans métadonnées (les originaux portent la position du chantier), originaux hors du dépôt
+  pierre: { alt: "Vieux mur en moellons, avec un câble électrique", titre: "Mur ancien en moellons", auteur: "Regrain", licence: "tous droits réservés" }
   fissure: { alt: "Jauge collée en travers d'une fissure de façade", titre: "Jauge posée sur une fissure", auteur: "Regrain", licence: "tous droits réservés" }
   etais: { alt: "Étais métalliques sous un plafond de lattes ouvert et abîmé", titre: "Plafond ancien étayé", auteur: "Regrain", licence: "tous droits réservés" }
   poutrelles: { alt: "Poutrelle d'acier rouillée au bord d'un plancher de briques", titre: "Poutrelles d'acier rouillées et briques", auteur: "Regrain", licence: "tous droits réservés" }
@@ -219,6 +220,10 @@ commun:
     fouille: "Faire une fouille au pied et mesurer."
     fouille_cm: "Faire une fouille au pied et mesurer."
     moment: "Préciser la liaison entre la poutre et le poteau."
+    bloc: "Prélever quelques briques ou pierres et les faire écraser."
+    mortier: "Faire mesurer le mortier sur place, au pénétromètre, ou en prélever."
+    maconnerie: "Demander un essai sur place, par exemple avec des vérins plats."
+    appui_mur: "Ouvrir un empochement et mesurer la profondeur de l'appui."
     autre: "Mesurer cette valeur sur place."
   # Valeurs communes à tous les onglets
   communs:
@@ -266,28 +271,28 @@ commun:
     chapeau: "Une charge non comptée n'est pas une charge nulle : si elle existe chez vous, le résultat de cette page ne suffit pas."
     colonnes: ["Charge", "Cette page", "Précision"]
     etats: { C: "Calculée", S: "À ajouter vous-même", N: "Non comptée", "-": "Sans objet" }
-    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente"
+    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur"
     lignes:
-      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCC", ""]
-      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSS", ""]
-      - ["Cloisons mobiles", "SSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
-      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCC", ""]
-      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-", "dallage : cas « Un pied »"]
-      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCC", ""]
-      - ["Chariot élévateur qui roule", "CCCCSSSSCNNN", "classes FL 1 à FL 6, effet dynamique compris"]
-      - ["Freinage du chariot", "NNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
-      - ["Neige et entretien de la toiture", "-SSSSSSSS-SC", ""]
-      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNC", "sans réduction, tout est ajouté en entier : c'est prudent"]
-      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---N", "poteau avec un moment, semelle filante décalée"]
-      - ["Travées chargées une sur deux", "-NNNS---NNNS", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
-      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNN", ""]
-      - ["Poussée des terres et de l'eau", "N---NNNN---N", ""]
-      - ["Température et retrait empêchés", "NNNNNNNNNNNN", ""]
-      - ["Chocs et vibrations", "NNNNNNNNNNNN", ""]
-      - ["Fatigue", "NNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
-      - ["Incendie", "NNNNNNNNNNNN", ""]
-      - ["Séisme", "NNNNNNNNNNNN", ""]
-      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNN", "génie civil : hors du site"]
+      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCC", ""]
+      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSS", ""]
+      - ["Cloisons mobiles", "SSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
+      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCS", ""]
+      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-S", "dallage : cas « Un pied »"]
+      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCS", ""]
+      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNS", "classes FL 1 à FL 6, effet dynamique compris"]
+      - ["Freinage du chariot", "NNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
+      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCS", ""]
+      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCN", "sans réduction, tout est ajouté en entier : c'est prudent"]
+      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NC", "poteau avec un moment, semelle filante décalée"]
+      - ["Travées chargées une sur deux", "-NNNS---NNNSN", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
+      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNN", ""]
+      - ["Poussée des terres et de l'eau", "N---NNNN---NN", ""]
+      - ["Température et retrait empêchés", "NNNNNNNNNNNNN", ""]
+      - ["Chocs et vibrations", "NNNNNNNNNNNNN", ""]
+      - ["Fatigue", "NNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
+      - ["Incendie", "NNNNNNNNNNNNN", ""]
+      - ["Séisme", "NNNNNNNNNNNNN", ""]
+      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNN", "génie civil : hors du site"]
   # Contrôles faits par la page à chaque calcul (src/calcul/moteur-interne.js)
   interne:
     oui: "Contrôles internes : {n} faits, aucun en échec."
@@ -306,6 +311,8 @@ commun:
     cause_hors: "Hors du domaine du calcul"
     cause_nonv: "Non vérifié"
     motifs:
+      mur_abime: "Mur fissuré, bombé, creux, ou d'état inconnu : le calcul suppose un mur sain. En chercher la cause d'abord."
+      mur_axe: "La charge de la poutre tombe à plus d'un quart de l'épaisseur de l'axe : la règle de l'Eurocode 6 (6.1.3 (4)) ne s'applique plus. Allonger l'appui dans l'épaisseur du mur."
       beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
       lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."
       inconnue: "Type de barre inconnu : elles sont peut-être lisses, et l'ancrage calculé vaut pour des barres à reliefs. Dégager une barre pour le savoir."
