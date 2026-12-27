@@ -48,6 +48,7 @@ aides_essais:
   module: "Module de longue durée, donné par une étude de sol."
 aides:
   etat: "Saisir 0 si rien n'est visible."
+  usage: "L'essieu est essayé seul au milieu, au ras des joints et des bords et dans les angles de chaque panneau. Il est majoré par le trafic et par l'effet du roulage, × 1,15 (DTU 13.3 de 2005, 6.2)."
   geometrie: "Joints sciés : 6 m au plus à l'intérieur (DTU 13.3, 5.6.6). Fractionnement : le DTU ne fixe pas de distance ; 18 et 12 m sont un exemple. Sur un ouvrage existant, saisir les distances mesurées. Épaisseur : sur carotte, au point le plus mince."
   sol: "Sans terrain dur repéré, saisir au-dessous le même module que le sol naturel. Épaisseur de forme inconnue : saisir 0."
 couches: { beton: "dallage en béton", forme: "couche de forme", sol: "sol naturel", fond: "terrain dur" }
@@ -282,7 +283,7 @@ Le détail des renforts est dans le {renvoi:ch-dal-renforts}.
 
 - Les dallages armés, à fibres, précontraints ou posés sur isolant.
 - La portance du sol et les tassements d'ensemble, avec leurs écarts d'un point à l'autre.
-- Les chariots élévateurs, les chocs, les vibrations, le gel dehors.
+- Un chariot qui roule à côté d'un stockage ou d'une machine : l'essieu est vérifié seul. Les chocs, les vibrations, le gel dehors.
 - Les vides sous le dallage, les remblais non stabilisés, les argiles qui gonflent.
 - Une machine et un stockage voisins, ou deux machines proches.
 - Un chargement dehors : les écarts de température y sont plus forts.

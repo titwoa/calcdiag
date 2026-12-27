@@ -76,6 +76,12 @@ export function tableau() {                                     // lignes du cal
 
 // Liste de choix d'un onglet : la valeur est dans C[cle], ses valeurs permises dans « choix » ; le titre est dans textes « listes.cle.titre »
 // Type de barre, demandé et non déduit de fyk ; relevés d'avant cette question : sous 300 MPa, l'acier était tenu pour lisse
+// Calcul déroulé des charges mobiles : l'essieu majoré par roue, puis la vérification qui commande
+export function derouleUsage(t, { h3, li }, V, c, Qk, sol) {
+  const l = V.filter(v => v.d); if (!l.length) return; h3(t("calcul_usage.titre"));
+  if (c) li(t("calcul_usage.roue"), sol ? "trafic × 1,15 × essieu / 2" : "φ × essieu / 2", `${fr(sol ? c.sol / 1.15 : c.phi, 2)}${sol ? " × 1,15" : ""} × ${fr(c.axe, 0)} / 2`, `${fr((sol ? c.sol : c.phi) * c.axe / 2, 1)} kN`); if (Qk > 0) li(t("calcul_usage.qk"), "1,5 Q<sub>k</sub>, sans charge répartie", `1,5 × ${fr(Qk, 1)}`, `${fr(1.5 * Qk, 1)} kN`);
+  for (const v of l) li(`${v.ou ? t("parties." + v.ou) + ", " : ""}${t("verifs_usage." + v.id[0]).split("|")[0].trim().toLowerCase()}`, `${t("verifs." + v.d).split("|")[0].trim().toLowerCase()}, à la place la plus défavorable`, `${fr(v.a, 1)} ${t("verdict.pour")} ${fr(v.b, 1)} ${v.u}`, pct(v.taux));
+}
 export const BARRE = ["relief", "lisse", "inconnue"], anciennes = (s, choix) => { if (!s.choix?.barre && s.E?.fyk < 300) choix.barre = "lisse"; };
 export const liste = (t, cle, valeurs, demi) => `<label class="choix${demi ? "" : " large"}" data-c="${cle}"><span class="nom">${t(`listes.${cle}.titre`)}</span><select data-choix="${cle}">${valeurs.map(v => `<option value="${v}">${t(`listes.${cle}.v_${v}`)}</option>`).join("")}</select></label>`;
 export const cadre = (s, o = "") => `<div class="grille" ${o}>${s}</div>`, echappe = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -128,7 +134,7 @@ export function monter(racine, textes, faire, id, autres = {}) {
     }
     verdict(r, [...hors, ...r.avis]); prete = () => { prete = null; clearTimeout(attente); fourche(r); }; attente = setTimeout(() => prete?.(), 90);
   }
-  const nom = v => t("verifs." + v.id).split("|")[0].trim(), art = v => (t("verifs." + v.id).split("|")[1] || "").trim(), minus = s => s && s[0].toLowerCase() + s.slice(1), complet = v => (v.ou ? t("parties." + v.ou) + ", " : "") + minus(nom(v));
+  const minus = s => s && s[0].toLowerCase() + s.slice(1), mot = v => t(v.d ? "verifs_usage." + v.id[0] : "verifs." + v.id).split("|"), nom = v => mot(v)[0].trim() + (v.d ? ` : ${minus(t("verifs." + v.d).split("|")[0].trim())}` : ""), art = v => (mot(v)[1] || "").trim(), complet = v => (v.ou ? t("parties." + v.ou) + ", " : "") + minus(nom(v));
   function verdict({ V, groupes = [null], adm, unite, decimales = 1, lieu }, avis) {
     const p = V.reduce((a, b) => b.taux > a.taux ? b : a), iss = issue(V), sans = iss === "hors" || iss === "nonv", c = sans ? "juste" : classe(p.taux), non = V.filter(v => v.taux > 1), res = non.some(v => v.r), fl = non.some(v => !v.r);
     const mot = sans ? iss : !non.length ? (c === "ok" ? "ok" : "juste") : res && fl ? "non_deux" : res ? "non_resistance" : "non_fleche", bas = v => fr(Math.floor(v * 10 ** decimales + 1e-9) / 10 ** decimales, decimales), cause = id => minus(complet(V.find(v => v.id === id)));

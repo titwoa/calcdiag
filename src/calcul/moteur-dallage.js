@@ -1,5 +1,6 @@
 // moteur-dallage.js — dallage non armé posé sur le sol : DTU 13.3 (édition de 2005), annexe C, comme calculs.py. Charges de service, non majorées.
 import { fluage, cherche, pire } from "./moteur.js";
+import { resume, ROUE } from "./moteur-usage.js";
 
 const NU = 0.35;
 // Tableau C.1 (x = 0) : tassement sous le centre d'un disque chargé, selon la profondeur en Deq
@@ -92,6 +93,16 @@ export function ensemble(I, k = 1, R = dallage(I)) {
   const V = ["C", "B", "A"].flatMap(id => { const l = tous.flatMap(r => r.V.filter(v => v.id === id)); return l.length ? [l.reduce((a, b) => b.taux > a.taux ? b : a)] : []; }), pris = c => tous.reduce((a, r) => r[c] && (!a || r[c].sigma > a[c].sigma) ? r : a, null);
   const C = pris("C"), Bo = pris("B"), A = pris("A");
   return { ...R, V, P, Q: I.Q * k, C: C.C, pC: C, B: Bo?.B || null, A: A?.A || null, w: C.w, tous };
+}
+// Essieu de chariot, seul sur le dallage : au centre, au ras d'un joint ou d'un bord et dans l'angle de chaque sorte de panneau, en travers et en long. Majorations du DTU 13.3 (2005) : trafic et effet dynamique.
+export function chariot(I, R = dallage(I)) {
+  if (!I.chariot) return []; const Q = I.chariot.axe / 2 * I.chariot.sol, d = ROUE / 2, vus = new Set(), lots = [], type = l => l.genre === "bord" ? "bord" : I.relie[l.genre] ? "relie" : "libre";
+  for (let i = 0; i < I.lx.length - 1; i++) for (let j = 0; j < I.ly.length - 1; j++) {
+    const g = I.lx[i], D = I.lx[i + 1], b = I.ly[j], h = I.ly[j + 1], w = D.pos - g.pos, l = h.pos - b.pos, c = [w.toFixed(3), l.toFixed(3), type(g), type(D), type(b), type(h)].join(); if (vus.has(c)) continue; vus.add(c);
+    const v = Math.min(I.chariot.voie, Math.min(w, l) - ROUE), pose = (x, y, sens) => lots.push(ensemble({ ...I, mode: "machine", Q, pieds: [0, 1].map(k => [g.pos + x + (sens ? 0 : k * v), b.pos + y + (sens ? k * v : 0)]) }, 1, R).V);
+    for (const sens of [0, 1]) for (const x of [d, (w - (sens ? 0 : v)) / 2, w - d - (sens ? 0 : v)]) for (const y of [d, (l - (sens ? v : 0)) / 2, l - d - (sens ? v : 0)]) pose(x, y, sens);
+  }
+  return resume("h", lots);
 }
 export const admissibleIci = (I, R = dallage(I)) => cherche(k => ensemble({ ...I, q: 1, Q: 1 }, k, R).V, 14);
 // Charge admissible à chaque emplacement (centre de la machine, ou pied seul), sur une grille de pas p ; null : un pied sortirait. Les panneaux identiques ne sont calculés qu'une fois.

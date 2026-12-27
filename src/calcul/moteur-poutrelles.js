@@ -1,14 +1,15 @@
 // moteur-poutrelles.js — plancher à poutrelles et entrevous : une nervure sur deux appuis, résistances lues dans le DTA.
 // Mêmes formules que fil_rouge.zone_c et etats_ac.nervure, plus le contrôle de Mfi,qp.
 import { GG, GQ, N, appuis, diagM, maxi, deformee, poinconnement, fluage, cherche } from "./moteur.js";
+import { resume, ROUE, CARRE } from "./moteur-usage.js";
 
 // I : L, chi, ht, hf, plat, a, c, lx, ly, y, dt en m ; I en m⁴ ; As, As2 (l'autre sens) en m²/m ; kN, kN·m par nervure ; k : multiplicateur de la charge étudiée
 // o.n : nombre de nervures qui se partagent toute la machine (répartiteur parfaitement rigide)
 export function verifier(I, k = 1, o = {}) {
-  const { L, chi } = I, ponctuel = I.mode === "machine" || I.mode === "pied", ilot = I.mode === "ilot", n = o.pas || N;
+  const { L, chi } = I, ponctuel = ["machine", "pied", "essieu"].includes(I.mode), ilot = I.mode === "ilot", n = o.pas || N;
   const q = I.mode === "repartie" ? I.q * k : I.q, Q = I.Q * k, qs = I.qs * k, g = I.Pm + I.grev, psi = ponctuel ? 1 : I.psi2;
-  const pieds = I.mode === "machine" ? [I.y - I.a / 2, I.y + I.a / 2] : I.mode === "pied" ? [I.y] : [];
-  const files = I.mode === "machine" ? 2 : 1, parNervure = o.n ? files / o.n : files === 2 && I.c < chi ? 2 : 1;   // deux files plus proches que l'entraxe : même poutrelle
+  const pieds = I.mode === "essieu" ? I.fy : I.mode === "machine" ? [I.y - I.a / 2, I.y + I.a / 2] : I.mode === "pied" ? [I.y] : [];
+  const files = I.mode === "machine" || I.deux ? 2 : 1, parNervure = o.n ? files / o.n : files === 2 && I.c < chi ? 2 : 1;   // deux files plus proches que l'entraxe : même poutrelle
   const a = Math.max(0, I.y - I.lx / 2), b = Math.min(L, I.y + I.lx / 2), larg = Math.min(I.ly, chi);
   const cas = (gg, cq, cQ) => ({ u: (gg * g + (ilot ? 0 : cq * q)) * chi, P: pieds.map(x => [cQ * Q * parNervure, x]),
     r: ilot ? [[cQ * qs * larg + cq * q * (chi - larg), a, b], [cq * q * chi, 0, a], [cq * q * chi, b, L]].filter(z => z[2] > z[1] && z[0] > 0) : [] });
@@ -22,6 +23,11 @@ export function verifier(I, k = 1, o = {}) {
     { id: "S", taux: Mser / I.Mfic, a: Mser, b: I.Mfic, u: "kN·m", r: 1 },
     { id: "P", taux: Mqp / I.Mfiqp, a: Mqp, b: I.Mfiqp, u: "kN·m", r: 1 },
     ...(po && !o.n ? [{ id: "T", taux: po.taux, a: po.vEd, b: po.vRd, u: "MPa", r: 1 }] : [])];
+  if (I.mode === "repartie" && !o.mobile && !o.n) {                      // charges mobiles : essieu en travers des poutrelles ou dans leur sens, et Qk seule
+    const calcul = (Q, plat, q, fy, voie) => verifier({ ...I, mode: "essieu", Q, plat, q, fy, deux: !!voie, c: voie }, 1, { sansFleche: true, pas: 120, mobile: true }).V, ids = ["M", "V", "S", "T"];
+    if (I.chariot) { const Q = I.chariot.phi * I.chariot.axe / 2, v = Math.min(I.chariot.voie, L - ROUE), deux = y => [y - v / 2, y + v / 2]; V.push(...resume("h", [...[L / 2, ROUE / 2].map(y => calcul(Q, ROUE, q, [y], I.chariot.voie)), ...[L / 2, L / 2 + v / 4, (v + ROUE) / 2].map(y => calcul(Q, ROUE, q, deux(y)))], ids)); }
+    if (I.Qk > 0 && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(y => calcul(I.Qk, CARRE, 0, [y])), ids));
+  }
   let w = null, wmax = 0;
   if (!o.sansFleche) {
     w = deformee(L, diagM(L, vide), { I1: I.I, I2: I.I }, Infinity, Ecm / (1 + phi)); wmax = maxi(w);
@@ -31,7 +37,7 @@ export function verifier(I, k = 1, o = {}) {
 }
 export function admissible(I) {
   const cle = { repartie: "q", machine: "Q", pied: "Q", ilot: "qs" }[I.mode], J = { ...I, [cle]: 1 };
-  const max = sans => cherche(k => verifier(J, k, { sansFleche: sans, pas: 240 }).V);
+  const max = sans => cherche(k => verifier(J, k, { sansFleche: sans, pas: 240, sansQk: true }).V);
   return { resistance: max(true), tout: max(false) };
 }
 // Taux le plus élevé (résistance et service) si n nervures se partagent également la machine ; ids : critères comptés

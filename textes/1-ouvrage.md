@@ -13,6 +13,7 @@ usages:
   C1: "Salle avec tables (école, restaurant)"
   C2: "Salle à sièges fixes"
   C3: "Circulations de lieux publics"
+  C4: "Salle de danse ou de sport"
   C5: "Lieux de foule (concert, tribune)"
   D1: "Commerce de détail"
   D2: "Grand magasin"

@@ -14,10 +14,13 @@ for (const id of lus.keys()) if (elements.filter((e) => e.id === id).length !== 
 export const familleDe = (id: string) => familles.find((f) => f.elements.some((e) => e.id === id))!;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const lien = (id = '') => seul ? `#${id}` : base + (id && `${id}/`);
+// Charges comptées ou non par une page (« cas_charges », dans textes/0-site.md) ; « cas_page » : les mêmes, en deux phrases, pour la note PDF
+export const chargesDe = (id: string) => { const c = site.meta.commun.cas_charges, i = c.pages.split(' ').indexOf(id); if (i < 0) return []; return (c.lignes as string[][]).map(([nom, l, note]) => { if (l.length !== c.pages.split(' ').length || !c.etats[l[i]]) throw new Error(`textes/0-site.md, cas_charges : ligne « ${nom} »`); return { nom, note, etat: l[i], mot: c.etats[l[i]] }; }); };
+const casDe = (id: string) => Object.fromEntries(['S', 'N'].map((e) => [e, chargesDe(id).filter((x) => x.etat === e).map((x) => x.nom).join(' ; ')]));
 // Textes d'un onglet : les mots communs, puis les siens ; « listes » et « champs » s'ajoutent au lieu de se remplacer
 export const textesDe = (id: string) => {
   const m = elements.find((x) => x.id === id)!.meta, c = site.meta.commun, autres = elements.filter((x) => x.id !== 'ouvrage');
-  return { ...c, ...m, listes: { ...c.listes, ...m.listes }, champs: { ...c.champs, ...m.champs }, ...(id === 'ouvrage' ? { elements: Object.fromEntries(autres.map((x) => [x.id, `${familleDe(x.id).nom} : ${x.meta.onglet}`])), liens: Object.fromEntries(autres.map((x) => [x.id, lien(x.id)])) } : {}) };
+  return { ...c, ...m, listes: { ...c.listes, ...m.listes }, champs: { ...c.champs, ...m.champs }, groupes: { ...c.groupes, ...m.groupes }, aides: { ...c.aides, ...m.aides }, cas_charges: undefined, cas_page: casDe(id), ...(id === 'ouvrage' ? { elements: Object.fromEntries(autres.map((x) => [x.id, `${familleDe(x.id).nom} : ${x.meta.onglet}`])), liens: Object.fromEntries(autres.map((x) => [x.id, lien(x.id)])) } : {}) };
 };
 // Guides PDF : copiés dans public/guides par « just publier »
 export const documents = (site.meta.documents as { guide: string; fichier: string; titre: string; texte: string }[]).map((d) => {

@@ -11,14 +11,17 @@ champs:
   qt: "Toiture : neige ou entretien"
   plus: "Autre charge permanente sur le poteau"
   plusm: "Autre charge permanente sur le mur"
+  p0q: "ψ₀ des planchers"
+  p0n: "ψ₀ de la toiture"
   hm: "Hauteur du mur, par étage"
   gm: "Poids du mur, par m² de face"
   cb: "De la charge au bout du mur"
 aides:
   niveaux: "Le plancher et sa charge viennent de l'onglet Plancher dalle pleine ou Poutrelles-hourdis. Majoration : 1 si les poutres sont coupées sur le poteau ; 1,25 pour une poutre continue à deux travées égales, sur l'appui du milieu."
-  toiture: "0 si le poteau ou le mur ne porte pas la toiture."
+  toiture: "0 si le poteau ou le mur ne porte pas la toiture. ψ₀ (EN 1990, tableau A1.1) : 0,7 pour l'habitation, les bureaux, le public et les commerces, 1 pour le stockage ; neige : 0,5 jusqu'à 1 000 m d'altitude, 0,7 au-dessus ; entretien seul : 0."
   mur: "Ordre de grandeur, à recalculer d'après votre mur : l'épaisseur en m, multipliée par le poids du matériau en kN/m³ (béton armé : 25)."
 listes:
+  cumul: { titre: "Planchers et toiture chargés en même temps", v_entier: "Tout en entier (prudent)", v_psi0: "Une charge entière, l'autre réduite par ψ₀" }
   chaine: { titre: "Par où descend la charge ?", v_poteau: "Dalle, poutre, poteau, semelle isolée", v_mur: "Poutrelles, mur, semelle filante" }
   place: { titre: "Place du poteau", v_interieur: "À l'intérieur", v_rive_dalle: "En rive, au bout de la dalle", v_rive_poutre: "En rive, au bout de la poutre", v_angle: "Dans un angle" }
   noeud: { titre: "Moment transmis par la poutre au poteau", v_rive: "Seulement en rive de poutre ou dans un angle", v_toujours: "Toujours (prudent, comme dans le guide)", v_jamais: "Aucun : poutre simplement posée" }

@@ -388,7 +388,7 @@ Le détail des renforts est dans le {renvoi:ch-db-renforts}.
 - Dalles et poutres sont calculées sur deux appuis simples. Si elles sont continues, les aciers supérieurs sur appuis et le tranchant à ces appuis restent à vérifier.
 - Poteaux, semelles et sol : la charge doit être suivie jusqu'en bas ({renvoi:ch-db-bilan}).
 - Trémies, bords libres, charge près d'une ouverture, porte-à-faux.
-- Ancrage des barres, liaison entre dalle et poutre, ouverture des fissures, feu, chocs, vibrations, chariots en mouvement.
+- Ancrage des barres, liaison entre dalle et poutre, ouverture des fissures, feu, chocs, vibrations, freinage des chariots.
 - Corrosion et fissures existantes : elles diminuent la résistance calculée ici.
 
 Hypothèses : coefficients 1,35 et 1,5 ; béton 1,5 ; acier 1,15 ; humidité 50 %, chargement à 28 jours ; charge d'une machine considérée comme permanente pour les flèches ; bande de dalle sous charge concentrée par analogie avec l'EN 1994-1-1, 9.4.3 ; v<sub>min</sub> à sa valeur recommandée, annexe nationale française à vérifier. Avec un fck supérieur à 27 MPa, le fluage est un peu surestimé, donc les flèches aussi. Autour d'une machine, le stockage saisi est compté partout, même sous la machine.

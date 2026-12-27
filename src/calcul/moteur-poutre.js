@@ -1,5 +1,6 @@
 // moteur-poutre.js — poutre rectangulaire ou en té sur deux appuis simples, aciers relevés (Eurocode 2).
 import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantCadres, tranchantSans, fluage, section, reprise, ancrage, appuis, diagM, maxi, fleches, cherche } from "./moteur.js";
+import { resume, ROUE, CARRE } from "./moteur-usage.js";
 
 // I : L, b, h, hf, beff, d, s, x en m ; As, Asw en m² ; g (hors poids propre), q en kN/m ; Q en kN ; k : multiplicateur de la charge étudiée
 // Facultatifs : cg, cd (1 : la poutre continue à gauche, à droite), Ash, dh (chapeaux) ; na, phi, la, crosse (barres du bas à l'appui) ; Asp, dp (aciers ajoutés)
@@ -16,6 +17,10 @@ export function verifier(I, k = 1, o = {}) {
   const Vs = Math.max(I.cg ? 0 : Ag + dV, I.cd ? 0 : Ad - dV), K = I.na && Vs > 0 ? ancrage(Vs, T, I.na, I.phi, I.la, I.fck, fyd, I.crosse) : null;
   if (K) V.push({ id: "K", taux: K.taux, a: K.lbd * 100, b: I.la * 100, u: "cm", r: 1 });
   const VRc = tranchantSans((I.na && I.n ? Math.min(1, I.na / I.n) : 1) * I.As, I.b, I.d, I.fck).VRd;          // béton seul (6.2.2), avec les barres qui arrivent sur l'appui
+  if (I.mode === "repartie" && !o.mobile) {                                // charges mobiles : l'essieu entier sur l'élément, en un point (prudent) ; Qk seule
+    const calcul = (Q, q, x) => verifier({ ...I, mode: "ponctuelle", Q, q, x }, 1, { n: 120, sansFleche: true, mobile: true }).V;
+    if (I.chariot) V.push(...resume("h", [L / 2, ROUE / 2].map(x => calcul(I.chariot.phi * I.chariot.axe, q, x)))); if (I.Qk > 0 && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(x => calcul(I.Qk, 0, x))));
+  }
   const r = { V, H, souple, VRc, Ma, K, As, dm, te, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
   if (!o.sansFleche) {
     const perim = beff + (te ? beff - I.b : 0) + 2 * (I.h - hf) + (te ? 0 : I.b), h0 = 2 * (beff * hf + I.b * (I.h - hf)) / perim * 1000;   // te : dessus et dessous de dalle, joues, sans le dessous de l'âme
@@ -28,7 +33,7 @@ export function verifier(I, k = 1, o = {}) {
   return r;
 }
 export function admissible(I) {
-  const J = { ...I, [I.mode === "ponctuelle" ? "Q" : "q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, n: 240 }).V, 20);
+  const J = { ...I, [I.mode === "ponctuelle" ? "Q" : "q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, n: 240, sansQk: true }).V, 20);
   return { resistance: max(true), tout: max(false) };
 }
 // Armatures nécessaires sous la charge étudiée, et barres du commerce qui conviennent, de la plus juste à la plus forte.

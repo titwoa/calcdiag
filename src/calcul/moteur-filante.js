@@ -10,6 +10,8 @@ export function verifier(I, k = 1) {
   const fcd = I.fck / GC, fyd = I.fyk / GS, Ld = I.P ? longueur(I.P) : 1, NG = I.NG + (I.P ? I.P.G / Ld : 0), NQ = I.NQ * k + (I.P ? I.P.Q / Ld : 0), NEd = GG * NG + GQ * NQ, Nser = NG + NQ, pp = 25 * I.B * I.h, terre = I.gt * (I.B - I.t) * I.ht;
   const W = pp + terre, ec = (N, w) => I.ex * N / (N + w), e = ec(Nser, W), eu = ec(NEd, GG * W), ie = Math.max(.01, 1 - 2 * e / I.B), ieu = Math.max(.01, 1 - 2 * eu / I.B);
   const p = (Nser + W) / I.B, pu = (NEd + GG * W) / I.B, ter = { D: I.h + I.ht, ...(I.terrain || { methode: "etude", qadm: I.sol }) }, G = portance(ter, I.B, Infinity, p, pu, ie, ieu);
+  // Mur décalé : le poids de la semelle et des terres recentre la charge ; à l'ELU il est aussi compté à 1,0 (EN 1990, tableau A1.2 (B)), et la plus sévère des deux vérifications est gardée
+  let fav = null; if (I.ex > 0) { const eu1 = ec(NEd, W), i1 = Math.max(.01, 1 - 2 * eu1 / I.B), G1 = portance(ter, I.B, Infinity, p, (NEd + W) / I.B, ie, i1), a = G.V.findIndex(v => v.id === "U"); if (a >= 0 && G1.V[a].taux > G.V[a].taux) { G.V[a] = G1.V[a]; G.ieu = i1; fav = { eu: eu1, ieu: i1, pu: (NEd + W) / I.B }; } }
   // Débord : moitié de ce qui dépasse, plus le décalage ; pression du sol due au mur, sur la largeur utile
   const deb = (I.B - I.t) / 2, iN = Math.max(.01, 1 - 2 * I.ex / I.B), pd = NEd / (I.B * iN), rigide = I.d >= deb / 2, Td = pd * I.B * (I.B - I.t) / (8 * I.d), Rd = I.As * fyd * 1000;
   const V = [...G.V]; let C = null, M = null, T = null;
@@ -21,7 +23,7 @@ export function verifier(I, k = 1) {
     V.push({ id: "M", taux: M.MEd / R.MRd, a: M.MEd, b: R.MRd, u: "kN·m/m", r: 1 }, { id: "V", taux: VEd / v.VRd, a: VEd, b: v.VRd, u: "kN/m", r: 1 });
   }
   qualifier(V, [[I.fck < FCK_MIN, ["C", "X", "M", "V"], "hors", "beton"], [M && !M.R.plast, ["M"], "hors"], [lisses(I), ["X", "M", "V"], "nonv", I.barre]]);
-  return { V, fcd, fyd, Ld: I.P ? Ld : 0, NG, NQ, NEd, Nser, pp, terre, p, pu, pd, e, ie, ieu, deb, rigide, Td, Rd, C, M, T, G, ter, ...enfoncement(I, ter, I.B, Math.max(1, I.L / I.B), (NG + (I.psi2 ?? 1) * NQ + W) / I.B, (I.N0 || 0) > 0 ? (I.N0 + W) / I.B : 0) };
+  return { V, fav, fcd, fyd, Ld: I.P ? Ld : 0, NG, NQ, NEd, Nser, pp, terre, p, pu: fav?.pu ?? pu, pd, e, ie, ieu: fav?.ieu ?? ieu, deb, rigide, Td, Rd, C, M, T, G, ter, ...enfoncement(I, ter, I.B, Math.max(1, I.L / I.B), (NG + (I.psi2 ?? 1) * NQ + W) / I.B, (I.N0 || 0) > 0 ? (I.N0 + W) / I.B : 0) };
 }
 export const admissible = I => cherche(k => verifier({ ...I, NQ: 1 }, k).V);
 // Aciers en travers nécessaires sous la charge étudiée (m²/m) : bielles si la semelle est épaisse, sinon flexion et tranchant du débord. calcul : null si le débord ne tient avec aucune quantité d'acier. repart : barres le long du mur, 20 % des aciers en travers (9.3.1.1 (2))

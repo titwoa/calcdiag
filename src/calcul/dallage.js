@@ -1,6 +1,7 @@
 // dallage.js — onglet « Dallage » : dallage non armé posé sur le sol. Les textes sont dans textes/2-dallage.md.
-import { ensemble, admissibleIci, lignes, carte, pieds, avecSol } from "./moteur-dallage.js";
-import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, briseeH, etiquette, tableau, borne, pas5, liste, cadre } from "./commun.js";
+import { ensemble, chariot, admissibleIci, lignes, carte, pieds, avecSol } from "./moteur-dallage.js";
+import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, briseeH, etiquette, tableau, borne, pas5, liste, cadre, derouleUsage } from "./commun.js";
+import { chariotDe, cachesUsage, CHARIOT, TRAFICS } from "./moteur-usage.js";
 
 export const champs = {
   geometrie: [["H", "cm", 15.8, 8, 60], ["fck", "MPa", 25, 12, 40], ["X", "m", 36, 2, 200], ["Y", "m", 24, 2, 200], ["sx", "m", 6, 1, 30], ["sy", "m", 6, 1, 30], ["fx", "m", 18, 1, 200], ["fy", "m", 12, 1, 200]],
@@ -8,6 +9,7 @@ export const champs = {
     ["e2", "m", 1.64, .1, 30, 1], ["E2", "MPa", 5.9, .3, 500], ["EM", "MPa", 2.9, .2, 300], ["al", "", .5, .2, 1], ["q2", "MPa", 2.2, .1, 100], ["i2", "mm/coup", 45, .5, 200], ["k2", "", 2.67, .3, 10], ["E3", "MPa", 80, .3, 1000, 1]],
   etat: [["wf", "mm", 0, 0, 20], ["df", "mm", 0, 0, 50]],
   charge: [["q", "kN/m²", 16.7, 0, 500], ["Q", "kN", 20, 0, 500], ["plat", "cm", 20, 5, 100], ["a", "m", 1.6, .1, 12], ["c", "m", 1, .1, 12], ["x", "m", 9, 0, 200], ["y", "m", 9, 0, 200]],
+  usage: [["essieu", "kN", 26, 1, 300], ["voie", "m", .85, .3, 3]],
 };
 const GENRES = ["scie", "coupe"], ESSAIS = ["pressio", "panda", "dcp", "module"], VUS = { pressio: ["E1", "EM", "al"], panda: ["q1", "k1", "q2", "k2"], dcp: ["i1", "k1", "i2", "k2"], module: ["E1", "E2"] }, TOUJOURS = ["e1", "e2", "E3"];
 // Modules des couches selon l'essai choisi
@@ -136,22 +138,22 @@ export default ({ $, t, C }) => {
       if (r.A) { li(c("angle"), "Q<sub>e</sub> = (1 − ω) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f2(r.A.om)} ; ${c(r.A.Qe <= r.A.Qs ? "en_l_air" : "pose", { q: f1(r.A.Qs) })}`, `${f1(r.A.Qe)} kN`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.A.M)} / ${fr(I.H, 3)}² = ${f2(r.A.sigma)} MPa, pour ${f2(r.sl)}`, taux("A")); }
       if (!r.B && !r.A) li(c("loin"), c("loin_f"), "", "—");
     }
-    $("calcul").innerHTML = html();
+    derouleUsage(t, { h3, li }, r.V, chariotDe(E, C), 0, true); $("calcul").innerHTML = html();
   }
-  const caches = (E, m, C) => champs.sol.map(c => c[0]).filter(k => !(TOUJOURS.includes(k) || VUS[C.essai].includes(k)) || (!E.e1 && ["E1", "q1", "i1", "k1"].includes(k)));
+  const caches = (E, m, C) => [...cachesUsage(C, m), ...champs.sol.map(c => c[0]).filter(k => !(TOUJOURS.includes(k) || VUS[C.essai].includes(k)) || (!E.e1 && ["E1", "q1", "i1", "k1"].includes(k)))];
   return {
     champs, modes: ["repartie", "machine", "pied"], mode0: "machine", visible: { repartie: ["q"], machine: ["Q", "plat", "a", "c", "x", "y"], pied: ["Q", "plat", "x", "y"] },
-    choix: { essai: ["panda", "pressio", "dcp", "module"], scie: ["1", "0"], coupe: ["0", "1"] }, caches, plies: ["etat"],
+    choix: { chariot: CHARIOT, trafic: TRAFICS, essai: ["panda", "pressio", "dcp", "module"], scie: ["1", "0"], coupe: ["0", "1"] }, caches, plies: ["etat", "usage"],
     communs: { fck: "fck", q: "q", Q: "Q", plat: "plat", essai: "methode", q2: "qd", EM: "EM", al: "al" }, traduire: { essai: { penetro: "panda", etude: "" } },
-    genres: { H: "epaisseur", fck: "beton", q2: "module", i2: "module", EM: "module", E2: "module", E1: "module", q1: "module", i1: "module", Q: "charge", q: "charge" },
-    aides: { geometrie: cadre(GENRES.map(c => liste(t, c, ["1", "0"], true)).join("")), sol: liste(t, "essai", ["pressio", "panda", "dcp", "module"]) + '<p class="aide avant" data-id="aideEssai"></p>' },
-    evaluer(E, mode) { prendre(); const I = entrees(E, mode, essai, { ...relie }), [dx, dy] = mode === "machine" ? [I.a / 2, I.c / 2] : [0, 0]; if (mode !== "repartie") { if (2 * dx > I.X || 2 * dy > I.Y) return null; I.x = borne(I.x, dx, I.X - dx); I.y = borne(I.y, dy, I.Y - dy); } return ensemble(I).V; },
+    genres: { essieu: "charge", H: "epaisseur", fck: "beton", q2: "module", i2: "module", EM: "module", E2: "module", E1: "module", q1: "module", i1: "module", Q: "charge", q: "charge" },
+    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "trafic", TRAFICS)}`, geometrie: cadre(GENRES.map(c => liste(t, c, ["1", "0"], true)).join("")), sol: liste(t, "essai", ["pressio", "panda", "dcp", "module"]) + '<p class="aide avant" data-id="aideEssai"></p>' },
+    evaluer(E, mode) { prendre(); const I = entrees(E, mode, essai, { ...relie }), [dx, dy] = mode === "machine" ? [I.a / 2, I.c / 2] : [0, 0]; if (mode !== "repartie") { if (2 * dx > I.X || 2 * dy > I.Y) return null; I.x = borne(I.x, dx, I.X - dx); I.y = borne(I.y, dy, I.Y - dy); } return [...ensemble(I).V, ...chariot({ ...I, chariot: chariotDe(E, C) })]; },
     calculer(E_, mode_) {
       E = E_; mode = mode_; prendre(); $("aideEssai").textContent = t("aides_essais." + essai);
       const I = entrees(E, mode, essai, { ...relie }), [dx, dy] = demi(I), avis = [], seul = mode !== "repartie";
       if (seul && (2 * dx > I.X || 2 * dy > I.Y)) return { bloque: [t("alertes.trop_grande")] };
       if (seul) { const x = borne(I.x, dx, I.X - dx), y = borne(I.y, dy, I.Y - dy); if (Math.abs(x - I.x) + Math.abs(y - I.y) > 1e-6) avis.push(t("alertes.ramenee")); I.x = x; I.y = y; }
-      const r = ensemble(I), p = Math.max(...r.V.map(v => v.taux));
+      const r = ensemble(I); r.V.push(...chariot({ ...I, chariot: chariotDe(E, C) })); const p = Math.max(...r.V.map(v => v.taux));
       const A = trace(I, r); plan(I, r, A); joints(); coupe(I, r, A); const mou = doute(I); deroule(I, r);
       if (essai === "panda" || essai === "dcp") avis.push(t(essai === "dcp" ? "alertes.calage_dcp" : "alertes.calage"));
       if (Math.max(mou, p) > 1 && p <= 1) avis.push(t("alertes.sol_mou", { t: fr(mou) }));

@@ -187,3 +187,6 @@ button, select, .champ, .detail input, .detail select { border-radius:9px; } .ba
 /* Téléphone : le verdict reste visible pendant la saisie (revue du 27 décembre 2026, D1) */
 .rappel { display:none; }
 @media screen and (max-width:900px) { .rappel { display:block; position:fixed; top:8px; right:8px; z-index:20; max-width:70vw; padding:6px 14px; border:1px solid var(--trait); border-radius:99px; background:#fff; box-shadow:0 2px 8px #0003; font:inherit; font-size:.9rem; text-align:left; } }
+/* Charges comptées ou non */
+.comprendre .tableau td, .comprendre .tableau th { padding-left:8px; }
+.cas-C { color:#2e7d5b; font-weight:700; } .cas-S { color:#9a6200; font-weight:700; } .cas-N { color:#b52a2a; font-weight:700; } .cas-O { color:var(--discret); }

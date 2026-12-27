@@ -1,7 +1,8 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
 import { diagV, reste } from "./moteur.js";
 import { verifier, admissible, armatures } from "./moteur-poutre.js";
-import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes } from "./commun.js";
+import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes, derouleUsage } from "./commun.js";
+import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 export const champs = {
   geometrie: [["L", "m", 7.2, 1, 20], ["b", "cm", 25, 8, 100], ["h", "cm", 55, 12, 200], ["beff", "cm", 224, 0, 600], ["hf", "cm", 16, 0, 60]],
@@ -11,10 +12,11 @@ export const champs = {
   etat: [["r", "mm", 0, 0, 40], ["rc", "mm", 0, 0, 16], ["wf", "mm", 0, 0, 20], ["fm", "mm", 0, 0, 200]],
   renfort: [["nr", "nb", 0, 0, 20], ["or", "mm", 16, 6, 40], ["dr", "cm", 58, 8, 220]],
   charge: [["g", "kN/m", 12, 0, 300, 1], ["q", "kN/m", 7.5, 0, 300], ["Q", "kN", 40, 0, 2000], ["x", "m", 3.6, 0, 20], ["psi2", "", .8, 0, 1]],
+  usage: [["Qk", "kN", 0, 0, 50], ["essieu", "kN", 26, 1, 300], ["voie", "m", .85, .3, 3]],
 };
 export default ({ $, t, C }) => {
   let E, mode, ech = 1;
-  const donnees = () => ({ mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: E.nr * aire(E.or), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
+  const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, n: E.n, o: reste(E.o, E.r), oc: E.oc, br: E.br, L: E.L, b: E.b / 100, h: E.h / 100, beff: C.forme === "te" ? E.beff / 100 : 0, hf: C.forme === "te" ? E.hf / 100 : 0, As: E.n * aire(reste(E.o, E.r)), d: E.d / 100, cg: +(C.cont !== "0"), cd: +(C.cont === "2"), Ash: E.nh * aire(E.oh), dh: E.dh / 100, na: E.na, phi: reste(E.o, E.r) / 1000, la: E.la / 100, crosse: +C.bout, Asp: E.nr * aire(E.or), dp: E.dr / 100, Asw: E.br * aire(reste(E.oc, E.rc)), s: E.ec / 100, fck: E.fck, fyk: E.fyk, barre: C.barre, g: E.g, q: E.q, Q: E.Q, x: E.x, psi2: E.psi2 });
 
   const erreurs = I => [...(I.d >= I.h || (I.cg && I.dh >= I.h) ? ["d"] : []), ...(I.hf >= I.h ? ["hf"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
@@ -101,12 +103,12 @@ export default ({ $, t, C }) => {
     li(c("minimum"), "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) b d (9.2.1.1)", "", `${f2(Z.min * 1e4)} cm²`);
     if (Z.choix[0]) li(c("commerce"), `${Z.choix[0].n} HA ${Z.choix[0].o}${Z.choix[0].lits > 1 ? `, ${t("vues.armatures.lits")}` : ""}`, `M<sub>Rd</sub> = ${f1(Z.choix[0].MRd)} kN·m, d = ${f1(Z.choix[0].d * 100)} cm`, `${f2(Z.choix[0].A * 1e4)} cm²`);
     li(c("cadres_requis"), "A<sub>sw</sub> / s = V<sub>Ed</sub> / (0,9 d f<sub>yd</sub> × 2,5), au moins 0,08 √f<sub>ck</sub> b / f<sub>yk</sub> (9.2.2)", Z.bielles ? `${f2(Z.calcul * 1e4)} ; ${f2(Z.wmin * 1e4)} cm²/m` : c("impossible_v"), Z.bielles ? `${f2(Z.aw * 1e4)} cm²/m` : "—");
-    $("calcul").innerHTML = html();
+    derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {
-    choix: { barre: BARRE, forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"] }, plies: ["appuis", "etat", "renfort"], caches: (E, m, C) => [...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"])],
-    communs: { fck: "fck", fyk: "fyk", barre: "barre", Q: "Q", psi2: "psi2" }, genres: { L: "portee", h: "epaisseur", d: "d", dh: "d", fck: "beton", fyk: "acier", g: "charge", q: "charge", Q: "charge" }, anciens: (s, choix) => { if (!s.choix?.forme && s.E?.beff > s.E?.b && s.E?.hf > 0) choix.forme = "te"; anciennes(s, choix); },      // relevés d'avant ce choix : la dalle comptait
-    aides: { materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
+    choix: { chariot: CHARIOT, pneus: PNEUS, barre: BARRE, forme: ["rect", "te"], cont: ["0", "1", "2"], bout: ["0", "1"] }, plies: ["appuis", "etat", "renfort", "usage"], caches: (E, m, C) => [...cachesUsage(C, m, ["repartie"]), ...(C.forme === "te" ? [] : ["beff", "hf"]), ...(C.cont === "0" ? ["nh", "oh", "dh"] : []), ...(C.cont === "2" ? ["na", "la", "bout"] : []), ...(E.nr ? [] : ["or", "dr"])],
+    communs: { Qk: "Qk", fck: "fck", fyk: "fyk", barre: "barre", Q: "Q", psi2: "psi2" }, genres: { essieu: "charge", Qk: "charge", L: "portee", h: "epaisseur", d: "d", dh: "d", fck: "beton", fyk: "acier", g: "charge", q: "charge", Q: "charge" }, anciens: (s, choix) => { if (!s.choix?.forme && s.E?.beff > s.E?.b && s.E?.hf > 0) choix.forme = "te"; anciennes(s, choix); },      // relevés d'avant ce choix : la dalle comptait
+    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, materiaux: liste(t, "barre", BARRE), geometrie: liste(t, "forme", ["rect", "te"]), appuis: liste(t, "cont", ["0", "1", "2"]) + liste(t, "bout", ["0", "1"]) },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; I.x = Math.min(I.x, I.L); [E, mode] = g; return non ? null : verifier(I, 1, { n: 360 }).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
     champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] },

@@ -2,6 +2,7 @@
 // Sources : EN 1993-1-1:2005 (tableaux 3.1, 5.2, 6.3 et 6.4 ; 6.2.5, 6.2.6, 6.2.8, 6.3.2.2) ; EN 1993-1-5:2006 (6 et 7.2) ; propriétés : catalogue ArcelorMittal V2026-3, p. 176 et 177.
 // Unités : kN, m ; contraintes en MPa. γM0 = γM1 = 1,0. Poids volumique PV : 7 850 kg/m³, comme les masses du catalogue.
 import { GG, GQ, appuis, diagM, diagV, momentEn, maxi, deformee, cherche } from "./moteur.js";
+import { resume, ROUE, CARRE } from "./moteur-usage.js";
 export const E = 210000, G = 81000, PV = 7.85 * 9.81, NUANCES = { S235: [235, 215], S275: [275, 255], S355: [355, 335] };        // fy pour t ≤ 40 mm, puis 40 < t ≤ 80 mm
 export const limite = (nuance, tf, fy) => NUANCES[nuance] ? NUANCES[nuance][tf > .04 ? 1 : 0] : fy;
 
@@ -58,6 +59,10 @@ export function verifier(I, k = 1, o = {}) {
   const V = [{ id: "M", taux: tM, a: MEd, b: MRd, u: "kN·m", r: 1 }, { id: "V", taux: VEd / Vpl, a: VEd, b: Vpl, u: "kN", r: 1 }, { id: "D", taux: MEd / MbRd, a: MEd, b: MbRd, u: "kN·m", r: 1 }];
   if (W) V.push({ id: "W", taux: F / W.FRd, a: F, b: W.FRd, u: "kN", r: 1 }, { id: "I", taux: (F / W.FRd + .8 * n1) / 1.4, a: F / W.FRd + .8 * n1, b: 1.4, u: "", r: 1 });
   V.push({ id: "R", taux: VEd / B.FRd, a: VEd, b: B.FRd, u: "kN", r: 1 });
+  if (I.mode === "repartie" && !o.mobile) {                                // charges mobiles : l'essieu entier sur l'élément, en un point (prudent) ; Qk seule
+    const calcul = (Q, q, x) => verifier({ ...I, mode: "pied", Q, q, x, plat: ROUE }, 1, { n: 120, sansFleche: true, mobile: true }).V;
+    if (I.chariot) V.push(...resume("h", [L / 2, ROUE / 2].map(x => calcul(I.chariot.phi * I.chariot.axe, q, x)))); if (I.Qk > 0 && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(x => calcul(I.Qk, 0, x))));
+  }
   const r = { S, C, fy, g, q, Q, F, pieds, elu, els, M, R, MEd, VEd, Vpl, Mc, MRd, D, MbRd, W, B, n1, V };
   if (!o.sansFleche) {
     const s = { I1: S.Iy, I2: S.Iy }, w = deformee(L, diagM(L, els), s, Infinity, E), w0 = deformee(L, diagM(L, cas(1, 0, 0)), s, Infinity, E), ajout = maxi(w.map((x, i) => x - w0[i])), max = maxi(w);
@@ -66,7 +71,7 @@ export function verifier(I, k = 1, o = {}) {
   return r;
 }
 export function admissible(I) {
-  const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, n: 120 }).V, 20);
+  const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, n: 120, sansQk: true }).V, 20);
   return { resistance: max(true), tout: max(false) };
 }
 // Le profilé le plus léger de chaque série qui passe toutes les vérifications ; liste : [{ nom, h, b, tw, tf, r }] en mm ; nuance : fonction épaisseur (m) -> fy

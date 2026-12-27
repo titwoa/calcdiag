@@ -1,7 +1,10 @@
 // moteur-plaque.js — plaque rectangulaire posée sur ses quatre côtés (séries de Navier, coefficient de Poisson nul : béton fissuré). Contrôlée par différences finies dans controle_plancher.py.
 const M = 45, PI = Math.PI;                                    // termes de la série, dans chaque sens
 // rects : [[p (kN/m²), x1, x2, y1, y2]] ; xs, ys : points. Renvoie w·EI, mx, my, mxy (kN·m³ et kN·m/m) à chaque point [i][j]
-export function plaque(Lx, Ly, rects, xs, ys) {
+// Les derniers résultats sont gardés : les doutes et la charge admissible redemandent les mêmes plaques (résultats à ne pas modifier)
+const vus = new Map();
+export function plaque(...a) { const c = JSON.stringify(a); let r = vus.get(c); if (!r) { if (vus.size > 800) vus.clear(); vus.set(c, r = series(...a)); } return r; }
+function series(Lx, Ly, rects, xs, ys) {
   const bande = (L, a, b) => Array.from({ length: M }, (_, k) => { const m = k + 1; return (Math.cos(m * PI * a / L) - Math.cos(m * PI * b / L)) * 2 / (m * PI); });
   const R = rects.map(([p, a, b, c, d]) => [p, bande(Lx, Math.max(0, a), Math.min(Lx, b)), bande(Ly, Math.max(0, c), Math.min(Ly, d))]).filter(r => r[0]);
   const trig = (L, pts, f) => pts.map(x => Array.from({ length: M }, (_, k) => f((k + 1) * PI * x / L))), sx = trig(Lx, xs, Math.sin), cx = trig(Lx, xs, Math.cos), sy = trig(Ly, ys, Math.sin), cy = trig(Ly, ys, Math.cos);

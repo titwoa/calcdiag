@@ -2,6 +2,7 @@
 // Sources : EN 1995-1-1:2004+A1:2008 (tableaux 2.3, 3.1, 3.2 et 7.2 ; 2.2.3, 2.3.2.2, 3.2, 3.4, 6.1.5 à 6.1.7, 8.1.4, 8.2, 8.5.1) ; EN 1993-1-1:2005 (6.2) ; EN 1993-1-8:2005 (tableaux 3.1, 3.3, 3.4 et 3.7 ; 3.9) ; profils-u.json ; déclaration de performances Kerto LVL S-beam du 10 juillet 2023.
 // Unités : kN, m ; contraintes en MPa ; masses volumiques en kg/m³. γM bois et assemblages bois 1,3 ; lamibois 1,2 ; γM0 = 1,0 ; γM2 = 1,25.
 import { GG, GQ, maxi, cherche, deformee, N } from "./moteur.js";
+import { resume, CARRE } from "./moteur-usage.js";
 import { E as EA, limite } from "./moteur-acier.js";
 export const CLASSES = { C18: { fm: 18, fv: 3.4, fc: 2.2, E: 9000, rk: 320, rm: 380 }, C24: { fm: 24, fv: 4, fc: 2.5, E: 11000, rk: 350, rm: 420 }, D24: { fm: 24, fv: 4, fc: 7.8, E: 10000, rk: 485, rm: 580, dur: true } };      // NF EN 338, d'après le guide du Codifab
 export const KERTO = { fm: 44, s: .12, fv: 4.2, E: 13800, rk: 480, rm: 510 };
@@ -110,6 +111,7 @@ export function verifier(I, k = 1, o = {}) {
       r.X = P; if (P.jeu) wj = D.x.reduce((s, z) => s + P.theta * z * (L - z) / L, 0) * 1000;
     }
   }
+  if (seul && I.Qk > 0 && !o.mobile && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(x => verifier({ ...I, mode: "ponctuelle", Q: I.Qk, q: 0, x }, 1, { sansFleche: true, mobile: true }).V), ["bM", "bV", "bR", "rM", "rV", "lB", "lE", "lF", "xB", "xW", "xP", "xV", "xN", "xS"]));      // Qk seule, entière sur la solive (prudent)
   r.wj = wj;
   if (!o.sansFleche) {
     const l = (u, P, EI) => i => (u * U.wu[i] + P * U.wp[i]) / EI, pose = seulg ? g : 0, com = (seulg ? 0 : g) + gr, s2 = I.psi2, EIi = Ew + Er, EIf = Ewf + Erf, qs = Q;
@@ -137,7 +139,7 @@ export function regler(I) {
   L.sort((a, b) => (R.X.plats === "deux" ? 2 : 1) * (a[0] - b[0]) + a[1] - b[1]); let m = null;
   for (const c of L) { const J = avec(...c), t = pireEcl(verifier(J, 1, { sansFleche: 1 })); if (t <= 1) return J; if (!m || t < m.t - 1e-9) m = { t, J }; } return m.J;
 }
-export function admissible(I) { const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans }).V, 18); return { resistance: max(true), tout: max(false) }; }
+export function admissible(I) { const J = { ...I, [I.mode === "repartie" ? "q" : "Q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, sansQk: true }).V, 18); return { resistance: max(true), tout: max(false) }; }
 // Renforts qui conviennent : le plus léger de chaque série, pour une pièce puis deux ; boulons d'éclisse choisis par regler(). R0 : réglages communs du renfort
 export function proposer(I, R0, liste, epaisseurs, hk) {
   const L = [], essai = (S, n) => { const J = { ...I, R: { ...R0, S, n, X: { ...R0.X, nf: R0.X.nf || 3, nw: R0.X.nw || 4 } } }, r0 = verifier(J); if (r0.V.some(v => v.ou !== "eclisse" && v.taux > 1)) return null; const K = regler({ ...J, R: { ...J.R, X: R0.X } }), r = verifier(K), taux = pireDe(r); return taux > 1 ? null : { S, n, nf: r.D.x.length ? K.R.X.nf : 0, nw: K.R.X.nw, pieces: r.D.n * n, poids: r.D.poids, m: S.m * n, taux }; };

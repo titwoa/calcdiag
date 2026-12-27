@@ -1,6 +1,7 @@
 // moteur-plancher.js — dalle en béton armé sur poutres en té, sous charge répartie, machine, pied ou îlot.
 import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantSans, tranchantCadres, reprise, poinconnement, fluage, section, appuis, diagM, maxi, deformee, fleches, cherche } from "./moteur.js";
 import { plaque, deuxSens } from "./moteur-plaque.js";
+import { resume, ROUE, CARRE } from "./moteur-usage.js";
 
 // Files de charges : [{Q, bm, bx}] ; largeur entre bm et bx qui égalise flexion porteuse et flexion transversale
 function largeurs(files, am, MRt, long) {
@@ -42,13 +43,27 @@ function flexion4(C, u, c, Rx, Ry) {
 }
 
 // I : données (m, m², kN, MPa) ; cotes : 2 ou 4 côtés portés par des appuis ; k : multiplicateur de la charge étudiée
+// Charges mobiles : essieu en travers (roues dans la portée de la dalle) ou en long, à mi-portée, près des appuis et sur une poutre. Chaque place garde ses champs de moments d'un calcul à l'autre.
+function mobiles(I, k, o, R) {
+  if (I.mode !== "repartie" || o.mobile) return []; const l = [], S = R.places ??= new Map();
+  const calcul = (Q, plat, q, x, y) => { const c = [plat, x, y].join(); if (!S.has(c)) S.set(c, { ...R, champs4: undefined, places: undefined }); return verifier({ ...I, mode: "essieu", Q, plat, q, fx: x, fy: y }, 1, { R: S.get(c), n: 120, sansFleche: true, mobile: true }).V; };
+  const lot = (id, Q, plat, q, v) => {
+    const deux = v ? [-v / 2, v / 2] : [0], pres = d => Math.min(R.dec + R.ai + plat / 2 + 2 * d, I.e / 2), m = I.e / 2, my = I.Lp / 2, dalle = [m, m + (v || 0) / 4, pres(I.d), pres(I.d) + (v || 0) / 2].flatMap(x => [...(v ? [calcul(Q, plat, q, deux.map(d => x + d), [my])] : []), calcul(Q, plat, q, [x], deux.map(d => my + d))]);
+    if (I.cotes === 4) for (const y of [R.ai + plat / 2 + 2 * I.dr, .15 * I.e, .3 * I.e, .45 * I.e, .6 * I.e]) {      // quatre appuis : la pire place est souvent près du petit côté, à une distance liée à la petite portée
+      const y0 = Math.min(my, y); dalle.push(calcul(Q, plat, q, [m], deux.map(d => Math.min(my, y0 + (v || 0) / 2) + d))); if (v) dalle.push(...[0, .375 * v].map(z => calcul(Q, plat, q, deux.map(d => m + z + d), [y0]))); else dalle.push(calcul(Q, plat, q, [.3 * I.e], [y0]));
+    }
+    const poutre = [my, my + (v || 0) / 4, plat / 2 + (v || 0) / 2].map(y => calcul(Q, plat, q, [0], deux.map(d => y + d))); if (v) poutre.push(calcul(Q, plat, q, deux, [my]), calcul(Q, plat, q, deux, [plat / 2]));
+    l.push(...resume(id + "D", dalle, ["dM", "dT", "dV", "dP"], "dalle"), ...resume(id + "P", poutre, ["pM", "pV"], "poutre"));
+  };
+  if (I.chariot) lot("h", I.chariot.phi * I.chariot.axe / 2, ROUE, I.q * k, Math.min(I.chariot.voie, I.Lp - ROUE)); if (I.Qk > 0 && !o.sansQk) lot("k", I.Qk, CARRE, 0, 0); return l;
+}
 export function verifier(I, k = 1, o = {}) {
   const R = o.R || resistances(I), { L, dec } = R, n = o.n || N, e = I.e;
-  const ponctuel = I.mode === "machine" || I.mode === "pied", ilot = I.mode === "ilot";
+  const ponctuel = ["machine", "pied", "essieu"].includes(I.mode), ilot = I.mode === "ilot";
   const q = I.mode === "repartie" ? I.q * k : I.q, Q = I.Q * k, qs = I.qs * k;
   const psi = ponctuel ? 1 : I.psi2;
-  const files = I.mode === "machine" ? [I.x - I.a / 2, I.x + I.a / 2] : I.mode === "pied" ? [I.x] : [];
-  const rangs = I.mode === "machine" ? [I.y - I.c / 2, I.y + I.c / 2] : [I.y];
+  const files = I.mode === "essieu" ? I.fx : I.mode === "machine" ? [I.x - I.a / 2, I.x + I.a / 2] : I.mode === "pied" ? [I.x] : [];
+  const rangs = I.mode === "essieu" ? I.fy : I.mode === "machine" ? [I.y - I.c / 2, I.y + I.c / 2] : [I.y], ec = rangs.length === 2 ? rangs[1] - rangs[0] : I.c;
   const am = I.plat + 2 * (I.h + I.chape), bmDe = bp => bp + 2 * (I.h + I.chape);
   const pres = p => Math.min(1, Math.max(Math.min(p, L - p) - R.ai - I.plat / 2, 0.5 * I.d) / (2 * I.d));   // 6.2.2 (6) : charge près de l'appui
   const travees = [];
@@ -60,8 +75,8 @@ export function verifier(I, k = 1, o = {}) {
     if (ponctuel) {
       const f = files.filter(X => X >= i * e && X < (i + 1) * e).map(loc); T.pos = f;
       const lot = (pos, coef) => {                   // réunis si leurs largeurs mobilisées se touchent, sinon pied par pied
-        const seul = bmDe(I.plat) + coef * pos * (1 - pos / L), deux = rangs.length === 2 && (seul >= I.c);
-        const bm = bmDe(deux ? I.c + I.plat : I.plat);
+        const seul = bmDe(I.plat) + coef * pos * (1 - pos / L), deux = rangs.length === 2 && (seul >= ec);
+        const bm = bmDe(deux ? ec + I.plat : I.plat);
         return { pos, Q: (deux ? 2 : 1) * Q * GQ, bm, bx: bm + coef * pos * (1 - pos / L), deux };
       };
       const fl = f.map(p => lot(p, 2)), fv = f.map(p => lot(p, 1));
@@ -89,7 +104,7 @@ export function verifier(I, k = 1, o = {}) {
       T.plaque = { ...f, C, c: cu, u: uT, us: ilot ? R.g + I.psi2 * q : uk, cs, retenue: f.t < Math.max(T.tM, T.trans) };
       if (T.plaque.retenue) { T.tM = f.t; T.trans = 0; T.MEd = f.t * R.d.MRd; }
       // Effort tranchant sur les petits côtés : 0,37 p L sous charge étalée (plus grande valeur d'une plaque, quelle que soit sa forme), et le pied le plus proche sur sa largeur d'appui
-      let P = 0; if (ponctuel && T.pos.length) for (const y of rangs) { const p = Math.min(y, I.Lp - y), n = T.pos.length === 2 && bmDe(I.plat) + p * (1 - p / I.Lp) >= I.a ? 2 : 1, b = Math.min(L, bmDe(n === 2 ? I.a + I.plat : I.plat) + p * (1 - p / I.Lp)), pr = Math.min(1, Math.max(p - R.ai - I.plat / 2, .5 * I.dr) / (2 * I.dr)); P = Math.max(P, n * GQ * Q * (1 - p / I.Lp) * pr / b); }
+      let P = 0; if (ponctuel && T.pos.length) for (const y of rangs) { const p = Math.min(y, I.Lp - y), n = T.pos.length === 2 && bmDe(I.plat) + p * (1 - p / I.Lp) >= Math.abs(T.pos[1] - T.pos[0]) ? 2 : 1, b = Math.min(L, bmDe(n === 2 ? Math.abs(T.pos[1] - T.pos[0]) + I.plat : I.plat) + p * (1 - p / I.Lp)), pr = Math.min(1, Math.max(p - R.ai - I.plat / 2, .5 * I.dr) / (2 * I.dr)); P = Math.max(P, n * GQ * Q * (1 - p / I.Lp) * pr / b); }
       T.VEy = ilot ? .37 * L * (R.g * GG + GQ * Math.max(q, qs)) : .37 * uT * L + P; T.tVy = T.VEy / R.vy.VRd;
     }
     travees.push(T);
@@ -118,6 +133,7 @@ export function verifier(I, k = 1, o = {}) {
     ...(po ? [{ id: "dP", ou: "dalle", taux: po.taux, a: po.vEd, b: po.vRd, u: "MPa", r: 1 }] : []),
     { id: "pM", ou: "poutre", taux: P.tM, a: P.MEd, b: R.p.MRd, u: "kN·m", r: 1 },
     { id: "pV", ou: "poutre", taux: PV.tV, a: PV.VEd, b: R.pv.VRd, u: "kN", r: 1 }];
+  V.push(...mobiles(I, k, o, R));
   if (!o.sansFleche) {
     D.f = plus(centre.map(t => { const f = fleches(L, t.casQ, R.g, R.sd, R.McrD, R.Ed); return t.plaque ? reduite(f, t, R, I) : f; }), f => f.max);
     P.f = plus(poutres.map(t => fleches(I.Lp, t.casQ, R.gp, R.sp, R.McrP, R.Ep)), f => f.max);
@@ -140,7 +156,7 @@ function reduite(f, T, R, I) {
 // Plus grande valeur de la charge étudiée : résistance seule, puis résistance et flèches
 export function admissible(I) {
   const R = resistances(I), cle = { repartie: "q", machine: "Q", pied: "Q", ilot: "qs" }[I.mode], J = { ...I, [cle]: 1 };
-  const max = sans => cherche(k => verifier(J, k, { R, sansFleche: sans, n: 240 }).V, 18);
+  const max = sans => cherche(k => verifier(J, k, { R, sansFleche: sans, n: 240, sansQk: true }).V, 18);
   return { resistance: max(true), tout: max(false) };
 }
 // Aciers nécessaires dans la dalle sous la charge étudiée (cm² par mètre), puis barres et treillis du commerce qui conviennent.
@@ -165,7 +181,7 @@ export function armaturesDalle(I, r, panneaux = []) {
   const poses = panneaux.map(p => {
     const As = aire1(p.D) * 1000 / p.E, Asr = aire1(p.d) * 1000 / p.e, d = I.d + (I.o1 - p.D) / 2000, dr = d - (p.D + p.d) / 2000;
     if (As < mini(d) || Asr < (quatre ? mini(dr) : .2 * (X.requis ?? 0)) || p.E / 1000 > s1 + 1e-9 || p.e / 1000 > s2 + 1e-9) return null;
-    const J = { ...I, As, Asr, d, dr }, R2 = { ...resistances(J), champs4: R.champs4 }, v = verifier(J, 1, { R: R2, sansFleche: true, n: 240 }), taux = Math.max(...v.travees.flatMap(T => [T.tM, T.trans]));
+    const J = { ...I, As, Asr, d, dr }, R2 = { ...resistances(J), champs4: R.champs4 }, v = verifier(J, 1, { R: R2, sansFleche: true, n: 240, mobile: true }), taux = Math.max(...v.travees.flatMap(T => [T.tM, T.trans]));
     return taux <= 1 && R2.d.xd <= lim ? { nom: p.nom, annee: p.annee, As, Asr, taux } : null;
   }).filter(Boolean).sort((a, b) => a.As + a.Asr - b.As - b.Asr).slice(0, 4);
   return { quatre, X, Y, poses, s1, s2 };

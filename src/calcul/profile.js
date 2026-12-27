@@ -1,8 +1,9 @@
 // profile.js — onglet « Poutre en profilé ». Les textes sont dans textes/11-profile.md, le catalogue dans src/profils.json.
 import { diagM, diagV } from "./moteur.js";
 import { verifier, admissible, proposer, limite, E as MODULE } from "./moteur-acier.js";
-import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat } from "./commun.js";
+import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, derouleUsage } from "./commun.js";
 import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil } from "./acier.js";
+import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 export const champs = {
   geometrie: [["L", "m", 7.2, .5, 25], ...champsProfil.filter(c => c[0] !== "pe")],
@@ -10,11 +11,12 @@ export const champs = {
   etat: [["pe", "mm", 0, 0, 20], ["fm", "mm", 0, 0, 300]],
   charge: [["g", "kN/m", 12, 0, 500], ["q", "kN/m", 7.5, 0, 500], ["Q", "kN", 40, 0, 3000], ["plat", "cm", 20, 2, 100], ["x", "m", 3.6, 0, 25], ["c", "m", 1, .1, 20]],
   fleches: [["lT", "", 250, 100, 1000], ["lA", "", 500, 100, 2000]],
+  usage: [["Qk", "kN", 0, 0, 50], ["essieu", "kN", 26, 1, 300], ["voie", "m", .85, .3, 3]],
 };
 export default ({ $, t, C, recalculer }) => {
   let E, mode, ech = 1;
   // E.x : premier pied, depuis l'appui gauche ; le moteur attend le milieu des pieds
-  const donnees = () => ({ mode, L: E.L, ...profilDe(E, C), tenue: C.tenue, Lc: E.Lc, la: E.la / 100, plat: E.plat / 100, g: E.g, q: E.q, Q: E.Q, x: E.x + (mode === "machine" ? E.c / 2 : 0), c: E.c, lT: E.lT, lA: E.lA }), demi = I => mode === "machine" ? I.c / 2 : 0;
+  const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, L: E.L, ...profilDe(E, C), tenue: C.tenue, Lc: E.Lc, la: E.la / 100, plat: E.plat / 100, g: E.g, q: E.q, Q: E.Q, x: E.x + (mode === "machine" ? E.c / 2 : 0), c: E.c, lT: E.lT, lA: E.lA }), demi = I => mode === "machine" ? I.c / 2 : 0;
   const erreurs = I => [...(fauxProfil(E) ? ["cotes"] : []), ...(mode === "machine" && I.c >= I.L ? ["ecart"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
     const W = 776, x0 = 96, k = 580 / I.L, h = Math.min(90, Math.max(22, r.S.h * k)), y0 = 84, X = x => x0 + x * k, b = .1 * Math.min(1, I.L / 4), H = y0 + h + (mode === "repartie" ? 82 : 102), tf = Math.max(3, r.S.tf / r.S.h * h); ech = k;
@@ -70,13 +72,13 @@ export default ({ $, t, C, recalculer }) => {
     h3(c("t6"));
     li(c("rigidite"), "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
     li(c("totale"), `L / ${f0(I.lT)}`, `${f1(r.max)} / ${f1(r.limT)} mm`, tx("F")); li(c("ajoutee"), `L / ${f0(I.lA)}`, `${f1(r.ajout)} / ${f1(r.limA)} mm`, tx("A"));
-    $("calcul").innerHTML = html();
+    derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {
     champs, modes: ["repartie", "pied", "machine"], visible: { repartie: ["g", "q"], pied: ["g", "q", "Q", "plat", "x"], machine: ["g", "q", "Q", "plat", "x", "c"] },
-    choix: { nuance: ["S235", "S275", "S355", "autre"], tenue: ["libre", "points", "continue"] }, plies: ["etat", "fleches"], communs: { Q: "Q", plat: "plat" }, genres: { L: "portee", g: "charge", q: "charge", Q: "charge" },
-    caches: (E, m, C) => [...(C.nuance === "autre" ? [] : ["fy"]), ...(C.tenue === "points" ? [] : ["Lc"])],
-    aides: { geometrie: listeProfils(t), appuis: liste(t, "tenue", ["libre", "points", "continue"]) }, branche({ poser }) { brancherProfils($, poser, recalculer); },
+    choix: { chariot: CHARIOT, pneus: PNEUS, nuance: ["S235", "S275", "S355", "autre"], tenue: ["libre", "points", "continue"] }, plies: ["etat", "fleches", "usage"], communs: { Qk: "Qk", Q: "Q", plat: "plat" }, genres: { essieu: "charge", Qk: "charge", L: "portee", g: "charge", q: "charge", Q: "charge" },
+    caches: (E, m, C) => [...cachesUsage(C, m, ["repartie"]), ...(C.nuance === "autre" ? [] : ["fy"]), ...(C.tenue === "points" ? [] : ["Lc"])],
+    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, geometrie: listeProfils(t), appuis: liste(t, "tenue", ["libre", "points", "continue"]) }, branche({ poser }) { brancherProfils($, poser, recalculer); },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = fauxProfil(E) || mode === "machine" && I.c >= I.L; I.x = borne(I.x, demi(I), I.L - demi(I)); [E, mode] = g; if (non) return null; const r = verifier(I, 1, { n: 120 }); return r.C.classe > 3 ? null : r.V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
     calculer(E_, mode_) {

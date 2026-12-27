@@ -8,11 +8,11 @@ import donnees from "../donnees.json";
 
 // [clé, unité, mini, maxi, genre de doute]
 export const communs = {
-  charges: [["q", "kN/m²", 0, 60, "charge"], ["psi2", "", 0, 1], ["Q", "kN", 0, 500, "charge"], ["plat", "cm", 5, 100]],
+  charges: [["q", "kN/m²", 0, 60, "charge"], ["psi2", "", 0, 1], ["Qk", "kN", 0, 50, "charge"], ["Q", "kN", 0, 500, "charge"], ["plat", "cm", 5, 100]],
   materiaux: [["fck", "MPa", 10, 50, "beton"], ["fyk", "MPa", 200, 500, "acier"]],
   sol: [["qadm", "kPa", 10, 2000, "portance"], ["pl", "MPa", .05, 10, "portance"], ["qd", "MPa", .1, 100, "portance"], ["rb", "", 1, 60, "portance"], ["EM", "MPa", .2, 300, "module"], ["al", "", .2, 1]],
 };
-export const USAGES = { A: [2, .3], B: [3, .3], C1: [3, .6], C2: [4, .6], C3: [5, .6], C5: [5, .6], D1: [4, .6], D2: [5, .6], E1: [7.5, .8] };                 // EN 1991-1-1, tableaux 6.2 et 6.4 ; EN 1990, tableau A1.1
+export const USAGES = { A: [2, .3, 2], B: [3, .3, 4.5], C1: [3, .6, 4], C2: [4, .6, 4], C3: [5, .6, 4], C4: [5, .6, 7], C5: [5, .6, 4.5], D1: [4, .6, 4], D2: [5, .6, 7], E1: [7.5, .8, 7] };                 // EN 1991-1-1, tableaux 6.2 et 6.4 ; EN 1990, tableau A1.1
 export const ACIERS = { lisse: [235], ha58: [380], ha66: [390], ha83: [400], ha95: [500], ha_inconnu: [400, 390, 400], tout_inconnu: [235] };                                   // guide 2, fiche des nuances
 const lu = s => { const x = String(s).replace(/\s/g, "").replace(",", "."); return x === "" ? NaN : Number(x); }, dit = v => String(+v.toFixed(3)).replace(".", ",");
 export function monter(racine, textes, faire, id, autres) {
@@ -50,7 +50,7 @@ export function monter(racine, textes, faire, id, autres) {
   // ---- Saisie
   for (const x of tous("[data-fiche]")) x.addEventListener("input", () => maj(r => { r.ouvrage[x.dataset.fiche] = x.value; }));
   for (const x of tous("[data-commun]")) x.addEventListener("change", () => change(r => { x.value ? r.communs[x.dataset.commun] = x.value : delete r.communs[x.dataset.commun]; }));
-  un("[data-usage]").addEventListener("change", ev => { const u = USAGES[ev.target.value]; if (u) change(r => { [r.communs.q, r.communs.psi2] = u; delete r.doutes.q; r.origines.q = "suppose"; }); });
+  un("[data-usage]").addEventListener("change", ev => { const u = USAGES[ev.target.value]; if (u) change(r => { [r.communs.q, r.communs.psi2, r.communs.Qk] = u; for (const k of ["q", "Qk"]) { delete r.doutes[k]; r.origines[k] = "suppose"; } }); });
   un("[data-acier]").addEventListener("change", ev => { const a = ACIERS[ev.target.value]; if (a) change(r => { r.communs.fyk = a[0]; r.origines.fyk = "suppose"; r.communs.barre = { lisse: "lisse", tout_inconnu: "inconnue" }[ev.target.value] || "relief"; a[1] ? r.doutes.fyk = [a[1], a[2]] : delete r.doutes.fyk; }); });
   for (const [k, , min, max] of plats) {
     const c = un(`.case[data-c="${k}"]`), b = [...c.querySelectorAll("[data-borne]")], d = c.querySelector(".detail"), p = c.querySelector(".plus");

@@ -1,7 +1,7 @@
 // solive.js — onglet « Poutre, solive » de la famille Bois : bois seul, flèche mesurée, renfort moisé (U ou Kerto-S) et éclisse. Textes : textes/13-solive.md ; U : src/profils-u.json.
 import { maxi } from "./moteur.js";
 import { BOULONS, CLASSES, KMOD, admissible, courbes, enK, enU, mesure, placer, proposer, regler, verifier } from "./moteur-bois.js";
-import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste } from "./commun.js";
+import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, derouleUsage } from "./commun.js";
 import profils from "../profils-u.json";
 
 const NOMS = ["UPE 160", ...profils.map(p => p.nom).filter(n => n !== "UPE 160")], EPAIS = [27, 33, 39, 45, 51, 57, 63, 69, 75];
@@ -10,6 +10,7 @@ export const champs = {
   bois: [["fmk", "MPa", 18, 8, 50], ["Eb", "MPa", 9000, 4000, 18000]],
   etat: [["fm", "mm", 0, 0, 300], ["qm", "kN/m²", 0, 0, 10]],
   charge: [["g", "kN/m²", 1.5, 0, 20], ["q", "kN/m²", 1.5, 0, 30], ["Q", "kN", 3, 0, 200], ["x", "m", 2.5, 0, 12], ["psi2", "", .3, 0, 1]],
+  usage: [["Qk", "kN", 0, 0, 50]],
   renfort: [["tk", "mm", 45, 21, 90], ["hk", "mm", 220, 40, 1000]],
   liaison: [["sb", "cm", 40, 5, 150], ["nbout", "nb", 2, 1, 8]],
   eclisse: [["pmax", "kg", 60, 10, 500], ["pos", "%", 33, 10, 50], ["ta", "mm", 12, 5, 30], ["tp", "mm", 12, 5, 30], ["p1", "mm", 70, 30, 200]],
@@ -18,7 +19,7 @@ export const champs = {
 const DEFAUT = { essence: "C24", service: "1", duree: "moyen", module: "classe", nature: "U", profilU: "UPE 160", cotes: "2", nuanceR: "S235", pose: "soulagee", appuiR: "mur", calage: "centre", vis: "14", clb: "c88", coupe: "auto", plats: "bas", nf: "auto", nw: "auto", diam: "16", cle: "c88", nuanceP: "S355", serrage: "ajuste" };
 // Valeurs saisies -> données du moteur
 export function entrees(E, mode, C = DEFAUT) {
-  const libre = C.essence === "autre", bois = libre ? { ...CLASSES.C18, fm: E.fmk, E: E.Eb } : CLASSES[C.essence], I = { mode, L: E.L, e: E.e, b: E.b / 100, h: E.h / 100, la: E.la / 100, pa: E.pa / 1000, bois, service: +C.service - 1, duree: C.duree, g: E.g, q: E.q, Q: E.Q, x: borne(E.x, 0, E.L), psi2: E.psi2, lI: E.lI, lF: E.lF, Em: null, R: null };
+  const libre = C.essence === "autre", bois = libre ? { ...CLASSES.C18, fm: E.fmk, E: E.Eb } : CLASSES[C.essence], I = { mode, L: E.L, e: E.e, b: E.b / 100, h: E.h / 100, la: E.la / 100, pa: E.pa / 1000, bois, service: +C.service - 1, duree: C.duree, g: E.g, q: E.q, Q: E.Q, Qk: E.Qk, x: borne(E.x, 0, E.L), psi2: E.psi2, lI: E.lI, lF: E.lF, Em: null, R: null };
   if (C.module === "mesure" && E.fm > 0) I.Em = Math.min(18000, mesure(I, E.fm, E.qm).E);
   const R = { nuance: C.nuanceR, pose: C.pose, appui: C.appuiR, la: E.la / 100, db: +C.vis, clb: C.clb, calage: C.calage, sb: E.sb / 100, nbout: Math.round(E.nbout), eclisse: C.coupe, pos: E.pos / 100, pmax: E.pmax, X: { plats: C.plats, nf: +C.nf || 0, nw: +C.nw || 0, d: +C.diam, cl: C.cle, nuP: C.nuanceP, ta: E.ta, tp: E.tp, p1: E.p1, serrage: C.serrage, mu: .3 } };
   if (C.nature !== "aucun") I.R = { ...R, n: +C.cotes, S: C.nature === "U" ? enU(profils.find(p => p.nom === C.profilU)) : enK(E.tk / 1000, E.hk / 1000) };
@@ -139,12 +140,12 @@ export default ({ $, t, C, recalculer }) => {
     }
     h3(c(S ? "t7" : "t4b")); li(c("fleche_debut"), "sous g + q, dès la mise en charge", `${f1(r.inst)} / ${f1(r.limI)} mm (L / ${f0(I.lI)})`, tx("wI")); li(c("fleche_finale"), "fluage du bois compris, avec ψ<sub>2</sub> q", `${f1(r.fin)} / ${f1(r.limF)} mm (L / ${f0(I.lF)})`, tx("wF"));
     if (z.E) li(c("module"), "E × flèche calculée / flèche mesurée", `${f0(I.bois.E)} × ${f1(z.long)} / ${f0(E.fm)}`, `${f0(z.E)} MPa`);
-    $("calcul").innerHTML = html();
+    derouleUsage(t, { h3, li }, r.V, null, I.Qk); $("calcul").innerHTML = html();
   }
   return {
-    champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] }, plies: ["fleches"], genres: { L: "portee", g: "charge", q: "charge", Q: "charge" },
+    champs, modes: ["repartie", "ponctuelle"], visible: { repartie: ["g", "q", "psi2"], ponctuelle: ["g", "q", "Q", "x", "psi2"] }, plies: ["fleches", "usage"], communs: { Qk: "Qk" }, genres: { Qk: "charge", L: "portee", g: "charge", q: "charge", Q: "charge" },
     choix: { essence: ["C24", "C18", "D24", "autre"], service: ["1", "2", "3"], duree: ["moyen", "long", "court"], module: ["classe", "mesure"], nature: ["U", "K", "aucun"], profilU: NOMS, cotes: ["2", "1"], nuanceR: ["S235", "S275", "S355"], pose: ["soulagee", "charge"], appuiR: ["mur", "poutre"], calage: ["centre", "contact"], vis: ["14", "16", "18", "20"], clb: ["c88", "c109", "c68", "c56", "c46"], coupe: ["auto", "oui", "non"], plats: ["bas", "deux"], nf: ["auto", "3", "4", "5", "6"], nw: ["auto", "4", "6", "8", "10", "12"], diam: ["16", "14", "18", "20"], cle: ["c88", "c109", "c68", "c56", "c46"], nuanceP: ["S355", "S235", "S275"], serrage: ["ajuste", "precontraint", "jeu"] },
-    caches: (E, m, C) => [...(C.essence === "autre" ? [] : ["fmk", "Eb"]), ...(C.nature === "K" ? [] : ["tk", "hk"]), ...(C.nature === "U" ? [] : ["profilU", "nuanceR"]), ...(C.nature === "aucun" ? ["cotes", "pose", "appuiR", "calage", "vis", "clb", "sb", "nbout"] : C.appuiR === "mur" ? ["nbout"] : []), ...(C.nature === "U" ? [] : ["coupe", "pmax", "pos", "plats", "nf", "nw", "diam", "cle", "nuanceP", "ta", "tp", "p1", "serrage"]), ...(C.coupe === "non" ? ["pos", "plats", "nf", "nw", "diam", "cle", "nuanceP", "ta", "tp", "p1", "serrage"] : [])],
+    caches: (E, m, C) => [...(m === "repartie" ? [] : ["Qk"]), ...(C.essence === "autre" ? [] : ["fmk", "Eb"]), ...(C.nature === "K" ? [] : ["tk", "hk"]), ...(C.nature === "U" ? [] : ["profilU", "nuanceR"]), ...(C.nature === "aucun" ? ["cotes", "pose", "appuiR", "calage", "vis", "clb", "sb", "nbout"] : C.appuiR === "mur" ? ["nbout"] : []), ...(C.nature === "U" ? [] : ["coupe", "pmax", "pos", "plats", "nf", "nw", "diam", "cle", "nuanceP", "ta", "tp", "p1", "serrage"]), ...(C.coupe === "non" ? ["pos", "plats", "nf", "nw", "diam", "cle", "nuanceP", "ta", "tp", "p1", "serrage"] : [])],
     aides: { bois: liste(t, "essence", ["C18", "C24", "D24", "autre"]) + liste(t, "service", ["1", "2", "3"]) + liste(t, "duree", ["court", "moyen", "long"]), etat: liste(t, "module", ["classe", "mesure"]), renfort: liste(t, "nature", ["aucun", "U", "K"]) + `<label class="choix large" data-c="profilU"><span class="nom">${t("listes.profilU.titre")}</span><select data-choix="profilU">${["UPE", "UPN"].map(s => `<optgroup label="${s}">${profils.filter(p => p.nom.startsWith(s)).map(p => `<option value="${p.nom}">${p.nom}, ${fr(p.G, 1)} kg/m</option>`).join("")}</optgroup>`).join("")}</select></label>` + liste(t, "cotes", ["1", "2"], 1) + liste(t, "nuanceR", ["S235", "S275", "S355"], 1) + liste(t, "pose", ["soulagee", "charge"]) + liste(t, "appuiR", ["mur", "poutre"]) + liste(t, "calage", ["centre", "contact"]), liaison: liste(t, "vis", ["14", "16", "18", "20"], 1) + liste(t, "clb", ["c46", "c56", "c68", "c88", "c109"]), eclisse: liste(t, "coupe", ["auto", "oui", "non"]) + liste(t, "plats", ["bas", "deux"]) + liste(t, "nf", ["auto", "3", "4", "5", "6"], 1) + liste(t, "nw", ["auto", "4", "6", "8", "10", "12"], 1) + liste(t, "diam", ["14", "16", "18", "20"], 1) + liste(t, "cle", ["c46", "c56", "c68", "c88", "c109"]) + liste(t, "nuanceP", ["S235", "S275", "S355"], 1) + liste(t, "serrage", ["ajuste", "precontraint", "jeu"]) },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const { I } = entrees(E, mode, C), non = erreurs(I).length; [E, mode] = g; return non ? null : verifier(fige(I)).V; },
     calculer(E_, mode_) {

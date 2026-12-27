@@ -106,6 +106,8 @@ commun:
     p_verifie: "Vérifié"
     p_non_verifie: "Non vérifié ou hors domaine, dans ce calcul"
     p_jamais: "Jamais vérifié par cette page"
+    p_cas_s: "Charges à ajouter soi-même aux valeurs saisies"
+    p_cas_n: "Charges non comptées"
     p_origines: "Origine des valeurs saisies"
     p_sans_origine: "Non précisée"
     p_rien: "rien"
@@ -218,6 +220,34 @@ commun:
     autre: "Autre : saisir ses cotes"
     autre_court: "Profilé relevé"
   # État d'une vérification qui n'est ni « OK » ni « NOK »
+  # Charges prises en compte, page par page : une lettre par page, dans l'ordre de « pages ». C : calculée ; S : à ajouter soi-même ; N : non comptée ; - : sans objet
+  cas_charges:
+    titre: "Charges comptées et non comptées"
+    chapeau: "Une charge non comptée n'est pas une charge nulle : si elle existe chez vous, le résultat de cette page ne suffit pas."
+    colonnes: ["Charge", "Cette page", "Précision"]
+    etats: { C: "Calculée", S: "À ajouter vous-même", N: "Non comptée", "-": "Sans objet" }
+    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente"
+    lignes:
+      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCC", ""]
+      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSS", ""]
+      - ["Cloisons mobiles", "SSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
+      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCC", ""]
+      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-", "dallage : cas « Un pied »"]
+      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCC", ""]
+      - ["Chariot élévateur qui roule", "CCCCSSSSCNNN", "classes FL 1 à FL 6, effet dynamique compris"]
+      - ["Freinage du chariot", "NNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
+      - ["Neige et entretien de la toiture", "-SSSSSSSS-SC", ""]
+      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNC", "sans réduction, tout est ajouté en entier : c'est prudent"]
+      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---N", "poteau avec un moment, semelle filante décalée"]
+      - ["Travées chargées une sur deux", "-NNNS---NNNS", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
+      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNN", ""]
+      - ["Poussée des terres et de l'eau", "N---NNNN---N", ""]
+      - ["Température et retrait empêchés", "NNNNNNNNNNNN", ""]
+      - ["Chocs et vibrations", "NNNNNNNNNNNN", ""]
+      - ["Fatigue", "NNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
+      - ["Incendie", "NNNNNNNNNNNN", ""]
+      - ["Séisme", "NNNNNNNNNNNN", ""]
+      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNN", "génie civil : hors du site"]
   etats:
     hors: "hors domaine"
     nonv: "non vérifié"
@@ -228,13 +258,29 @@ commun:
       beton: "Béton plus faible que la plus basse classe de l'Eurocode 2 (C12/15) : les formules ne s'appliquent plus."
       lisse: "Barres lisses : l'ancrage calculé vaut pour des barres à reliefs. Des barres lisses tiennent moins bien, et souvent par leurs crosses seulement. À faire juger par un ingénieur."
       inconnue: "Type de barre inconnu : elles sont peut-être lisses, et l'ancrage calculé vaut pour des barres à reliefs. Dégager une barre pour le savoir."
+  groupes: { usage: "Circulation et charge ponctuelle" }
+  aides:
+    usage: "Chaque charge est essayée à plusieurs places, et la plus sévère est gardée. Chariot : l'essieu chargé, majoré pour le roulage, avec la charge répartie autour. Charge ponctuelle : seule, sans la charge répartie ; 0 : non vérifiée."
+  verifs_usage:
+    h: "Chariot élévateur | EN 1991-1-1, 6.3.2.3"
+    k: "Charge ponctuelle de l'usage | EN 1991-1-1, 6.2.1 (3)"
+  calcul_usage:
+    titre: "Charges mobiles, à leur place la plus défavorable"
+    roue: "Charge d'une roue, roulage compris"
+    qk: "Charge ponctuelle de l'usage, à l'ELU"
   listes:
+    chariot: { titre: "Chariot élévateur", v_non: "Aucun", v_FL1: "FL 1 : 21 kN à vide, 10 kN levés", v_FL2: "FL 2 : 31 kN à vide, 15 kN levés", v_FL3: "FL 3 : 44 kN à vide, 25 kN levés", v_FL4: "FL 4 : 60 kN à vide, 40 kN levés", v_FL5: "FL 5 : 90 kN à vide, 60 kN levés", v_FL6: "FL 6 : 110 kN à vide, 80 kN levés", v_autre: "Autre : saisir l'essieu" }
+    pneus: { titre: "Roues du chariot", v_pneus: "Pneus gonflés (× 1,4)", v_pleins: "Bandages pleins (× 2)" }
+    trafic: { titre: "Passages du chariot", v_courant: "Courants (× 1,2)", v_intense: "Intenses (× 1,4)" }
     barre: { titre: "Surface des barres", v_relief: "À reliefs (crantées, nervurées)", v_lisse: "Lisses", v_inconnue: "Inconnue" }
     nuance: { titre: "Nuance d'acier", v_S235: "S235", v_S275: "S275", v_S355: "S355", v_autre: "Autre : saisir fy" }
     methode: { titre: "Ce que l'on sait du sol", v_pressio: "Essai au pressiomètre", v_penetro: "Pénétromètre, calé sur un pressiomètre", v_etude: "Pression admissible d'une étude de sol" }
     nature: { titre: "Nature du sol", v_argile: "Argile ou limon", v_sable: "Sable ou grave", v_craie: "Craie", v_marne: "Marne ou roche altérée" }
     encastre: { titre: "Terre autour de la semelle", v_0: "peut être enlevée, ou a été remuée", v_1: "restera en place, jamais remuée" }
   champs:
+    Qk: "Charge ponctuelle de l'usage, Qk"
+    essieu: "Essieu avant, chariot chargé"
+    voie: "Écart entre les roues avant"
     qadm: "Pression admissible (ELS), poids compris"
     pl: "Pression limite pl*"
     qd: "Résistance de pointe qd"

@@ -8,7 +8,7 @@ import { borne } from "./commun.js";
 
 export const champs = {
   niveaux: [["n", "nb", 1, 1, 20], ["cont", "", 1, 1, 1.25]],
-  toiture: [["gt", "kN/m²", 0, 0, 20], ["qt", "kN/m²", 0, 0, 20], ["plus", "kN", 0, 0, 20000, 1], ["plusm", "kN/m", 0, 0, 2000, 1]],
+  toiture: [["gt", "kN/m²", 0, 0, 20], ["qt", "kN/m²", 0, 0, 20], ["plus", "kN", 0, 0, 20000, 1], ["plusm", "kN/m", 0, 0, 2000, 1], ["p0q", "", .7, 0, 1], ["p0n", "", .5, 0, 1]],
   mur: [["hm", "m", 2.9, .5, 12], ["gm", "kN/m²", 3, .3, 25], ["cb", "m", 5, .1, 100]],
 };
 const PART = { interieur: [1, 1], rive_dalle: [.5, 1], rive_poutre: [1, .5], angle: [.5, .5] }, SOL = ["S", "U", "E"];
@@ -23,14 +23,14 @@ export default ({ $, t, C, autres = {} }) => {
       if (I.mode !== "repartie") { I.x = borne(I.x, 0, I.e); I.y = borne(I.y, 0, I.Lp); }
       const pose = I.mode === "machine" ? [-1, 1].flatMap(i => [-1, 1].map(j => [I.Q, I.x + i * I.a / 2, I.y + j * I.c / 2])) : I.mode === "pied" ? [[I.Q, I.x, I.y]] : I.mode === "ilot" ? [[(I.qs - I.q) * I.lx * I.ly, I.x, I.y]] : [];
       const Po = autre(r, "poteau"), Se = autre(r, "semelle"), p = Po.S.E, poids = 25 * p.b * p.h * p.H / 1e4, [fe, fl] = PART[C.place];
-      const donnees = { n: Math.round(E.n), fe, fl, cont: E.cont, gt: E.gt, qt: E.qt, plus: E.plus, poteau: poids }, D = surPoteau({ g: 25 * I.h + I.grev, poutre: 25 * I.bw * (I.hp - I.h), q: I.q, e: I.e, Lp: I.Lp, pose }, donnees);
+      const psi = C.cumul === "psi0" ? [E.p0q, E.p0n] : null, donnees = { psi, n: Math.round(E.n), fe, fl, cont: E.cont, gt: E.gt, qt: E.qt, plus: E.plus, poteau: poids }, D = surPoteau({ g: 25 * I.h + I.grev, poutre: 25 * I.bw * (I.hp - I.h), q: I.q, e: I.e, Lp: I.Lp, pose }, donnees);
       const M = C.noeud === "toujours" || (C.noeud === "rive" && ["rive_poutre", "angle"].includes(C.place)) ? .15 * V.find(v => v.id === "pM").a : 0, vP = Po.taux({ NG: D.NG, NQ: D.NQ, M }), vS = Se.taux({ NG: D.NG + poids, NQ: D.NQ }), dalle = V.filter(v => v.ou === "dalle"), poutre = V.filter(v => v.ou === "poutre");
       const l = [un("dalle", pire(dalle), { onglet: "plancher", passe: null }), un("poutre", pire(poutre), { onglet: "plancher" }), un("poteau", vP && pire(vP), { onglet: "poteau", passe: [D.NG, D.NQ] }), un("semelle", vS && pire(vS.filter(v => !SOL.includes(v.id))), { onglet: "semelle", passe: [D.NG + poids, D.NQ] }), un("sol", vS && pire(vS.filter(v => SOL.includes(v.id))), { onglet: "semelle" })];
       return { l, D, N: niveaux(D, donnees), I, M, poids, u: "kN", report: { poteau: { NG: D.NG, NQ: D.NQ, M }, semelle: { NG: D.NG + poids, NQ: D.NQ } }, exemples: [["plancher", P], ["poteau", Po], ["semelle", Se]].filter(x => !x[1].S.touche).map(x => x[0]) };
     }
     if (I.mode !== "repartie") I.y = borne(I.y, 0, I.L);
     const pose = I.mode === "machine" ? [-1, 1].map(i => [2 * I.Q, I.y + i * I.a / 2]) : I.mode === "pied" ? [[I.Q, I.y]] : I.mode === "ilot" ? [[(I.qs - I.q) * I.lx * I.ly, I.y]] : [], large = I.mode === "machine" ? I.c + I.plat : I.mode === "pied" ? I.plat : I.mode === "ilot" ? I.ly : 1;
-    const Fi = autre(r, "filante"), donnees = { n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm, type: C.mur, c: E.cb }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ });
+    const Fi = autre(r, "filante"), psi = C.cumul === "psi0" ? [E.p0q, E.p0n] : null, donnees = { psi, n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm, type: C.mur, c: E.cb }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ });
     const l = [un("poutrelle", pire(V), { onglet: "poutrelles" }), { id: "mur", taux: null, onglet: null, passe: [D.NG, D.NQ] }, un("filante", vF && pire(vF.filter(v => !SOL.includes(v.id))), { onglet: "filante", passe: [D.NG, D.NQ] }), un("sol", vF && pire(vF.filter(v => SOL.includes(v.id))), { onglet: "filante" })];
     return { l, D, N: niveaux(D, donnees), I, u: "kN/m", report: { filante: { NG: D.NG, NQ: D.NQ } }, exemples: [["poutrelles", P], ["filante", Fi]].filter(x => !x[1].S.touche).map(x => x[0]) };
   }
@@ -76,8 +76,8 @@ export default ({ $, t, C, autres = {} }) => {
     $("calcul").innerHTML = html();
   }
   return {
-    champs, choix: { chaine: ["poteau", "mur"], place: ["interieur", "rive_dalle", "rive_poutre", "angle"], noeud: ["rive", "toujours", "jamais"], cotes: ["2", "1"], mur: ["maconnerie", "seul", "arme"] }, genres: { gt: "revetement", plus: "charge", plusm: "charge" },
-    aides: { niveaux: liste(t, "chaine", ["poteau", "mur"]) + liste(t, "place", Object.keys(PART)) + liste(t, "noeud", ["rive", "toujours", "jamais"]) + liste(t, "cotes", ["2", "1"]), mur: liste(t, "mur", ["maconnerie", "seul", "arme"]) },
+    champs, choix: { cumul: ["entier", "psi0"], chaine: ["poteau", "mur"], place: ["interieur", "rive_dalle", "rive_poutre", "angle"], noeud: ["rive", "toujours", "jamais"], cotes: ["2", "1"], mur: ["maconnerie", "seul", "arme"] }, genres: { gt: "revetement", plus: "charge", plusm: "charge" },
+    aides: { toiture: liste(t, "cumul", ["entier", "psi0"]), niveaux: liste(t, "chaine", ["poteau", "mur"]) + liste(t, "place", Object.keys(PART)) + liste(t, "noeud", ["rive", "toujours", "jamais"]) + liste(t, "cotes", ["2", "1"]), mur: liste(t, "mur", ["maconnerie", "seul", "arme"]) },
     caches: (E, m, C) => C.chaine === "poteau" ? ["cotes", "mur", "hm", "gm", "cb", "plusm"] : ["place", "noeud", "cont", "plus"],
     evaluer: E => { const R = chaine(E); return R && calcules(R); },
     calculer(E) {

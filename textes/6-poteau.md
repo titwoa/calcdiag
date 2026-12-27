@@ -152,6 +152,7 @@ verifs:
   Y: "Compression et flambement, vers le côté de la coupe | 6.1 et 5.8.8"
   N: "Compression seule | 6.1"
 alertes:
+  favorable: "Le cas le plus sévère est celui du poteau peu chargé : le poids seul, compté à 1,0 (N = {n} kN), avec le même moment. Peu comprimé, un poteau résiste moins bien à la flexion."
   recoupe: "Les deux méthodes ne sont pas d'accord : la formule française simplifiée donne un taux de {p}. Ne pas s'appuyer sur ce OK sans l'avis d'un ingénieur."
   encastre: "Un encastrement parfait n'existe pas : le vrai β est plus grand que celui du schéma. À ne garder que si la semelle ou les poutres bloquent vraiment la rotation ; sinon, choisir des rotules."
   deplacable: "Tête déplaçable : avec β = 1, les poutres et la semelle sont supposées bloquer parfaitement la rotation. Dans un vrai portique, β est plus grand : 1,22 au moins avec la souplesse minimale conseillée par l'Eurocode 2 (5.8.3.2). Cette page ne compte pas les forces horizontales (vent, chocs) : à faire étudier par un ingénieur."

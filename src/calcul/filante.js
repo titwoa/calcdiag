@@ -102,7 +102,7 @@ export default ({ $, t, C }) => {
       E = E_; const I = donnees(), l = erreurs(I); if (l.length) return { bloque: l };
       const r = verifier(I), avis = [];
       if (I.nue) avis.push(t("alertes.nue")); else { if (!r.rigide) avis.push(t("alertes.mince")); avis.push(...avisEtat(t, E, [["o", "r"]])); }
-      if (I.ex) avis.push(t("alertes.decalee")); if (I.P) avis.push(t("alertes.concentree")); avis.push(...avisSol(t, r, E, C));
+      if (I.ex) avis.push(t("alertes.decalee")); if (r.fav) avis.push(t("alertes.favorable")); if (I.P) avis.push(t("alertes.concentree")); avis.push(...avisSol(t, r, E, C));
       const Z = armatures(I, r), G = largeur(I); long(I, r); coupe(I, r, Z); armer(I, r, Z); grandeurs(I, r, G); pratique(I, r); $("sol").innerHTML = dessinSol(t, r) + `<div class="conclusion">${legendeSol(t, r)}</div>`; deroule(I, r, Z, G);
       const resume = [["B", `${fr(I.B)} m`], ["h", `${fr(E.h, 0)} cm`], ["travers", I.nue ? t("resume.sans") : `Ø ${fr(E.o, 0)}, ${fr(E.eo, 0)} cm`], ["pression", `${fr(r.p / r.ie, 0)} / ${fr(r.G.adm, 0)} kPa`, r.V.some(v => "SU".includes(v.id) && v.taux > 1) ? "non" : ""], ...(G ? [["utile", `${fr(G.B)} m`]] : [])];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites.filante"), decimales: 0 };

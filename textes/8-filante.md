@@ -127,6 +127,7 @@ verifs:
   M: "Flexion du débord | 6.1"
   V: "Effort tranchant du débord | 6.2.2"
 alertes:
+  favorable: "À l'ELU, le cas le plus sévère est celui où le poids de la semelle et des terres, qui recentre la charge, est compté à 1,0 au lieu de 1,35."
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   d: "La hauteur utile d doit être inférieure à l'épaisseur de la semelle."
   mur: "Le mur est plus large que la semelle."

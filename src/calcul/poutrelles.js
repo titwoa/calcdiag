@@ -1,8 +1,9 @@
 // poutrelles.js — onglet « Poutrelles-hourdis ». Les textes sont dans textes/4-poutrelles.md, les valeurs du fabricant dans src/donnees.json.
 import { diagV } from "./moteur.js";
 import { verifier, admissible, partage } from "./moteur-poutrelles.js";
-import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, trace, lire, tableau, borne, pas5, aire, treillis, liste, avisEtat, brisee } from "./commun.js";
+import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, trace, lire, tableau, borne, pas5, aire, treillis, liste, avisEtat, brisee, derouleUsage } from "./commun.js";
 import donneesSite from "../donnees.json";
+import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
 const { dta, treillis: panneaux } = donneesSite, X = dta.find(m => m.nom === "X114" && m.montage === "16+4");
 export const CLES = ["chi", "ht", "hf", "Pm", "MRdu", "Mfic", "Mfiqp", "I", "Vwu", "Vcu", "Vpu"];
@@ -12,10 +13,11 @@ export const champs = {
   treillis: [["oL", "mm", 5, 3, 16], ["eL", "cm", 20, 5, 40], ["oT", "mm", 5, 3, 16], ["eT", "cm", 20, 5, 40], ["dt", "cm", 2, 1, 10]],
   etat: [["wf", "mm", 0, 0, 20], ["fm", "mm", 0, 0, 200]],
   charge: [["q", "kN/m²", 0, 0, 60], ["Q", "kN", 20, 0, 500], ["plat", "cm", 20, 5, 100], ["a", "m", 1, .1, 8], ["c", "m", 1.6, .1, 8], ["qs", "kN/m²", 16.7, 0, 100], ["lx", "m", 2.4, .2, 9], ["ly", "m", 3, .2, 12], ["y", "m", 2.5, 0, 9], ["psi2", "", .8, 0, 1]],
+  usage: [["Qk", "kN", 0, 0, 50], ["essieu", "kN", 26, 1, 300], ["voie", "m", .85, .3, 3]],
 };
 export default ({ $, t, C, recalculer }) => {
   let E, mode, ech = 1; const maille = treillis({ $, t }, panneaux, ["oL", "eL", "oT", "eT"], recalculer);
-  const donnees = () => ({ mode, L: E.L, chi: E.chi / 100, ht: E.ht / 100, hf: E.hf / 100, Pm: E.Pm, grev: E.grev, fck: E.fck, age: E.age, MRdu: E.MRdu, Mfic: E.Mfic, Mfiqp: E.Mfiqp, I: E.I * 1e-8, Vwu: E.Vwu, Vcu: E.Vcu, Vpu: E.Vpu, As: aire(E.oL) * 100 / E.eL, As2: aire(E.oT) * 100 / E.eT, dt: E.dt / 100, q: E.q, Q: E.Q, plat: E.plat / 100, a: E.a, c: E.c, qs: E.qs, lx: E.lx, ly: E.ly, y: E.y, psi2: E.psi2 });
+  const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, L: E.L, chi: E.chi / 100, ht: E.ht / 100, hf: E.hf / 100, Pm: E.Pm, grev: E.grev, fck: E.fck, age: E.age, MRdu: E.MRdu, Mfic: E.Mfic, Mfiqp: E.Mfiqp, I: E.I * 1e-8, Vwu: E.Vwu, Vcu: E.Vcu, Vpu: E.Vpu, As: aire(E.oL) * 100 / E.eL, As2: aire(E.oT) * 100 / E.eT, dt: E.dt / 100, q: E.q, Q: E.Q, plat: E.plat / 100, a: E.a, c: E.c, qs: E.qs, lx: E.lx, ly: E.ly, y: E.y, psi2: E.psi2 });
   const demi = I => I.mode === "machine" ? (I.a + I.plat) / 2 : I.mode === "pied" ? I.plat / 2 : I.lx / 2;
   const erreurs = I => [...(I.dt >= I.hf ? [t("alertes.treillis")] : []), ...(I.hf >= I.ht ? [t("alertes.hauteur")] : []), ...(mode !== "repartie" && 2 * demi(I) > I.L ? [t("alertes.trop_longue")] : [])];
   const chargees = I => mode === "machine" ? (I.c < I.chi ? [0] : [0, Math.round(I.c / I.chi)]) : mode === "pied" ? [0] : [];
@@ -104,14 +106,14 @@ export default ({ $, t, C, recalculer }) => {
     h3(t("calcul.titre_fleche", { n: r.po ? 5 : 4 }));
     li(t("calcul.rigidite_de_longue_duree"), "E<sub>cm</sub> I / (1 + φ)", `${fr(r.Ecm, 0)} MPa × ${fr(E.I, 0)} cm⁴ / (1 + ${f2(r.phi)})`, `${fr(r.Ecm * 1000 * I.I / (1 + r.phi), 0)} kN·m²`);
     li(t("calcul.fleche_ajoutee"), "limite L / 500 ; section supposée non fissurée", `${f1(r.wmax)} mm pour ${f1(r.lim)} mm`, tx("F"));
-    $("calcul").innerHTML = html();
+    derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {
     champs, modes: ["repartie", "machine", "pied", "ilot"],
     visible: { repartie: ["q", "psi2"], machine: ["Q", "plat", "a", "c", "y", "q", "psi2"], pied: ["Q", "plat", "y", "q", "psi2"], ilot: ["qs", "lx", "ly", "y", "q", "psi2"] },
     surMode: (E, mode) => { if (mode === "repartie" && !E.q) E.q = 2.5; if (mode !== "repartie" && E.q === 2.5) E.q = 0; E.psi2 = mode === "repartie" ? .3 : .8; },
-    choix: { montage: ["connu", "inconnue"], talon: ["sain", "abime"] }, plies: ["etat"], communs: { fck: "fck", q: "q", Q: "Q", plat: "plat", psi2: "psi2" }, genres: { L: "portee_courte", dt: "treillis", grev: "leger", fck: "beton", Q: "charge", qs: "charge", q: "charge" },
-    aides: { etat: liste(t, "talon", ["sain", "abime"]), fabricant: `<select data-id="montage" aria-label="${t("choix.titre")}">${dta.map((m, i) => `<option value="${i}">KP1 ${m.nom}, ${t("choix.montage")} ${m.montage}</option>`).join("")}<option value="autre">${t("choix.autre")}</option><option value="inconnue">${t("choix.inconnue")}</option></select>`, treillis: maille.html },
+    choix: { chariot: CHARIOT, pneus: PNEUS, montage: ["connu", "inconnue"], talon: ["sain", "abime"] }, plies: ["etat", "usage"], caches: (E, m, C) => cachesUsage(C, m, ["repartie"]), communs: { Qk: "Qk", fck: "fck", q: "q", Q: "Q", plat: "plat", psi2: "psi2" }, genres: { essieu: "charge", Qk: "charge", L: "portee_courte", dt: "treillis", grev: "leger", fck: "beton", Q: "charge", qs: "charge", q: "charge" },
+    aides: { usage: `${liste(t, "chariot", CHARIOT)}${liste(t, "pneus", PNEUS)}`, etat: liste(t, "talon", ["sain", "abime"]), fabricant: `<select data-id="montage" aria-label="${t("choix.titre")}">${dta.map((m, i) => `<option value="${i}">KP1 ${m.nom}, ${t("choix.montage")} ${m.montage}</option>`).join("")}<option value="autre">${t("choix.autre")}</option><option value="inconnue">${t("choix.inconnue")}</option></select>`, treillis: maille.html },
     remise: () => maille.remise(),
     branche({ poser }) { maille.branche(poser); $("montage").onchange = ev => { const m = dta[ev.target.value]; C.montage = ev.target.value === "inconnue" ? "inconnue" : "connu"; if (m) poser(Object.fromEntries(CLES.map(k => [k, m[k]]))); recalculer(); }; },
     evaluer(E_, mode_) { if (C.montage === "inconnue" || C.talon === "abime") return null; const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), m = demi(I), non = erreurs(I).length; if (mode !== "repartie") I.y = borne(I.y, m, I.L - m); [E, mode] = g; return non ? null : verifier(I, 1, { pas: 360 }).V; },
