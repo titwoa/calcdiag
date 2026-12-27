@@ -23,7 +23,7 @@
   "ch-db-bilan": {
    "guide": "2",
    "numero": "11.7",
-   "page": 96
+   "page": 97
   },
   "ch-db-methode": {
    "guide": "2",
@@ -33,7 +33,7 @@
   "ch-db-poteaux": {
    "guide": "2",
    "numero": "11.6",
-   "page": 93
+   "page": 94
   },
   "ch-db-renforts": {
    "guide": "2",
@@ -43,17 +43,17 @@
   "ch-pp-methode": {
    "guide": "2",
    "numero": "12.2",
-   "page": 101
+   "page": 102
   },
   "ch-pp-murs": {
    "guide": "2",
    "numero": "12.6",
-   "page": 110
+   "page": 111
   },
   "ch-pp-renforts": {
    "guide": "2",
    "numero": "12.5",
-   "page": 106
+   "page": 107
   },
   "f-calage": {
    "guide": "2",
@@ -98,12 +98,12 @@
   "f-identifier": {
    "guide": "2",
    "numero": "12.2.1",
-   "page": 101
+   "page": 102
   },
   "f-inconnue": {
    "guide": "2",
    "numero": "12.2.2",
-   "page": 101
+   "page": 102
   },
   "f-mat-dpl": {
    "guide": "2",
@@ -133,7 +133,7 @@
   "f-valeurs": {
    "guide": "2",
    "numero": "12.2.3",
-   "page": 102
+   "page": 103
   },
   "t-carottes": {
    "guide": "1",

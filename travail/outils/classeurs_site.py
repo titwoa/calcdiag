@@ -227,7 +227,7 @@ SEUILS = {"poutre": .015}             # poutre : la flèche et les moments sont 
 if __name__ == "__main__":
     CIBLE.mkdir(parents=True, exist_ok=True); NB = 40; graine = next((a[7:] for a in sys.argv if a.startswith("graine=")), "27122026"); voulus = [a for a in sys.argv[1:] if a in CLASSEURS]
     if not voulus:
-        ps = [subprocess.Popen([sys.executable, "-W", "ignore", __file__, cle], stdout=subprocess.PIPE, text=True, encoding="utf-8") for cle in CLASSEURS]; sorties = [q.communicate()[0] for q in ps]
+        ps = [subprocess.Popen([sys.executable, "-W", "ignore", __file__, cle, f"graine={graine}"], stdout=subprocess.PIPE, text=True, encoding="utf-8") for cle in CLASSEURS]; sorties = [q.communicate()[0] for q in ps]
         print("".join(sorties), end=""); sys.exit(any(q.returncode for q in ps))
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         lots = {}; BRUTS = Path(tmp) / "bruts"; BRUTS.mkdir()
