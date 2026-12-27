@@ -1,6 +1,6 @@
 # Publie le site sur GitHub Pages à chaque envoi sur la branche main.
 # À régler une fois dans le dépôt : Settings > Pages > Source : « GitHub Actions ».
-# Les calculs sont contrôlés sur le poste (just web), avant l'envoi : GitHub ne fait que construire les pages.
+# Les calculs sont contrôlés avant de construire les pages (controles/) : une faute arrête la publication. Le contrôle complet, contre les programmes Python, se fait sur le poste de l'auteur (just web).
 name: Publier le site
 on:
   push:
@@ -28,6 +28,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      - run: npm run controle
       - run: npm run build
         env:
           ADRESSE: ${{ steps.pages.outputs.origin }}

@@ -1,5 +1,5 @@
-# Construit le site pour chaque Pull Request, sans rien publier : un texte ou un repère manquant arrête la construction.
-# Les calculs ne sont pas contrôlés ici : ils le sont sur le poste de l'auteur (just web).
+# Contrôle les calculs (controles/) et construit le site pour chaque Pull Request, sans rien publier : un écart, un texte ou un repère manquant arrête tout.
+# Le contrôle complet, contre les programmes Python, se fait sur le poste de l'auteur (just web).
 name: Vérifier une proposition
 on:
   pull_request:
@@ -16,6 +16,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run controle
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1

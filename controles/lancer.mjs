@@ -1,13 +1,15 @@
 // lancer.mjs — contrôle des calculs, sans dépendance : « npm run controle ». Un écart arrête tout, et donc la publication (.github/workflows).
-// 1. Cas de référence : controles/cas.json, entrées et résultats attendus, avec leur source. 2. Invariants : ce qui doit rester vrai pour toute donnée, sur des cas tirés au hasard et aux limites.
-import { readFileSync } from "node:fs";
+// « node controles/lancer.mjs --figer » réécrit les témoins (temoins.json) : seulement après un changement voulu, contrôlé et expliqué dans le commit.
+// 1. Cas de référence : controles/cas.json, entrées et résultats attendus, avec leur source. 2. Invariants : ce qui doit rester vrai pour toute donnée, sur des cas tirés au hasard et aux limites. 3. Témoins : tous les taux de l'exemple d'ouverture de chaque page, dans chaque mode ; ils ne prouvent pas qu'un calcul est juste, ils empêchent qu'il change sans qu'on le voie.
+import { readFileSync, writeFileSync } from "node:fs";
+import { registerHooks } from "node:module";
 import * as m from "../src/calcul/moteur.js";
 import * as poutre from "../src/calcul/moteur-poutre.js";
 import * as filante from "../src/calcul/moteur-filante.js";
 import { surMur } from "../src/calcul/moteur-ouvrage.js";
 import { fourchette } from "../src/calcul/doutes.js";
 
-const lignes = [], fautes = [];
+let temoins = 0; const lignes = [], fautes = [];
 const noter = (page, quoi, x, ref, tol) => { const e = ref ? Math.abs(x / ref - 1) : Math.abs(x), bon = e <= tol; lignes.push({ page, quoi, x, ref, e, bon }); if (!bon || !Number.isFinite(x)) fautes.push(`${page}, ${quoi} : ${x} au lieu de ${ref}`); };
 const vrai = (page, quoi, ok, detail) => { if (!ok) fautes.push(`${page}, ${quoi} : ${detail}`); };
 
@@ -58,8 +60,31 @@ for (let i = 0; i < 500; i++) {
 }
 noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5, mur: "seul" }), 1.867, .001); noter("Mur", "2,5 m, appui de 20 cm, armé", m.longueur({ a: .2, H: 2.5, mur: "arme" }), 3.087, .001); noter("Mur", "2,5 m, appui de 20 cm, maçonnerie", m.longueur({ a: .2, H: 2.5, mur: "maconnerie" }), 1.643, .001);
 
+// ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
+registerHooks({ load: (url, ctx, suite) => {                             // comme Vite : un .json s'importe sans attribut, clé par clé
+  if (!url.endsWith(".json")) return suite(url, ctx);
+  const d = JSON.parse(readFileSync(new URL(url), "utf8")), cles = Array.isArray(d) ? [] : Object.keys(d).filter(k => /^[A-Za-z_]\w*$/.test(k)); return { format: "module", shortCircuit: true, source: `const d = ${JSON.stringify(d)}; export default d; ${cles.map(k => `const _${k} = d.${k}; export { _${k} as ${k} };`).join(" ")}` };
+} });
+{
+  const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
+  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
+  for (const [id, faire] of Object.entries(pages)) {
+    const { o, C } = sansPage(x => faire({ ...x, autres: pages }));
+    for (const mode of o.modes || [""]) {
+      const S = etatDe(vide(), id, o); S.mode = mode; o.surMode?.(S.E, mode); Object.assign(C, S.choix); const V = o.evaluer(S.E, mode); T[`${id}${mode && ", " + mode}`] = Object.fromEntries(V.map(v => [v.id, [+v.taux.toPrecision(8), v.etat || ""]]));
+      const M = await import(`../src/calcul/moteur-${{ profile: "acier", solive: "bois", descente: "ouvrage" }[id] || id}.js`); if (!M.admissible || !o.entrees || ["solive", "profile", "dallage", "longrine"].includes(id)) continue;
+      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : "Q");
+      if (val > 0) { const t = k => Math.max(...M.verifier({ ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
+    }
+  }
+  if (process.argv.includes("--figer")) { writeFileSync(f, JSON.stringify(T, null, 1) + "\n"); console.log(`Témoins écrits : ${Object.keys(T).length} cas.`); }
+  const A = JSON.parse(readFileSync(f, "utf8")); temoins = Object.values(A).reduce((s, x) => s + Object.keys(x).length, 0);
+  for (const c of new Set([...Object.keys(A), ...Object.keys(T)])) for (const v of new Set([...Object.keys(A[c] || {}), ...Object.keys(T[c] || {})])) { const a = A[c]?.[v], b = T[c]?.[v]; vrai("Témoin", `${c}, ${v}`, a && b && a[1] === b[1] && Math.abs(a[0] - b[0]) <= 1e-6 * Math.max(1, Math.abs(a[0])), `${b} au lieu de ${a}`); }
+}
+
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);
 console.log("| Page | Grandeur | Obtenu | Attendu | Écart |\n|---|---|---|---|---|"); for (const l of lignes) console.log(`| ${l.page} | ${l.quoi} | ${nb(l.x)} | ${nb(l.ref)} | ${(l.e * 100).toFixed(2).replace(".", ",")} %${l.bon ? "" : " NON"} |`);
-console.log(`\n${lignes.length} valeurs de référence, ${n} invariants.`);
+console.log(`\n${lignes.length} valeurs de référence, ${n} invariants, ${temoins} taux témoins.`);
+if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `${fautes.length ? `**Contrôle en échec** : ${fautes.length} faute(s).` : "**Contrôle réussi.**"} ${lignes.length} valeurs de référence, ${n} invariants, ${temoins} taux témoins.\n\n| Page | Grandeur | Obtenu | Attendu | Écart |\n|---|---|---|---|---|\n${lignes.map(l => `| ${l.page} | ${l.quoi} | ${nb(l.x)} | ${nb(l.ref)} | ${(l.e * 100).toFixed(2).replace(".", ",")} % |`).join("\n")}\n`, { flag: "a" });
 if (fautes.length) { console.error(`\n${fautes.length} faute(s) :\n${fautes.slice(0, 12).join("\n")}`); process.exit(1); }
 console.log("Contrôle réussi.");
