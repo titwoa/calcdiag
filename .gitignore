@@ -2,10 +2,13 @@
 # - les documents d'autrui (normes, catalogues, avis techniques, classeurs) ;
 /DE/
 # - ce qui se reconstruit ;
-/livrables/
+/livrables/*
+!/livrables/LISEZMOI.md
 __pycache__/
 /travail/donnees/
 /travail/fiche-analyse.html
+/travail/suivi.yml
+/travail/guide/images/vues3d/journal.txt
 *_analyse.html
 # - la police Satoshi, gratuite mais que sa licence interdit de redistribuer (voir README.md) ;
 /travail/assets/fonts/Satoshi-*
@@ -21,3 +24,4 @@ __pycache__/
 # - les réglages propres au poste, et les secrets.
 /.vscode/
 .env*
+/.venv/

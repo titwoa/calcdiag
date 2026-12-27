@@ -1,0 +1,54 @@
+cle,grandeur,valeur,unite,origine,bas,haut,doute,mesure
+batiment,Bâtiment,Atelier de la Combe (fictif),,,,,,
+machine,Machine à installer,presse de conditionnement,,,,,,
+Q,Machine : charge d'un pied,20,kN,fiche du constructeur,18,22,"pieds supposés également chargés ; ± 10 %, hypothèse","peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+platine,Machine : côté de la platine,0.2,m,relevé sur une machine identique,,,,
+ecart_a,Machine : écart des pieds dans le sens de la portée,1,m,plan d'implantation,,,,
+ecart_b,Machine : écart des pieds dans l'autre sens,1.6,m,plan d'implantation,,,,
+stockage,Stockage à installer,îlot de big-bags,,,,,,
+sac,Stockage : poids d'un sac,10,kN,fiche produit,9,11,"remplissage ; ± 10 %, hypothèse",peser trois sacs pleins
+niveaux,Stockage : niveaux gerbés,2,,consigne d'exploitation,,,,
+palette_a,"Stockage : palette, longueur",1.2,m,relevé,,,,
+palette_b,"Stockage : palette, largeur",1,m,relevé,,,,
+ilot_x,"Stockage : îlot, dans le sens de la portée",2.4,m,plan d'implantation,,,,
+ilot_y,"Stockage : îlot, dans l'autre sens",3,m,plan d'implantation,,,,
+A.H,Dallage : épaisseur,,m,,,,étendue des carottes et du radar,une carotte à l'endroit exact des pieds
+A.fck,Dallage : béton,,MPa,,20,27,"une classe de moins ; au plus, la valeur calculée des carottes",d'autres carottes du dallage
+A.calage,Dallage : forage de calage du pénétromètre,F1,,le plus proche de l'essai de référence,,,,
+A.Es_ref_1,Dallage : module de la première couche au calage,50,MPa,EV2 du procès-verbal de réception de la forme (1998),,,,
+A.Es_ref_2,Dallage : module de la deuxième couche au calage,8,MPa,"A-P1 : EM = 4 MPa, α = 1/2",,,,
+A.k_sol,Dallage : facteur sur le module du sol naturel,1,,,0.5,2,"calage du pénétromètre : un facteur 2, hypothèse","un essai pressiométrique de plus, au droit du forage le plus mou"
+A.Es_sub,Dallage : module du substratum,80,MPa,étude de sol,,,,
+A.d_joint,Dallage : distance d'un pied au joint,0.15,m,"projet, pire position",,,,
+A.om_angle,Dallage : transmission dans l'angle étudié,0,,"A-J1, A-J3 : arrêts lisses",,,,
+A.om_bord,Dallage : transmission au bord étudié,0,,A-J1 : arrêt lisse,,,,
+B.h,Mezzanine : épaisseur de la dalle,0.16,m,"B-R1, B-R2",,,,
+B.chape,Mezzanine : épaisseur de la chape,0.05,m,sondage,,,,
+B.g_rev,Mezzanine : chape et revêtements,1,kN/m²,sondage,0.4,1.6,"± 10 % du poids total du plancher, hypothèse",peser un morceau de chape et mesurer son épaisseur en trois points
+B.entraxe,Mezzanine : entraxe des poutres,3,m,mètre laser,,,,
+B.bw,Mezzanine : largeur de la poutre,0.25,m,mètre,,,,
+B.hp,Mezzanine : hauteur totale de la poutre,0.55,m,mètre,,,,
+B.Lp,Mezzanine : portée de la poutre,7.2,m,mètre laser,7.1,7.3,"position de l'appui ; ± 10 cm, hypothèse",dégager un appui et mesurer sa profondeur
+B.n_barres,Mezzanine : barres au bas de la poutre,4,,"B-S5, B-D2",,,,
+B.n_brins,Mezzanine : brins par cadre,2,,"B-S6, B-D4",,,,
+B.d,Mezzanine : hauteur utile des aciers,,m,,-0.01,0.01,"écart à ajouter ; ± 1 cm, hypothèse",une découverte de plus à mi-portée
+B.fck,Mezzanine : béton,,MPa,,20,27,"une classe de moins ; au plus, la valeur calculée des carottes",d'autres carottes de la dalle
+B.fyk,Mezzanine : nuance de l'acier,500,MPa,verrous vus en découverte ; date de construction,400,500,barres à verrous : 400 ou 500 selon l'époque,prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)
+B.q,Mezzanine : stockage actuel,2.5,kN/m²,pesée sur place,,,,
+C.montage,Bureaux : montage,"KP1, X114, 16+4 béton",,"C-D1 ; DTA n° 3.1/18-957_V4, tableau 3",,,,
+C.chi,Bureaux : entraxe des poutrelles,0.595,m,"C-S1, C-R1",,,,
+C.Pm,Bureaux : poids du montage,2.94,kN/m²,DTA,,,,
+C.MRdu,Bureaux : moment résistant ultime,16.77,kN·m,DTA,,,,
+C.Mfic,Bureaux : moment admissible en service,12.53,kN·m,DTA,,,,
+C.Mfiqp,"Bureaux : moment admissible, longue durée",10.96,kN·m,DTA,,,,
+C.Vwu,"Bureaux : effort tranchant, interface",18.75,kN,DTA,,,,
+C.Vcu,"Bureaux : effort tranchant, béton coulé",19.44,kN,DTA,,,,
+C.Vpu,"Bureaux : effort tranchant, poutrelle",14.41,kN,DTA,,,,
+C.I,Bureaux : inertie d'une nervure,10549,cm⁴,DTA,,,,
+C.fck,Bureaux : béton de la table,25,MPa,minimum du DTA ; C-C1 à C-C3 donnent davantage,,,,
+C.hf,Bureaux : épaisseur de la table,0.04,m,C-E1 à C-E4,,,,
+C.d_table,Bureaux : hauteur utile du treillis,0.02,m,C-S2,0.015,0.025,"treillis mal calé ; ± 5 mm, hypothèse","un perçage de plus, avec lecture du treillis"
+C.g_rev,Bureaux : revêtements,1,kN/m²,sondage,0.8,1.3,cloisons et sol souple ; hypothèse,sonder le revêtement en trois points
+C.L,Bureaux : portée des poutrelles,5,m,mètre laser,4.95,5.05,"longueur d'appui ; ± 5 cm, hypothèse",dégager un about (comme C-D3)
+C.q,Bureaux : charge actuelle,2.5,kN/m²,usage de bureaux,,,,
+C.profil,Bureaux : profilé de mur à mur,HE 300 B,,projet de renfort,,,,

@@ -1,6 +1,6 @@
 # Publie le site sur GitHub Pages à chaque envoi sur la branche main.
 # À régler une fois dans le dépôt : Settings > Pages > Source : « GitHub Actions ».
-# Les calculs sont contrôlés avant de construire les pages (controles/) : une faute arrête la publication. Le contrôle complet, contre les programmes Python, se fait sur le poste de l'auteur (just web).
+# Les calculs sont contrôlés avant de construire les pages (web/controles/) : une faute arrête la publication. Le contrôle complet, contre les programmes Python, se fait sur le poste de l'auteur (just web).
 name: Publier le site
 on:
   push:
@@ -16,6 +16,9 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
     environment:
       name: github-pages
       url: ${{ steps.mise-en-ligne.outputs.page_url }}
@@ -27,6 +30,7 @@ jobs:
         with:
           node-version: 26
           cache: npm
+          cache-dependency-path: web/package-lock.json
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
@@ -38,6 +42,6 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: 1
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: web/dist
       - id: mise-en-ligne
         uses: actions/deploy-pages@v5

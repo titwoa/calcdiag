@@ -12,9 +12,9 @@
 
 | | |
 |---|---|
-| Relecture par un ingénieur | aucune ; le registre est dans [textes/0-relectures.md](textes/0-relectures.md) |
+| Relecture par un ingénieur | aucune ; le registre est dans [web/textes/0-relectures.md](web/textes/0-relectures.md) |
 | Textes suivis | Eurocodes, éditions anglaises, valeurs conseillées ; annexes nationales françaises non lues |
-| Règle suivie par chaque ligne, et ce qui a été lu | [page Méthode](https://regrain.fr/calcdiag/methode/), d'après [textes/0-regles.md](textes/0-regles.md) |
+| Règle suivie par chaque ligne, et ce qui a été lu | [page Méthode](https://regrain.fr/calcdiag/methode/), d'après [web/textes/0-regles.md](web/textes/0-regles.md) |
 | Version | commit et date au pied de chaque page ; chaque page a aussi sa propre révision, reprise dans la note |
 | Écarts volontaires avec les textes | listés sur la page Méthode |
 
@@ -40,8 +40,19 @@ La descente de charges suit ensuite la charge du plancher jusqu'au sol, et dési
 - **Les défauts connus**, corrigés ou non : [DEFAUTS.md](DEFAUTS.md).
 - **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
 - **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Ce qu'il reste à faire** : la liste est dans [textes/0-participer.md](textes/0-participer.md), et sur la page Participer du site.
+- **Ce qu'il reste à faire** : la liste est dans [web/textes/0-participer.md](web/textes/0-participer.md), et sur la page Participer du site.
 - **Une relecture** : la fiche à remplir est sur la page Méthode.
+
+## Auditer les calculs
+
+| Quoi | Où |
+|---|---|
+| Les calculs du site | `web/src/calcul/moteur-*.js`, séparés du dessin et des textes |
+| La règle suivie par chaque ligne, et ce qui a été lu | [web/textes/0-regles.md](web/textes/0-regles.md) |
+| Les cas de référence, sans rien installer d'autre que Node.js | `web/controles/` : `cd web`, `npm ci`, `npm run controle` |
+| Le second programme, en Python, qui refait les calculs des guides et ceux du site | `travail/outils/` : `just controle-web` |
+| Les calculs par éléments finis (Pynite, CalculiX) | `just valider`, `just comparer` |
+| Les défauts connus | [DEFAUTS.md](DEFAUTS.md) |
 
 ## Lancer le site sur son ordinateur
 
@@ -49,36 +60,55 @@ Il faut [Node.js](https://nodejs.org/) 26.
 
 ```sh
 git clone https://github.com/titwoa/calcdiag.git
-cd calcdiag
+cd calcdiag/web
 npm ci
 npm run dev
 ```
 
-L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `dist/` ; `npm run controle` vérifie les calculs.
+L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `web/dist/` ; `npm run controle` vérifie les calculs.
+
+## Refaire les guides en PDF
+
+Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10.
+
+```sh
+just installer     # bibliothèques Python, dans .venv
+just compiler      # les deux guides, sans compression ni protection
+just publier       # les deux guides, comme ils sont publiés
+```
+
+Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guide/textes/` (Markdown), la mise en page et les tableaux dans `travail/guide/content/` (Typst), les nombres dans `travail/guide/donnees/`, écrits par les programmes. Les croquis et les courbes sont versionnés ; `just croquis` et `just courbes` les redessinent.
+
+**Deux choses manquent, faute de droit de les diffuser :**
+
+- **La police Satoshi**, gratuite, mais que sa licence interdit de redistribuer. La télécharger sur [Fontshare](https://www.fontshare.com/fonts/satoshi) et copier ses fichiers `.otf` dans `travail/assets/fonts/`. Sans elle, Typst prend une autre police et la mise en page change.
+- **Dix-neuf photos et captures d'écran** de fabricants et d'éditeurs. Une image grise de même taille prend leur place, et la pagination reste la même. Liste et sources : [LICENCES-TIERS.md](LICENCES-TIERS.md).
+
+Les normes, catalogues et avis techniques consultés ne sont pas joints non plus : ils sont cités, avec leur source, dans `travail/guide/references.yml`. Une recette qui relit un de ces documents le dit quand il manque ; les valeurs déjà lues sont versionnées.
 
 ## Ce que contient le dépôt
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| `textes/` | Tous les textes, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
-| `src/calcul/` | Les calculs (`moteur-*.js`) et leur affichage |
-| `controles/` | Les cas de référence (dont des valeurs publiées par la validation de code_aster) les invariants et la relecture des lignes affichées, lancés par `npm run controle` et par GitHub avant toute publication |
-| `src/note/` | La note en PDF, composée par Typst dans le navigateur |
-| `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
-| `public/classeurs/` | Les classeurs Excel proposés au téléchargement |
-| `public/guides/` | Les deux guides PDF joints au site |
-| `.github/workflows/` | La construction et la mise en ligne automatiques |
-| `LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
-
-Les commandes `just` citées dans `LISEZMOI.md` servent sur le poste de l'auteur. Elles comparent aussi les calculs à un second programme, en Python, qui n'est pas dans ce dépôt.
+| `web/textes/` | Tous les textes du site, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
+| `web/src/calcul/` | Les calculs du site et leur affichage |
+| `web/controles/` | Les cas de référence, les invariants et la relecture des lignes affichées, lancés par GitHub avant toute publication |
+| `web/src/note/` | La note en PDF, composée par Typst dans le navigateur |
+| `web/public/` | Les classeurs Excel et les deux guides PDF joints au site |
+| `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
+| `travail/guide/` | Les sources des deux guides |
+| `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
+| `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
+| `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |
+| `justfile` | Toutes les recettes ; `just` seul en donne la liste |
 
 ## Licence
 
-Le programme, les textes et les classeurs Excel du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 
-- les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [textes/0-site.md](textes/0-site.md), sous `photos` ;
-- les **polices** : celles de la note sous [licence OFL](src/note/polices/OFL.txt), IBM Plex Sans sous licence OFL également ;
-- les **deux guides PDF** de `public/guides/`, qui portent leurs propres mentions ;
+- les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos` ;
+- les **polices**, chacune sous sa licence : voir [LICENCES-TIERS.md](LICENCES-TIERS.md) ;
+- les **deux guides** (`travail/guide/` et leurs PDF), qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

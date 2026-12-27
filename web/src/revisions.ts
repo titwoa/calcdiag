@@ -13,7 +13,8 @@ export const sourcesDe = (id: string) => [...textes.filter((f) => f.replace(/^\d
 const faites = new Map<string, string>();
 export function revisionDe(id: string, sources = sourcesDe(id)) {       // « révision 14 du 27/12/2026 (45e8a15) » ; vide si l'historique de Git manque
   const cle = sources.join(); if (faites.has(cle)) return faites.get(cle)!;
-  const n = complet && sources.length ? git('rev-list', '--count', 'HEAD', '--', ...sources) : '', [commit, date] = n && n !== '0' ? git('log', '-1', '--abbrev=7', '--format=%h %cs', '--', ...sources).split(' ') : [], m = lire('0-site').meta.commun.version;
+  // Jusqu'au 27 décembre 2026, le site était à la racine du dépôt : on suit aussi l'ancien chemin, et le déplacement seul (R100) ne compte pas
+  const faits = complet && sources.length ? git('log', '-M', '--diff-filter=AMD', '--abbrev=7', '--format=%h %cs', '--', ...sources.flatMap((f) => [`:/web/${f}`, `:/${f}`])).split('\n').filter((l) => /^\w+ \d/.test(l)) : [], n = String(faits.length), [commit, date] = faits.length ? faits[0].split(' ') : [], m = lire('0-site').meta.commun.version;
   const s = commit ? m.revision.replace('{n}', n).replace('{j}', date.split('-').reverse().join('/')).replace('{c}', commit) + (git('status', '--porcelain', '--', ...sources) ? `, ${m.modifie}` : '') : '';
   faites.set(cle, s); return s;
 }

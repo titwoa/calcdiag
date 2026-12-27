@@ -1,0 +1,215 @@
+{
+ "lignes": [
+  {
+   "groupe": "Dallage",
+   "nom": "Pied au centre du panneau, contrainte",
+   "unite": "MPa",
+   "guide": 0.600865,
+   "classeur": 0.600865245954174,
+   "pynite": 1.2955920662603628,
+   "calculix": 1.2228400000000406,
+   "cause": "pointe"
+  },
+  {
+   "groupe": "Dallage",
+   "nom": "Pied à 15 cm d'un bord libre, contrainte",
+   "unite": "MPa",
+   "guide": 1.300879,
+   "classeur": 1.30087877311314,
+   "pynite": 2.0561362321601466,
+   "calculix": 1.7474,
+   "cause": "bord"
+  },
+  {
+   "groupe": "Dallage",
+   "nom": "Pied dans un angle libre, contrainte",
+   "unite": "MPa",
+   "guide": 1.828154,
+   "classeur": 1.8282411507442,
+   "pynite": 1.4224793380278495,
+   "calculix": 0.9286876145029003,
+   "cause": "angle"
+  },
+  {
+   "groupe": "Dallage",
+   "nom": "Îlot au centre, contrainte",
+   "unite": "MPa",
+   "guide": 1.082309,
+   "classeur": 1.08230581670488,
+   "pynite": 0.9343674414565319,
+   "calculix": 0.917702,
+   "cause": "bande"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Dalle sous presse, moment",
+   "unite": "kN·m/m",
+   "guide": 26.175104,
+   "classeur": 26.1751044332504,
+   "pynite": 19.963539621165793,
+   "calculix": 20.232106666666667,
+   "cause": "plaque"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Poutre sous presse, moment",
+   "unite": "kN·m",
+   "guide": 236.54325,
+   "classeur": 236.54325,
+   "pynite": 236.5432500000001,
+   "calculix": 236.77270757061146,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Poutre sous presse, flèche immédiate",
+   "unite": "mm",
+   "guide": 23.243966519330336,
+   "classeur": null,
+   "pynite": 23.24107292134822,
+   "calculix": 24.9047,
+   "cause": "te"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Dalle sous îlot, moment",
+   "unite": "kN·m/m",
+   "guide": 32.794959,
+   "classeur": 32.794959888,
+   "pynite": 24.407658904147635,
+   "calculix": 23.724074666666667,
+   "cause": "plaque"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Poutre sous îlot, moment",
+   "unite": "kN·m",
+   "guide": 280.79325,
+   "classeur": 280.793252565,
+   "pynite": 280.79325,
+   "calculix": 281.31747620548856,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Poutre sous îlot, flèche immédiate",
+   "unite": "mm",
+   "guide": 27.139066676005097,
+   "classeur": null,
+   "pynite": 27.135631736026472,
+   "calculix": 29.0617,
+   "cause": "te"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Étayée : effort dans un étai",
+   "unite": "kN",
+   "guide": 81.70649922,
+   "classeur": 81.7065055989901,
+   "pynite": 81.70638526569391,
+   "calculix": 83.15604427773503,
+   "cause": "te"
+  },
+  {
+   "groupe": "Dalle sur poutres",
+   "nom": "Étayée : moment de la poutre",
+   "unite": "kN·m",
+   "guide": 207.852980937,
+   "classeur": 207.852965946373,
+   "pynite": 207.85324872961914,
+   "calculix": 205.06924507004402,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "Une poutrelle seule sous presse, moment",
+   "unite": "kN·m",
+   "guide": 69.890015625,
+   "classeur": 69.890015625,
+   "pynite": 69.890015625,
+   "calculix": 69.90870374425364,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "Une poutrelle seule sous presse, flèche",
+   "unite": "mm",
+   "guide": 58.193987877,
+   "classeur": 58.1939878772381,
+   "pynite": 58.18644015083628,
+   "calculix": 59.0891,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "Une poutrelle seule sous îlot, moment",
+   "unite": "kN·m",
+   "guide": 43.805016303,
+   "classeur": 43.8050163033,
+   "pynite": 43.8050163033,
+   "calculix": 43.949184014634696,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "Une poutrelle seule sous îlot, flèche",
+   "unite": "mm",
+   "guide": 26.36886059,
+   "classeur": 26.3688445328906,
+   "pynite": 26.365431530506903,
+   "calculix": 26.7778,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "Plancher entier sous presse, poutrelle la plus chargée",
+   "unite": "kN·m",
+   "guide": 69.890015625,
+   "classeur": 69.890015625,
+   "pynite": 34.840651168620184,
+   "calculix": 29.87880818935473,
+   "cause": "partage"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "HE 300 B en répartiteur, plus forte réaction",
+   "unite": "kN",
+   "guide": 5.288025,
+   "classeur": null,
+   "pynite": 5.287920059148746,
+   "calculix": null,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "HE 300 B de mur à mur, moment",
+   "unite": "kN·m",
+   "guide": 64.842155,
+   "classeur": 64.8421546875,
+   "pynite": 64.8421546875,
+   "calculix": 64.8439711718888,
+   "cause": "exact"
+  },
+  {
+   "groupe": "Poutrelles",
+   "nom": "HE 300 B de mur à mur, flèche",
+   "unite": "mm",
+   "guide": 2.037889,
+   "classeur": 2.03788911925975,
+   "pynite": 2.0376260901033167,
+   "calculix": 2.3272700000000004,
+   "cause": "conges"
+  }
+ ],
+ "causes": {
+  "pointe": "Le DTU ignore la pointe de contrainte sous une petite platine : les éléments finis la voient.",
+  "bord": "Le bord se plie plus que ne le dit le DTU. Pynite arrête le sol au bord ; CalculiX le prolonge, ce qui aide.",
+  "angle": "Le DTU suppose l'angle soulevé, sans appui : le plus sévère. Les deux logiciels le supposent posé.",
+  "bande": "Le DTU retient la largeur de charge la plus défavorable : un peu plus sévère.",
+  "plaque": "Le guide calcule une bande de dalle isolée ; en vrai, la dalle voisine aide. Le guide est prudent.",
+  "exact": "Poutre simple : la solution est connue, tous la retrouvent.",
+  "te": "Même moment. CalculiX compte aussi l'effort tranchant et l'écrasement local aux appuis, que le calcul de poutre néglige.",
+  "partage": "Le guide laisse une seule poutrelle porter la file de pieds. La table partage avec les voisines, tant qu'elle n'est pas fissurée.",
+  "conges": "Le volume de CalculiX n'a pas les congés du profilé (4 % d'inertie) et compte l'effort tranchant."
+ }
+}

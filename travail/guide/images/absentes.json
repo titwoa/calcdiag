@@ -1,0 +1,21 @@
+[
+ {"nom": "photo_ferroscan_c.jpg", "l": 1200, "h": 541, "de": "Hilti", "source": "hilti-photos"},
+ {"nom": "photo_carotteuse_c.jpg", "l": 1200, "h": 818, "de": "Hilti", "source": "hilti-carotteuse"},
+ {"nom": "photo_couronne_c.jpg", "l": 225, "h": 1041, "de": "Hilti", "source": "hilti-couronne"},
+ {"nom": "photo_colonne_c.jpg", "l": 900, "h": 1507, "de": "Hilti", "source": "hilti-dd150"},
+ {"nom": "photo_radar_c.jpg", "l": 683, "h": 431, "de": "Proceq, Screening Eagle", "source": "screening-eagle"},
+ {"nom": "photo_radargramme_c.jpg", "l": 1752, "h": 1393, "de": "Université Gustave Eiffel et Cerema", "source": "cerema-e21"},
+ {"nom": "photo_panda_c.jpg", "l": 1686, "h": 2000, "de": "Sol Solution", "source": "panda-brochure"},
+ {"nom": "photo_panda-valise_c.jpg", "l": 775, "h": 527, "de": "Sol Solution", "source": "panda-brochure"},
+ {"nom": "photo_plaque-camion_c.jpg", "l": 790, "h": 559, "de": "Cerema", "source": "cerema-portance"},
+ {"nom": "photo_plaque-legere_c.jpg", "l": 640, "h": 953, "de": "Zorn", "source": "zorn-zfg"},
+ {"nom": "photo_dpl-valise_c.jpg", "l": 1200, "h": 875, "de": "Apageo", "source": "apageo-dpl"},
+ {"nom": "photo_dpl_c.jpg", "l": 818, "h": 1449, "de": "Apageo", "source": "apageo-dpl"},
+ {"nom": "photo_pressiometre_c.jpg", "l": 850, "h": 841, "de": "Apageo", "source": "apageo-pressiometre"},
+ {"nom": "log_prepomax_c.png", "l": 1024, "h": 574, "de": "PrePoMax", "source": "prepomax"},
+ {"nom": "log_thonier_c.png", "l": 1500, "h": 1180, "de": "H. Thonier, EGF", "source": "egf-thonier"},
+ {"nom": "log_rdm_c.png", "l": 1200, "h": 338, "de": "Y. Debard, IUT du Mans", "source": "rdm-flexion"},
+ {"nom": "log_arche_c.png", "l": 1500, "h": 905, "de": "É. Nicole, Éduscol", "source": "arche-eduscol"},
+ {"nom": "log_salome_c.png", "l": 1920, "h": 564, "de": "SALOME", "source": "salome"},
+ {"nom": "log_alize_c.png", "l": 760, "h": 516, "de": "Université Gustave Eiffel", "source": "alize2-guide"}
+]

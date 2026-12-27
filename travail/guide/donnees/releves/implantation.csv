@@ -1,0 +1,59 @@
+code,zone,type,x,y,lx,ly,face,objet
+A-F1,A,F,1.4,8.2,,,dessus,"épaisseur, béton, couches du sol"
+A-F2,A,F,13.4,1.6,,,dessus,"épaisseur, béton, couches du sol"
+A-F3,A,F,18.6,7.4,,,dessus,"épaisseur, béton, couches du sol"
+A-C1,A,C,1.3,1.3,,,dessus,résistance
+A-C2,A,C,6.3,8.7,,,dessus,résistance
+A-C3,A,C,8.7,1.2,,,dessus,résistance
+A-C4,A,C,8.6,6.2,,,dessus,résistance
+A-C5,A,C,11.4,6.3,,,dessus,résistance
+A-C6,A,C,16.4,6.2,,,dessus,résistance
+A-C7,A,C,19,1.4,,,dessus,résistance
+A-J1,A,J,10,8.6,,,dessus,nature de l'arrêt de coulage
+A-J2,A,J,5,1.2,,,dessus,"joint scié, treillis"
+A-J3,A,J,18.2,5,,,dessus,nature de l'arrêt de coulage
+A-S1,A,S,10,3.6,1.2,1.2,dessus,"goujons, treillis à l'arrêt"
+A-S2,A,S,5,3.4,1.2,1.2,dessus,continuité du treillis au joint scié
+A-S3,A,S,13,5,1.2,1.2,dessus,"goujons, treillis à l'arrêt"
+A-R1,A,R,7.5,2.8,2.6,1.8,dessus,"épaisseur, vides"
+A-R2,A,R,3.4,7.4,2.4,2.6,dessus,"épaisseur, vides"
+A-R3,A,R,14.6,8,2.8,2.4,dessus,"épaisseur, vides"
+A-P1,A,P,-1.2,11.6,,,dehors,"module du limon, près de F1 (étude de sol)"
+B-S1,B,S,6.5,13.7,1.2,1.2,dessous,"dalle, mi-portée"
+B-S2,B,S,12.5,13.7,1.2,1.2,dessous,"dalle, mi-portée"
+B-S3,B,S,5,12,1.2,0.9,dessus,chapeaux sur poutre
+B-S4,B,S,11,15.4,1.2,0.9,dessus,chapeaux sur poutre
+B-S5,B,S,8,13.7,0.25,1.4,dessous,"poutre, mi-portée"
+B-S6,B,S,8,11.1,0.25,1.2,joue,cadres près de l'appui
+B-R1,B,R,3.5,14.1,1.6,3.2,dessous,"régularité des aciers, épaisseur"
+B-R2,B,R,9.5,13.7,1.6,3.2,dessous,"régularité des aciers, épaisseur"
+B-D1,B,D,6.1,14.1,,,dessous,dalle
+B-D2,B,D,8,14.1,,,dessous,"poutre, lit inférieur"
+B-D3,B,D,5,11.7,,,dessus,chapeaux
+B-D4,B,D,8,10.75,,,joue,cadre de poutre
+B-C1,B,C,2.8,11.2,,,dessus,résistance
+B-C2,B,C,2.8,16.6,,,dessus,résistance
+B-C3,B,C,6.1,11.2,,,dessus,résistance
+B-C4,B,C,6.1,16.3,,,dessus,résistance
+B-C5,B,C,9.3,11.2,,,dessus,résistance
+B-C6,B,C,9.3,16.3,,,dessus,résistance
+B-C7,B,C,12.4,11.2,,,dessus,résistance
+B-C8,B,C,12.4,16.3,,,dessus,résistance
+B-N1,B,N,7.3,15.2,,,dessus,flèche de dalle
+B-N2,B,N,8,12.55,,,dessous,flèche de poutre
+C-D1,C,D,21.5,1.84,,,dessous,"entrevous ouvert, endoscope"
+C-D2,C,D,22.6,3.92,,,dessous,talon de poutrelle
+C-D3,C,D,20.6,5.705,,,dessous,about sur l'appui
+C-S1,C,S,22,5.1,1.2,1.2,dessous,"poutrelles, fils"
+C-S2,C,S,24.1,2.7,1.2,1.2,dessus,treillis de la table
+C-R1,C,R,22.6,7.2,3.2,1.8,dessus,"entraxe, chaînages"
+C-E1,C,E,21.2,0.65,,,dessus,épaisseur de la table
+C-E2,C,E,24.2,0.65,,,dessus,épaisseur de la table
+C-E3,C,E,21.4,3.03,,,dessus,épaisseur de la table
+C-E4,C,E,24.2,5.41,,,dessus,épaisseur de la table
+C-C1,C,C,25.1,2.5,,,dessus,"résistance, chaînage"
+C-C2,C,C,25.1,6.4,,,dessus,"résistance, chaînage"
+C-C3,C,C,20.1,4.2,,,dessus,"résistance, chaînage"
+C-N1,C,N,22.6,1.54,,,dessous,flèche de poutrelle
+C-N2,C,N,23.6,4.515,,,dessous,flèche de poutrelle
+C-N3,C,N,24.4,6.9,,,dessous,flèche de poutrelle

@@ -1,0 +1,137 @@
+{
+ "dallage": [
+  {
+   "niveau": 1,
+   "titre": "Un dallage plus mince, un béton meilleur",
+   "donnees": {
+    "H": 0.14,
+    "fck": 30.0
+   },
+   "sigma_lim": 2.027527707671822,
+   "Q_centre": 52.98605742715696
+  },
+  {
+   "niveau": 2,
+   "titre": "Un pied de 25 kN dans un angle",
+   "donnees": {
+    "Q": 25.0,
+    "d": 0.21213203435596426,
+    "H": 0.158,
+    "Deq": 2.778425
+   },
+   "taux_lisse": 1.2650903453483333,
+   "taux_scie": 0.636375614544324,
+   "sigma_lisse": 2.271438087814299,
+   "sigma_scie": 1.14259650652397
+  },
+  {
+   "niveau": 3,
+   "titre": "Un limon deux fois plus mou",
+   "donnees": {
+    "Es": 2.9333335,
+    "Es_fr": 5.866667
+   },
+   "Deq": 3.3126934324222144,
+   "KDeq": 2600.884572566307,
+   "iterations": 7,
+   "q_adm": 19.44964810520722,
+   "q_adm_fr": 27.648837
+  }
+ ],
+ "dalle": [
+  {
+   "niveau": 1,
+   "titre": "Des aciers de dalle plus gros",
+   "donnees": {
+    "As_cm2": 7.54,
+    "d": 0.13,
+    "desc": "HA12 tous les 15 cm"
+   },
+   "MRd": 39.393293005671076,
+   "MRd_approche": 38.35565217391304,
+   "x": 0.024586956521739124,
+   "z": 0.12016521739130435
+  },
+  {
+   "niveau": 2,
+   "titre": "Une poutre plus courte",
+   "donnees": {
+    "Lp": 6.0,
+    "Lp_fr": 7.2
+   },
+   "MRd": 270.35365396300296,
+   "g_poutre": 17.4375,
+   "q_adm": 8.119547726568047,
+   "q_adm_fr": 4.040137,
+   "note": "largeur participante gardée égale à celle du fil rouge (simplification)"
+  },
+  {
+   "niveau": 3,
+   "titre": "Une chape plus épaisse",
+   "donnees": {
+    "hc": 0.08,
+    "hc_fr": 0.05,
+    "L": 2.91,
+    "bp": 0.2
+   },
+   "MRd": 28.060249527410214,
+   "fil_rouge": {
+    "bm": 0.6200000000000001,
+    "bem_max": 2.075,
+    "bem": 1.675953370906943,
+    "MG": 7.144959375000001,
+    "Q_adm": 32.12192534655549
+   },
+   "exercice": {
+    "bm": 0.6799999999999999,
+    "bem_max": 2.135,
+    "bem": 1.8101785930049665,
+    "MG": 8.216703281250002,
+    "Q_adm": 32.916712599407354
+   }
+  }
+ ],
+ "poutrelles": [
+  {
+   "niveau": 1,
+   "titre": "Une portée plus courte",
+   "donnees": {
+    "L": 4.5
+   },
+   "q_M": 3.877176678078639,
+   "q_V": 3.629848117024588,
+   "q_els": 4.379535221496006,
+   "q_qp": 4.171379292457725,
+   "psi2": 0.8,
+   "q_adm": 3.629848117024588
+  },
+  {
+   "niveau": 2,
+   "titre": "Une charge isolée sur la portée courte",
+   "donnees": {
+    "L": 4.5
+   },
+   "MG": 8.01091265625,
+   "Q_elu": 5.190570277777778,
+   "Q_els": 5.863102777777777,
+   "Q_qp": 4.467547222222223,
+   "Q_adm": 4.467547222222223
+  },
+  {
+   "niveau": 3,
+   "titre": "Une machine plus légère",
+   "donnees": {
+    "Q": 8.0,
+    "n_pieds": 4
+   },
+   "n_min": 9,
+   "detail": {
+    "taux": 0.9928369576236822,
+    "MEd": 15.22334895833333,
+    "VEd": 10.578679166666666,
+    "Mser": 10.881493055555557
+   },
+   "largeur": 5.3549999999999995
+  }
+ ]
+}

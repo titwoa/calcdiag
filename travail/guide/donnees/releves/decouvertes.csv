@@ -1,0 +1,8 @@
+code,element,phi,c,lu_scan,lu_radar,eps0,surface,etat,ecart,facteur,eps
+B-D1,"dalle, acier porteur",10,25,27,29,6.25,verrous,sain,-2,0.8621,8.41
+B-D2,"poutre, lit inférieur",20,38,40,,,verrous,sain,-2,,
+B-D3,chapeau,8,30,32,,,verrous,sain,-2,,
+B-D4,cadre,8,30,32,,,verrous,sain,-2,,
+C-D2,fil du talon de poutrelle,,,,,,,"fils non découverts, talon intact",,,
+C-D3,about de poutrelle,,,,,,,appui sain,,,
+C-D1,entrevous béton de 16 cm,,,,,,,marquage X114 lu à l'endoscope,,,

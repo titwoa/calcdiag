@@ -1,0 +1,894 @@
+# references.yml — bibliographie du guide de contre-calcul des planchers (format Hayagriva, lu par Typst).
+# Les documents lus sont archivés dans DE/ (voir DE/sources/README.md) ; la date d'url est celle de la lecture.
+# Les normes non lues (texte payant ou introuvable) sont signalées par « note: non consulté ».
+
+dtu133-2005:
+  type: report
+  title: "NF P 11-213-1 (DTU 13.3) : Dallages, conception, calcul et exécution, partie 1 : cahier des clauses techniques des dallages à usage industriel ou assimilés, avec l'amendement A1 de mai 2007"
+  organization: AFNOR
+  publisher: CSTB (CD-DTU V2, édition 150, décembre 2007)
+  date: 2005-03
+  serial-number: NF P 11-213-1
+  url:
+    value: https://www.eurochap33-beton.fr/PDF/DTU13.3.pdf
+    date: 2026-12-21
+
+dtu133-2021:
+  type: report
+  title: "NF DTU 13.3 P1-1-1 : Travaux de dallages, conception, calcul et exécution, partie 1-1-1 : cahier des clauses techniques types des dallages réalisés pour tous types d'ouvrages (hors maisons individuelles)"
+  organization: AFNOR
+  date: 2021-12
+  serial-number: NF DTU 13.3 P1-1-1
+  note: "édition en vigueur ; articles 5.6, 6 et annexe C lus sur une copie en ligne non officielle (dtu.golgoth.org), formules non affichées"
+
+ec0:
+  type: report
+  title: "NF EN 1990 : Eurocodes structuraux, bases de calcul des structures, et son annexe nationale"
+  organization: AFNOR
+  date: 2003-03
+  serial-number: NF EN 1990
+  note: "5.2 et annexe D lus dans la version anglaise EN 1990:2002+A1:2005 ; expression 6.10 retrouvée dans le guide Sétra 2008 ; annexe nationale non consultée"
+
+ec1:
+  type: report
+  title: "NF EN 1991-1-1 : Eurocode 1, actions sur les structures, partie 1-1 : actions générales, poids volumiques, poids propres, charges d'exploitation des bâtiments"
+  organization: AFNOR
+  date: 2003-03
+  serial-number: NF EN 1991-1-1
+  note: "6.3.2.3 et tableaux 6.4 à 6.6 lus dans la version anglaise EN 1991-1-1:2002 ; annexe nationale non consultée"
+
+ec2:
+  type: report
+  title: "NF EN 1992-1-1 : Eurocode 2, calcul des structures en béton, partie 1-1 : règles générales et règles pour les bâtiments, et son annexe nationale NF EN 1992-1-1/NA"
+  organization: AFNOR
+  date: 2005-10
+  serial-number: NF EN 1992-1-1
+  note: "5.3.2.2, 6.4.2 et 7.4.3(5) lus dans la version anglaise EN 1992-1-1:2004 ; articles 3.1.7(3), 5.3.2.1, 5.3.2.2, 6.2.2, 6.2.3, 6.4, 6.4.4(1), 7.4.3(5), tableau 3.1 et annexe B retrouvés dans le guide Sétra 2008 ; une annexe nationale datée d’août 2026 est annoncée par AFNOR pour la nouvelle génération"
+
+afgc-betons:
+  type: web
+  title: "Caractéristiques mécaniques des bétons, note d'information"
+  organization: AFGC
+  date: 2023-02-14
+  url:
+    value: https://www.afgc.asso.fr/app/uploads/2023/02/5_1_NI_Caracteristiques_mecaniques_des_betons_saison-2_20230214.pdf
+    date: 2026-12-22
+  note: "reproduit le tableau 3.1 de la NF EN 1992-1-1 (p. 3) et le tableau 12 de la NF EN 206/CN (p. 4)"
+
+ec2-na-2026:
+  type: web
+  title: "NF EN 1992-1-1/NA : Eurocode 2, annexe nationale (fiche du catalogue)"
+  organization: AFNOR Boutique
+  url:
+    value: https://www.boutique.afnor.org/fr-fr/norme/nf-en-199211-na/eurocode-2-calcul-des-structures-en-beton-partie-11-regles-generales-et-reg/fa300691/604320
+    date: 2026-12-21
+
+ec3:
+  type: report
+  title: "NF EN 1993-1-1 : Eurocode 3, calcul des structures en acier, partie 1-1 : règles générales et règles pour les bâtiments"
+  organization: AFNOR
+  date: 2005-10
+  serial-number: NF EN 1993-1-1
+  note: "6.2.6(3) lu dans la version anglaise EN 1993-1-1:2005 ; autres articles cités de mémoire"
+
+ec4:
+  type: report
+  title: "NF EN 1994-1-1 : Eurocode 4, calcul des structures mixtes acier-béton, partie 1-1 : règles générales et règles pour les bâtiments"
+  organization: AFNOR
+  date: 2005-06
+  serial-number: NF EN 1994-1-1
+  note: "9.4.3 lu dans la version anglaise EN 1994-1-1:2004"
+
+bael:
+  type: report
+  title: "Règles BAEL 91 révisées 99 : règles techniques de conception et de calcul des ouvrages et constructions en béton armé suivant la méthode des états limites"
+  organization: CSTB
+  date: 2000-02
+  serial-number: DTU P 18-702
+  note: "lu dans le fascicule 62, titre I, section 1 du CCTG (1999), texte ressaisi, Cerema"
+  url:
+    value: https://piles.cerema.fr/IMG/pdf/fascicule_62_titre_i_section_1_cctg_1999_regles_bael_91_revise_99_cle243fbc.pdf
+    date: 2026-12-21
+
+en13791:
+  type: report
+  title: "NF EN 13791 : Évaluation de la résistance à la compression sur site des structures et des éléments préfabriqués en béton"
+  organization: AFNOR
+  serial-number: NF EN 13791
+  note: "norme non consultée ; règles lues dans la fiche D1-7 du Cerema"
+
+nfp94-105:
+  type: web
+  title: "NF P94-105 : Sols, reconnaissance et essais, contrôle de la qualité du compactage, méthode au pénétromètre dynamique à énergie variable (fiche du catalogue)"
+  organization: AFNOR Boutique
+  date: 2025-10
+  url:
+    value: https://www.boutique.afnor.org/en-gb/standard/nf-p94105/soils-investigation-and-testing-inspection-of-compaction-quality-method-usi/fa204512/451612
+    date: 2026-12-21
+
+nfp94-063:
+  type: web
+  title: "NF P94-063 : Sols, reconnaissance et essais, contrôle de la qualité du compactage, méthode au pénétromètre dynamique à énergie constante (fiche du catalogue)"
+  organization: AFNOR Boutique
+  date: 2011-06
+  url:
+    value: https://www.boutique.afnor.org/en-gb/standard/nf-p94063/soils-investigation-and-testing-compaction-quality-control-constant-energy-/fa149144/37395
+    date: 2026-12-21
+
+astm-d6951:
+  type: web
+  title: "ASTM D6951/D6951M-18 : Standard Test Method for Use of the Dynamic Cone Penetrometer in Shallow Pavement Applications (fiche du catalogue)"
+  organization: ASTM International
+  date: 2018
+  url:
+    value: https://store.astm.org/d6951_d6951m-18r23.html
+    date: 2026-12-21
+
+txdot-dcp:
+  type: web
+  title: "Pavement Design Guide, 4.4 Dynamic Cone Penetrometer (DCP)"
+  organization: Texas Department of Transportation
+  url:
+    value: https://www.txdot.gov/manuals/mnt/pdm/pavement_evaluation/non_destruct_eval_p_struct_prop-i1004628/_dynamic_cone_penetrometer_dcp-i1004826.html
+    date: 2026-12-21
+
+panda-insitutek:
+  type: report
+  title: "The Panda Light-Weight Penetrometer for Soil Investigation: technical description, understanding results and correlations"
+  organization: InsituTek
+  url:
+    value: https://www.insitutek.com/wp-content/uploads/2022/06/Panda_Technical_Description_Understanding_Results_and_Correlations.pdf
+    date: 2026-12-21
+
+seral-panda:
+  type: web
+  title: "Comment ça marche : réception d'une plateforme au pénétromètre dynamique"
+  organization: SERAL
+  date: 2024-03-18
+  url:
+    value: https://www.seral-tp.fr/comment-ca-marche-reception-dune-plateforme-au-penetrometre-dynamique/
+    date: 2026-12-21
+
+cimbeton-ctb96:
+  type: report
+  title: "Les dallages industriels en béton"
+  organization: Cimbéton
+  serial-number: CT-B96
+  url:
+    value: https://www.infociments.fr/sites/default/files/article/fichier/CT-B96.pdf
+    date: 2026-12-21
+
+kp1-dta:
+  type: report
+  title: "Document technique d'application n° 3.1/18-957_V4 : plancher à poutrelles précontraintes KP1 (Leader)"
+  organization: CSTB, Commission chargée de formuler les Avis Techniques
+  serial-number: DTA 3.1/18-957_V4
+  url:
+    value: https://www.batipedia.com/atecstream/pdfDoc/UQOC-4.pdf
+    date: 2026-12-21
+
+rector-dta:
+  type: report
+  title: "Document technique d'application n° 3.1/21-1049_V2 : planchers Rector à poutrelles précontraintes"
+  organization: CSTB, Commission chargée de formuler les Avis Techniques
+  serial-number: DTA 3.1/21-1049_V2
+  url:
+    value: https://www.rector.fr/wp-inside/uploads/2022/12/atec-poutrelle-3-1-21-1049_v2.pdf
+    date: 2026-12-21
+
+nfp19-205:
+  type: report
+  title: "NF P19-205 : Planchers nervurés à poutrelles préfabriquées associées à des entrevous, règles de conception et de dimensionnement (citée par les DTA)"
+  organization: AFNOR
+  serial-number: NF P19-205
+  note: "non consultée"
+
+equate:
+  type: repository
+  title: "equate : numérotation des lignes d'équations (paquet Typst, version 0.3.4)"
+  url:
+    value: https://typst.app/universe/package/equate
+    date: 2026-12-21
+
+hilti-photos:
+  type: web
+  title: "PS 300 Ferroscan (page produit, photographies)"
+  organization: Hilti
+  url:
+    value: https://www.hilti.co.uk/c/CLS_MEA_TOOL_INSERT_7127/CLS_CONCRETE_SCANNERS_SENSORS_7127/r9374764
+    date: 2026-12-22
+
+hilti-dd150:
+  type: report
+  title: "DD 150-U : mode d'emploi original (partie française)"
+  organization: Hilti
+  url:
+    value: https://webassets.silvan.dk/resources/Assets/9851348.pdf
+    date: 2026-12-22
+
+panda-brochure:
+  type: report
+  title: "PANDA, pénétromètre dynamique léger à énergie variable (brochure)"
+  organization: Sol Solution
+  date: 2024-03
+  url:
+    value: https://cdn-assets.inwink.com/e06f6f8b-9053-4d22-b3ac-fc24457b4ca6/71a92f96-4bc6-43ca-8b33-9923d17a0c73
+    date: 2026-12-22
+
+zorn-zfg:
+  type: report
+  title: "ZFG 3000, Light Weight Deflectometer (fiche technique)"
+  organization: Zorn Instruments
+  date: 2025-03
+  url:
+    value: https://images.nuernbergmesse.de/files/506c724b-dde3-2a49-e3a5-a6c4a1d24c76.pdf
+    date: 2026-12-22
+
+cerema-portance:
+  type: report
+  title: "Méthodologie de mesure de la portance des plates-formes, note d'information n° 01"
+  organization: Cerema
+  date: 2018-03
+  url:
+    value: https://dtrf.cerema.fr/pdf/pj/Dtrf/0007/Dtrf-0007712/DT7012.pdf
+    date: 2026-12-22
+
+aluz-panda:
+  type: thesis
+  title: "Estimation des modules et portances des couches de plateforme ferroviaire en service (mémoire de master, SNCF Réseau et Polytech Clermont)"
+  author: Aluz Fretes, Gabriel Nicolas
+  date: 2018-06
+  url:
+    value: https://www.sol-solution.com/wp-content/uploads/2025/05/Estimation-des-modules-et-portances-des-couches-de-plateforme-ferroviaire-en-service-1.pdf
+    date: 2026-12-22
+
+belien-plaque:
+  type: thesis
+  title: "Étude paramétrique de la plaque dynamique légère ; faisabilité et conception d'un pénétromètre dynamique d'autocontrôle, le Pandito (rapport de stage, Polytech Clermont)"
+  author: Belien, Antoine
+  date: 2008
+  url:
+    value: https://www.sol-solution.com/wp-content/uploads/2025/05/Etude-parametrique-de-la-plaque-dynamique-legere-Faisabilite-et-conception-dun-penetrometre-dynamique-d-autocontrole-Le-Pandito-2.pdf
+    date: 2026-12-22
+
+indot-lwd:
+  type: report
+  title: "ITM 508-25 : Field determination of deflection using light weight deflectometer"
+  organization: Indiana Department of Transportation
+  date: 2025-02
+  url:
+    value: https://secure.in.gov/indot/doing-business-with-indot/files/508_testing.pdf
+    date: 2026-12-22
+
+photo-carotte:
+  type: artwork
+  title: "Carotte de béton « ultra bas carbone » - SOLIDEO (photographie)"
+  author: Lorevdoreb
+  publisher: Wikimedia Commons
+  note: "licence CC0 (domaine public)"
+  url:
+    value: https://commons.wikimedia.org/wiki/File:Carotte_de_b%C3%A9ton_%22ultra_bas_carbone%22_-_SOLIDEO.jpg
+    date: 2026-12-21
+
+photo-carottage:
+  type: artwork
+  title: "Collecting a concrete core sample of the containment structure (photographie, CDM Smith)"
+  author: USAID Vietnam
+  publisher: Wikimedia Commons
+  note: "domaine public (œuvre du gouvernement des États-Unis)"
+  url:
+    value: https://commons.wikimedia.org/wiki/File:Collecting_a_concrete_core_sample_of_the_containment_structure_to_analyze_the_insulating_value_after_Phase_1_treatment._(26783265476).jpg
+    date: 2026-12-21
+
+photo-poutrelles:
+  type: artwork
+  title: "Pose Plancher 3 : plancher béton avec poutrelles, hourdis et chaînage (image de synthèse)"
+  author: Oconq
+  publisher: Wikimedia Commons
+  note: "domaine public ; auteur déduit par Commons de la déclaration de droits"
+  url:
+    value: https://commons.wikimedia.org/wiki/File:Pose_Plancher_3.png
+    date: 2026-12-21
+
+sci-ad477:
+  type: article
+  title: "AD 477 : Transverse bending of composite slabs subjected to point loads"
+  organization: The Steel Construction Institute
+  parent:
+    type: periodical
+    title: New Steel Construction
+    date: 2022-02
+  url:
+    value: https://www.SteelConstruction.info/images/1/13/AD-477.pdf
+    date: 2026-12-22
+
+cimbeton-2024:
+  type: report
+  title: "Les dallages industriels en béton, édition 2024"
+  organization: Cimbéton et UNESI
+  date: 2024
+  serial-number: CT-B96
+  url:
+    value: "https://www.infociments.fr/sites/default/files/articles/pdf/CIM%20Be%CC%81ton_Guide%20dallage%202024_09%20VF+BD_4.pdf"
+    date: 2026-12-22
+
+nfen12390-13:
+  type: web
+  title: "NF EN 12390-13 : Essais pour béton durci, partie 13 : détermination du module sécant d'élasticité en compression (fiche du catalogue)"
+  organization: AFNOR Boutique
+  date: 2021-07
+  url:
+    value: https://www.boutique.afnor.org/en-gb/standard/nf-en-1239013/testing-hardened-concrete-part-13-determination-of-secant-modulus-of-elasti/fa195834/263917
+    date: 2026-12-22
+
+sci-ad450:
+  type: article
+  title: "AD 450 : Resistance of composite slabs to concentrated loads (EN 1994-1-1, 9.4.3)"
+  organization: The Steel Construction Institute
+  parent:
+    type: periodical
+    title: New Steel Construction
+    date: 2020-10
+  url:
+    value: https://www.SteelConstruction.info/images/9/98/AD-450.pdf
+    date: 2026-12-21
+
+setra-ec2:
+  type: report
+  title: "Eurocode 2 : application aux ponts-routes en béton, guide méthodologique"
+  organization: Sétra
+  date: 2008
+  url:
+    value: https://piles.cerema.fr/IMG/pdf/setra_guide_methodologique_eurocode_2_application_aux_ponts_routes_en_beton_2008_cle7c2bef.pdf
+    date: 2026-12-21
+
+nfeniso22476-4:
+  type: web
+  title: "NF EN ISO 22476-4 (septembre 2021) : Reconnaissance et essais géotechniques, essais en place, partie 4 : essai pressiométrique dans un forage préalable selon la procédure Ménard (fiche du catalogue)"
+  organization: AFNOR Boutique
+  url:
+    value: https://www.boutique.afnor.org/fr-fr/norme/nf-en-iso-224764/reconnaissance-et-essais-geotechniques-essais-en-place-partie-4-essai-pressio/fa194603/326007
+    date: 2026-12-21
+
+arcelormittal-he:
+  type: report
+  title: "Programme de vente : profilés et aciers marchands (poutrelles HE, p. 66-69)"
+  organization: ArcelorMittal
+  date: 2026
+  url:
+    value: https://constructalia.arcelormittal.com/files/V2026_3_Sales%20programme_FR_EN_DE--123b7234b68e0b1b5576b03bb791a537.pdf
+    date: 2026-12-22
+
+cerema-a11:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche A1-1 : Carottage de béton"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2015-10
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheA1-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-b11:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche B1-1 : Mesures au scléromètre"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2015-10
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheB1-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-b12:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche B1-2 : Auscultation sonique des bétons"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2015-10
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheB1-2-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-b14:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche B1-4 : Impact écho"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2018-06
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheB1-4-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-b21:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche B2-1 : Mesure de la profondeur d'enrobage et du diamètre des aciers"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2015-10
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheB2-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-c11:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche C1-1 : Technique radar pour localisation d'armatures"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2015-10
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheC1-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-d11:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche D1-1 : Diagnostic de corrosion du béton armé"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2017-11
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheD1-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-d17:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche D1-7 : Évaluation de la résistance du béton in situ"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2022-02
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheD1-7-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-e21:
+  type: report
+  title: "Cahier interactif sur l'auscultation des ouvrages d'art, fiche E2-1 : Détection et localisation d'armatures passives ou actives dans le béton"
+  organization: Université Gustave Eiffel et Cerema
+  date: 2018-07
+  url:
+    value: https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheE2-1-cahier_interactif_auscultation_ouvrages_art.pdf
+    date: 2026-12-22
+
+cerema-aciers:
+  type: report
+  title: "Méthodes courantes d'évaluation structurale : évolution des armatures de béton armé (version 2.0)"
+  organization: Sétra (diffusion Cerema)
+  date: 2010-08
+  url:
+    value: https://piles.cerema.fr/IMG/pdf/Historique_des_armatures_de_beton_arme_cle591daf.pdf
+    date: 2026-12-22
+
+cimbeton-t46:
+  type: report
+  title: "L'armature du béton, de la conception à la mise en œuvre (collection technique T46)"
+  organization: Cimbéton et AFCAB
+  url:
+    value: https://www.adets.fr/images/1_Autres%20documents/armature_beton_t46.pdf
+    date: 2026-12-22
+
+adets-fiche23:
+  type: report
+  title: "Le treillis soudé, fiche technique n° 23"
+  organization: ADETS
+  date: 2021-02
+  url:
+    value: https://www.sermetal.re/pages/treillis-soudes/ADETS_Fiche_Technique_23.pdf
+    date: 2026-12-22
+
+adets-gamme:
+  type: report
+  title: "La gamme de treillis soudés ADETS (fiches des panneaux)"
+  organization: ADETS
+  url:
+    value: https://www.adets.fr/la-gamme-de-treillis-soude-par-adets
+    date: 2026-12-22
+
+adets-livre:
+  type: report
+  title: "Le treillis soudé, calcul et utilisation conformément aux règles BAEL 91 (édition 2005, mise à jour en 2007)"
+  organization: ADETS
+  date: 2007
+  url:
+    value: https://adets.fr/images/pdf/Livre_ADETS_BAEL_99.pdf
+    date: 2026-12-22
+
+hilti-ps300:
+  type: report
+  title: "PS 300 Ferroscan : mode d'emploi"
+  organization: Hilti
+  url:
+    value: https://hammondconcrete.co.uk/wp-content/uploads/2019/08/PS300-operating-instructions.pdf
+    date: 2026-12-22
+
+gssi-beton:
+  type: report
+  title: "Concrete Handbook, MN72-367 Rev H"
+  organization: GSSI (Geophysical Survey Systems)
+
+gssi-antennes:
+  type: report
+  title: "Antennas (page produit)"
+  organization: GSSI (Geophysical Survey Systems)
+  url:
+    value: https://www.geophysical.com/antennas
+    date: 2026-12-22
+
+ids-cthrue:
+  type: report
+  title: "C-thrue, concrete scanner (fiche technique)"
+  organization: IDS GeoRadar
+  date: 2024
+  url:
+    value: https://idsgeoradar.com/-/media/files/ids%20georadar/datasheets/idsgeoradar_c-thrue_datasheet_2024.ashx
+    date: 2026-12-22
+
+screening-eagle:
+  type: report
+  title: "Proceq GPR (brochure) et Profometer PM8000 (notice)"
+  organization: Screening Eagle Technologies
+  date: 2026-05
+  url:
+    value: https://media.screeningeagle.com/asset/brochures/GPR-brochure-EN-260527.pdf
+    date: 2026-12-22
+
+birdsview:
+  type: report
+  title: "Birdsview : product (précisions annoncées avec le Proceq GP8800)"
+  organization: Birdsview
+  url:
+    value: https://birdsview.ai/product
+    date: 2026-12-22
+
+ladotd-tr228:
+  type: report
+  title: "DOTD TR 228 : Obtaining and testing drilled cores for structural concrete"
+  organization: Louisiana Department of Transportation and Development
+  date: 2025-05
+  url:
+    value: https://dotd.la.gov/media/lvwpvjf3/tr-228-obtaining-and-testing-drilled-cores-for-structural-concrete-final-6925.pdf
+    date: 2026-12-22
+
+pv-info:
+  type: web
+  title: "Photovoltaïque sur bâtiment : points de vigilance technique (résistance mécanique des charpentes)"
+  organization: photovoltaique.info
+  url:
+    value: https://www.photovoltaique.info/fr/preparer-un-projet/quel-type-de-projet/photovoltaique-sur-batiment/points-de-vigilance-technique/
+    date: 2026-12-22
+
+ec6:
+  type: report
+  title: "NF EN 1996-1-1 : Eurocode 6, calcul des ouvrages en maçonnerie, partie 1-1 : règles générales pour ouvrages en maçonnerie armée et non armée"
+  organization: AFNOR
+  serial-number: NF EN 1996-1-1
+  note: "3.6.1.2, 5.5.1, 6.1.2, 6.1.3 et annexe G lus dans la version anglaise EN 1996-1-1:2005 ; annexe nationale non consultée"
+
+ec1-7:
+  type: report
+  title: "NF EN 1991-1-7 : Eurocode 1, partie 1-7 : actions accidentelles"
+  organization: AFNOR
+  serial-number: NF EN 1991-1-7
+  note: "4.4 lu dans la version anglaise EN 1991-1-7:2006 ; annexe nationale non consultée"
+
+ec1-feu:
+  type: report
+  title: "NF EN 1991-1-2 : Eurocode 1, partie 1-2 : actions sur les structures exposées au feu"
+  organization: AFNOR
+  serial-number: NF EN 1991-1-2
+  note: "3.1 et 3.2.1 lus dans la version anglaise EN 1991-1-2:2002 ; annexe nationale non consultée"
+
+ec3-feu:
+  type: report
+  title: "NF EN 1993-1-2 : Eurocode 3, partie 1-2 : calcul du comportement au feu"
+  organization: AFNOR
+  serial-number: NF EN 1993-1-2
+  note: "3.2.1, 3.4.1.2, 4.2.3 à 4.2.5 lus dans la version anglaise EN 1993-1-2:2005 ; annexe nationale non consultée"
+
+cerema-fondations:
+  type: report
+  title: "Eurocode 7 : application aux fondations superficielles (NF P94-261), guide méthodologique"
+  organization: Cerema
+  date: 2015-12
+  url:
+    value: https://piles.cerema.fr/IMG/pdf/cerema_guide_methodologique_eurocode7_application_aux__fondations_superficielles__nf_p94-261__decembre_2015_cle27e8f2-1.pdf
+    date: 2026-12-22
+
+apageo-dpl:
+  type: web
+  title: "Pénétromètre dynamique léger à battage manuel (fiche et photos)"
+  organization: Apageo
+  url:
+    value: https://www.apageo.com/penetrometre-dynamique-leger
+    date: 2026-12-22
+
+pren22476-2:
+  type: report
+  title: "prEN ISO 22476-2:2002 : Dynamic probing (projet de norme)"
+  organization: CEN
+  date: 2002
+  url:
+    value: https://www.insitutek.com/wp-content/uploads/2022/06/EN-ISO-22476-2-2002-Geotechnical-investigation-and-testing-Field-testing-Part-2-Dynamic-probing.pdf
+    date: 2026-12-22
+
+tymosiak-dcp:
+  type: article
+  title: "Testing Using the DCP Probe of a Subgrade Modeled from Difficult-to-Compact Sand in a Calibration Chamber"
+  author: ["Tymosiak, Dariusz", "Sulewska, Maria Jolanta"]
+  date: 2025
+  url:
+    value: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12348088/
+    date: 2026-12-22
+
+matest-dcp:
+  type: web
+  title: "S051, Dynamic cone penetrometer (DCP)"
+  organization: Matest
+  url:
+    value: https://www.matest.com/en/product/s051-dynamic-cone-penetrometer-dcp
+    date: 2026-12-22
+
+apageo-pressiometre:
+  type: report
+  title: "Catalogue 2025 : le pressiomètre Ménard standard (p. 47 et 51)"
+  organization: Apageo
+  date: 2025
+  url:
+    value: https://www.apageo.com/storage/upload/pdf/apageo-catalogue-2025-compressed-0.pdf
+    date: 2026-12-22
+
+iso22476-4-extrait:
+  type: report
+  title: "ISO 22476-4:2021(F) : essai pressiométrique dans un forage préalable selon la procédure Ménard (extrait public, articles 1 à 4)"
+  organization: ISO
+  date: 2021
+  url:
+    value: https://cdn.standards.iteh.ai/samples/75662/bda103dbe7c24b52937e83c4b98bdf56/ISO-22476-4-2021.pdf
+    date: 2026-12-22
+
+tlemcen-pressiometre:
+  type: report
+  title: "Essai pressiométrique et son utilité en géotechnique (mémoire de master)"
+  author: ["Farajou, Mohamed Lebatt", "Naimi, Zouheyr"]
+  organization: Université de Tlemcen
+  date: 2022
+  url:
+    value: https://bucket.theses-algerie.com/files/repositories-dz/2428139500158713.pdf
+    date: 2026-12-22
+
+sp-dict:
+  type: report
+  title: "Déclaration de travaux à proximité de réseaux (DT-DICT), fiche F23491"
+  organization: Service Public Entreprendre
+  date: 2025-04-09
+  url:
+    value: https://entreprendre.service-public.gouv.fr/vosdroits/F23491
+    date: 2026-12-22
+
+ineris-faq:
+  type: report
+  title: "Construire sans détruire : questions sur la réglementation anti-endommagement"
+  organization: Ineris
+  date: 2026
+  url:
+    value: https://www.reseaux-et-canalisations.ineris.fr/gu-presentation/faq/reglementation-anti-endommagement.html
+    date: 2026-12-22
+
+sp-duplos:
+  type: report
+  title: "Comment déclarer un projet de puits ou de forage domestique ?, fiche F172"
+  organization: Service Public
+  date: 2026
+  url:
+    value: https://www.service-public.gouv.fr/particuliers/vosdroits/F172
+    date: 2026-12-22
+
+cerema-limons:
+  type: report
+  title: "Influence des protocoles d'essais pressiométriques dans les limons (Lewczuk, Saussaye, Habert, JNGG 2020)"
+  organization: Cerema et Terrasol
+  date: 2020
+  url:
+    value: https://www.geotechnique.org/jngg2020/files/LEWCZUK.pdf
+    date: 2026-12-22
+
+brgm-argic:
+  type: report
+  title: "Projet ARGIC (Analyse du retrait-gonflement et de ses incidences sur les constructions), rapport final RP-57011-FR"
+  organization: BRGM
+  date: 2009-05
+  url:
+    value: https://infoterre.brgm.fr/rapports/RP-57011-FR.pdf
+    date: 2026-12-22
+
+solforage-oedo:
+  type: web
+  title: "Essai œdométrique : déroulé, courbe et échantillon intact"
+  organization: Solforage
+  url:
+    value: https://solforage.fr/essai-oedometrique/
+    date: 2026-12-22
+
+hilti-carotteuse:
+  type: report
+  title: "DD 150-U Core drill (page produit, photographie)"
+  organization: Hilti
+  url:
+    value: https://www.hilti.co.uk/c/CLS_POWER_TOOLS_7125/CLS_DIAMOND_CORING_7125/r9021697
+    date: 2026-12-22
+
+hilti-couronne:
+  type: report
+  title: "Couronnes diamant et emmanchements : tableau de sélection ; photographie de la page produit SPX-L"
+  organization: Hilti
+  date: 2023-06
+  url:
+    value: https://hilti.ca/c/CLS_POWER_TOOL_INSERT_7126/CLS_DIAMOND_CORE_BIT_7126/r6713864
+    date: 2026-12-22
+
+secil-r4:
+  type: report
+  title: "B-Repara Grout Expansivo R4 (fiche technique, exigences de la NF EN 1504-3 pour la classe R4)"
+  organization: Secil
+  url:
+    value: https://www.secil.pt/content/dam/secilComercial/documents/pt/argamassas/repara%C3%A7%C3%A3o-de-bet%C3%A3o/b-repara-grout-expansivo-r4/FT.07010.01_B-REPARA%20GROUT%20EXPANSIVO%20R4_FR.pdf.coredownload.pdf
+    date: 2026-12-22
+
+pynite:
+  type: web
+  title: "Pynite : bibliothèque d'éléments finis pour Python"
+  organization: D. Craig Brinck
+  url:
+    value: https://github.com/JWock82/Pynite
+    date: 2026-12-22
+
+calculix:
+  type: web
+  title: "CalculiX : A Free Software Three-Dimensional Structural Finite Element Program"
+  organization: CalculiX
+  url:
+    value: https://www.dhondt.de/
+    date: 2026-12-22
+
+prepomax:
+  type: web
+  title: "PrePoMax"
+  organization: PrePoMax
+  url:
+    value: https://prepomax.fs.um.si/
+    date: 2026-12-22
+
+egf-thonier:
+  type: web
+  title: "Programmes de calcul de béton armé (Henry Thonier)"
+  organization: EGF
+  date: 2026-09-30
+  url:
+    value: https://www.egfbtp.com/programmes-de-calcul/
+    date: 2026-12-22
+
+rdm7:
+  type: web
+  title: "RDM version 7.04 (Yves Debard)"
+  organization: IUT du Mans
+  date: 2020-03-05
+  url:
+    value: http://iut.univ-lemans.fr/ydlogi/rdm_version_7.html
+    date: 2026-12-22
+
+arche-dallage:
+  type: web
+  title: "Arche Dallage, version 2009 (documentation)"
+  organization: Graitec
+  url:
+    value: https://pdfcoffee.com/download/archedallage-150219091914-conversion-gate02pdf-pdf-free.html
+    date: 2026-12-22
+
+caldala:
+  type: web
+  title: "CALDALA : calcul de dallages au DTU 13.3"
+  organization: XLBTP
+  url:
+    value: https://xlbtp.fr/products/caldala-calcul-de-dallage-au-dtu-13-3
+    date: 2026-12-22
+
+amocer:
+  type: web
+  title: "DTU 13.3"
+  organization: AMOCER IDF
+  url:
+    value: https://www.amocer-idf.com/dtu-13-3/
+    date: 2026-12-22
+
+code-aster:
+  type: web
+  title: "code_aster"
+  organization: EDF
+  url:
+    value: https://code-aster.org/en
+    date: 2026-12-22
+
+alize2:
+  type: web
+  title: "Alizé2"
+  organization: Université Gustave Eiffel
+  url:
+    value: https://lames.univ-gustave-eiffel.fr/en/logiciels/alize2
+    date: 2026-12-22
+
+alize2-guide:
+  type: report
+  title: "Guide utilisateur, logiciel ALIZE-LCPC, version 2.2.2"
+  organization: Université Gustave Eiffel
+  date: 2026-03-25
+  url:
+    value: https://lames.univ-gustave-eiffel.fr/fileadmin/redaction/LAMES/materiels_logiciels/Documentation_Utilisateur_Alize2-2.pdf
+    date: 2026-12-22
+
+arche-2027:
+  type: web
+  title: "Les nouveautés d'Arche 2027"
+  organization: Graitec
+  date: 2026-07-20
+  url:
+    value: https://graitec.com/fr/blog/arche-2027/
+    date: 2026-12-22
+
+arche-eduscol:
+  type: report
+  title: "Arche, modules de ferraillage béton armé"
+  author: Nicole, Éric
+  organization: Lycée Le Corbusier, Saint-Étienne-du-Rouvray, sur Éduscol STI
+  url:
+    value: https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/12411/12411-arche-modules-ba-v2019-v1.pdf
+    date: 2026-12-22
+
+rdm-flexion:
+  type: report
+  title: "RDM – Flexion : manuel d'utilisation"
+  author: Debard, Yves
+  organization: IUT du Mans
+  url:
+    value: http://iut.univ-lemans.fr/ydlogi/doc/rdmflex.pdf
+    date: 2026-12-22
+
+salome:
+  type: web
+  title: "SALOME platform"
+  organization: SALOME
+  url:
+    value: https://www.salome-platform.org/
+    date: 2026-12-22
+
+jrc-eurocodes:
+  type: web
+  title: "The EN Eurocodes : la famille des Eurocodes"
+  organization: Commission européenne, Joint Research Centre
+  url:
+    value: https://eurocodes.jrc.ec.europa.eu/en-eurocodes/eurocodes-family
+    date: 2026-12-22
+
+xp-17440:
+  type: web
+  title: "XP CEN/TS 17440 : évaluation et réhabilitation des structures existantes (fiche du catalogue)"
+  organization: AFNOR
+  date: 2020
+  url:
+    value: https://www.boutique.afnor.org/en-gb/standard/xp-cen-ts-17440/assessment-and-retrofitting-of-existing-structures/fa200870/238309
+    date: 2026-12-22
+
+en1990-2:
+  type: web
+  title: "CEN/TS 17440:2020, retirée et révisée par l'EN 1990-2:2026 (fiche du catalogue)"
+  organization: Genorma
+  url:
+    value: https://genorma.com/en/standards/cen-ts-17440-2020
+    date: 2026-12-22
+
+aqc-b08:
+  type: web
+  title: "Tassements, fissuration des dallages à usage industriel, fiche pathologie bâtiment B.08"
+  organization: Agence Qualité Construction
+  date: 2026-09
+  url:
+    value: https://qualiteconstruction.com/ressource/fiches-pathologie-batiment/tassements-fissuration-dallages-usage-industriel/
+    date: 2026-12-22
+
+aqc-b09:
+  type: web
+  title: "Soulèvement des dallages à usage industriel, fiche pathologie bâtiment B.09"
+  organization: Agence Qualité Construction
+  date: 2026-09
+  url:
+    value: https://qualiteconstruction.com/ressource/fiches-pathologie-batiment/soulevement-dallages-usage-industriel/
+    date: 2026-12-22

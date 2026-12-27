@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- francais-numerique.csl : style numérique [1] du guide de contre-calcul des planchers.
+     default-locale="fr-FR" impose le français aux textes automatiques, quelle que soit la langue du document ;
+     le bloc <locale> réécrit les termes à la française (« consulté le », « accessible sur », « s. d. »). -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="fr-FR">
+  <info>
+    <title>Français numérique (guide planchers)</title>
+    <id>http://www.zotero.org/styles/francais-numerique-guide-planchers</id>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <updated>2026-12-21T22:30:00+01:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="fr">
+    <style-options punctuation-in-quote="false"/>
+    <terms>
+      <term name="accessed">consulté le</term>
+      <term name="available at">accessible sur</term>
+      <term name="online">en ligne</term>
+      <term name="no date" form="short">s. d.</term>
+      <term name="no date">sans date</term>
+      <term name="in">dans</term>
+      <term name="and">et</term>
+      <term name="et-al">et al.</term>
+      <term name="page" form="short">p.</term>
+      <term name="open-quote">« </term>
+      <term name="close-quote"> »</term>
+    </terms>
+    <date form="text">
+      <date-part name="day" suffix=" "/>
+      <date-part name="month" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+  </locale>
+  <macro name="auteur">
+    <names variable="author">
+      <name and="text" delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all" sort-separator=" "/>
+      <substitute>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued" form="text"/>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="acces">
+    <choose>
+      <if variable="URL">
+        <group delimiter=" ">
+          <text term="available at" text-case="capitalize-first"/>
+          <text variable="URL"/>
+        </group>
+        <group prefix=" (" suffix=")" delimiter=" ">
+          <text term="accessed"/>
+          <date variable="accessed" form="text"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+      <text variable="locator" prefix=", "/>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="0">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="auteur"/>
+        <text variable="title" font-style="italic"/>
+        <text variable="number"/>
+        <text macro="date"/>
+        <text variable="note"/>
+        <text macro="acces"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

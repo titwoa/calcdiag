@@ -1,0 +1,1890 @@
+{
+ "nom": "Combe",
+ "batiment": "Atelier de la Combe (fictif)",
+ "entrees": {
+  "batiment": {
+   "cle": "batiment",
+   "grandeur": "Bâtiment",
+   "unite": "",
+   "valeur": "Atelier de la Combe (fictif)",
+   "origine": "",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "machine": {
+   "cle": "machine",
+   "grandeur": "Machine à installer",
+   "unite": "",
+   "valeur": "presse de conditionnement",
+   "origine": "",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "Q": {
+   "cle": "Q",
+   "grandeur": "Machine : charge d'un pied",
+   "unite": "kN",
+   "valeur": 20,
+   "origine": "fiche du constructeur",
+   "bas": 18,
+   "haut": 22,
+   "doute": "pieds supposés également chargés ; ± 10 %, hypothèse",
+   "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+  },
+  "platine": {
+   "cle": "platine",
+   "grandeur": "Machine : côté de la platine",
+   "unite": "m",
+   "valeur": 0.2,
+   "origine": "relevé sur une machine identique",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "ecart_a": {
+   "cle": "ecart_a",
+   "grandeur": "Machine : écart des pieds dans le sens de la portée",
+   "unite": "m",
+   "valeur": 1,
+   "origine": "plan d'implantation",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "ecart_b": {
+   "cle": "ecart_b",
+   "grandeur": "Machine : écart des pieds dans l'autre sens",
+   "unite": "m",
+   "valeur": 1.6,
+   "origine": "plan d'implantation",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "stockage": {
+   "cle": "stockage",
+   "grandeur": "Stockage à installer",
+   "unite": "",
+   "valeur": "îlot de big-bags",
+   "origine": "",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "sac": {
+   "cle": "sac",
+   "grandeur": "Stockage : poids d'un sac",
+   "unite": "kN",
+   "valeur": 10,
+   "origine": "fiche produit",
+   "bas": 9,
+   "haut": 11,
+   "doute": "remplissage ; ± 10 %, hypothèse",
+   "mesure": "peser trois sacs pleins"
+  },
+  "niveaux": {
+   "cle": "niveaux",
+   "grandeur": "Stockage : niveaux gerbés",
+   "unite": "",
+   "valeur": 2,
+   "origine": "consigne d'exploitation",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "palette_a": {
+   "cle": "palette_a",
+   "grandeur": "Stockage : palette, longueur",
+   "unite": "m",
+   "valeur": 1.2,
+   "origine": "relevé",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "palette_b": {
+   "cle": "palette_b",
+   "grandeur": "Stockage : palette, largeur",
+   "unite": "m",
+   "valeur": 1,
+   "origine": "relevé",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "ilot_x": {
+   "cle": "ilot_x",
+   "grandeur": "Stockage : îlot, dans le sens de la portée",
+   "unite": "m",
+   "valeur": 2.4,
+   "origine": "plan d'implantation",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "ilot_y": {
+   "cle": "ilot_y",
+   "grandeur": "Stockage : îlot, dans l'autre sens",
+   "unite": "m",
+   "valeur": 3,
+   "origine": "plan d'implantation",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.H": {
+   "cle": "A.H",
+   "grandeur": "Dallage : épaisseur",
+   "unite": "m",
+   "valeur": null,
+   "origine": "",
+   "bas": 0.157,
+   "haut": 0.165,
+   "doute": "étendue des carottes et du radar",
+   "mesure": "une carotte à l'endroit exact des pieds"
+  },
+  "A.fck": {
+   "cle": "A.fck",
+   "grandeur": "Dallage : béton",
+   "unite": "MPa",
+   "valeur": 25.0,
+   "origine": "carottes de la zone A : fck = 27,0 MPa, classe au-dessous",
+   "bas": 20,
+   "haut": 27,
+   "doute": "une classe de moins ; au plus, la valeur calculée des carottes",
+   "mesure": "d'autres carottes du dallage"
+  },
+  "A.calage": {
+   "cle": "A.calage",
+   "grandeur": "Dallage : forage de calage du pénétromètre",
+   "unite": "",
+   "valeur": "F1",
+   "origine": "le plus proche de l'essai de référence",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.Es_ref_1": {
+   "cle": "A.Es_ref_1",
+   "grandeur": "Dallage : module de la première couche au calage",
+   "unite": "MPa",
+   "valeur": 50,
+   "origine": "EV2 du procès-verbal de réception de la forme (1998)",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.Es_ref_2": {
+   "cle": "A.Es_ref_2",
+   "grandeur": "Dallage : module de la deuxième couche au calage",
+   "unite": "MPa",
+   "valeur": 8,
+   "origine": "A-P1 : EM = 4 MPa, α = 1/2",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.k_sol": {
+   "cle": "A.k_sol",
+   "grandeur": "Dallage : facteur sur le module du sol naturel",
+   "unite": "",
+   "valeur": 1,
+   "origine": "",
+   "bas": 0.5,
+   "haut": 2,
+   "doute": "calage du pénétromètre : un facteur 2, hypothèse",
+   "mesure": "un essai pressiométrique de plus, au droit du forage le plus mou"
+  },
+  "A.Es_sub": {
+   "cle": "A.Es_sub",
+   "grandeur": "Dallage : module du substratum",
+   "unite": "MPa",
+   "valeur": 80,
+   "origine": "étude de sol",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.d_joint": {
+   "cle": "A.d_joint",
+   "grandeur": "Dallage : distance d'un pied au joint",
+   "unite": "m",
+   "valeur": 0.15,
+   "origine": "projet, pire position",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.om_angle": {
+   "cle": "A.om_angle",
+   "grandeur": "Dallage : transmission dans l'angle étudié",
+   "unite": "",
+   "valeur": 0,
+   "origine": "A-J1, A-J3 : arrêts lisses",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "A.om_bord": {
+   "cle": "A.om_bord",
+   "grandeur": "Dallage : transmission au bord étudié",
+   "unite": "",
+   "valeur": 0,
+   "origine": "A-J1 : arrêt lisse",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.h": {
+   "cle": "B.h",
+   "grandeur": "Mezzanine : épaisseur de la dalle",
+   "unite": "m",
+   "valeur": 0.16,
+   "origine": "B-R1, B-R2",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.chape": {
+   "cle": "B.chape",
+   "grandeur": "Mezzanine : épaisseur de la chape",
+   "unite": "m",
+   "valeur": 0.05,
+   "origine": "sondage",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.g_rev": {
+   "cle": "B.g_rev",
+   "grandeur": "Mezzanine : chape et revêtements",
+   "unite": "kN/m²",
+   "valeur": 1,
+   "origine": "sondage",
+   "bas": 0.4,
+   "haut": 1.6,
+   "doute": "± 10 % du poids total du plancher, hypothèse",
+   "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+  },
+  "B.entraxe": {
+   "cle": "B.entraxe",
+   "grandeur": "Mezzanine : entraxe des poutres",
+   "unite": "m",
+   "valeur": 3,
+   "origine": "mètre laser",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.bw": {
+   "cle": "B.bw",
+   "grandeur": "Mezzanine : largeur de la poutre",
+   "unite": "m",
+   "valeur": 0.25,
+   "origine": "mètre",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.hp": {
+   "cle": "B.hp",
+   "grandeur": "Mezzanine : hauteur totale de la poutre",
+   "unite": "m",
+   "valeur": 0.55,
+   "origine": "mètre",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.Lp": {
+   "cle": "B.Lp",
+   "grandeur": "Mezzanine : portée de la poutre",
+   "unite": "m",
+   "valeur": 7.2,
+   "origine": "mètre laser",
+   "bas": 7.1,
+   "haut": 7.3,
+   "doute": "position de l'appui ; ± 10 cm, hypothèse",
+   "mesure": "dégager un appui et mesurer sa profondeur"
+  },
+  "B.n_barres": {
+   "cle": "B.n_barres",
+   "grandeur": "Mezzanine : barres au bas de la poutre",
+   "unite": "",
+   "valeur": 4,
+   "origine": "B-S5, B-D2",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.n_brins": {
+   "cle": "B.n_brins",
+   "grandeur": "Mezzanine : brins par cadre",
+   "unite": "",
+   "valeur": 2,
+   "origine": "B-S6, B-D4",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "B.d": {
+   "cle": "B.d",
+   "grandeur": "Mezzanine : hauteur utile des aciers",
+   "unite": "m",
+   "valeur": null,
+   "origine": "",
+   "bas": -0.01,
+   "haut": 0.01,
+   "doute": "écart à ajouter ; ± 1 cm, hypothèse",
+   "mesure": "une découverte de plus à mi-portée"
+  },
+  "B.fck": {
+   "cle": "B.fck",
+   "grandeur": "Mezzanine : béton",
+   "unite": "MPa",
+   "valeur": 25.0,
+   "origine": "carottes de la zone B : fck = 28,0 MPa, classe au-dessous",
+   "bas": 20,
+   "haut": 27,
+   "doute": "une classe de moins ; au plus, la valeur calculée des carottes",
+   "mesure": "d'autres carottes de la dalle"
+  },
+  "B.fyk": {
+   "cle": "B.fyk",
+   "grandeur": "Mezzanine : nuance de l'acier",
+   "unite": "MPa",
+   "valeur": 500,
+   "origine": "verrous vus en découverte ; date de construction",
+   "bas": 400,
+   "haut": 500,
+   "doute": "barres à verrous : 400 ou 500 selon l'époque",
+   "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+  },
+  "B.q": {
+   "cle": "B.q",
+   "grandeur": "Mezzanine : stockage actuel",
+   "unite": "kN/m²",
+   "valeur": 2.5,
+   "origine": "pesée sur place",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.montage": {
+   "cle": "C.montage",
+   "grandeur": "Bureaux : montage",
+   "unite": "",
+   "valeur": "KP1, X114, 16+4 béton",
+   "origine": "C-D1 ; DTA n° 3.1/18-957_V4, tableau 3",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.chi": {
+   "cle": "C.chi",
+   "grandeur": "Bureaux : entraxe des poutrelles",
+   "unite": "m",
+   "valeur": 0.595,
+   "origine": "C-S1, C-R1",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Pm": {
+   "cle": "C.Pm",
+   "grandeur": "Bureaux : poids du montage",
+   "unite": "kN/m²",
+   "valeur": 2.94,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.MRdu": {
+   "cle": "C.MRdu",
+   "grandeur": "Bureaux : moment résistant ultime",
+   "unite": "kN·m",
+   "valeur": 16.77,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Mfic": {
+   "cle": "C.Mfic",
+   "grandeur": "Bureaux : moment admissible en service",
+   "unite": "kN·m",
+   "valeur": 12.53,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Mfiqp": {
+   "cle": "C.Mfiqp",
+   "grandeur": "Bureaux : moment admissible, longue durée",
+   "unite": "kN·m",
+   "valeur": 10.96,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Vwu": {
+   "cle": "C.Vwu",
+   "grandeur": "Bureaux : effort tranchant, interface",
+   "unite": "kN",
+   "valeur": 18.75,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Vcu": {
+   "cle": "C.Vcu",
+   "grandeur": "Bureaux : effort tranchant, béton coulé",
+   "unite": "kN",
+   "valeur": 19.44,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.Vpu": {
+   "cle": "C.Vpu",
+   "grandeur": "Bureaux : effort tranchant, poutrelle",
+   "unite": "kN",
+   "valeur": 14.41,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.I": {
+   "cle": "C.I",
+   "grandeur": "Bureaux : inertie d'une nervure",
+   "unite": "cm⁴",
+   "valeur": 10549,
+   "origine": "DTA",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.fck": {
+   "cle": "C.fck",
+   "grandeur": "Bureaux : béton de la table",
+   "unite": "MPa",
+   "valeur": 25,
+   "origine": "minimum du DTA ; C-C1 à C-C3 donnent davantage",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.hf": {
+   "cle": "C.hf",
+   "grandeur": "Bureaux : épaisseur de la table",
+   "unite": "m",
+   "valeur": 0.04,
+   "origine": "C-E1 à C-E4",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.d_table": {
+   "cle": "C.d_table",
+   "grandeur": "Bureaux : hauteur utile du treillis",
+   "unite": "m",
+   "valeur": 0.02,
+   "origine": "C-S2",
+   "bas": 0.015,
+   "haut": 0.025,
+   "doute": "treillis mal calé ; ± 5 mm, hypothèse",
+   "mesure": "un perçage de plus, avec lecture du treillis"
+  },
+  "C.g_rev": {
+   "cle": "C.g_rev",
+   "grandeur": "Bureaux : revêtements",
+   "unite": "kN/m²",
+   "valeur": 1,
+   "origine": "sondage",
+   "bas": 0.8,
+   "haut": 1.3,
+   "doute": "cloisons et sol souple ; hypothèse",
+   "mesure": "sonder le revêtement en trois points"
+  },
+  "C.L": {
+   "cle": "C.L",
+   "grandeur": "Bureaux : portée des poutrelles",
+   "unite": "m",
+   "valeur": 5,
+   "origine": "mètre laser",
+   "bas": 4.95,
+   "haut": 5.05,
+   "doute": "longueur d'appui ; ± 5 cm, hypothèse",
+   "mesure": "dégager un about (comme C-D3)"
+  },
+  "C.q": {
+   "cle": "C.q",
+   "grandeur": "Bureaux : charge actuelle",
+   "unite": "kN/m²",
+   "valeur": 2.5,
+   "origine": "usage de bureaux",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  },
+  "C.profil": {
+   "cle": "C.profil",
+   "grandeur": "Bureaux : profilé de mur à mur",
+   "unite": "",
+   "valeur": "HE 300 B",
+   "origine": "projet de renfort",
+   "bas": null,
+   "haut": null,
+   "doute": null,
+   "mesure": null
+  }
+ },
+ "calculees": {
+  "B.As_d": 5.24,
+  "B.d_d": 0.13,
+  "B.desc_d": "HA10 tous les 15 cm",
+  "B.As_r": 2.01,
+  "B.d_r": 0.12,
+  "B.desc_r": "HA8 tous les 25 cm",
+  "B.As_p": 12.57,
+  "B.d_p": 0.502,
+  "B.desc_p": "4 HA20",
+  "B.Asw": 1.01,
+  "B.s": 0.2,
+  "B.desc_cadres": "cadres HA8 (2 brins) tous les 20 cm",
+  "C.As_table": 0.98,
+  "q_stock": 16.666666666666668
+ },
+ "origine": {
+  "batiment": "",
+  "machine": "",
+  "Q": "fiche du constructeur",
+  "platine": "relevé sur une machine identique",
+  "ecart_a": "plan d'implantation",
+  "ecart_b": "plan d'implantation",
+  "stockage": "",
+  "sac": "fiche produit",
+  "niveaux": "consigne d'exploitation",
+  "palette_a": "relevé",
+  "palette_b": "relevé",
+  "ilot_x": "plan d'implantation",
+  "ilot_y": "plan d'implantation",
+  "A.H": "",
+  "A.fck": "carottes de la zone A : fck = 27,0 MPa, classe au-dessous",
+  "A.calage": "le plus proche de l'essai de référence",
+  "A.Es_ref_1": "EV2 du procès-verbal de réception de la forme (1998)",
+  "A.Es_ref_2": "A-P1 : EM = 4 MPa, α = 1/2",
+  "A.k_sol": "",
+  "A.Es_sub": "étude de sol",
+  "A.d_joint": "projet, pire position",
+  "A.om_angle": "A-J1, A-J3 : arrêts lisses",
+  "A.om_bord": "A-J1 : arrêt lisse",
+  "B.h": "B-R1, B-R2",
+  "B.chape": "sondage",
+  "B.g_rev": "sondage",
+  "B.entraxe": "mètre laser",
+  "B.bw": "mètre",
+  "B.hp": "mètre",
+  "B.Lp": "mètre laser",
+  "B.n_barres": "B-S5, B-D2",
+  "B.n_brins": "B-S6, B-D4",
+  "B.d": "",
+  "B.fck": "carottes de la zone B : fck = 28,0 MPa, classe au-dessous",
+  "B.fyk": "verrous vus en découverte ; date de construction",
+  "B.q": "pesée sur place",
+  "C.montage": "C-D1 ; DTA n° 3.1/18-957_V4, tableau 3",
+  "C.chi": "C-S1, C-R1",
+  "C.Pm": "DTA",
+  "C.MRdu": "DTA",
+  "C.Mfic": "DTA",
+  "C.Mfiqp": "DTA",
+  "C.Vwu": "DTA",
+  "C.Vcu": "DTA",
+  "C.Vpu": "DTA",
+  "C.I": "DTA",
+  "C.fck": "minimum du DTA ; C-C1 à C-C3 donnent davantage",
+  "C.hf": "C-E1 à C-E4",
+  "C.d_table": "C-S2",
+  "C.g_rev": "sondage",
+  "C.L": "mètre laser",
+  "C.q": "usage de bureaux",
+  "C.profil": "projet de renfort",
+  "B.As_d": "B-S1, B-S2, B-R1, B-R2",
+  "B.d_d": "B-S1, B-S2, B-R1, B-R2",
+  "B.As_r": "B-S1, B-S2, B-R1, B-R2",
+  "B.d_r": "B-S1, B-S2, B-R1, B-R2",
+  "B.As_p": "B-S5",
+  "B.d_p": "B-S5",
+  "B.Asw": "B-S6",
+  "B.s": "B-S6",
+  "C.As_table": "C-S2"
+ },
+ "forage": {
+  "nom": "F2",
+  "H": 0.158
+ },
+ "resultats": {
+  "Deq": 2.7784210247573,
+  "slim": 1.79547474401053,
+  "Lsb": 0.886224788085977,
+  "qadm": 27.6489132770628,
+  "Qc": 59.7629753459719,
+  "B_MRd_d": 28.0602495274102,
+  "B_MRd_p": 270.353653963003,
+  "B_VRdp": 247.998913043478,
+  "B_qadm": 4.0401373101167,
+  "C_qadm": 2.4667731092437,
+  "C_Qadm": 2.90725,
+  "C_hM": 0.147710954229122,
+  "C_hf_": 0.203788911925975
+ },
+ "verifs": [
+  {
+   "id": "A1",
+   "zone": "A",
+   "objet": "machine",
+   "nom": "au centre d'un panneau",
+   "critere": "contrainte",
+   "t": 0.398790212680073,
+   "bas": 0.33791523358071096,
+   "haut": 0.7948275211509159,
+   "mieux": 0.290566289375964,
+   "pire": 1.0662129815302457,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "pic de contrainte sous une petite platine",
+     "bas": 0.398790212680073,
+     "haut": 0.7857226120095235,
+     "mesure": "élargir les platines, ou refaire le calcul par éléments finis avec la vraie platine"
+    },
+    {
+     "cle": "A.k_sol",
+     "nom": "facteur sur le module du sol naturel",
+     "bas": 0.363170085200022,
+     "haut": 0.450107878052958,
+     "mesure": "un essai pressiométrique de plus, au droit du forage le plus mou"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.358911191412065,
+     "haut": 0.43866923394808,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "A.fck",
+     "nom": "béton",
+     "bas": 0.381781837893802,
+     "haut": 0.452572050554803,
+     "mesure": "d'autres carottes du dallage"
+    },
+    {
+     "cle": "A.H",
+     "nom": "épaisseur",
+     "bas": 0.375181984273685,
+     "haut": 0.402331801050138,
+     "mesure": "une carotte à l'endroit exact des pieds"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "methode",
+    "nom": "pic de contrainte sous une petite platine",
+    "bas": 0.398790212680073,
+    "haut": 0.7857226120095235,
+    "mesure": "élargir les platines, ou refaire le calcul par éléments finis avec la vraie platine"
+   }
+  },
+  {
+   "id": "A2",
+   "zone": "A",
+   "objet": "machine",
+   "nom": "un pied au bord étudié",
+   "critere": "contrainte",
+   "t": 0.724531925304267,
+   "bas": 0.6241907060331557,
+   "haut": 1.1612729855453257,
+   "mieux": 0.571520548230553,
+   "pire": 1.4368221075102232,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "calcul du bord : formule ou éléments finis",
+     "bas": 0.724531925304267,
+     "haut": 1.1451767174155725,
+     "mesure": "reculer les pieds du bord, ou refaire le calcul par éléments finis"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.65207873277384,
+     "haut": 0.796985117834693,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "A.fck",
+     "nom": "béton",
+     "bas": 0.695591290893166,
+     "haut": 0.816492973210267,
+     "mesure": "d'autres carottes du dallage"
+    },
+    {
+     "cle": "A.H",
+     "nom": "épaisseur",
+     "bas": 0.661434105557107,
+     "haut": 0.734248567229333,
+     "mesure": "une carotte à l'endroit exact des pieds"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "methode",
+    "nom": "calcul du bord : formule ou éléments finis",
+    "bas": 0.724531925304267,
+    "haut": 1.1451767174155725,
+    "mesure": "reculer les pieds du bord, ou refaire le calcul par éléments finis"
+   }
+  },
+  {
+   "id": "A3",
+   "zone": "A",
+   "objet": "machine",
+   "nom": "un pied dans l'angle étudié",
+   "critere": "contrainte",
+   "t": 1.01824943895367,
+   "bas": 0.494898922672229,
+   "haut": 1.16181374406282,
+   "mieux": 0.4103821268615865,
+   "pire": 1.16181374406282,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "calcul de l'angle : formule ou éléments finis",
+     "bas": 0.5172625733011553,
+     "haut": 1.01824943895367,
+     "mesure": "ne pas compter sur l'angle : déplacer la machine"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.9164244950583,
+     "haut": 1.12007438284903,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "A.fck",
+     "nom": "béton",
+     "bas": 0.973126433257432,
+     "haut": 1.16085947463833,
+     "mesure": "d'autres carottes du dallage"
+    },
+    {
+     "cle": "A.H",
+     "nom": "épaisseur",
+     "bas": 0.939376138476435,
+     "haut": 1.03032837434532,
+     "mesure": "une carotte à l'endroit exact des pieds"
+    },
+    {
+     "cle": "A.k_sol",
+     "nom": "facteur sur le module du sol naturel",
+     "bas": 0.952808465816117,
+     "haut": 1.01824943895367,
+     "mesure": "un essai pressiométrique de plus, au droit du forage le plus mou"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "methode",
+    "nom": "calcul de l'angle : formule ou éléments finis",
+    "bas": 0.5172625733011553,
+    "haut": 1.01824943895367,
+    "mesure": "ne pas compter sur l'angle : déplacer la machine"
+   }
+  },
+  {
+   "id": "A4",
+   "zone": "A",
+   "objet": "stockage",
+   "nom": "loin des joints",
+   "critere": "contrainte",
+   "t": 0.602796458326863,
+   "bas": 0.3945464217293483,
+   "haut": 0.8696526656489094,
+   "mieux": 0.3134090510185126,
+   "pire": 1.03273201984847,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "A.k_sol",
+     "nom": "facteur sur le module du sol naturel",
+     "bas": 0.426814317050961,
+     "haut": 0.856911328127764,
+     "mesure": "un essai pressiométrique de plus, au droit du forage le plus mou"
+    },
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 0.54251680164384,
+     "haut": 0.663076115009885,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "methode",
+     "nom": "calcul de l'îlot : formule ou éléments finis",
+     "bas": 0.5111179112429803,
+     "haut": 0.602796458326863,
+     "mesure": "calcul par éléments finis"
+    },
+    {
+     "cle": "A.fck",
+     "nom": "béton",
+     "bas": 0.585361174516666,
+     "haut": 0.657596052306772,
+     "mesure": "d'autres carottes du dallage"
+    },
+    {
+     "cle": "A.H",
+     "nom": "épaisseur",
+     "bas": 0.595327752412332,
+     "haut": 0.60390813372565,
+     "mesure": "une carotte à l'endroit exact des pieds"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "A.k_sol",
+    "nom": "facteur sur le module du sol naturel",
+    "bas": 0.426814317050961,
+    "haut": 0.856911328127764,
+    "mesure": "un essai pressiométrique de plus, au droit du forage le plus mou"
+   }
+  },
+  {
+   "id": "B1",
+   "zone": "B",
+   "objet": "present",
+   "nom": "poutre",
+   "critere": "flexion",
+   "t": 0.833882755773115,
+   "bas": 0.7691500127440428,
+   "haut": 1.0493448111397619,
+   "mieux": 0.738594050752066,
+   "pire": 1.16984512888877,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 0.833882755773115,
+     "haut": 1.03927793164508,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.775639045103109,
+     "haut": 0.89212646644312,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "B.Lp",
+     "nom": "portée de la poutre",
+     "bas": 0.810988308329104,
+     "haut": 0.857094793359645,
+     "mesure": "dégager un appui et mesurer sa profondeur"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 0.817359772712591,
+     "haut": 0.851087548093019,
+     "mesure": "une découverte de plus à mi-portée"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "B.fyk",
+    "nom": "nuance de l'acier",
+    "bas": 0.833882755773115,
+    "haut": 1.03927793164508,
+    "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+   }
+  },
+  {
+   "id": "B2",
+   "zone": "B",
+   "objet": "machine",
+   "nom": "dalle",
+   "critere": "flexion",
+   "t": 0.932817949736395,
+   "bas": 0.6882433716812266,
+   "haut": 1.181817962786332,
+   "mieux": 0.5868420654390136,
+   "pire": 1.40276282463485,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 0.932817949736395,
+     "haut": 1.15443901487647,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "methode",
+     "nom": "dalle calculée par bandes ou en plaque",
+     "bas": 0.7114526879777502,
+     "haut": 0.932817949736395,
+     "mesure": "calcul de la dalle par éléments finis"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 0.862256686746399,
+     "haut": 1.01595806927032,
+     "mesure": "une découverte de plus à mi-portée"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.860938506472844,
+     "haut": 1.00473906313486,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.907192400759637,
+     "haut": 0.958502953054499,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "B.fck",
+     "nom": "béton",
+     "bas": 0.929363943597334,
+     "haut": 0.94466972432952,
+     "mesure": "d'autres carottes de la dalle"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "B.fyk",
+    "nom": "nuance de l'acier",
+    "bas": 0.932817949736395,
+    "haut": 1.15443901487647,
+    "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+   }
+  },
+  {
+   "id": "B3",
+   "zone": "B",
+   "objet": "machine",
+   "nom": "dalle",
+   "critere": "flèche L/250",
+   "t": 1.19015423633095,
+   "bas": 0.9700553660823834,
+   "haut": 1.464107552137867,
+   "mieux": 0.846318406684206,
+   "pire": 1.7228480234552,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 1.01336539911933,
+     "haut": 1.41788110138048,
+     "mesure": "une découverte de plus à mi-portée"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 1.07209900176502,
+     "haut": 1.30625962216367,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "B.fck",
+     "nom": "béton",
+     "bas": 1.15681097577199,
+     "haut": 1.27727910288733,
+     "mesure": "d'autres carottes de la dalle"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 1.143889689549,
+     "haut": 1.23616652823079,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "B.d",
+    "nom": "hauteur utile des aciers",
+    "bas": 1.01336539911933,
+    "haut": 1.41788110138048,
+    "mesure": "une découverte de plus à mi-portée"
+   }
+  },
+  {
+   "id": "B4",
+   "zone": "B",
+   "objet": "machine",
+   "nom": "poutre",
+   "critere": "flexion",
+   "t": 0.874940088778568,
+   "bas": 0.8035249369982188,
+   "haut": 1.1020696756758923,
+   "mieux": 0.750767751738911,
+   "pire": 1.26001697652993,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 0.874940088778568,
+     "haut": 1.09044817090157,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.816696378108562,
+     "haut": 0.933183799448573,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.843869674612279,
+     "haut": 0.906010502944856,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "B.Lp",
+     "nom": "portée de la poutre",
+     "bas": 0.853941252681372,
+     "haut": 0.896153095923268,
+     "mesure": "dégager un appui et mesurer sa profondeur"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 0.857603574543472,
+     "haut": 0.892991982064018,
+     "mesure": "une découverte de plus à mi-portée"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "B.fyk",
+    "nom": "nuance de l'acier",
+    "bas": 0.874940088778568,
+    "haut": 1.09044817090157,
+    "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+   }
+  },
+  {
+   "id": "B5",
+   "zone": "B",
+   "objet": "machine",
+   "nom": "poutre",
+   "critere": "tranchant",
+   "t": 0.462688519848001,
+   "bas": 0.42402582771763186,
+   "haut": 0.5846787646043673,
+   "mieux": 0.403032613319926,
+   "pire": 0.657211527174059,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 0.462688519848001,
+     "haut": 0.578360649810001,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.427414171696054,
+     "haut": 0.497962867999947,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.450591692635399,
+     "haut": 0.474785347060603,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 0.45365163469472,
+     "haut": 0.472092758056293,
+     "mesure": "une découverte de plus à mi-portée"
+    },
+    {
+     "cle": "B.Lp",
+     "nom": "portée de la poutre",
+     "bas": 0.457942405296307,
+     "haut": 0.467434634399695,
+     "mesure": "dégager un appui et mesurer sa profondeur"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "B.fyk",
+    "nom": "nuance de l'acier",
+    "bas": 0.462688519848001,
+    "haut": 0.578360649810001,
+    "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+   }
+  },
+  {
+   "id": "B6",
+   "zone": "B",
+   "objet": "stockage",
+   "nom": "dalle",
+   "critere": "flexion",
+   "t": 1.16873372262655,
+   "bas": 0.8201434123984742,
+   "haut": 1.4793513272517282,
+   "mieux": 0.6977209890275305,
+   "pire": 1.75594268573711,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "dalle calculée par bandes ou en plaque",
+     "bas": 0.845469149726443,
+     "haut": 1.16873372262655,
+     "mesure": "calcul de la dalle par éléments finis"
+    },
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 1.16873372262655,
+     "haut": 1.44488105459759,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 1.08096803234181,
+     "haut": 1.27201048465364,
+     "mesure": "une découverte de plus à mi-portée"
+    },
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 1.07732325564213,
+     "haut": 1.26014418961097,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 1.13817821654801,
+     "haut": 1.19928922870508,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "B.fck",
+     "nom": "béton",
+     "bas": 1.16394921894955,
+     "haut": 1.18517590458439,
+     "mesure": "d'autres carottes de la dalle"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "methode",
+    "nom": "dalle calculée par bandes ou en plaque",
+    "bas": 0.845469149726443,
+    "haut": 1.16873372262655,
+    "mesure": "calcul de la dalle par éléments finis"
+   }
+  },
+  {
+   "id": "B7",
+   "zone": "B",
+   "objet": "stockage",
+   "nom": "poutre",
+   "critere": "flexion",
+   "t": 1.03861460146355,
+   "bas": 0.9571797705650515,
+   "haut": 1.3071970250335228,
+   "mieux": 0.892573540640077,
+   "pire": 1.4935746933575,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 1.03861460146355,
+     "haut": 1.29443765003232,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.980370890793548,
+     "haut": 1.09685831213356,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 0.991176727489951,
+     "haut": 1.08605247543716,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "B.Lp",
+     "nom": "portée de la poutre",
+     "bas": 1.01486307209217,
+     "haut": 1.06257996070731,
+     "mesure": "dégager un appui et mesurer sa profondeur"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 1.0180349560067,
+     "haut": 1.06004345149659,
+     "mesure": "une découverte de plus à mi-portée"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "B.g_rev",
+    "nom": "chape et revêtements",
+    "bas": 0.980370890793548,
+    "haut": 1.09685831213356,
+    "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+   }
+  },
+  {
+   "id": "B8",
+   "zone": "B",
+   "objet": "stockage",
+   "nom": "poutre",
+   "critere": "tranchant",
+   "t": 0.523172659540058,
+   "bas": 0.4819359395526867,
+   "haut": 0.6603440135740487,
+   "mieux": 0.456405138072401,
+   "pire": 0.74206758301135,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "B.fyk",
+     "nom": "nuance de l'acier",
+     "bas": 0.523172659540058,
+     "haut": 0.653965824425072,
+     "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+    },
+    {
+     "cle": "B.g_rev",
+     "nom": "chape et revêtements",
+     "bas": 0.487898311388111,
+     "haut": 0.558447007692004,
+     "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
+    },
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 0.505027415092107,
+     "haut": 0.541317903988008,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "B.d",
+     "nom": "hauteur utile des aciers",
+     "bas": 0.512954443533416,
+     "haut": 0.533806250181116,
+     "mesure": "une découverte de plus à mi-portée"
+    },
+    {
+     "cle": "B.Lp",
+     "nom": "portée de la poutre",
+     "bas": 0.518426544988363,
+     "haut": 0.527918774091752,
+     "mesure": "dégager un appui et mesurer sa profondeur"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "B.fyk",
+    "nom": "nuance de l'acier",
+    "bas": 0.523172659540058,
+    "haut": 0.653965824425072,
+    "mesure": "prélever une barre et la rompre au laboratoire (NF EN ISO 15630-1)"
+   }
+  },
+  {
+   "id": "C1",
+   "zone": "C",
+   "objet": "present",
+   "nom": "poutrelle",
+   "critere": "flexion",
+   "t": 1.0055260509839,
+   "bas": 0.9695180087577132,
+   "haut": 1.0547692545996215,
+   "mieux": 0.9561755442195886,
+   "pire": 1.071544108340787,
+   "verdict": "doute",
+   "effets": [
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 0.9755897808586761,
+     "haut": 1.0504304561717352,
+     "mesure": "sonder le revêtement en trois points"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 0.9855160825693202,
+     "haut": 1.0257371246086762,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": true,
+   "decisif": {
+    "cle": "C.g_rev",
+    "nom": "revêtements",
+    "bas": 0.9755897808586761,
+    "haut": 1.0504304561717352,
+    "mesure": "sonder le revêtement en trois points"
+   }
+  },
+  {
+   "id": "C2",
+   "zone": "C",
+   "objet": "present",
+   "nom": "poutrelle",
+   "critere": "tranchant",
+   "t": 0.936164989590562,
+   "bas": 0.9067634900118231,
+   "haut": 0.9790072326266115,
+   "mieux": 0.8992107824427479,
+   "pire": 0.987751613462873,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 0.9082937196391394,
+     "haut": 0.9779718945176961,
+     "mesure": "sonder le revêtement en trois points"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 0.9268033396946564,
+     "haut": 0.9455266394864675,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "C.g_rev",
+    "nom": "revêtements",
+    "bas": 0.9082937196391394,
+    "haut": 0.9779718945176961,
+    "mesure": "sonder le revêtement en trois points"
+   }
+  },
+  {
+   "id": "C3",
+   "zone": "C",
+   "objet": "machine",
+   "nom": "poutrelle",
+   "critere": "flexion",
+   "t": 4.16756205277281,
+   "bas": 1.7541588812625197,
+   "haut": 4.532562187482595,
+   "mieux": 1.5939579198573428,
+   "pire": 4.63219964557245,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "partage de la charge entre poutrelles",
+     "bas": 1.7816820625733298,
+     "haut": 4.16756205277281,
+     "mesure": "calcul du plancher entier par éléments finis"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 3.80978029964222,
+     "haut": 4.5253438059034,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 4.11110341765429,
+     "haut": 4.22413863679562,
+     "mesure": "dégager un about (comme C-D3)"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 4.13762578264759,
+     "haut": 4.21246645796064,
+     "mesure": "sonder le revêtement en trois points"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "methode",
+    "nom": "partage de la charge entre poutrelles",
+    "bas": 1.7816820625733298,
+    "haut": 4.16756205277281,
+    "mesure": "calcul du plancher entier par éléments finis"
+   }
+  },
+  {
+   "id": "C4",
+   "zone": "C",
+   "objet": "machine",
+   "nom": "poutrelle",
+   "critere": "tranchant",
+   "t": 2.63095159611381,
+   "bas": 2.4208337394343955,
+   "haut": 2.843367516671644,
+   "mieux": 2.38967964087439,
+   "pire": 2.88685596807772,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 2.42276283830673,
+     "haut": 2.83914035392089,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 2.60308032616239,
+     "haut": 2.67275850104094,
+     "mesure": "sonder le revêtement en trois points"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 2.62546095593338,
+     "haut": 2.63644223629424,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "Q",
+    "nom": "charge d'un pied",
+    "bas": 2.42276283830673,
+    "haut": 2.83914035392089,
+    "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+   }
+  },
+  {
+   "id": "C5",
+   "zone": "C",
+   "objet": "machine",
+   "nom": "table",
+   "critere": "poinçonnement",
+   "t": 2.57887326229044,
+   "bas": 2.0323981050936375,
+   "haut": 3.366098078708726,
+   "mieux": 1.88736781862741,
+   "pire": 3.65492476315184,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "C.d_table",
+     "nom": "hauteur utile du treillis",
+     "bas": 2.09707535403045,
+     "haut": 3.32265887559258,
+     "mesure": "un perçage de plus, avec lecture du treillis"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 2.32098593606139,
+     "haut": 2.83676058851948,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "C.d_table",
+    "nom": "hauteur utile du treillis",
+    "bas": 2.09707535403045,
+    "haut": 3.32265887559258,
+    "mesure": "un perçage de plus, avec lecture du treillis"
+   }
+  },
+  {
+   "id": "C10",
+   "zone": "C",
+   "objet": "machine",
+   "nom": "poutrelle",
+   "critere": "traction, longue durée",
+   "t": 4.31805999087591,
+   "bas": 1.8183010647976818,
+   "haut": 4.691257359257237,
+   "mieux": 1.6525390311300034,
+   "pire": 4.7985596145073,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "partage de la charge entre poutrelles",
+     "bas": 1.8460217108802248,
+     "haut": 4.31805999087591,
+     "mesure": "calcul du plancher entier par éléments finis"
+    },
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 3.95309648722628,
+     "haut": 4.68302349452555,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 4.25913789632755,
+     "haut": 4.37711577041515,
+     "mesure": "dégager un about (comme C-D3)"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 4.28412979014599,
+     "haut": 4.3689552919708,
+     "mesure": "sonder le revêtement en trois points"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "methode",
+    "nom": "partage de la charge entre poutrelles",
+    "bas": 1.8460217108802248,
+    "haut": 4.31805999087591,
+    "mesure": "calcul du plancher entier par éléments finis"
+   }
+  },
+  {
+   "id": "C6",
+   "zone": "C",
+   "objet": "stockage",
+   "nom": "poutrelle",
+   "critere": "flexion",
+   "t": 2.61210592148479,
+   "bas": 1.1023090897081007,
+   "haut": 2.822807955102491,
+   "mieux": 1.002448657218705,
+   "pire": 2.90127396724508,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "methode",
+     "nom": "partage de la charge entre poutrelles",
+     "bas": 1.1167061718384288,
+     "haut": 2.61210592148479,
+     "mesure": "calcul du plancher entier par éléments finis"
+    },
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 2.4098697450805,
+     "haut": 2.81434209788909,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 2.57375998708632,
+     "haut": 2.65056980478757,
+     "mesure": "dégager un about (comme C-D3)"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 2.58216965135957,
+     "haut": 2.65701032667263,
+     "mesure": "sonder le revêtement en trois points"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "methode",
+    "nom": "partage de la charge entre poutrelles",
+    "bas": 1.1167061718384288,
+    "haut": 2.61210592148479,
+    "mesure": "calcul du plancher entier par éléments finis"
+   }
+  },
+  {
+   "id": "C7",
+   "zone": "C",
+   "objet": "stockage",
+   "nom": "poutrelle",
+   "critere": "tranchant",
+   "t": 1.7877871517696,
+   "bas": 1.6606993460502655,
+   "haut": 1.9186394347968356,
+   "mieux": 1.63083161866759,
+   "pire": 1.95937510159611,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 1.66391481609993,
+     "haut": 1.91165948743928,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 1.75991588181818,
+     "haut": 1.82959405669674,
+     "mesure": "sonder le revêtement en trois points"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 1.78229651158917,
+     "haut": 1.79327779195003,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "sac",
+    "nom": "poids d'un sac",
+    "bas": 1.66391481609993,
+    "haut": 1.91165948743928,
+    "mesure": "peser trois sacs pleins"
+   }
+  },
+  {
+   "id": "C11",
+   "zone": "C",
+   "objet": "stockage",
+   "nom": "poutrelle",
+   "critere": "traction, longue durée",
+   "t": 2.31878995089051,
+   "bas": 2.1467012998496733,
+   "haut": 2.495036815632753,
+   "mieux": 2.08765297958485,
+   "pire": 2.57306698066058,
+   "verdict": "refus",
+   "effets": [
+    {
+     "cle": "sac",
+     "nom": "poids d'un sac",
+     "bas": 2.15375342153285,
+     "haut": 2.48382648024817,
+     "mesure": "peser trois sacs pleins"
+    },
+    {
+     "cle": "C.g_rev",
+     "nom": "revêtements",
+     "bas": 2.28485975016058,
+     "haut": 2.3696852519854,
+     "mesure": "sonder le revêtement en trois points"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 2.2837729653969,
+     "haut": 2.353940621375,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "sac",
+    "nom": "poids d'un sac",
+    "bas": 2.15375342153285,
+    "haut": 2.48382648024817,
+    "mesure": "peser trois sacs pleins"
+   }
+  },
+  {
+   "id": "C8",
+   "zone": "C",
+   "objet": "profil",
+   "nom": "profilé de mur à mur",
+   "critere": "flexion",
+   "t": 0.147710954229122,
+   "bas": 0.13390759283073847,
+   "haut": 0.16151462394092478,
+   "mieux": 0.132285743790648,
+   "pire": 0.163480071977582,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.134042905570869,
+     "haut": 0.161379002887375,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "Q",
+    "nom": "charge d'un pied",
+    "bas": 0.134042905570869,
+    "haut": 0.161379002887375,
+    "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+   }
+  },
+  {
+   "id": "C9",
+   "zone": "C",
+   "objet": "profil",
+   "nom": "profilé de mur à mur",
+   "critere": "flèche L/500",
+   "t": 0.203788911925975,
+   "bas": 0.18465547771442997,
+   "haut": 0.22293405742968522,
+   "mieux": 0.18112899272803,
+   "pire": 0.227286052470532,
+   "verdict": "passe",
+   "effets": [
+    {
+     "cle": "Q",
+     "nom": "charge d'un pied",
+     "bas": 0.185177863903163,
+     "haut": 0.222399959948788,
+     "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+    },
+    {
+     "cle": "C.L",
+     "nom": "portée des poutrelles",
+     "bas": 0.199348506964701,
+     "haut": 0.208279511869277,
+     "mesure": "dégager un about (comme C-D3)"
+    }
+   ],
+   "seul": false,
+   "decisif": {
+    "cle": "Q",
+    "nom": "charge d'un pied",
+    "bas": 0.185177863903163,
+    "haut": 0.222399959948788,
+    "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
+   }
+  }
+ ],
+ "conclusions": {
+  "A": {
+   "machine": "doute",
+   "stockage": "passe"
+  },
+  "B": {
+   "present": "doute",
+   "machine": "doute",
+   "stockage": "doute"
+  },
+  "C": {
+   "present": "doute",
+   "machine": "refus",
+   "stockage": "refus",
+   "profil": "passe"
+  }
+ },
+ "methodes": {
+  "centre": [
+   1.0,
+   2.1562115720841835
+  ],
+  "bord": [
+   1.0,
+   1.5805745439507801
+  ],
+  "angle": [
+   0.5079920042309894,
+   1.0
+  ],
+  "ilot": [
+   0.8479112711804115,
+   1.0
+  ],
+  "presse_dalle": [
+   0.762691893073884,
+   1.0
+  ],
+  "ilot_dalle": [
+   0.7234061389333241,
+   1.0
+  ],
+  "partage": [
+   0.42751182586181785,
+   1.0
+  ]
+ },
+ "n_calculs": 15
+}

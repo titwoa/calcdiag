@@ -1,0 +1,21 @@
+code,sens,element,h,phi,esp,clu,calage,c,As,d
+B-S1,X,"dalle, porteurs",160,10,15,27,B-D1,25,5.236,130
+B-S1,Y,"dalle, répartition",160,8,25,37,B-D1,35,2.0106,121
+B-S2,X,"dalle, porteurs",160,10,15,28,B-D1,26,5.236,129
+B-S2,Y,"dalle, répartition",160,8,25,38,B-D1,36,2.0106,120
+B-S3,X,chapeaux,160,8,20,32,B-D3,30,2.5133,126
+B-S4,X,chapeaux,160,8,20,35,B-D3,33,2.5133,123
+B-S5,Y,"poutre, 4 barres",550,20,,40,B-D2,38,,502
+B-S6,Z,cadres de poutre,,8,20,32,B-D4,30,2.5133,
+B-R1,X,"dalle, porteurs",160,10,15,30,B-D1,25.8621,5.236,129.1379
+B-R1,Y,"dalle, répartition",160,8,25,41,B-D1,35.3448,2.0106,120.6552
+B-R2,X,"dalle, porteurs",160,10,15,29,B-D1,25,5.236,130
+B-R2,Y,"dalle, répartition",160,8,25,40,B-D1,34.4828,2.0106,121.5172
+A-S1,X,arrêt : aucune armature traversante,,,,,,,,
+A-S2,X,treillis continu au joint,,5.5,20,104,,104,1.1879,
+A-S2,Y,treillis,,5.5,20,110,,110,1.1879,
+A-S3,Y,arrêt : aucune armature traversante,,,,,,,,
+C-S1,X,"poutrelles : fils fins, précontrainte",,,59.5,,,,,
+C-S2,X,treillis de la table,,5,20,20,,20,0.9817,
+C-S2,Y,treillis de la table,,5,20,25,,25,0.9817,
+C-R1,X,poutrelles,,,59.5,,,,,

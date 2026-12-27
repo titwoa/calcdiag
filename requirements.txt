@@ -1,0 +1,10 @@
+ezdxf==1.4.5
+matplotlib
+openpyxl
+pymupdf
+pikepdf
+PyNiteFEA==3.3.0
+PyYAML
+scipy
+lxml
+pillow

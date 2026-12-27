@@ -1,0 +1,20 @@
+code,grandeur,valeur,unite,obs
+A-J1,face de l'arrêt,,,"lisse, ni goujon ni clavetage"
+A-J2,profondeur du trait de scie,52,mm,"fissure engrenée, treillis Ø 5,5 continu"
+A-J3,face de l'arrêt,,,"lisse, ni goujon ni clavetage"
+A-P1,module pressiométrique EM du limon,4,MPa,étude de sol d'origine ; sert au calage de F1
+A-R1,épaisseur minimale,157,mm,aucun vide
+A-R2,épaisseur minimale,159,mm,aucun vide
+A-R3,épaisseur minimale,158,mm,aucun vide
+B-R1,épaisseur moyenne,161,mm,
+B-R2,épaisseur moyenne,160,mm,
+B-N1,flèche en place,4,mm,"dalle, portée 3,00 m"
+B-N2,flèche en place,9,mm,"poutre, portée 7,20 m"
+C-E1,épaisseur de la table,41,mm,
+C-E2,épaisseur de la table,39,mm,
+C-E3,épaisseur de la table,40,mm,
+C-E4,épaisseur de la table,42,mm,
+C-N1,flèche en place,6,mm,"portée 5,00 m"
+C-N2,flèche en place,8,mm,"portée 5,00 m"
+C-N3,flèche en place,5,mm,"portée 5,00 m"
+A-P1,pression limite nette pl* du limon,0.4,MPa,hypothèse fictive ; sert à la portance

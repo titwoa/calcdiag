@@ -1,0 +1,1526 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="375.096063pt" height="182.206693pt" viewBox="0 0 375.096063 182.206693" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T12:37:04.159236</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 182.206693 
+L 375.096063 182.206693 
+L 375.096063 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20 162.206693 
+L 188.988492 162.206693 
+L 188.988492 18.15 
+L 20 18.15 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <!-- Flèche -->
+     <g style="fill: #666666" transform="translate(89.993465 175.706693) scale(0.1 -0.1)">
+      <defs>
+       <path id="AtkinsonHyperlegible-Regular-14" d="M 486 0 
+L 486 4275 
+L 3264 4275 
+L 3264 3757 
+L 1088 3757 
+L 1088 2458 
+L 3264 2458 
+L 3264 1939 
+L 1088 1939 
+L 1088 0 
+L 486 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-34" d="M 1197 0 
+Q 896 0 733 61 
+Q 570 122 509 294 
+Q 448 467 448 794 
+L 448 4269 
+L 986 4269 
+L 986 883 
+Q 986 640 1037 557 
+Q 1088 474 1312 474 
+L 1434 474 
+L 1434 0 
+L 1197 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-d0" d="M 1798 -77 
+Q 1299 -77 953 144 
+Q 608 365 425 739 
+Q 243 1114 243 1581 
+Q 243 2086 448 2454 
+Q 653 2822 1001 3024 
+Q 1350 3226 1786 3226 
+Q 2163 3226 2451 3075 
+Q 2739 2925 2928 2672 
+Q 3117 2419 3203 2099 
+Q 3290 1779 3264 1440 
+L 819 1440 
+Q 832 1043 995 812 
+Q 1158 582 1382 489 
+Q 1606 397 1798 397 
+Q 2067 397 2249 483 
+Q 2432 570 2541 710 
+L 3059 557 
+Q 2886 282 2566 102 
+Q 2246 -77 1798 -77 
+z
+M 826 1869 
+L 2694 1869 
+Q 2694 2093 2582 2297 
+Q 2470 2502 2268 2633 
+Q 2067 2765 1786 2765 
+Q 1549 2765 1337 2675 
+Q 1126 2586 988 2387 
+Q 851 2189 826 1869 
+z
+M 1696 3654 
+Q 1574 3757 1439 3869 
+Q 1305 3981 1216 4070 
+Q 1152 4141 1129 4189 
+Q 1107 4237 1107 4282 
+Q 1107 4384 1177 4454 
+Q 1248 4525 1350 4525 
+Q 1401 4525 1452 4505 
+Q 1504 4486 1549 4429 
+L 2144 3654 
+L 1696 3654 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-2b" d="M 1722 -77 
+Q 1267 -77 934 137 
+Q 602 352 422 723 
+Q 243 1094 243 1574 
+Q 243 2048 432 2422 
+Q 621 2797 966 3011 
+Q 1312 3226 1779 3226 
+Q 2208 3226 2515 3014 
+Q 2822 2803 2976 2509 
+L 2483 2330 
+Q 2381 2522 2182 2637 
+Q 1984 2752 1741 2752 
+Q 1504 2752 1293 2627 
+Q 1082 2502 954 2243 
+Q 826 1984 826 1581 
+Q 826 1184 957 918 
+Q 1088 653 1296 525 
+Q 1504 397 1741 397 
+Q 2003 397 2198 515 
+Q 2394 634 2496 813 
+L 2989 634 
+Q 2810 326 2477 124 
+Q 2144 -77 1722 -77 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-30" d="M 448 0 
+L 448 4275 
+L 986 4275 
+L 986 2694 
+Q 1120 2918 1363 3072 
+Q 1606 3226 2010 3226 
+Q 2586 3226 2822 2890 
+Q 3059 2554 3059 2010 
+L 3059 0 
+L 2522 0 
+L 2522 1850 
+Q 2522 2093 2477 2301 
+Q 2432 2509 2281 2637 
+Q 2131 2765 1824 2765 
+Q 1434 2765 1210 2499 
+Q 986 2234 986 1722 
+L 986 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-2d" d="M 1798 -77 
+Q 1299 -77 953 144 
+Q 608 365 425 739 
+Q 243 1114 243 1581 
+Q 243 2086 448 2454 
+Q 653 2822 1001 3024 
+Q 1350 3226 1786 3226 
+Q 2163 3226 2451 3075 
+Q 2739 2925 2928 2672 
+Q 3117 2419 3203 2099 
+Q 3290 1779 3264 1440 
+L 819 1440 
+Q 832 1043 995 812 
+Q 1158 582 1382 489 
+Q 1606 397 1798 397 
+Q 2067 397 2249 483 
+Q 2432 570 2541 710 
+L 3059 557 
+Q 2886 282 2566 102 
+Q 2246 -77 1798 -77 
+z
+M 826 1869 
+L 2694 1869 
+Q 2694 2093 2582 2297 
+Q 2470 2502 2268 2633 
+Q 2067 2765 1786 2765 
+Q 1549 2765 1337 2675 
+Q 1126 2586 988 2387 
+Q 851 2189 826 1869 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-14"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-34" transform="translate(54.796875 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-d0" transform="translate(78.703125 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2b" transform="translate(132.609375 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-30" transform="translate(182.609375 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(236.109375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <!-- Charge -->
+     <g style="fill: #666666" transform="translate(13.1 106.012721) rotate(-90) scale(0.1 -0.1)">
+      <defs>
+       <path id="AtkinsonHyperlegible-Regular-11" d="M 2259 -77 
+Q 1651 -77 1216 208 
+Q 781 493 550 992 
+Q 320 1491 320 2144 
+Q 320 2810 566 3306 
+Q 813 3802 1261 4077 
+Q 1709 4352 2310 4352 
+Q 2848 4352 3280 4102 
+Q 3712 3853 3930 3386 
+L 3405 3194 
+Q 3264 3482 2979 3664 
+Q 2694 3846 2278 3846 
+Q 1901 3846 1597 3654 
+Q 1293 3462 1113 3081 
+Q 934 2701 934 2144 
+Q 934 1606 1107 1222 
+Q 1280 838 1590 633 
+Q 1901 429 2298 429 
+Q 2714 429 2998 608 
+Q 3283 787 3430 1082 
+L 3955 890 
+Q 3725 416 3277 169 
+Q 2829 -77 2259 -77 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-29" d="M 1338 -77 
+Q 1037 -77 787 32 
+Q 538 141 390 345 
+Q 243 550 243 838 
+Q 243 1216 508 1433 
+Q 774 1651 1257 1769 
+Q 1741 1888 2387 1958 
+Q 2400 2362 2227 2579 
+Q 2054 2797 1670 2797 
+Q 1382 2797 1200 2665 
+Q 1018 2534 966 2304 
+L 448 2458 
+Q 576 2822 905 3024 
+Q 1235 3226 1664 3226 
+Q 2323 3226 2627 2915 
+Q 2931 2605 2931 1939 
+L 2931 1197 
+Q 2931 800 2963 512 
+Q 2995 224 3040 0 
+L 2547 0 
+L 2419 435 
+Q 2278 198 2016 60 
+Q 1754 -77 1338 -77 
+z
+M 1453 352 
+Q 1702 352 1926 441 
+Q 2150 531 2291 745 
+Q 2432 960 2432 1331 
+L 2432 1530 
+Q 1946 1478 1587 1404 
+Q 1229 1331 1033 1200 
+Q 838 1069 838 851 
+Q 838 627 1001 489 
+Q 1165 352 1453 352 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-3a" d="M 448 0 
+L 448 3174 
+L 838 3174 
+L 1011 2586 
+Q 1178 2874 1462 3050 
+Q 1747 3226 2144 3226 
+L 2144 2669 
+Q 2099 2669 2051 2669 
+Q 2003 2669 1958 2662 
+Q 1414 2618 1200 2285 
+Q 986 1952 986 1363 
+L 986 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="AtkinsonHyperlegible-Regular-2f" d="M 1754 -1229 
+Q 1498 -1229 1245 -1155 
+Q 992 -1082 797 -915 
+Q 602 -749 518 -486 
+L 1056 -339 
+Q 1146 -589 1350 -672 
+Q 1555 -755 1754 -755 
+Q 2246 -755 2422 -518 
+Q 2598 -282 2598 179 
+L 2598 602 
+Q 2451 352 2208 205 
+Q 1965 58 1587 58 
+Q 1235 58 928 240 
+Q 621 422 432 777 
+Q 243 1133 243 1638 
+Q 243 2150 432 2502 
+Q 621 2854 928 3040 
+Q 1235 3226 1587 3226 
+Q 1965 3226 2208 3075 
+Q 2451 2925 2598 2675 
+L 2746 3174 
+L 3136 3174 
+L 3136 301 
+Q 3136 -454 2832 -841 
+Q 2528 -1229 1754 -1229 
+z
+M 1722 506 
+Q 1965 506 2166 621 
+Q 2368 736 2493 985 
+Q 2618 1235 2618 1638 
+Q 2618 2042 2493 2291 
+Q 2368 2541 2166 2653 
+Q 1965 2765 1722 2765 
+Q 1331 2765 1078 2473 
+Q 826 2182 826 1638 
+Q 826 1094 1078 800 
+Q 1331 506 1722 506 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-11"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-30" transform="translate(65.59375 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(120.1875 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(172.78125 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2f" transform="translate(206.78125 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(262.78125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_1">
+    <path d="M 20 162.206693 
+L 54.448209 45.982659 
+L 55.24933 43.859825 
+L 179.423105 33.584646 
+L 179.423105 33.584646 
+" clip-path="url(#p35f83000c6)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 20 104.326772 
+L 188.988492 104.326772 
+" clip-path="url(#p35f83000c6)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #0d756a"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 20 162.206693 
+L 20 18.15 
+" style="fill: none; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 20 162.206693 
+L 188.988492 162.206693 
+" style="fill: none; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="macb910cff4" d="M -1.581139 3.162278 
+L 0 1.581139 
+L 1.581139 3.162278 
+L 3.162278 1.581139 
+L 1.581139 0 
+L 3.162278 -1.581139 
+L 1.581139 -3.162278 
+L 0 -1.581139 
+L -1.581139 -3.162278 
+L -3.162278 -1.581139 
+L -1.581139 0 
+L -3.162278 1.581139 
+z
+" style="stroke: #c0392b"/>
+    </defs>
+    <g clip-path="url(#p35f83000c6)">
+     <use xlink:href="#macb910cff4" x="179.423105" y="33.584646" style="fill: #c0392b; stroke: #c0392b"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- la poutre plie, se fissure : -->
+    <g transform="translate(68.943043 59.058819) scale(0.085 -0.085)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Regular-3" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-38" d="M 448 -1030 
+L 448 3174 
+L 838 3174 
+L 986 2675 
+Q 1133 2925 1389 3075 
+Q 1645 3226 2016 3226 
+Q 2381 3226 2691 3030 
+Q 3002 2835 3190 2467 
+Q 3379 2099 3379 1574 
+Q 3379 1056 3190 685 
+Q 3002 314 2691 118 
+Q 2381 -77 2016 -77 
+Q 1645 -77 1389 73 
+Q 1133 224 986 480 
+L 986 -1030 
+L 448 -1030 
+z
+M 1875 384 
+Q 2285 384 2531 697 
+Q 2778 1011 2778 1574 
+Q 2778 2144 2531 2454 
+Q 2285 2765 1875 2765 
+Q 1466 2765 1219 2454 
+Q 973 2144 973 1574 
+Q 973 1011 1219 697 
+Q 1466 384 1875 384 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-37" d="M 1766 -77 
+Q 1491 -77 1222 19 
+Q 954 115 733 316 
+Q 512 518 377 832 
+Q 243 1146 243 1574 
+Q 243 2003 377 2316 
+Q 512 2630 733 2832 
+Q 954 3034 1222 3130 
+Q 1491 3226 1766 3226 
+Q 2042 3226 2314 3130 
+Q 2586 3034 2806 2832 
+Q 3027 2630 3158 2316 
+Q 3290 2003 3290 1574 
+Q 3290 1146 3158 832 
+Q 3027 518 2806 316 
+Q 2586 115 2314 19 
+Q 2042 -77 1766 -77 
+z
+M 1766 397 
+Q 1997 397 2214 521 
+Q 2432 646 2573 905 
+Q 2714 1165 2714 1574 
+Q 2714 1984 2573 2243 
+Q 2432 2502 2214 2627 
+Q 1997 2752 1766 2752 
+Q 1542 2752 1321 2627 
+Q 1101 2502 960 2243 
+Q 819 1984 819 1574 
+Q 819 1165 960 905 
+Q 1101 646 1321 521 
+Q 1542 397 1766 397 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-3d" d="M 1453 -77 
+Q 1082 -77 858 80 
+Q 634 237 534 515 
+Q 435 794 435 1152 
+L 435 3181 
+L 973 3181 
+L 973 1280 
+Q 973 928 1056 736 
+Q 1139 544 1289 470 
+Q 1440 397 1638 397 
+Q 2016 397 2230 662 
+Q 2445 928 2445 1434 
+L 2445 3181 
+L 2982 3181 
+L 2982 0 
+L 2579 0 
+L 2445 461 
+Q 2310 230 2080 76 
+Q 1850 -77 1453 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-3c" d="M 1414 0 
+Q 1114 0 950 61 
+Q 787 122 726 294 
+Q 666 467 666 794 
+L 666 2746 
+L 128 2746 
+L 128 3174 
+L 666 3174 
+L 666 3974 
+L 1203 3974 
+L 1203 3174 
+L 1818 3174 
+L 1818 2746 
+L 1203 2746 
+L 1203 883 
+Q 1203 640 1251 557 
+Q 1299 474 1530 474 
+L 1818 474 
+L 1818 0 
+L 1414 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-31" d="M 998 3776 
+Q 838 3776 720 3894 
+Q 602 4013 602 4179 
+Q 602 4346 720 4461 
+Q 838 4576 998 4576 
+Q 1165 4576 1283 4461 
+Q 1402 4346 1402 4179 
+Q 1402 4013 1283 3894 
+Q 1165 3776 998 3776 
+z
+M 730 0 
+L 730 2746 
+L 288 2746 
+L 288 3174 
+L 1267 3174 
+L 1267 0 
+L 730 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-83" d="M 288 -851 
+L 589 -70 
+Q 442 -45 342 70 
+Q 243 186 243 339 
+Q 243 506 364 627 
+Q 486 749 653 749 
+Q 826 749 947 627 
+Q 1069 506 1069 339 
+Q 1069 262 1037 179 
+L 640 -851 
+L 288 -851 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-3b" d="M 1530 -77 
+Q 1254 -77 988 9 
+Q 723 96 515 272 
+Q 307 448 198 717 
+L 717 909 
+Q 787 627 1027 502 
+Q 1267 378 1530 378 
+Q 1722 378 1891 435 
+Q 2061 493 2169 601 
+Q 2278 710 2278 851 
+Q 2278 1114 2070 1222 
+Q 1862 1331 1574 1389 
+L 1133 1478 
+Q 902 1530 704 1622 
+Q 506 1715 384 1888 
+Q 262 2061 262 2349 
+Q 262 2637 441 2832 
+Q 621 3027 899 3129 
+Q 1178 3232 1485 3232 
+Q 1862 3232 2198 3075 
+Q 2534 2918 2675 2586 
+L 2170 2400 
+Q 2086 2592 1878 2685 
+Q 1670 2778 1446 2778 
+Q 1203 2778 1004 2669 
+Q 806 2560 806 2355 
+Q 806 2150 976 2057 
+Q 1146 1965 1395 1914 
+L 1811 1830 
+Q 2067 1779 2297 1683 
+Q 2528 1587 2675 1398 
+Q 2822 1210 2822 870 
+Q 2822 570 2636 358 
+Q 2451 147 2156 35 
+Q 1862 -77 1530 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-2e" d="M 634 0 
+L 634 2746 
+L 96 2746 
+L 96 3174 
+L 634 3174 
+L 634 3648 
+Q 634 3974 698 4166 
+Q 762 4358 947 4438 
+Q 1133 4518 1485 4518 
+L 1830 4518 
+L 1830 4064 
+L 1498 4064 
+Q 1293 4064 1232 3981 
+Q 1171 3898 1171 3654 
+L 1171 3174 
+L 1830 3174 
+L 1830 2746 
+L 1171 2746 
+L 1171 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-70" d="M 653 2400 
+Q 486 2400 364 2521 
+Q 243 2643 243 2816 
+Q 243 2982 364 3104 
+Q 486 3226 653 3226 
+Q 826 3226 947 3104 
+Q 1069 2982 1069 2816 
+Q 1069 2643 947 2521 
+Q 826 2400 653 2400 
+z
+M 653 -77 
+Q 486 -77 364 44 
+Q 243 166 243 333 
+Q 243 506 364 627 
+Q 486 749 653 749 
+Q 826 749 947 627 
+Q 1069 506 1069 333 
+Q 1069 166 947 44 
+Q 826 -77 653 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-34"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(23.90625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(76.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-38" transform="translate(104.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-37" transform="translate(161.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(216.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3c" transform="translate(269.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(302.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(336.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(390.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-38" transform="translate(418.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-34" transform="translate(474.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-31" transform="translate(496.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(524.59375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-83" transform="translate(578.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(599 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(627 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(674.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(728 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2e" transform="translate(756 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-31" transform="translate(787.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(814.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(861.984375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(909.078125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(962.671875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(996.671875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(1050.578125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-70" transform="translate(1078.578125 0)"/>
+    </g>
+    <!-- on est prévenu -->
+    <g transform="translate(88.033512 69.598819) scale(0.085 -0.085)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Regular-36" d="M 448 0 
+L 448 3174 
+L 845 3174 
+L 986 2694 
+Q 1120 2918 1363 3072 
+Q 1606 3226 2010 3226 
+Q 2586 3226 2822 2890 
+Q 3059 2554 3059 2010 
+L 3059 0 
+L 2522 0 
+L 2522 1850 
+Q 2522 2093 2477 2301 
+Q 2432 2509 2281 2637 
+Q 2131 2765 1824 2765 
+Q 1434 2765 1210 2499 
+Q 986 2234 986 1722 
+L 986 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-d1" d="M 1798 -77 
+Q 1299 -77 953 144 
+Q 608 365 425 739 
+Q 243 1114 243 1581 
+Q 243 2086 448 2454 
+Q 653 2822 1001 3024 
+Q 1350 3226 1786 3226 
+Q 2163 3226 2451 3075 
+Q 2739 2925 2928 2672 
+Q 3117 2419 3203 2099 
+Q 3290 1779 3264 1440 
+L 819 1440 
+Q 832 1043 995 812 
+Q 1158 582 1382 489 
+Q 1606 397 1798 397 
+Q 2067 397 2249 483 
+Q 2432 570 2541 710 
+L 3059 557 
+Q 2886 282 2566 102 
+Q 2246 -77 1798 -77 
+z
+M 826 1869 
+L 2694 1869 
+Q 2694 2093 2582 2297 
+Q 2470 2502 2268 2633 
+Q 2067 2765 1786 2765 
+Q 1549 2765 1337 2675 
+Q 1126 2586 988 2387 
+Q 851 2189 826 1869 
+z
+M 1498 3654 
+Q 1517 3680 1597 3785 
+Q 1677 3891 1779 4025 
+Q 1882 4160 1975 4278 
+Q 2068 4397 2112 4442 
+Q 2176 4525 2292 4525 
+Q 2394 4525 2464 4457 
+Q 2535 4390 2535 4282 
+Q 2535 4237 2519 4195 
+Q 2503 4154 2452 4102 
+Q 2407 4051 2291 3948 
+Q 2176 3846 2070 3760 
+Q 1965 3674 1946 3654 
+L 1498 3654 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-3e" d="M 1133 0 
+L 0 3174 
+L 582 3174 
+L 1414 704 
+L 2240 3174 
+L 2822 3174 
+L 1690 0 
+L 1133 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-37"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-36" transform="translate(55.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(109.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(137.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(191.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3c" transform="translate(238.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(271.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-38" transform="translate(299.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(355.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-d1" transform="translate(389.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3e" transform="translate(443.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(487.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-36" transform="translate(541.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(596.296875 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- Flexion, avec aciers qui s'allongent -->
+    <g transform="translate(20 12.15) scale(0.09 -0.09)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Bold-14" d="M 282 0 
+L 282 4275 
+L 3341 4275 
+L 3341 3386 
+L 1293 3386 
+L 1293 2643 
+L 3341 2643 
+L 3341 1754 
+L 1293 1754 
+L 1293 0 
+L 282 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-34" d="M 1370 0 
+Q 979 0 748 67 
+Q 518 134 419 329 
+Q 320 525 320 896 
+L 320 4275 
+L 1293 4275 
+L 1293 1152 
+Q 1293 928 1382 861 
+Q 1472 794 1715 794 
+L 1990 794 
+L 1990 0 
+L 1370 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-2d" d="M 1894 -77 
+Q 1382 -77 988 124 
+Q 595 326 374 704 
+Q 154 1082 154 1606 
+Q 154 2112 387 2483 
+Q 621 2854 1008 3059 
+Q 1395 3264 1856 3264 
+Q 2381 3264 2755 3017 
+Q 3130 2771 3322 2339 
+Q 3514 1907 3482 1344 
+L 1133 1344 
+Q 1158 1011 1379 844 
+Q 1600 678 1869 678 
+Q 2093 678 2256 745 
+Q 2419 813 2509 915 
+L 3283 634 
+Q 3034 269 2659 96 
+Q 2285 -77 1894 -77 
+z
+M 1133 1920 
+L 2579 1920 
+Q 2573 2227 2368 2384 
+Q 2163 2541 1882 2541 
+Q 1606 2541 1392 2393 
+Q 1178 2246 1133 1920 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-40" d="M 0 0 
+L 1178 1658 
+L 96 3174 
+L 1158 3174 
+L 1709 2400 
+L 2253 3174 
+L 3315 3174 
+L 2234 1658 
+L 3411 0 
+L 2349 0 
+L 1709 915 
+L 1062 0 
+L 0 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-31" d="M 1248 3699 
+Q 1011 3699 841 3868 
+Q 672 4038 672 4275 
+Q 672 4518 841 4684 
+Q 1011 4851 1248 4851 
+Q 1491 4851 1657 4684 
+Q 1824 4518 1824 4275 
+Q 1824 4038 1657 3868 
+Q 1491 3699 1248 3699 
+z
+M 755 0 
+L 755 2432 
+L 154 2432 
+L 154 3174 
+L 1734 3174 
+L 1734 0 
+L 755 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-37" d="M 1837 -77 
+Q 1395 -77 1011 102 
+Q 627 282 390 656 
+Q 154 1030 154 1600 
+Q 154 2176 390 2544 
+Q 627 2912 1011 3088 
+Q 1395 3264 1837 3264 
+Q 2272 3264 2656 3088 
+Q 3040 2912 3277 2544 
+Q 3514 2176 3514 1600 
+Q 3514 1030 3277 656 
+Q 3040 282 2656 102 
+Q 2272 -77 1837 -77 
+z
+M 1837 678 
+Q 2131 678 2326 889 
+Q 2522 1101 2522 1600 
+Q 2522 2106 2320 2307 
+Q 2118 2509 1837 2509 
+Q 1549 2509 1347 2307 
+Q 1146 2106 1146 1600 
+Q 1146 1101 1344 889 
+Q 1542 678 1837 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-36" d="M 320 0 
+L 320 3174 
+L 1171 3174 
+L 1293 2752 
+Q 1402 2931 1654 3097 
+Q 1907 3264 2272 3264 
+Q 2886 3264 3113 2921 
+Q 3341 2579 3341 1933 
+L 3341 0 
+L 2368 0 
+L 2368 1690 
+Q 2368 1914 2342 2099 
+Q 2317 2285 2217 2397 
+Q 2118 2509 1882 2509 
+Q 1574 2509 1433 2288 
+Q 1293 2067 1293 1632 
+L 1293 0 
+L 320 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-83" d="M 294 -934 
+L 634 -58 
+Q 429 -6 291 163 
+Q 154 333 154 550 
+Q 154 813 339 992 
+Q 525 1171 781 1171 
+Q 1037 1171 1219 988 
+Q 1402 806 1402 544 
+Q 1402 429 1363 320 
+L 870 -934 
+L 294 -934 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-29" d="M 1248 -77 
+Q 947 -77 697 38 
+Q 448 154 301 362 
+Q 154 570 154 858 
+Q 154 1248 426 1478 
+Q 698 1709 1171 1824 
+Q 1645 1939 2259 1984 
+Q 2259 2323 2150 2464 
+Q 2042 2605 1728 2605 
+Q 1530 2605 1379 2512 
+Q 1229 2419 1178 2227 
+L 358 2522 
+Q 518 2842 892 3053 
+Q 1267 3264 1811 3264 
+Q 2490 3264 2854 2963 
+Q 3219 2662 3219 1939 
+L 3219 1242 
+Q 3219 1037 3232 800 
+Q 3245 563 3270 352 
+Q 3296 141 3328 0 
+L 2426 0 
+L 2310 384 
+Q 2131 134 1859 28 
+Q 1587 -77 1248 -77 
+z
+M 1606 589 
+Q 1894 589 2086 742 
+Q 2278 896 2278 1331 
+L 2278 1408 
+Q 1773 1363 1465 1270 
+Q 1158 1178 1158 928 
+Q 1158 774 1286 681 
+Q 1414 589 1606 589 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3e" d="M 1133 0 
+L 0 3174 
+L 1005 3174 
+L 1683 1011 
+L 2362 3174 
+L 3366 3174 
+L 2227 0 
+L 1133 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-2b" d="M 1779 -77 
+Q 1254 -77 892 134 
+Q 531 346 342 726 
+Q 154 1107 154 1606 
+Q 154 2106 358 2480 
+Q 563 2854 931 3059 
+Q 1299 3264 1779 3264 
+Q 2054 3264 2326 3187 
+Q 2598 3110 2832 2928 
+Q 3066 2746 3213 2432 
+L 2400 2138 
+Q 2323 2342 2172 2425 
+Q 2022 2509 1837 2509 
+Q 1664 2509 1504 2422 
+Q 1344 2336 1245 2137 
+Q 1146 1939 1146 1600 
+Q 1146 1254 1248 1052 
+Q 1350 851 1507 764 
+Q 1664 678 1837 678 
+Q 2042 678 2182 758 
+Q 2323 838 2406 979 
+L 3200 691 
+Q 3040 403 2803 233 
+Q 2566 64 2300 -6 
+Q 2035 -77 1779 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3a" d="M 320 0 
+L 320 3174 
+L 1088 3174 
+L 1261 2592 
+Q 1408 2976 1664 3129 
+Q 1920 3283 2285 3264 
+L 2285 2291 
+Q 2208 2304 2150 2307 
+Q 2093 2310 2022 2310 
+Q 1670 2310 1481 2144 
+Q 1293 1978 1293 1600 
+L 1293 0 
+L 320 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3b" d="M 1690 -77 
+Q 1133 -77 726 128 
+Q 320 333 134 730 
+L 960 1030 
+Q 1030 832 1232 733 
+Q 1434 634 1709 634 
+Q 1946 634 2128 707 
+Q 2310 781 2310 928 
+Q 2310 1030 2201 1100 
+Q 2093 1171 1818 1216 
+L 1248 1312 
+Q 787 1389 499 1625 
+Q 211 1862 211 2259 
+Q 211 2592 412 2816 
+Q 614 3040 947 3152 
+Q 1280 3264 1670 3264 
+Q 2125 3264 2512 3101 
+Q 2899 2938 3078 2560 
+L 2259 2259 
+Q 2214 2432 2048 2493 
+Q 1882 2554 1664 2554 
+Q 1139 2554 1139 2298 
+Q 1139 2202 1228 2141 
+Q 1318 2080 1530 2042 
+L 2118 1933 
+Q 2694 1830 2969 1632 
+Q 3245 1434 3245 1037 
+Q 3245 666 3033 416 
+Q 2822 166 2470 44 
+Q 2118 -77 1690 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-39" d="M 3603 -1101 
+Q 3110 -1101 2816 -857 
+Q 2522 -614 2522 -64 
+L 2522 448 
+Q 2368 192 2093 57 
+Q 1818 -77 1555 -77 
+Q 1146 -77 829 121 
+Q 512 320 333 694 
+Q 154 1069 154 1587 
+Q 154 2106 333 2480 
+Q 512 2854 829 3059 
+Q 1146 3264 1555 3264 
+Q 1818 3264 2093 3133 
+Q 2368 3002 2522 2739 
+L 2650 3174 
+L 3494 3174 
+L 3494 243 
+Q 3494 45 3548 -86 
+Q 3603 -218 3866 -218 
+Q 4051 -218 4314 -154 
+L 4314 -992 
+Q 4211 -1024 4019 -1062 
+Q 3827 -1101 3603 -1101 
+z
+M 1869 678 
+Q 2150 678 2358 899 
+Q 2566 1120 2566 1606 
+Q 2566 2099 2358 2304 
+Q 2150 2509 1869 2509 
+Q 1581 2509 1373 2265 
+Q 1165 2022 1165 1587 
+Q 1165 1139 1373 908 
+Q 1581 678 1869 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3d" d="M 1421 -77 
+Q 998 -77 758 80 
+Q 518 237 419 537 
+Q 320 838 320 1267 
+L 320 3174 
+L 1293 3174 
+L 1293 1402 
+Q 1293 966 1424 822 
+Q 1555 678 1792 678 
+Q 2080 678 2211 870 
+Q 2342 1062 2342 1504 
+L 2342 3174 
+L 3322 3174 
+L 3322 0 
+L 2477 0 
+L 2342 448 
+Q 2202 211 1994 67 
+Q 1786 -77 1421 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-7e" d="M 346 2778 
+L 256 4275 
+L 1165 4275 
+L 1075 2778 
+L 346 2778 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-2f" d="M 1875 -1299 
+Q 1613 -1299 1344 -1232 
+Q 1075 -1165 844 -998 
+Q 614 -832 467 -544 
+L 1261 -256 
+Q 1350 -429 1516 -493 
+Q 1683 -557 1850 -557 
+Q 2157 -557 2342 -413 
+Q 2528 -269 2528 45 
+L 2528 614 
+Q 2323 358 2057 236 
+Q 1792 115 1523 115 
+Q 1178 115 864 300 
+Q 550 486 352 832 
+Q 154 1178 154 1658 
+Q 154 2214 352 2569 
+Q 550 2925 857 3097 
+Q 1165 3270 1491 3270 
+Q 1792 3270 2070 3136 
+Q 2349 3002 2528 2739 
+L 2656 3174 
+L 3494 3174 
+L 3494 237 
+Q 3494 -557 3065 -928 
+Q 2637 -1299 1875 -1299 
+z
+M 1869 870 
+Q 2061 870 2217 944 
+Q 2374 1018 2470 1197 
+Q 2566 1376 2566 1683 
+Q 2566 2150 2358 2329 
+Q 2150 2509 1869 2509 
+Q 1581 2509 1373 2317 
+Q 1165 2125 1165 1709 
+Q 1165 1286 1373 1078 
+Q 1581 870 1869 870 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-3c" d="M 1658 0 
+Q 1267 0 1036 67 
+Q 806 134 707 329 
+Q 608 525 608 896 
+L 608 2432 
+L 83 2432 
+L 83 3174 
+L 608 3174 
+L 608 3968 
+L 1581 3968 
+L 1581 3174 
+L 2272 3174 
+L 2272 2432 
+L 1581 2432 
+L 1581 1152 
+Q 1581 928 1667 861 
+Q 1754 794 1990 794 
+L 2272 794 
+L 2272 0 
+L 1658 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-14"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-34" transform="translate(54.40625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2d" transform="translate(85.8125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-40" transform="translate(142.40625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-31" transform="translate(195.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-37" transform="translate(227.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(284.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-83" transform="translate(341.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(366 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(398 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3e" transform="translate(453.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2d" transform="translate(504.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2b" transform="translate(561.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(613.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(645.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2b" transform="translate(700.78125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-31" transform="translate(752.78125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2d" transform="translate(784.28125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3a" transform="translate(840.875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3b" transform="translate(878.078125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(931.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-39" transform="translate(963.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3d" transform="translate(1023.578125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-31" transform="translate(1080.578125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(1112.078125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3b" transform="translate(1144.078125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-7e" transform="translate(1197.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(1219.6875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-34" transform="translate(1274.984375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-34" transform="translate(1306.390625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-37" transform="translate(1337.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(1395.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2f" transform="translate(1452.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2d" transform="translate(1512 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(1568.59375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3c" transform="translate(1625.796875 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 202.507571 162.206693 
+L 371.496063 162.206693 
+L 371.496063 18.15 
+L 202.507571 18.15 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="text_5">
+     <!-- Flèche -->
+     <g style="fill: #666666" transform="translate(272.501036 175.706693) scale(0.1 -0.1)">
+      <use xlink:href="#AtkinsonHyperlegible-Regular-14"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-34" transform="translate(54.796875 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-d0" transform="translate(78.703125 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2b" transform="translate(132.609375 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-30" transform="translate(182.609375 0)"/>
+      <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(236.109375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_3">
+    <path d="M 202.507571 162.206693 
+L 203.288419 159.713 
+L 204.069267 157.219307 
+L 204.850115 154.725615 
+L 205.630963 152.231922 
+L 206.41181 149.738229 
+L 207.192658 147.244536 
+L 207.973506 144.750844 
+L 208.754354 142.257151 
+L 209.535202 139.763458 
+L 210.31605 137.269765 
+L 211.096898 134.776073 
+L 211.877746 132.28238 
+L 212.658593 129.788687 
+L 213.439441 127.294994 
+L 214.220289 124.801302 
+L 215.001137 122.307609 
+L 215.781985 119.813916 
+L 216.562833 117.320223 
+L 217.343681 114.826531 
+L 218.124528 112.332838 
+L 218.905376 109.839145 
+L 219.686224 107.345452 
+L 220.467072 104.85176 
+L 221.24792 102.358067 
+L 222.028768 99.864374 
+L 222.809616 97.370681 
+L 223.590463 94.876989 
+L 224.371311 92.383296 
+L 225.152159 89.889603 
+L 225.933007 87.39591 
+L 226.713855 84.902218 
+L 227.494703 82.408525 
+L 228.275551 79.914832 
+L 229.056399 77.421139 
+L 229.837246 74.927447 
+L 230.618094 72.433754 
+L 231.398942 69.940061 
+L 232.17979 67.446368 
+L 232.960638 64.952676 
+L 233.741486 62.458983 
+L 234.522334 59.96529 
+L 235.303181 57.471597 
+L 236.084029 54.977905 
+L 236.864877 52.484212 
+L 237.645725 49.990519 
+L 238.426573 47.496826 
+L 239.207421 45.003134 
+L 239.988269 42.509441 
+L 240.769116 40.015748 
+" clip-path="url(#p19776aab17)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 240.769116 40.015748 
+L 243.957579 146.772047 
+L 266.276813 151.916929 
+" clip-path="url(#p19776aab17)" style="fill: none; stroke-dasharray: 6,4; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 2"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 202.507571 104.326772 
+L 371.496063 104.326772 
+" clip-path="url(#p19776aab17)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #0d756a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 202.507571 162.206693 
+L 202.507571 18.15 
+" style="fill: none; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 202.507571 162.206693 
+L 371.496063 162.206693 
+" style="fill: none; stroke: #b0b0b0; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p19776aab17)">
+     <use xlink:href="#macb910cff4" x="240.769116" y="40.015748" style="fill: #c0392b; stroke: #c0392b"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- rupture d'un coup, -->
+    <g transform="translate(255.117196 48.769055) scale(0.085 -0.085)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Regular-2c" d="M 1606 -77 
+Q 1248 -77 934 118 
+Q 621 314 432 682 
+Q 243 1050 243 1574 
+Q 243 2099 432 2467 
+Q 621 2835 934 3030 
+Q 1248 3226 1606 3226 
+Q 1984 3226 2240 3075 
+Q 2496 2925 2637 2675 
+L 2637 4275 
+L 3174 4275 
+L 3174 1197 
+Q 3174 1037 3187 726 
+Q 3200 416 3283 0 
+L 2778 0 
+L 2637 480 
+Q 2496 224 2240 73 
+Q 1984 -77 1606 -77 
+z
+M 1747 384 
+Q 2157 384 2403 697 
+Q 2650 1011 2650 1574 
+Q 2650 2144 2403 2454 
+Q 2157 2765 1747 2765 
+Q 1338 2765 1091 2454 
+Q 845 2144 845 1574 
+Q 845 1011 1091 697 
+Q 1338 384 1747 384 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-7e" d="M 346 2861 
+L 256 4275 
+L 768 4275 
+L 678 2861 
+L 346 2861 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(34 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-38" transform="translate(87.59375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3c" transform="translate(144.1875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(176.59375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(230.1875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(264.1875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(318.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2c" transform="translate(346.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-7e" transform="translate(402.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(418.5 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-36" transform="translate(472.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(526.6875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2b" transform="translate(554.6875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-37" transform="translate(604.6875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(659.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-38" transform="translate(713.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-83" transform="translate(770.078125 0)"/>
+    </g>
+    <!-- sans avertir -->
+    <g transform="translate(255.117196 59.309055) scale(0.085 -0.085)">
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(47.09375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-36" transform="translate(99.6875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(154.28125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(201.375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(229.375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3e" transform="translate(281.96875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(326.0625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(379.96875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3c" transform="translate(415.5625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-31" transform="translate(447.96875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(475.765625 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- ELS : charge d'usage -->
+    <g style="fill: #0d756a" transform="translate(296.990582 101.754331) scale(0.08 -0.08)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Regular-13" d="M 486 0 
+L 486 4275 
+L 3386 4275 
+L 3386 3757 
+L 1088 3757 
+L 1088 2458 
+L 2784 2458 
+L 2784 1939 
+L 1088 1939 
+L 1088 518 
+L 3386 518 
+L 3386 0 
+L 486 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-1a" d="M 486 0 
+L 486 4275 
+L 1088 4275 
+L 1088 518 
+L 3386 518 
+L 3386 0 
+L 486 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Regular-21" d="M 1894 -77 
+Q 1542 -77 1209 32 
+Q 877 141 624 365 
+Q 371 589 256 934 
+L 813 1101 
+Q 890 870 1062 720 
+Q 1235 570 1462 499 
+Q 1690 429 1920 429 
+Q 2176 429 2406 512 
+Q 2637 595 2781 764 
+Q 2925 934 2925 1190 
+Q 2925 1453 2733 1606 
+Q 2541 1760 2067 1882 
+L 1523 2003 
+Q 1229 2080 944 2208 
+Q 659 2336 476 2573 
+Q 294 2810 294 3206 
+Q 294 3571 521 3827 
+Q 749 4083 1110 4217 
+Q 1472 4352 1862 4352 
+Q 2163 4352 2454 4265 
+Q 2746 4179 2979 4003 
+Q 3213 3827 3347 3552 
+L 2797 3392 
+Q 2675 3616 2403 3731 
+Q 2131 3846 1837 3846 
+Q 1606 3846 1395 3772 
+Q 1184 3699 1049 3552 
+Q 915 3405 915 3181 
+Q 915 2970 1040 2842 
+Q 1165 2714 1373 2640 
+Q 1581 2566 1830 2509 
+L 2298 2406 
+Q 2624 2330 2912 2195 
+Q 3200 2061 3379 1817 
+Q 3558 1574 3558 1165 
+Q 3558 870 3417 636 
+Q 3277 403 3040 246 
+Q 2803 90 2505 6 
+Q 2208 -77 1894 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-13"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-1a" transform="translate(56.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-21" transform="translate(110.609375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(170.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-70" transform="translate(198.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(218.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2b" transform="translate(246.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-30" transform="translate(296.703125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(351.296875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3a" transform="translate(403.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2f" transform="translate(437.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(493.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3" transform="translate(547.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2c" transform="translate(575.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-7e" transform="translate(632.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3d" transform="translate(648.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-3b" transform="translate(701.796875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-29" transform="translate(748.890625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2f" transform="translate(801.484375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Regular-2d" transform="translate(857.484375 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- Tranchant, sans cadres -->
+    <g transform="translate(202.507571 12.15) scale(0.09 -0.09)">
+     <defs>
+      <path id="AtkinsonHyperlegible-Bold-22" d="M 1472 0 
+L 1472 3386 
+L 96 3386 
+L 96 4275 
+L 3853 4275 
+L 3853 3386 
+L 2477 3386 
+L 2477 0 
+L 1472 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-30" d="M 320 0 
+L 320 4275 
+L 1293 4275 
+L 1293 2752 
+Q 1402 2931 1654 3097 
+Q 1907 3264 2272 3264 
+Q 2886 3264 3113 2921 
+Q 3341 2579 3341 1933 
+L 3341 0 
+L 2368 0 
+L 2368 1690 
+Q 2368 1914 2342 2099 
+Q 2317 2285 2217 2397 
+Q 2118 2509 1882 2509 
+Q 1574 2509 1433 2288 
+Q 1293 2067 1293 1632 
+L 1293 0 
+L 320 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="AtkinsonHyperlegible-Bold-2c" d="M 1555 -77 
+Q 1146 -77 829 128 
+Q 512 333 333 713 
+Q 154 1094 154 1613 
+Q 154 2131 333 2499 
+Q 512 2867 829 3065 
+Q 1146 3264 1555 3264 
+Q 1818 3264 2093 3133 
+Q 2368 3002 2522 2739 
+L 2522 4275 
+L 3494 4275 
+L 3494 1242 
+Q 3494 1005 3516 678 
+Q 3539 352 3603 0 
+L 2675 0 
+L 2547 429 
+Q 2349 154 2083 38 
+Q 1818 -77 1555 -77 
+z
+M 1869 678 
+Q 2150 678 2358 889 
+Q 2566 1101 2566 1594 
+Q 2566 2080 2358 2294 
+Q 2150 2509 1869 2509 
+Q 1581 2509 1373 2278 
+Q 1165 2048 1165 1613 
+Q 1165 1171 1373 924 
+Q 1581 678 1869 678 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-22"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3a" transform="translate(56 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(91.90625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(147.203125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2b" transform="translate(203.609375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-30" transform="translate(255.609375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(312.8125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(368.109375 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3c" transform="translate(425.3125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-83" transform="translate(463.21875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(487.515625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3b" transform="translate(519.515625 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(572.921875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-36" transform="translate(628.21875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3b" transform="translate(685.421875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3" transform="translate(738.828125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2b" transform="translate(770.828125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-29" transform="translate(822.828125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2c" transform="translate(878.125 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3a" transform="translate(937.71875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-2d" transform="translate(974.921875 0)"/>
+     <use xlink:href="#AtkinsonHyperlegible-Bold-3b" transform="translate(1031.515625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p35f83000c6">
+   <rect x="20" y="18.15" width="168.988492" height="144.056693"/>
+  </clipPath>
+  <clipPath id="p19776aab17">
+   <rect x="202.507571" y="18.15" width="168.988492" height="144.056693"/>
+  </clipPath>
+ </defs>
+</svg>
