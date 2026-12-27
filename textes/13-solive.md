@@ -127,11 +127,15 @@ vues:
     normal: "{m} mm : normal. Une poutre saine se trouve entre {a} mm et {b} mm. La mesure correspond à un module de {e} MPa, tout le fluage étant fait."
     anormal: "{m} mm : plus que le calcul ne l'explique ({b} mm). Chercher un bois abîmé, une ancienne surcharge, un appui qui descend ou une poutre posée déjà courbe. Module correspondant : {e} MPa."
   efforts:
-    titre: "Ce que subit chaque pièce"
-    texte: "Moments et tranchants pondérés (ELU) ; déformée finale."
-    bois: "La poutre en bois"
-    bois_renforce: "La poutre en bois, avec sa part"
-    partage: "Un renfort, avec sa part"
+    titre: "Ce que subit la poutre, avant et après renfort"
+    texte: "Moments et tranchants pondérés (ELU) ; déformée finale. Les graphiques sont à la même échelle. Une fois renforcée, la poutre partage la charge : la part du bois et celle de chaque renfort se lisent séparément. La déformée est celle de la poutre renforcée, la même dans les deux cas."
+    trois: true
+    bois: "Poutre en bois, sans renfort"
+    origine: "AVANT : poutre d'origine, sans renfort"
+    part_bois: "APRÈS : part du bois"
+    part_renfort: "APRÈS : part d'un {s} ({n})"
+    un: "un seul posé"
+    deux: "deux posés"
   joint:
     titre: "L'éclisse"
     texte: "Vue de côté, cotes en mm. Elle rend au U la continuité perdue à la coupe."

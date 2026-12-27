@@ -31,16 +31,17 @@ export const regles = (t, l) => `<table class="grandeurs"><tr>${["regle", "relev
 export const SVG = (l, h, s, t) => `<svg viewBox="0 0 ${l} ${h}" role="img" aria-label="${t}">${s}<g class="lect"></g></svg>`;    // .lect : règle de lecture, au-dessus du dessin
 
 const G = 14, LARG = 372, BLOCS = { M: [30, 78, false], V: [152, 84, true], w: [278, 46, false] };      // cadre des trois graphiques : haut, hauteur, deux signes
-const echelle = (v, y0, h, deux) => { const ext = Math.max(Math.abs(maxi(v)), Math.abs(-maxi(v.map(a => -a))), 1e-9), k = (deux ? h / 2 : h) / ext, z = deux ? y0 + h / 2 : y0; return { z, Y: a => z + (deux ? -a : a) * k }; };
-export const trace = (L, M, V, w, MR, VR, lim, uM, uV, VRc) => {                                       // VRc : tranchant repris par le béton seul ; au-delà, zone foncée
+const echelle = (v, y0, h, deux, min = 0) => { const ext = Math.max(min, Math.abs(maxi(v)), Math.abs(-maxi(v.map(a => -a))), 1e-9), k = (deux ? h / 2 : h) / ext, z = deux ? y0 + h / 2 : y0; return { z, Y: a => z + (deux ? -a : a) * k }; };
+// o : { titre, fond } bandeau qui nomme la pièce, dans le dessin pour suivre dans la note ; { ech : { M, V, w } } échelle commune à plusieurs graphiques
+export const trace = (L, M, V, w, MR, VR, lim, uM, uV, VRc, o = {}) => {                                       // VRc : tranchant repris par le béton seul ; au-delà, zone foncée
   const W = 400, g = G, l = LARG, X = i => g + l * i / (M.length - 1); let s = "";
-  const un = ([y0, h, deux], v, titre, coul, u, nd, cap, nomCap) => {
-    const { z, Y: Yv } = echelle(v, y0, h, deux);
+  const un = ([y0, h, deux], v, titre, coul, u, nd, cap, nomCap, min) => {
+    const { z, Y: Yv } = echelle(v, y0, h, deux, min);
     const im = v.reduce((a, x, i) => Math.abs(x) > Math.abs(v[a]) + 1e-9 ? i : a, 0);
     s += T(g, y0 - 11, titre, 'font-weight="700"') + T(g + l, y0 - 11, `${fr(Math.abs(v[im]), 1)} ${u}, ${nomCap} ${fr(cap, 1)}`, `text-anchor="end" style="fill:var(--${Math.abs(v[im]) > cap ? "rouge" : "discret"})"`);
     s += `<path d="M${g} ${z}L${v.map((a, i) => i % 6 && i !== v.length - 1 ? "" : `${X(i).toFixed(1)} ${Yv(a).toFixed(1)}`).filter(Boolean).join("L")}L${g + l} ${z}Z" fill="${coul}" fill-opacity="${nd ? 0 : .08}" stroke="${coul}" stroke-width="1.6"/>` + (nd ? "" : `<path d="${v.map((a, i) => i % 4 || Math.abs(Yv(a) - z) < 2 ? "" : `M${X(i).toFixed(1)} ${z}V${Yv(a).toFixed(1)}`).join("")}" stroke="${coul}" stroke-width=".6" stroke-opacity=".55"/>`) + LG(g, z, g + l, z, 'stroke-width="1"') + `<circle cx="${X(im)}" cy="${Yv(v[im])}" r="3" fill="${coul}"/>`;
   };
-  un(BLOCS.M, M, "Moment M", "#1f4e79", uM, 0, MR, "résistant"); un(BLOCS.V, V, "Tranchant V", "#1f4e79", uV, 0, VR, "résistant"); un(BLOCS.w, w, "Déformée", "#4a5662", "mm", 1, lim, "limite");
+  un(BLOCS.M, M, "Moment M", "#1f4e79", uM, 0, MR, "résistant", o.ech?.M); un(BLOCS.V, V, "Tranchant V", "#1f4e79", uV, 0, VR, "résistant", o.ech?.V); un(BLOCS.w, w, "Déformée", "#4a5662", "mm", 1, lim, "limite", o.ech?.w);
   if (VRc && V.some(a => Math.abs(a) > VRc)) {
     const { z, Y: Yv } = echelle(V, BLOCS.V[0], BLOCS.V[1], true); let i = 0;
     while (i < V.length) { if (Math.abs(V[i]) <= VRc) { i++; continue; } let j = i; while (j + 1 < V.length && Math.abs(V[j + 1]) > VRc && V[j + 1] * V[i] > 0) j++; s += `<path d="M${X(i).toFixed(1)} ${z}L${Array.from({ length: j - i + 1 }, (_, k) => `${X(i + k).toFixed(1)} ${Yv(V[i + k]).toFixed(1)}`).join("L")}L${X(j).toFixed(1)} ${z}Z" fill="#1f4e79" fill-opacity=".42"/>`; i = j + 1; }
@@ -48,16 +49,17 @@ export const trace = (L, M, V, w, MR, VR, lim, uM, uV, VRc) => {                
     s += T(g + l / 2 + 8, Yv(VRc) - 4, `V<tspan font-size="9" dy="3">Rd,c</tspan><tspan dy="-3"> = ${fr(VRc, 1)}</tspan>`, 'style="fill:var(--discret)"');
   }
   for (const x of [g, g + l]) for (const y of [278]) s += `<path d="M${x} ${y}l-6 11h12z" fill="#fff" stroke="#16202a"/>`;
-  return SVG(W, 356, s, "Moment, tranchant et déformée");
+  if (!o.titre) return SVG(W, 356, s, "Moment, tranchant et déformée");
+  return SVG(W, 392, RC(0, -36, W, 26, `fill="${o.fond}"`) + T(g, -18, o.titre, 'font-weight="700" style="fill:#16202a"') + s, `${o.titre} : moment, tranchant et déformée`).replace('viewBox="0 0', 'viewBox="0 -36');
 };
 // Règle de lecture : survoler un croquis ou son graphique montre la même abscisse sur les deux, avec M, V et la flèche.
 // croquis : { z : conteneur, X : abscisse (m) -> SVG, y1, y2 : haut et bas de la pièce, W : largeur du SVG }
-export function lire(z, L, M, V, w, uM, uV, croquis) {
-  const n = M.length - 1, Xg = i => G + LARG * i / n, courbes = [[M, ...BLOCS.M, "#1f4e79", uM], [V, ...BLOCS.V, "#1f4e79", uV], [w, ...BLOCS.w, "#4a5662", "mm"]];
+export function lire(z, L, M, V, w, uM, uV, croquis, ech = {}) {
+  const n = M.length - 1, Xg = i => G + LARG * i / n, courbes = [[M, ...BLOCS.M, "#1f4e79", uM, ech.M], [V, ...BLOCS.V, "#1f4e79", uV, ech.V], [w, ...BLOCS.w, "#4a5662", "mm", ech.w]];
   const lect = b => b.querySelector(".lect"), halo = 'stroke="#fff" stroke-width="4" paint-order="stroke" font-weight="700"', vues = croquis ? [z, croquis.z] : [z];
   const montrer = i => {
     const x = Xg(i), droite = i > n * .62, lieu = `${fr(L * i / n)} m`;
-    if (lect(z)) lect(z).innerHTML = LG(x, 24, x, 330, 'stroke-width="1" stroke-dasharray="4 3"') + courbes.map(([v, y0, h, deux, c, u]) => { const y = echelle(v, y0, h, deux).Y(v[i]); return `<circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>` + T(x + (droite ? -9 : 9), Math.min(Math.max(y + 4, y0 + 13), y0 + h), `${fr(v[i], 1)} ${u}`, `text-anchor="${droite ? "end" : "start"}" ${halo} style="fill:${c}"`); }).join("") + T(Math.min(Math.max(x, 60), 340), 346, `à ${lieu}`, 'text-anchor="middle" font-weight="700"');
+    if (lect(z)) lect(z).innerHTML = LG(x, 24, x, 330, 'stroke-width="1" stroke-dasharray="4 3"') + courbes.map(([v, y0, h, deux, c, u, min]) => { const y = echelle(v, y0, h, deux, min).Y(v[i]); return `<circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>` + T(x + (droite ? -9 : 9), Math.min(Math.max(y + 4, y0 + 13), y0 + h), `${fr(v[i], 1)} ${u}`, `text-anchor="${droite ? "end" : "start"}" ${halo} style="fill:${c}"`); }).join("") + T(Math.min(Math.max(x, 60), 340), 346, `à ${lieu}`, 'text-anchor="middle" font-weight="700"');
     if (!croquis || !lect(croquis.z)) return;
     const xc = croquis.X(L * i / n), mot = (s, c) => `<tspan style="fill:${c}">${s}</tspan>`;
     lect(croquis.z).innerHTML = LG(xc, 20, xc, croquis.y2 + 8, 'stroke-width="1.2" stroke-dasharray="4 3"') + T(Math.min(Math.max(xc, 215), croquis.W - 215), 13, `à ${lieu} : ` + courbes.map(([v, , , , c, u], j) => mot(`${["M", "V", "flèche"][j]} = ${fr(v[i], 1)} ${u}`, c)).join(" ; "), `text-anchor="middle" ${halo}`);

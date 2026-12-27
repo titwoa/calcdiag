@@ -34,10 +34,10 @@ const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['c
             <h3>{v.titre}</h3>
             <p data-id={k === 'plan' ? 'aidePlan' : undefined} set:html={v.texte} />
             {k === 'efforts' ? (
-              <div class:list={['graphes', { seul: !v.dalle && !v.partage }]}>
-                {v.dalle && <div><h4 data-id="tgD"></h4><div data-id="gD" data-dessin></div></div>}
+              <div class:list={['graphes', { trois: v.trois, seul: !v.dalle && !v.partage && !v.trois }]}>
+                {(v.dalle || v.trois) && <div><h4 data-id="tgD"></h4><div data-id="gD" data-dessin></div></div>}
                 <div><h4 data-id="tgP"></h4><div data-id="gP" data-dessin></div></div>
-                {v.partage && <div><h4>{v.partage}</h4><div data-id="gN" data-dessin></div></div>}
+                {(v.partage || v.trois) && <div><h4>{v.partage}</h4><div data-id="gN" data-dessin></div></div>}
               </div>
             ) : <div data-id={k} data-dessin></div>}
             {k === 'plan' && <div class="legende" data-id="legPlan"></div>}
