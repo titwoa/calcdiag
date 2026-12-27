@@ -14,7 +14,7 @@ const pages = (l: Record<string, string>) => Object.keys(l).map((p) => p === 'co
     {seul ? <h2 class="tete">{i.titre}</h2> : <h1 class="tete">{i.titre}</h1>}
     {i.chapeau && <p class="intro">{i.chapeau}</p>}
     {id === 'participer' && <Participer />}
-    {id === 'colophon' && <article class="colophon"><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li><a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>}
+    {id === 'colophon' && <article class="colophon"><p class="etat-site">{s.avis.ouvert ? c.etat_apres : c.etat_avant}</p><Fragment set:html={colophon.html} /><h3>{s.photos_titre}</h3><p>{s.photos_texte}</p><ul>{Object.values(s.photos as Record<string, any>).map((p) => <li>{p.page ? <a href={p.page} target="_blank" rel="noopener">{p.titre}</a> : p.titre} : {p.auteur}, {s.photos_licences[p.licence] ? <a href={s.photos_licences[p.licence]} target="_blank" rel="noopener">{p.licence}</a> : p.licence}.</li>)}</ul></article>}
     {id === 'aide' && <article set:html={i.html} />}
     {id === 'methode' && <article>
       <Fragment set:html={methode.html} />

@@ -75,7 +75,7 @@ Le programme et les textes du site sont sous **licence publique de l'Union europ
 
 Ne sont pas couverts par cette licence :
 
-- les **photos**, de Wikimedia Commons : auteur et licence de chacune dans [textes/0-site.md](textes/0-site.md), sous `photos` ;
+- les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [textes/0-site.md](textes/0-site.md), sous `photos` ;
 - les **polices** : celles de la note sous [licence OFL](src/note/polices/OFL.txt), IBM Plex Sans sous licence OFL également ;
 - les **deux guides PDF** de `public/guides/`, qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

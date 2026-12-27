@@ -16,9 +16,15 @@ menu_avenir: "À venir"
 pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
 # Photos : src/images/photo-<nom>_c.webp, originaux dans src/images/img-orig/ ; auteurs et licences affichés sous l'image et au colophon
 photos_titre: "Les photos"
-photos_texte: "Elles viennent de Wikimedia Commons. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
+photos_texte: "Elles viennent de Wikimedia Commons, ou de visites faites par Regrain, sans indication de lieu. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
 photos_licences: { "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/deed.fr", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
+photos_pages: { ouvrage: fissure, solive: etais, profile: poutrelles, plancher: plafond }      # les autres pages prennent la photo de leur matériau
 photos:
+  # Photos de visites, tirées de regrain/ : copies sans métadonnées (les originaux portent la position du chantier), originaux hors du dépôt
+  fissure: { alt: "Jauge collée en travers d'une fissure de façade", titre: "Jauge posée sur une fissure", auteur: "Regrain", licence: "tous droits réservés" }
+  etais: { alt: "Étais métalliques sous un plafond de lattes ouvert et abîmé", titre: "Plafond ancien étayé", auteur: "Regrain", licence: "tous droits réservés" }
+  poutrelles: { alt: "Poutrelle d'acier rouillée au bord d'un plancher de briques", titre: "Poutrelles d'acier rouillées et briques", auteur: "Regrain", licence: "tous droits réservés" }
+  plafond: { alt: "Sous-face d'une dalle de béton, avec des traces blanches", titre: "Traces blanches sous une dalle de béton", auteur: "Regrain", licence: "tous droits réservés" }
   ouvrage: { alt: "Pièce d'une maison ancienne en travaux : mur de brique, plafond à poutres", titre: "Rez-de-chaussée en travaux, Leyde (Pays-Bas)", auteur: "Sergé Technau, RCE", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Interieur_begane_grond,_overzicht_van_de_voorkamer_tijdens_verbouwing_-_Leiden_-_20410931_-_RCE.jpg" }
   sol: { alt: "Anciennes fondations de brique dégagées, avec un ouvrier", titre: "Anciennes fondations sous la gare centrale d'Amsterdam", auteur: "Fons Heijnsbroek", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:2012.08_-_%27Old_%26_new_foundation_constructions_under_Central_Station_Amsterdam%27,_urban_photo_of_construction_activities,_Fons_Heijnsbroek_(12101321055).jpg" }
   bois: { alt: "Charpente et poutres apparentes en bois", titre: "Poutres apparentes", auteur: "Michael Browning", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:Rustic_house_ceiling_(Unsplash).jpg" }

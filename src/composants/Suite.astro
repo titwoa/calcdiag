@@ -9,7 +9,7 @@ type Props = (typeof elements)[number];
 const { id, meta: m, html, sommaire } = Astro.props, mots = site.meta.commun, cas = chargesDe(id), mc = mots.cas_charges;
 ---
 <div class="comprendre" id={`${id}-texte`}>
-  <article><Photo nom={familleDe(id).id} credit /><Fragment set:html={html} />
+  <article><Photo nom={site.meta.photos_pages[id] ?? familleDe(id).id} credit /><Fragment set:html={html} />
     {cas.length > 0 && <Fragment><h2 id={`${id}-charges`}>{mc.titre}</h2><p>{mc.chapeau}</p>
       <table class="tableau"><thead><tr>{mc.colonnes.map((c: string) => <th>{c}</th>)}</tr></thead><tbody>{cas.map((c) => <tr><td>{c.nom}</td><td class={`cas-${c.etat === '-' ? 'O' : c.etat}`}>{c.mot}</td><td>{c.note}</td></tr>)}</tbody></table></Fragment>}
     <p class="revision"><b>{mots.version.page}</b> : {revisionDe(id) && `${revisionDe(id)}. `}{relectureDe(id)} <a href={lien('methode')}>{site.meta.pages.methode.nom}</a></p>
