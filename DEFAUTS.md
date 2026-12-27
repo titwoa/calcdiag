@@ -6,7 +6,8 @@ Ce qui a donné, ou peut encore donner, un résultat trompeur. Une note en PDF p
 
 - **Annexes nationales françaises non appliquées.** Les pages suivent les valeurs recommandées des Eurocodes. Les annexes n'ont pas été lues : elles peuvent changer des charges, des coefficients et des limites de flèche.
 - **Diffusion dans les murs.** Les pentes viennent d'un résumé du DTU 23.1 (béton) et d'une fiche de lecture de l'EN 1996-1-1 (maçonnerie), pas des textes officiels français.
-- **Second programme de contrôle.** Il est écrit à part, mais par le même auteur et souvent avec les mêmes hypothèses : il ne voit pas une hypothèse fausse. La flexion est aussi contrôlée par une autre méthode, l'équilibre par tranches de béton.
+- **Second programme de contrôle.** Il est écrit à part, mais par le même auteur et souvent avec les mêmes hypothèses : il ne voit pas une hypothèse fausse. La flexion est aussi contrôlée par une autre méthode, l'équilibre par tranches de béton. Des valeurs publiées par la validation de code_aster (EDF R&D) complètent ce contrôle, de l'extérieur : flexion, tranchant, section de poteau, dalle posée sur quatre côtés. Elles ne couvrent ni les appuis, ni les fondations, ni l'acier, ni le bois.
+- **Section de poteau : béton en diagramme rectangulaire.** L'Eurocode 2 permet cette simplification. Elle admet 1 à 2,5 % d'effort de plus que le diagramme parabole-rectangle dans les deux cas publiés comparés.
 - **Aucune relecture par un ingénieur**, et aucune comparaison avec un cas réel.
 
 ## Corrigés le 27 décembre 2026

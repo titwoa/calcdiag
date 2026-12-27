@@ -1,0 +1,27 @@
+{
+  "origine": "Documentation de validation de code_aster (EDF R&D), https://codeaster.gitlab.io/doc/docaster/manuals/man_v/, lue le 27 décembre 2026. Seules les données et les valeurs de référence sont reprises ; code_aster n'est pas relancé ici.",
+  "flexion": {
+    "source": "SSLL13 (v3.01.013), modélisation A, configuration 1 : acier nécessaire dans une section rectangulaire, EC2, C35, B500, αcc = 1. On donne cet acier au moteur, qui doit retrouver le moment appliqué.",
+    "fck": 35, "fyk": 500, "tol": 0.002,
+    "cas": [
+      { "n": 4, "b": 0.30, "d": 0.46, "As": 5.181, "M": 100 },
+      { "n": 5, "b": 0.50, "d": 0.26, "As": 9.492, "M": 100 },
+      { "n": 11, "b": 0.30, "d": 0.46, "As": 7.923, "M": 150 },
+      { "n": 12, "b": 0.30, "d": 0.46, "As": 14.4, "M": 260 },
+      { "n": 13, "b": 0.30, "d": 0.46, "As": 22.382, "M": 380 }
+    ]
+  },
+  "tranchant": {
+    "source": "SSLL13, cas 1 à 3 : béton seul sans acier tendu, béton seul avec un taux d'acier de 0,8846 %, puis cadres de 3,93 cm²/m avec cot θ = 2,5. Le cas 1 prend vmin = 0,053/1,5 (0,0353), le moteur la valeur recommandée 0,035 : 1 % d'écart attendu. L'effort agit selon Z : b = 50 cm et d = 26 cm, seules cotes qui redonnent les valeurs publiées (le texte de la page écrit 30 et 46 cm). VRd,max n'est pas comparé : le cas prend ν1 = 0,6, le moteur 0,6 (1 − fck/250), plus prudent.",
+    "b": 0.50, "d": 0.26, "fck": 35, "fyk": 500,
+    "sans": [[0, 69.884, 0.011], [0.008846, 91.948, 0.002]], "cadres": [3.93, 100, 0.002]
+  },
+  "interaction": {
+    "source": "SSLS142 (v3.03.142), configuration 1 : bande de 1 m, 50 cm d'épaisseur, 15,7 cm² par face à 8 cm du bord, C35, B500. Points C et D du diagramme effort normal-moment. La référence prend le diagramme parabole-rectangle, le moteur le rectangle simplifié (3.1.7 (3)) : les deux sont admis par l'EC2, l'écart vient de là : 1,1 % (C) et 2,5 % (D) d'effort admis en plus, à excentricité égale. Le point B n'est pas repris : la valeur publiée (1,666 MN ; 0,587 MN·m) ne suit pas la méthode décrite dans la même page.",
+    "b": 1, "h": 0.5, "c": 0.08, "A": 15.7, "fck": 35, "fyk": 500,
+    "tol": 0.03, "points": [["C", 4894, 928], ["D", 10303, 483]]
+  },
+  "plaque": {
+    "source": "SSLS118 (v3.03.118) : plaque carrée posée, charge en double sinus, solution de Love-Kirchhoff. Flèche au centre f a⁴ / (4 π⁴ D) ; moment au centre f a² (1 + ν) / (4 π²), pris ici avec ν = 0 comme dans le moteur. Le sinus est découpé en 60 × 60 carreaux."
+  }
+}

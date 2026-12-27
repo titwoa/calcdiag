@@ -49,7 +49,7 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 |---|---|
 | `textes/` | Tous les textes, un fichier Markdown par page ; mode d'emploi dans `0-LISEZMOI.md` |
 | `src/calcul/` | Les calculs (`moteur-*.js`) et leur affichage |
-| `controles/` | Les cas de référence et les invariants, lancés par `npm run controle` et par GitHub avant toute publication |
+| `controles/` | Les cas de référence (dont des valeurs publiées par la validation de code_aster) et les invariants, lancés par `npm run controle` et par GitHub avant toute publication |
 | `src/note/` | La note en PDF, composée par Typst dans le navigateur |
 | `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
 | `public/guides/` | Les deux guides PDF joints au site |

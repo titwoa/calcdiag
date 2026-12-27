@@ -6,6 +6,8 @@ import { registerHooks } from "node:module";
 import * as m from "../src/calcul/moteur.js";
 import * as poutre from "../src/calcul/moteur-poutre.js";
 import * as filante from "../src/calcul/moteur-filante.js";
+import { MRd } from "../src/calcul/moteur-poteau.js";
+import { plaque } from "../src/calcul/moteur-plaque.js";
 import { surMur } from "../src/calcul/moteur-ouvrage.js";
 import { fourchette } from "../src/calcul/doutes.js";
 
@@ -17,6 +19,18 @@ const vrai = (page, quoi, ok, detail) => { if (!ok) fautes.push(`${page}, ${quoi
 for (const c of JSON.parse(readFileSync(new URL("cas.json", import.meta.url), "utf8"))) {
   const r = (await import(`../src/calcul/moteur-${c.moteur}.js`))[c.fonction](c.entrees);
   for (const [k, [ref, tol]] of Object.entries(c.attendus)) noter(c.page, `${c.id}, ${k}`, k.split(".").reduce((o, x) => o?.[x], r), ref, tol);
+}
+
+// ---- 1 bis. Cas publiés de code_aster : controles/code_aster.json, avec la source de chaque cas et les écarts attendus
+{
+  const D = JSON.parse(readFileSync(new URL("code_aster.json", import.meta.url), "utf8")), F = D.flexion, T = D.tranchant, I = D.interaction, fc = c => c.fck / m.GC, fy = c => c.fyk / m.GS;
+  for (const c of F.cas) noter("code_aster", `SSLL13, cas ${c.n}, MRd`, m.flexionTe(c.As / 1e4, c.d, c.b, c.b, 0, fc(F), fy(F)).MRd, c.M, F.tol);
+  for (const [rho, V, tol] of T.sans) noter("code_aster", `SSLL13, VRd,c, acier ${(rho * 100).toFixed(2)} %`, m.tranchantSans(rho * T.b * T.d, T.b, T.d, T.fck).VRd, V, tol);
+  noter("code_aster", "SSLL13, VRd,s", m.tranchantCadres(T.cadres[0] / 1e4, 1, T.b, T.d, T.fck, fc(T), fy(T)).VRds, T.cadres[1], T.cadres[2]);
+  const L = [[I.c, I.A / 1e4], [I.h - I.c, I.A / 1e4]];
+  for (const [nom, N, M] of I.points) { let a = 0, b = 2; for (let i = 0; i < 50; i++) { const k = (a + b) / 2; MRd(N * k, I.b, I.h, fc(I), fy(I), L) >= M * k ? a = k : b = k; } noter("code_aster", `SSLS142, point ${nom}, effort admis à même excentricité (kN)`, N * a, N, I.tol); }
+  const k = 60, sin = i => Math.sin(Math.PI * (i + .5) / k), R = []; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) R.push([sin(i) * sin(j), i / k, (i + 1) / k, j / k, (j + 1) / k]);
+  const r = plaque(1, 1, R, [.5], [.5]); noter("code_aster", "SSLS118, flèche au centre", r.w[0][0], 1 / (4 * Math.PI ** 4), .001); noter("code_aster", "SSLS118, moment au centre", r.x[0][0], 1 / (4 * Math.PI ** 2), .001);
 }
 
 // ---- 2. Invariants
