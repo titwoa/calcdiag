@@ -25,6 +25,15 @@ export const textesDe = (id: string) => {
   const m = elements.find((x) => x.id === id)!.meta, c = site.meta.commun, autres = elements.filter((x) => x.id !== 'ouvrage');
   return { ...c, ...m, listes: { ...c.listes, ...m.listes }, champs: { ...c.champs, ...m.champs }, groupes: { ...c.groupes, ...m.groupes }, aides: { ...c.aides, ...m.aides }, cas_charges: undefined, cas_page: casDe(id), regles_page: reglesPage(id), regles_detail: detailRegles(id), chercher: { ...c.chercher, ...m.chercher }, lien_profile: lien('profile'), regles_lien: lien('methode') + (seul ? '-' : '#methode-'), revision_page: revisionDe(id), relecture_page: relectureDe(id), ...(id === 'ouvrage' ? { elements: Object.fromEntries(autres.map((x) => [x.id, `${familleDe(x.id).nom} : ${x.meta.onglet}`])), liens: Object.fromEntries(autres.map((x) => [x.id, lien(x.id)])) } : {}) };
 };
+// Grand écran : les parties d'un texte se placent côte à côte au lieu d'une seule colonne. Un titre h2 qui a au moins deux sous-titres h3 les range en colonnes ; des h2 courts qui se suivent se rangent entre eux. L'ordre de lecture va de gauche à droite, puis vers le bas.
+export function colonnes(html: string) {
+  const ranger = (l: string[]) => l.length < 2 ? l.join('') : `<div class="colonnes">${l.map((x) => `<section>${x}</section>`).join('')}</div>`, sorties: string[] = []; let courts: string[] = [];
+  for (const partie of html.split(/(?=<h2)/)) {
+    const [tete, ...sous] = partie.split(/(?=<h3)/); if (!sous.length && tete.startsWith('<h2')) { courts.push(tete); continue; }
+    sorties.push(ranger(courts), tete, ranger(sous)); courts = [];
+  }
+  return [...sorties, ranger(courts)].join('');
+}
 // Pages autour des calculs : « pages » dans textes/0-site.md
 export const infos = Object.entries(site.meta.pages as Record<string, { nom: string }>).map(([id, p]) => { const l = lire(id === 'methode' ? '0-regles' : `0-${id}`); return { id, nom: p.nom, titre: (l.meta.titre_page ?? l.meta.titre) as string, chapeau: (l.meta.chapeau_page ?? l.meta.chapeau ?? '') as string, html: l.html }; });
 // Guides PDF : copiés dans public/guides par « just publier »
