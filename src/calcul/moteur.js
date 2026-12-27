@@ -10,6 +10,13 @@ export const FCK_MIN = 12;                                              // C12/1
 export const lisses = I => (I.barre || "relief") !== "relief", asMin = (fctm, fyk, b, d) => Math.max(0.26 * fctm / fyk, 0.0013) * b * d;       // 9.2.1.1
 export const cadresFaibles = (Asw, s, b, d, fck, fyk) => Asw / (s * b) < 0.08 * Math.sqrt(fck) / fyk || s > 0.75 * d;                         // 9.2.2
 
+// Diffusion d'une charge concentrée dans un mur, commune à la semelle filante et à la descente de charges : longueur chargée au pied (m).
+// arme : 30° sur la verticale ; seul (béton sans armatures) : 1 pour 3 (DTU 23.1, lu dans un résumé) ; maconnerie : 60° sur l'horizontale, comptés sur la moitié haute du mur, là où l'EN 1996-1-1 (6.1.3) les emploie ; en dessous, la largeur ne change plus (choix prudent du site)
+// P : { a (appui), H (hauteur sous l'appui), mur, c (distance de l'axe au bout du mur), L (longueur du mur) }
+export const PENTE = { arme: Math.tan(Math.PI / 6), seul: 1 / 3, maconnerie: Math.tan(Math.PI / 6) }, MURS = Object.keys(PENTE);
+export const hauteurDiffusion = P => P.mur === "maconnerie" ? P.H / 2 : P.H;
+export const etalee = P => P.a + 2 * hauteurDiffusion(P) * PENTE[P.mur], longueur = P => Math.min(etalee(P), 2 * Math.min(P.c ?? Infinity, (P.L ?? Infinity) / 2));
+
 // Flexion simple, diagramme rectangulaire (3.1.7 (3)), acier tendu seul. sig : contrainte de l'acier (MPa), compatible avec l'allongement que permet le béton (0,0035 au bord comprimé, 6.1) ; plast : l'acier atteint fyd
 export function flexionTe(As, d, b, beff, hf, fcd, fyd) {
   const f = fcd * 1000, Ft = (beff - b) * hf * f, table = x => beff === b || 0.8 * x <= hf + 1e-12;

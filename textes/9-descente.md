@@ -13,6 +13,7 @@ champs:
   plusm: "Autre charge permanente sur le mur"
   hm: "Hauteur du mur, par étage"
   gm: "Poids du mur, par m² de face"
+  cb: "De la charge au bout du mur"
 aides:
   niveaux: "Le plancher et sa charge viennent de l'onglet Plancher dalle pleine ou Poutrelles-hourdis. Majoration : 1 si les poutres sont coupées sur le poteau ; 1,25 pour une poutre continue à deux travées égales, sur l'appui du milieu."
   toiture: "0 si le poteau ou le mur ne porte pas la toiture."
@@ -22,6 +23,7 @@ listes:
   place: { titre: "Place du poteau", v_interieur: "À l'intérieur", v_rive_dalle: "En rive, au bout de la dalle", v_rive_poutre: "En rive, au bout de la poutre", v_angle: "Dans un angle" }
   noeud: { titre: "Moment transmis par la poutre au poteau", v_rive: "Seulement en rive de poutre ou dans un angle", v_toujours: "Toujours (prudent, comme dans le guide)", v_jamais: "Aucun : poutre simplement posée" }
   cotes: { titre: "Le mur porte le plancher", v_2: "des deux côtés", v_1: "d'un seul côté" }
+  mur: { titre: "Nature du mur", v_maconnerie: "Maçonnerie (pierre, brique, blocs)", v_seul: "Béton sans armatures", v_arme: "Béton armé" }
 vues:
   chaine:
     titre: "Du plancher au sol"
@@ -183,6 +185,8 @@ Un mur porte la moitié de la portée des poutrelles, d'un côté ou des deux. L
 [formule] Largeur de plancher portée | portée / 2, de chaque côté qui s'appuie
 
 [formule] Mur | n × hauteur × poids du mur au m²
+
+Une machine ou un îlot appuie sur un bout de mur seulement. La charge s'étale en descendant, comme dans l'onglet Semelle filante : à 30° de la verticale dans un mur en béton armé, à 1 de côté pour 3 de hauteur sans armatures. En maçonnerie, les 30° ne sont comptés que sur la moitié haute du mur : c'est la hauteur pour laquelle l'Eurocode 6 (6.1.3) les donne. Près d'un bout de mur, la longueur est limitée à deux fois la distance au bout.
 
 ## Ce que cette page ne fait pas
 

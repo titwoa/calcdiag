@@ -1,12 +1,10 @@
 // moteur-filante.js — semelle filante sous un mur, pour 1 m de long : sol, bielles ou console, béton non armé, charge décalée.
-import { qualifier, FCK_MIN, lisses, GC, GS, GG, GQ, flexionTe, tranchantSans, cherche } from "./moteur.js";
+import { longueur, qualifier, FCK_MIN, lisses, GC, GS, GG, GQ, flexionTe, tranchantSans, cherche } from "./moteur.js";
 import { portance, betonSeul } from "./moteur-sol.js";
 import { enfoncement, mini, nappes } from "./moteur-semelle.js";
 
 // Charge concentrée P sur le mur : elle descend entre deux droites partant des bords de son appui a, jusqu'à la semelle, à la hauteur H dessous. Mur armé : 30° sur la verticale (le DTU 23.1, 4.2.2.4, admet la pente 2/3, soit 33,7°) ; sans armatures : pente 1/3 (18,4°).
 // Au bout du mur, la longueur chargée reste centrée sur la charge : deux fois la distance c au bout le plus proche, au plus.
-export const PENTE = { arme: Math.tan(Math.PI / 6), seul: 1 / 3 };
-export const longueur = P => Math.min(P.a + 2 * P.H * PENTE[P.mur], 2 * Math.min(P.c, P.L / 2));
 // I : P = { G, Q (kN), a, H, c, L (m), mur } si une charge concentrée s'ajoute ; B, t (mur), h, d, ht, ex (décalage de la charge), L (longueur) en m ; As en m²/m ; NG, NQ en kN/m ; terrain ou sol, comme la semelle isolée ; nue : sans aciers
 export function verifier(I, k = 1) {
   const fcd = I.fck / GC, fyd = I.fyk / GS, Ld = I.P ? longueur(I.P) : 1, NG = I.NG + (I.P ? I.P.G / Ld : 0), NQ = I.NQ * k + (I.P ? I.P.Q / Ld : 0), NEd = GG * NG + GQ * NQ, Nser = NG + NQ, pp = 25 * I.B * I.h, terre = I.gt * (I.B - I.t) * I.ht;

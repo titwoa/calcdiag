@@ -3,6 +3,8 @@
 import { readFileSync } from "node:fs";
 import * as m from "../src/calcul/moteur.js";
 import * as poutre from "../src/calcul/moteur-poutre.js";
+import * as filante from "../src/calcul/moteur-filante.js";
+import { surMur } from "../src/calcul/moteur-ouvrage.js";
 import { fourchette } from "../src/calcul/doutes.js";
 
 const lignes = [], fautes = [];
@@ -48,6 +50,13 @@ for (let i = 0; i < 4000; i++) {                                         // sect
   etat("barres lisses", { barre: "lisse" }, "nonv"); etat("barres inconnues, acier de 500 MPa", { barre: "inconnue" }, "nonv"); etat("barres à reliefs, acier de 235 MPa", { fyk: 235, L: 4 }, "ok"); etat("lisses et trop chargée", { barre: "lisse", q: 90 }, "nok");
   const f = fourchette(E => poutre.verifier({ ...cas, q: 1, la: .6, ...E }).V, { fck: 14 }, { fck: [10, 16] }); vrai("États", "doute qui sort du domaine", f.verdict === "sans", f.verdict);
 }
+
+// ---- 5. Charge concentrée sur un mur : la même longueur dans la descente de charges et dans la semelle filante (A4)
+for (let i = 0; i < 500; i++) {
+  const P = { a: al(.1, 2), H: al(.5, 5), mur: m.MURS[i % 3], c: i % 2 ? 50 : al(.3, 2) }, f = filante.verifier({ B: .6, t: .2, h: .3, d: .25, ht: .5, gt: 18, ex: 0, L: 100, As: 5e-4, fck: 25, fyk: 500, sol: 200, NG: 50, NQ: 10, P: { ...P, L: 100, G: 10, Q: 10 } }).Ld, s = surMur({ g: 3, q: 2, L: 5, pose: [[20, 1]], large: P.a }, { n: 1, cotes: 1, gt: 0, qt: 0, plus: 0, hm: P.H, gm: 3, type: P.mur, c: P.c }).pied; n++;
+  vrai("Mur", "même diffusion dans les deux pages", Math.abs(f - s) < 1e-9 && s <= 2 * P.c + 1e-9, `${f} et ${s}`);
+}
+noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5, mur: "seul" }), 1.867, .001); noter("Mur", "2,5 m, appui de 20 cm, armé", m.longueur({ a: .2, H: 2.5, mur: "arme" }), 3.087, .001); noter("Mur", "2,5 m, appui de 20 cm, maçonnerie", m.longueur({ a: .2, H: 2.5, mur: "maconnerie" }), 1.643, .001);
 
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);
 console.log("| Page | Grandeur | Obtenu | Attendu | Écart |\n|---|---|---|---|---|"); for (const l of lignes) console.log(`| ${l.page} | ${l.quoi} | ${nb(l.x)} | ${nb(l.ref)} | ${(l.e * 100).toFixed(2).replace(".", ",")} %${l.bon ? "" : " NON"} |`);

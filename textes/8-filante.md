@@ -31,11 +31,11 @@ aides:
   geometrie: "Mur en limite de propriété : il est souvent au bord de la semelle. Saisir alors son décalage."
   aciers: "Beaucoup de semelles filantes n'ont pas d'acier en travers, ou seulement des barres le long du mur. Celles-ci ne comptent pas ici."
   sol: "Une valeur par défaut n'a aucun sens pour un vrai sol : remplacez-la par un essai. Voir « La portance du sol, en détail », plus bas."
-  ponctuelle: "Une poutre ou un poteau posé sur le mur. S'ajoute à la charge par mètre ; 0 s'il n'y en a pas. Mur en maçonnerie : choisir « Sans armatures »."
+  ponctuelle: "Une poutre ou un poteau posé sur le mur. S'ajoute à la charge par mètre ; 0 s'il n'y en a pas. H : de l'appui à la semelle."
   etat: "Ø restant : 0 si l'acier est sain. Charge déjà portée : la plus forte que le mur a connue pendant des années, sans fissure ni enfoncement ; 0 si on l'ignore."
 listes:
   arme: { titre: "Aciers en travers", v_1: "Relevés sur place", v_0: "Aucun, ou inconnus" }
-  mur: { titre: "Le mur", v_arme: "Béton armé : diffusion à 30°", v_seul: "Sans armatures : pente 1/3, soit 18°" }
+  mur: { titre: "Le mur", v_arme: "Béton armé : diffusion à 30°", v_seul: "Béton sans armatures : pente 1/3, soit 18°", v_maconnerie: "Maçonnerie : 30°, sur la moitié haute" }
 vues:
   long:
     titre: "Élévation, semelle coupée dans son débord"
@@ -246,15 +246,17 @@ On garde le taux le plus élevé.
 
 ### Une charge concentrée sur le mur
 
-Une poutre ou un poteau posé sur le mur ne charge pas toute la semelle. Dans un mur en béton armé, sa charge s'étale en descendant, à 30° de la verticale de chaque côté. Sans armatures, elle s'étale moins : 1 de côté pour 3 de hauteur, soit environ 18°.
+Une poutre ou un poteau posé sur le mur ne charge pas toute la semelle. Dans un mur en béton armé, sa charge s'étale en descendant, à 30° de la verticale de chaque côté. Dans un mur en béton sans armatures, elle s'étale moins : 1 de côté pour 3 de hauteur, soit environ 18°. Dans un mur en maçonnerie, elle s'étale aussi à 30° de la verticale, mais la page ne le compte que sur la moitié haute.
 
-[formule] Longueur de semelle chargée | L<sub>d</sub> = a + 2 H tan 30° ; sans armatures, L<sub>d</sub> = a + 2 H / 3
+[formule] Longueur de semelle chargée | L<sub>d</sub> = a + 2 H tan 30° ; sans armatures, L<sub>d</sub> = a + 2 H / 3 ; en maçonnerie, L<sub>d</sub> = a + H tan 30°
 
 [formule] Charge ajoutée, puis total par mètre | N<sub>G</sub> + P<sub>G</sub> / L<sub>d</sub> et N<sub>Q</sub> + P<sub>Q</sub> / L<sub>d</sub>
 
 a est la largeur d'appui et H la hauteur entre l'appui et la semelle. Près d'un bout de mur, la longueur est limitée à deux fois la distance au bout, pour rester centrée sous la charge. Deux charges voisines dont les zones se recouvrent s'additionnent : la page n'en traite qu'une.
 
 Le DTU 23.1 (NF P18-210, article 4.2.2.4) admet une pente de 2/3 pour un mur armé, soit 33,7° : les 30° retenus ici sont un peu plus prudents. Il donne 1/3 sans armatures. Cet article a été lu dans un résumé en ligne de l'édition de 1993, pas dans le texte officiel.
+
+Pour la maçonnerie, l'Eurocode 6 (EN 1996-1-1, article 6.1.3) étale la charge à 60° de l'horizontale pour vérifier le mur à mi-hauteur. Il ne dit rien de ce qui se passe plus bas : ne plus rien compter sous la mi-hauteur est un choix prudent de cette page, pas une règle du texte. Il a été lu dans une fiche, pas dans la norme française.
 
 ### Une semelle mince et large
 

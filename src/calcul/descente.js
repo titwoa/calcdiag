@@ -9,7 +9,7 @@ import { borne } from "./commun.js";
 export const champs = {
   niveaux: [["n", "nb", 1, 1, 20], ["cont", "", 1, 1, 1.25]],
   toiture: [["gt", "kN/m²", 0, 0, 20], ["qt", "kN/m²", 0, 0, 20], ["plus", "kN", 0, 0, 20000, 1], ["plusm", "kN/m", 0, 0, 2000, 1]],
-  mur: [["hm", "m", 2.9, .5, 12], ["gm", "kN/m²", 3, .3, 25]],
+  mur: [["hm", "m", 2.9, .5, 12], ["gm", "kN/m²", 3, .3, 25], ["cb", "m", 5, .1, 100]],
 };
 const PART = { interieur: [1, 1], rive_dalle: [.5, 1], rive_poutre: [1, .5], angle: [.5, .5] }, SOL = ["S", "U", "E"];
 const pire = V => { const p = V.reduce((a, b) => b.taux > a.taux ? b : a), e = issue(V.map(v => ({ ...v, taux: 0 }))); return e === "ok" ? p : { ...p, etat: e, motif: V.find(v => v.motif)?.motif }; };      // le plus chargé, avec l'état le moins sûr du groupe
@@ -30,7 +30,7 @@ export default ({ $, t, C, autres = {} }) => {
     }
     if (I.mode !== "repartie") I.y = borne(I.y, 0, I.L);
     const pose = I.mode === "machine" ? [-1, 1].map(i => [2 * I.Q, I.y + i * I.a / 2]) : I.mode === "pied" ? [[I.Q, I.y]] : I.mode === "ilot" ? [[(I.qs - I.q) * I.lx * I.ly, I.y]] : [], large = I.mode === "machine" ? I.c + I.plat : I.mode === "pied" ? I.plat : I.mode === "ilot" ? I.ly : 1;
-    const Fi = autre(r, "filante"), donnees = { n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ });
+    const Fi = autre(r, "filante"), donnees = { n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm, type: C.mur, c: E.cb }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ });
     const l = [un("poutrelle", pire(V), { onglet: "poutrelles" }), { id: "mur", taux: null, onglet: null, passe: [D.NG, D.NQ] }, un("filante", vF && pire(vF.filter(v => !SOL.includes(v.id))), { onglet: "filante", passe: [D.NG, D.NQ] }), un("sol", vF && pire(vF.filter(v => SOL.includes(v.id))), { onglet: "filante" })];
     return { l, D, N: niveaux(D, donnees), I, u: "kN/m", report: { filante: { NG: D.NG, NQ: D.NQ } }, exemples: [["poutrelles", P], ["filante", Fi]].filter(x => !x[1].S.touche).map(x => x[0]) };
   }
@@ -71,14 +71,14 @@ export default ({ $, t, C, autres = {} }) => {
     }
     li(c("total_g"), "N<sub>G</sub>", "", `${f1(D.NG)} ${u}`);
     h3(c("exploitation")); li(c("etalee"), "n × q × S", `${n} × ${f2(I.q)} × ${f2(D.S)}`, `${f1(D.etalee)} ${u}`); if (D.neige) li(c("neige"), "q<sub>t</sub> × S", `${f2(E.qt)} × ${f2(D.S)}`, `${f1(D.neige)} ${u}`);
-    if (D.posee > 0) li(c("posee"), C.chaine === "poteau" ? "chaque pied se partage selon sa distance aux quatre poteaux" : "réaction sur le mur, étalée à 60° jusqu'au pied", C.chaine === "poteau" ? "" : `${f1(D.R)} kN sur ${f2(D.pied)} m`, `${f1(D.posee)} ${u}`);
+    if (D.posee > 0) li(c("posee"), C.chaine === "poteau" ? "chaque pied se partage selon sa distance aux quatre poteaux" : `réaction sur le mur, étalée ${C.mur === "seul" ? "à 1 pour 3 sur la hauteur du mur" : C.mur === "arme" ? "à 30° sur la hauteur du mur" : "à 30° sur la moitié de la hauteur du mur"}${D.pied < D.libre - 1e-9 ? ", limitée par le bout du mur" : ""}`, C.chaine === "poteau" ? "" : `${f1(D.R)} kN sur ${f2(D.pied)} m`, `${f1(D.posee)} ${u}`);
     li(c("total_q"), "N<sub>Q</sub>", "", `${f1(D.NQ)} ${u}`); if (R.M) li(c("moment"), "M = 0,15 M<sub>travée</sub> (9.2.1.2)", "", `${f1(R.M)} kN·m`);
     $("calcul").innerHTML = html();
   }
   return {
-    champs, choix: { chaine: ["poteau", "mur"], place: ["interieur", "rive_dalle", "rive_poutre", "angle"], noeud: ["rive", "toujours", "jamais"], cotes: ["2", "1"] }, genres: { gt: "revetement", plus: "charge", plusm: "charge" },
-    aides: { niveaux: liste(t, "chaine", ["poteau", "mur"]) + liste(t, "place", Object.keys(PART)) + liste(t, "noeud", ["rive", "toujours", "jamais"]) + liste(t, "cotes", ["2", "1"]) },
-    caches: (E, m, C) => C.chaine === "poteau" ? ["cotes", "hm", "gm", "plusm"] : ["place", "noeud", "cont", "plus"],
+    champs, choix: { chaine: ["poteau", "mur"], place: ["interieur", "rive_dalle", "rive_poutre", "angle"], noeud: ["rive", "toujours", "jamais"], cotes: ["2", "1"], mur: ["maconnerie", "seul", "arme"] }, genres: { gt: "revetement", plus: "charge", plusm: "charge" },
+    aides: { niveaux: liste(t, "chaine", ["poteau", "mur"]) + liste(t, "place", Object.keys(PART)) + liste(t, "noeud", ["rive", "toujours", "jamais"]) + liste(t, "cotes", ["2", "1"]), mur: liste(t, "mur", ["maconnerie", "seul", "arme"]) },
+    caches: (E, m, C) => C.chaine === "poteau" ? ["cotes", "mur", "hm", "gm", "cb", "plusm"] : ["place", "noeud", "cont", "plus"],
     evaluer: E => { const R = chaine(E); return R && calcules(R); },
     calculer(E) {
       const R = chaine(E); $("saisie").querySelector('[data-groupe="mur"]').hidden = C.chaine === "poteau"; if (!R) return { bloque: [t("alertes.impossible")] };

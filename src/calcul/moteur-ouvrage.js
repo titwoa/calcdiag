@@ -1,4 +1,5 @@
 // moteur-ouvrage.js — ce qui sert à tout l'ouvrage : résistance du béton d'après les carottes, descente de charges.
+import { longueur } from "./moteur.js";
 // Carottes : [{ f: MPa à l'écrasement, D: diamètre (mm), l: longueur (mm) }] ; règles de la NF EN 13791/CN lues dans la fiche D1-7 (Université Gustave Eiffel, Cerema)
 export function carottes(liste, KN) {
   const s = liste.map(c => { const E = c.l / c.D, K1 = 108.748 / (-.0003 * c.D ** 2 + .244 * c.D + 78.898), K2 = .18 * E + .64; return { ...c, E, K1, K2, fis: K1 * K2 * c.f, bon: E >= .995 && E <= 2.005 && c.D >= 50 }; }), ok = s.filter(c => c.bon), n = ok.length;
@@ -16,11 +17,11 @@ export function surPoteau(P, D) {
   const etalee = D.cont * D.n * P.q * S, neige = D.cont * D.qt * S;
   return { S, etages, planchers, poutres, toit, dessus, etalee, neige, posee, NG: planchers + poutres + toit + dessus + D.plus, NQ: etalee + neige + posee };
 }
-// Mur porteur, par mètre. P : { g, q, L, pose: [[kN, y]] (sur une largeur « large »), large } ; D : { n, cotes: 1 ou 2, gt, qt, plus, hm, gm (kN/m²) }
+// Mur porteur, par mètre. P : { g, q, L, pose: [[kN, y]] (sur une largeur « large »), large } ; D : { n, cotes: 1 ou 2, gt, qt, plus, hm, gm (kN/m²), type (arme, seul, maconnerie), c (de la charge au bout du mur, m) }
 export function surMur(P, D) {
   const S = P.L / 2 * D.cotes, planchers = D.n * P.g * S, mur = D.n * D.hm * D.gm, toit = D.gt * S, etalee = D.n * P.q * S, neige = D.qt * S;
-  const R = Math.max(P.pose.reduce((s, [Q, y]) => s + Q * (1 - y / P.L), 0), P.pose.reduce((s, [Q, y]) => s + Q * y / P.L, 0)), pied = P.large + 2 * D.hm / Math.tan(Math.PI / 3);      // étalement à 60° dans le mur
-  return { S, planchers, mur, toit, etalee, neige, R, pied, posee: R / pied, NG: planchers + mur + toit + D.plus, NQ: etalee + neige + R / pied };
+  const R = Math.max(P.pose.reduce((s, [Q, y]) => s + Q * (1 - y / P.L), 0), P.pose.reduce((s, [Q, y]) => s + Q * y / P.L, 0)), pied = longueur({ a: P.large, H: D.hm, mur: D.type, c: D.c });
+  return { S, planchers, mur, toit, etalee, neige, R, pied, libre: longueur({ a: P.large, H: D.hm, mur: D.type }), posee: R / pied, NG: planchers + mur + toit + D.plus, NQ: etalee + neige + R / pied };
 }
 // Cumul niveau par niveau, de la toiture au pied. R : résultat de surPoteau ou de surMur ; D : ses données ; { nom, i, G, Q (apportés), cG, cQ (cumulés), ELS, ELU }. La charge posée est comptée au plancher le plus bas ; chaque poteau pèse au niveau qu'il porte.
 export function niveaux(R, D) {

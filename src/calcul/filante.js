@@ -1,6 +1,6 @@
 // filante.js — onglet « Semelle filante », pour 1 m de mur. Les textes sont dans textes/8-filante.md.
-import { reste, GG, GQ } from "./moteur.js";
-import { verifier, admissible, armatures, largeur, PENTE } from "./moteur-filante.js";
+import { reste, GG, GQ, PENTE, MURS, hauteurDiffusion, etalee } from "./moteur.js";
+import { verifier, admissible, armatures, largeur } from "./moteur-filante.js";
 import { mini } from "./moteur-semelle.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, coteH, coteV, tableau, liste, avisEtat, brisee, briseeH, nappe, regles, BARRE, anciennes } from "./commun.js";
 import { champsSol, choixSol, communsSol, genresSol, cachesSol, aideSol, terrain, dessinSol, legendeSol, derouleSol, avisSol } from "./sol.js";
@@ -77,7 +77,7 @@ export default ({ $, t, C }) => {
   }
   function deroule(I, r, Z, G) {
     const tab = tableau(), { h3, li, html } = tab, c = k => t("calcul." + k), f1 = v => fr(v, 1), f2 = v => fr(v, 2), tx = id => pct(r.V.find(v => v.id === id).taux);
-    if (I.P) { const P = I.P, l = P.a + 2 * P.H * PENTE[P.mur]; h3(c("t0")); li(c("diffusion"), `L<sub>d</sub> = a + 2 H ${P.mur === "arme" ? "tan 30°" : "/ 3"}${l > r.Ld + 1e-9 ? `, limitée à 2 c` : ""}`, `${f2(P.a)} + 2 × ${f2(P.H)} × ${fr(PENTE[P.mur], 3)} = ${f2(l)} m`, `${f2(r.Ld)} m`); li(c("ajout"), "P / L<sub>d</sub>, ajouté à N<sub>G</sub> et à N<sub>Q</sub>", `${f1(P.G)} / ${f2(r.Ld)} = ${f1(P.G / r.Ld)} ; ${f1(P.Q)} / ${f2(r.Ld)} = ${f1(P.Q / r.Ld)}`, `${f1(r.Nser)} kN/m`); }
+    if (I.P) { const P = I.P, l = etalee(P); h3(c("t0")); li(c("diffusion"), `L<sub>d</sub> = a + ${P.mur === "maconnerie" ? "H" : "2 H"} ${P.mur === "seul" ? "/ 3" : "tan 30°"}${l > r.Ld + 1e-9 ? `, limitée à 2 c` : ""}`, `${f2(P.a)} + 2 × ${f2(hauteurDiffusion(P))} × ${fr(PENTE[P.mur], 3)} = ${f2(l)} m`, `${f2(r.Ld)} m`); li(c("ajout"), "P / L<sub>d</sub>, ajouté à N<sub>G</sub> et à N<sub>Q</sub>", `${f1(P.G)} / ${f2(r.Ld)} = ${f1(P.G / r.Ld)} ; ${f1(P.Q)} / ${f2(r.Ld)} = ${f1(P.Q / r.Ld)}`, `${f1(r.Nser)} kN/m`); }
     h3(c("t1"));
     li(c("semelle"), "25 B h", `25 × ${f2(I.B)} × ${f2(I.h)}`, `${f1(r.pp)} kN/m`);
     li(c("terre"), "18 (B − t) h<sub>t</sub>", `18 × ${f2(I.B - I.t)} × ${f2(I.ht)}`, `${f1(r.terre)} kN/m`);
@@ -94,7 +94,7 @@ export default ({ $, t, C }) => {
     $("calcul").innerHTML = html();
   }
   return {
-    champs, choix: { barre: BARRE, arme: ["1", "0"], mur: ["arme", "seul"], ...choixSol }, plies: ["etat", "ponctuelle"], communs: { fck: "fck", fyk: "fyk", barre: "barre", psi2: "psi2", ...communsSol }, anciens: anciennes, aides: { materiaux: liste(t, "barre", BARRE), aciers: liste(t, "arme", ["1", "0"]), ponctuelle: liste(t, "mur", ["arme", "seul"]), sol: aideSol(t) },
+    champs, choix: { barre: BARRE, arme: ["1", "0"], mur: MURS, ...choixSol }, plies: ["etat", "ponctuelle"], communs: { fck: "fck", fyk: "fyk", barre: "barre", psi2: "psi2", ...communsSol }, anciens: anciennes, aides: { materiaux: liste(t, "barre", BARRE), aciers: liste(t, "arme", ["1", "0"]), ponctuelle: liste(t, "mur", MURS), sol: aideSol(t) },
     caches: (E, m, C) => [...cachesSol(C), ...(C.arme === "0" ? ["o", "eo", "d", "r", "fyk", "barre"] : [])],
     genres: { B: "fouille", h: "fouille_cm", d: "fouille_cm", ht: "fouille_cm", fck: "beton", fyk: "acier", NG: "charge", NQ: "charge", PG: "charge", PQ: "charge", pH: "portee", ...genresSol },
     evaluer(E_) { const g = E; E = E_; const I = donnees(); E = g; return erreurs(I).length ? null : verifier(I).V; }, entrees(E_) { E = E_; return donnees(); },
