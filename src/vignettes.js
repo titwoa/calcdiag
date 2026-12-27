@@ -3,7 +3,7 @@ import { classe, pct } from "./calcul/commun.js";
 import { issue } from "./calcul/moteur.js";
 import { etatDe } from "./calcul/onglet.js";
 import { vide } from "./calcul/releve.js";
-const fichiers = import.meta.glob(["./calcul/*.js", "!./calcul/moteur*.js", "!./calcul/{commun,releve,onglet,recherche,appareil,doutes,sol,acier,ouvrage}.js"], { eager: true, import: "default" });
+const fichiers = import.meta.glob(["./calcul/*.js", "!./calcul/moteur*.js", "!./calcul/{commun,releve,onglet,recherche,appareil,doutes,sol,acier,ouvrage,reperes,usages-bois}.js"], { eager: true, import: "default" });
 const modules = Object.fromEntries(Object.entries(fichiers).map(([k, v]) => [k.split("/").pop().replace(".js", ""), v]));
 const VUE = { dallage: "coupe", plancher: "coupe", poutrelles: "coupe", poutre: "elev", poteau: "elev", semelle: "coupe", filante: "long", descente: "chaine", portance: "coupe", profile: "elev", longrine: "coupe", solive: "elev", mur: "elev", linteau: "elev" };      // la vue la plus parlante
 const CADRE = { dallage: "30 0 500 286", plancher: "60 20 640 210", poutrelles: "75 30 610 115", poutre: "80 35 610 110", poteau: "140 30 480 436", semelle: "60 10 640 325", filante: "40 20 680 296", descente: "140 5 350 444", mur: "70 40 640 316", linteau: "120 20 560 400" };      // partie montrée, sans les marges

@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "controle": "node controles/lancer.mjs && node controles/affichage.mjs && node controles/renforts.mjs"
+    "controle": "node controles/lancer.mjs && node controles/affichage.mjs && node controles/renforts.mjs && node controles/codifab.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.1",

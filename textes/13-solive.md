@@ -36,7 +36,7 @@ champs:
   lI: "Au début : portée divisée par"
   lF: "Finale : portée divisée par"
 aides:
-  geometrie: "Mesurer la section à plusieurs endroits, et le bois sain seulement : sonder au poinçon près des murs, où l'humidité et les insectes l'attaquent d'abord."
+  geometrie: "Mesurer la section à plusieurs endroits, et le bois sain seulement : sonder au poinçon près des murs, où l'humidité et les insectes l'attaquent d'abord. Les dimensions courantes du commerce sont dans le tableau « Et avec une section courante ? », sous la coupe."
   bois: "Sans classement par un spécialiste, C18 est prudent pour un résineux. La durée est celle de la charge q."
   etat: "Tendre un fil d'un appui à l'autre, sous la poutre, et mesurer l'écart au milieu. 0 si la flèche n'est pas mesurée. Charge : meubles et personnes ce jour-là, hors plancher."
   renfort: "Le renfort va d'un mur à l'autre."
@@ -84,6 +84,37 @@ vues:
     acier: "Le bois flue, pas l'acier : avec le temps, l'acier prend davantage. Chaque pièce est vérifiée au moment où elle porte le plus."
     kerto: "Les deux bois fluent de la même façon : le partage ne change pas."
     nu: "Sans renfort, le bois porte tout."
+  usages:
+    titre: "Et avec une section courante ?"
+    texte: "Bois seul, sans renfort, pour la même portée, les mêmes charges et la même classe de bois. La section relevée est comparée aux bois sciés du commerce."
+    solive: "une solive"
+    poutre: "une poutre maîtresse"
+    rapport: "Portée / hauteur"
+    rapport_elance: "Élancé : l'usage est de {a} à {b} pour {q}. La flèche est à regarder en premier."
+    rapport_trapu: "Trapu : l'usage est de {a} à {b} pour {q}."
+    rapport_courant: "Courant : l'usage est de {a} à {b} pour {q}."
+    releve: "Section relevée"
+    taux: "Taux de travail : {t}"
+    taux_nom: "Taux"
+    proche: "Section du commerce de résistance voisine"
+    plus_forte: "La plus forte de la liste ; la vôtre l'est davantage. Taux : {t}"
+    suffit: "Section du commerce la plus légère qui suffit"
+    aucun: "aucune en bois scié"
+    aucune: "Aucune de la liste, qui s'arrête à 100 × 300 mm. Voir le lamellé-collé, plusieurs pièces ou un renfort."
+    hauteur: "Hauteur nécessaire, pour {b} cm de large"
+    hauteur_note: "Bois neuf et sain, de la même classe."
+    hauteur_aucune: "Même 1 m de haut ne suffirait pas : l'appui ou une autre vérification bloque."
+    emax: "Largeur de plancher que la section relevée accepte"
+    emax_plus: "Pour {e} m saisis : elle passe."
+    emax_moins: "Pour {e} m saisis : trop. Rapprocher les bois, les renforcer ou alléger."
+    emax_aucun: "Même une bande de 5 cm ne passe pas."
+    entraxes: "Si les solives étaient espacées de…"
+    entraxe: "Entraxe"
+    liste: "Sections courantes de bois scié"
+    largeur: "Largeur (mm)"
+    hauteurs: "Hauteurs (mm)"
+    note: "Un repère, sans effet sur le verdict. Les vibrations ne sont pas vérifiées : dans un logement, elles demandent souvent une section plus forte. Sections du commerce : document Codifab, « Initiation à la charpente » ; elles y perdent 2 % de chaque côté pour le calcul."
+    sans_qk: "Aucune charge ponctuelle Qk n'est saisie : pour une solive de logement, comptez 2 kN, qui décide souvent sur une petite portée."
   mesure:
     titre: "La flèche mesurée est-elle normale ?"
     texte: "Bois seul, sous le poids du plancher et la charge présente le jour de la mesure."
@@ -187,6 +218,8 @@ legende:
   boulons: "M{d} tous les {s} cm au plus, alternés à {h} et {b} mm du dessus, bois percé à {t} mm"
   boulons_1: "M{d} tous les {s} cm au plus, à {h} mm du dessus, bois percé à {t} mm"
 resume:
+  elancement: "Portée / hauteur"
+  usage: "Section du commerce qui suffit, sans renfort"
   renfort: "Renfort"
   nu: "Taux du bois seul"
   renforce: "Taux avec ce renfort"
@@ -375,6 +408,16 @@ Avec un second plat sur l'aile du haut, le taux tomberait à {exemple:so_xa}. Sa
 
 ## Cas particuliers
 
+### Comparer aux usages
+
+L'entraxe courant des solives est de 40 à 60 cm. Les planchers anciens ont souvent des solives plus serrées, tous les 30 à 50 cm. Au-delà de 60 cm, le plancher posé dessus travaille davantage : il se vérifie aussi.
+
+Une solive en bois scié porte d'habitude jusqu'à 4 ou 5 m, et les bois massifs du commerce font 6 à 7 m de long. Au-delà, on passe au lamellé-collé ou au lamibois.
+
+Une section ancienne plus forte que l'usage n'est pas une réserve certaine : le bois peut être abîmé, et sa classe est supposée. Une section plus faible n'est pas une faute : elle porte peut-être moins de plancher. C'est pourquoi la page refait le calcul au lieu de comparer des sections entre elles.
+
+[voir] « Et avec une section courante ? », sous la coupe.
+
 ### Kerto ou acier ?
 
 Le Kerto-S est un lamibois : des feuilles d'épicéa collées dans le même sens. Deux pièces se montent à la main, se coupent à la scie et se passent d'éclisse. Mais il est quinze fois moins raide que l'acier : il aide une poutre un peu faible, rarement une poutre très insuffisante. Comparez les deux dans « Renforts qui conviennent ».
@@ -398,6 +441,8 @@ Les profilés UAP ne figurent plus au catalogue employé ici. Les UPE, à ailes 
 - **La flèche**, avec un fil tendu, et ce que porte le plancher ce jour-là.
 - **Les entailles et les gros nœuds**, surtout en bas, au milieu.
 - **Le chemin d'accès** : escalier, paliers, longueur qui peut tourner.
+
+La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
 
 ## Que faire si la limite est dépassée ?
 
@@ -427,7 +472,7 @@ Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; cl
 
 ## Comment ce calcul est contrôlé
 
-À chaque génération de la page, {exemple:n_bois} résultats sont comparés à un second programme, écrit séparément : poutres, renforts et éclisses tirés au hasard, et inertie des U recalculée d'après leurs cotes. L'écart le plus grand est de {exemple:e_bois} %. En cas de désaccord, la page n'est pas produite. Aucun ingénieur structure n'a encore relu ces calculs.
+À chaque génération de la page, {exemple:n_bois} résultats sont comparés à un second programme, écrit séparément : poutres, renforts et éclisses tirés au hasard, et inertie des U recalculée d'après leurs cotes. L'écart le plus grand est de {exemple:e_bois} %. En cas de désaccord, la page n'est pas produite. Neuf cas du tableau de solives publié par le Codifab sont aussi retrouvés, à 5 daN/m près : des portées de 1,75 à 3,25 m, où la flexion décide. Aucun ingénieur structure n'a encore relu ces calculs.
 
 ## Questions fréquentes
 

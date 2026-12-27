@@ -1,5 +1,6 @@
 // profile.js — onglet « Poutre en profilé ». Les textes sont dans textes/11-profile.md, le catalogue dans src/profils.json.
 import { diagM, diagV } from "./moteur.js";
+import { elancement } from "./reperes.js";
 import { verifier, admissible, proposer, limite, E as MODULE } from "./moteur-acier.js";
 import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, derouleUsage } from "./commun.js";
 import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil, parSerie, cotesDe } from "./acier.js";
@@ -95,7 +96,7 @@ export default ({ $, t, C, recalculer }) => {
       const ame = r.V.some(v => /^[RWI]$/.test(v.id) && v.taux > 1); si(r.C.classe === 3, "classe3"); si(C.tenue === "libre" && r.D.chi < .8, "deverse", { p: fr((1 - r.D.chi) * 100, 0) }); si(C.tenue === "continue", "tenue"); si(E.pe > 0, "rouille", { p: fr(E.pe, 1) }); si(ame, "raidisseur"); avis.push(...avisEtat(t, E, [], r.max));
       const regle = elevation(I, r); coupe(I, r); grandeurs(I, r); choix(I); deroule(I, r);
       const M = diagM(I.L, r.elu), V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) }); $("gP").innerHTML = trace(I.L, M, V, r.w, Math.min(r.MRd, r.MbRd), r.Vpl, r.limT, "kN·m", "kN"); lire($("gP"), I.L, M, V, r.w, "kN·m", "kN", regle);
-      const resume = [["profil", `${nomProfil(t, E)}, ${fr(I.fy, 0)} MPa`], ["moment", `${fr(r.MEd, 1)} / ${fr(r.MbRd, 1)} kN·m`, r.MEd > r.MbRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.Vpl, 1)} kN`, r.VEd > r.Vpl ? "non" : ""], ["fleche", `${fr(r.max, 1)} / ${fr(r.limT, 1)} mm`, r.max > r.limT ? "non" : ""]];
+      const resume = [["profil", `${nomProfil(t, E)}, ${fr(I.fy, 0)} MPa`], elancement(t, E.L, E.h / 1000, nomProfil(t, E).startsWith("HE") ? "he" : "ipe"), ["moment", `${fr(r.MEd, 1)} / ${fr(r.MbRd, 1)} kN·m`, r.MEd > r.MbRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.Vpl, 1)} kN`, r.VEd > r.Vpl ? "non" : ""], ["fleche", `${fr(r.max, 1)} / ${fr(r.limT, 1)} mm`, r.max > r.limT ? "non" : ""]];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "repartie" ? 1 : 0, lieu: mode !== "repartie", depart: { x: I.x - demi(I) }, glisser: (E, d, dx) => { E.x = borne(pas5(d.x + dx / ech), 0, E.L - 2 * demi(I)); } };
     },
   };

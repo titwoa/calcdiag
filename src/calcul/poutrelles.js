@@ -1,5 +1,6 @@
 // poutrelles.js — onglet « Poutrelles-hourdis ». Les textes sont dans textes/4-poutrelles.md, les valeurs du fabricant dans src/donnees.json.
 import { diagV } from "./moteur.js";
+import { elancement } from "./reperes.js";
 import { verifier, admissible, partage } from "./moteur-poutrelles.js";
 import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, trace, lire, tableau, borne, pas5, aire, treillis, liste, avisEtat, brisee, derouleUsage } from "./commun.js";
 import donneesSite from "../donnees.json";
@@ -133,7 +134,7 @@ export default ({ $, t, C, recalculer }) => {
       if (mode === "ilot" && I.ly < I.chi) avis.push(t("alertes.ilot_etroit"));
       avis.push(...avisEtat(t, E, [], r.wmax));
       plan(I, r); coupe(I, r); graphes(I, r, elevation(I, r)); deroule(I, r);
-      const resume = [["portee", `${fr(I.L)} m`], ["moment", `${fr(r.MEd, 1)} / ${fr(I.MRdu, 1)} kN·m`, r.MEd > I.MRdu ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.VRd, 1)} kN`, r.VEd > r.VRd ? "non" : ""], ["service", `${fr(r.Mser, 1)} / ${fr(I.Mfic, 1)} kN·m`, r.Mser > I.Mfic ? "non" : ""], ["fleche", `${fr(r.wmax, 1)} / ${fr(r.lim, 1)} mm`, r.wmax > r.lim ? "non" : ""]];
+      const resume = [["portee", `${fr(I.L)} m`], elancement(t, E.L, E.ht / 100, "poutrelles"), ["moment", `${fr(r.MEd, 1)} / ${fr(I.MRdu, 1)} kN·m`, r.MEd > I.MRdu ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.VRd, 1)} kN`, r.VEd > r.VRd ? "non" : ""], ["service", `${fr(r.Mser, 1)} / ${fr(I.Mfic, 1)} kN·m`, r.Mser > I.Mfic ? "non" : ""], ["fleche", `${fr(r.wmax, 1)} / ${fr(r.lim, 1)} mm`, r.wmax > r.lim ? "non" : ""]];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), lieu: mode !== "repartie", depart: { y: I.y }, glisser: (E, d, dx) => { E.y = borne(pas5(d.y + dx / ech), m, E.L - m); } };
     },
   };

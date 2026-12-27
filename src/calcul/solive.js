@@ -1,5 +1,7 @@
 // solive.js — onglet « Poutre, solive » de la famille Bois : bois seul, flèche mesurée, renfort moisé (U ou Kerto-S) et éclisse. Textes : textes/13-solive.md ; U : src/profils-u.json.
 import { maxi } from "./moteur.js";
+import { elancement, rapport } from "./reperes.js";
+import { comparer, COMMERCE } from "./usages-bois.js";
 import { BOULONS, CLASSES, KMOD, admissible, courbes, enK, enU, essayer, mesure, placer, proposer, regler, renfortsK, renfortsU, verifier } from "./moteur-bois.js";
 import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, derouleUsage } from "./commun.js";
 import { premier } from "./recherche.js";
@@ -28,7 +30,7 @@ export function entrees(E, mode, C = DEFAUT) {
 }
 const nomC = c => c.slice(1, -1) + "." + c.slice(-1), ECROU = { c46: 5, c56: 5, c68: 6, c88: 8, c109: 10 }, BOIS = "#e3cfa4", BORD = 'stroke="#16202a"', ACIER = "#a9c3db";
 export default ({ $, t, C, recalculer }) => {
-  let E, mode, ech = 1, fixe = null;      // fixe : nombres de boulons retenus pour les valeurs saisies ; les doutes et la charge admissible les gardent
+  let E, mode, ech = 1, suffit = "—", fixe = null;      // fixe : nombres de boulons retenus pour les valeurs saisies ; les doutes et la charge admissible les gardent
   const groupe = (g, cache) => { const z = $("saisie")?.querySelector?.(`[data-groupe="${g}"]`); if (z) z.hidden = cache; }, nomS = S => S.genre === "U" ? S.nom : `Kerto-S ${fr(S.t * 1000, 0)} × ${fr(S.h * 1000, 0)}`, coul = S => S.genre === "U" ? ACIER : "#cfa96b";
   const erreurs = I => [...(2 * E.pa / 10 >= Math.min(E.b, E.h) - 1 ? ["cotes"] : []), ...(I.R && I.R.S.h > I.h + 1e-9 ? ["haut"] : []), ...(I.R?.S.genre === "U" && C.coupe !== "non" && C.serrage === "precontraint" && !BOULONS[C.cle][2] ? ["classe_precontrainte"] : [])].map(k => t("alertes." + k));
   const fige = I => { if (I.R?.S.genre !== "U") return I; if (!fixe) { const { nf, nw } = regler(I).R.X; fixe = { nf, nw }; } return { ...I, R: { ...I.R, X: { ...I.R.X, ...fixe } } }; };
@@ -49,6 +51,19 @@ export default ({ $, t, C, recalculer }) => {
     s += chaine(X, xs.length ? [0, ...xs, I.L] : mode === "ponctuelle" ? [0, I.x, I.L] : [0], y1 + 46, y1 + 32) + coteV(y0, y1, X(0) - b - 22, `${fr(E.h, 0)} cm`, X(0) - b - 4) + coteH(X(0), X(I.L), y1 + 90, `L = ${fr(I.L)} m`, y1 + 32);
     $("elev").innerHTML = SVG(W, H, s, "Élévation de la poutre en bois, de son renfort et de ses charges") + `<div class="legende"><span><i style="background:${BOIS};border-color:#16202a"></i>${t("legende.bois")}</span>${S ? `<span><i style="background:${coul(S)};border-color:#16202a"></i>${nomS(S)}</span>` : ""}${xs.length ? `<span><i style="background:#1f4e79"></i>${t("legende.eclisse")}</span>${I.R.n > 1 && xs.length === 1 ? `<span><i style="border:1.6px dashed #1f4e79;background:none"></i>${t("legende.autre")}</span>` : ""}` : ""}${S ? `<span>${t(r.F.deux ? "legende.boulons" : "legende.boulons_1", { h: fr(r.F.haut * 1000, 0), b: fr(r.F.bas * 1000, 0), d: C.vis, t: +C.vis + 1, s: fr(E.sb, 0) })}</span>` : ""}</div>`;
     return { z: $("elev"), X, y2: y1, W };
+  }
+  // La section relevée face aux sections du commerce, et l'entraxe qu'elle accepte
+  function usages(I) {
+    const u = k => (v => t("vues.usages." + k, v)), U = comparer(I), cm = v => fr(v * 100, 0), sec = s => `${s.b} × ${s.h} mm`, solive = I.e <= 1, p = rapport(I.L, I.h, solive ? "solive" : "poutreBois"), l = (a, b, x, c = "") => `<tr><td>${a}</td><td><b class="${c}">${b}</b></td><td>${x}</td></tr>`, coul = x => x > 1 ? "non" : "";
+    const lignes = [
+      l(u("rapport")(), fr(p.r, 1), u("rapport_" + p.etat)({ a: p.bas, b: p.haut, q: u(solive ? "solive" : "poutre")() })),
+      l(u("releve")(), `${cm(I.b)} × ${cm(I.h)} cm`, u("taux")({ t: pct(U.nu) }), coul(U.nu)),
+      l(u("proche")(), sec(U.proche), u(U.proche.dehors ? "plus_forte" : "taux")({ t: pct(U.proche.taux) }), coul(U.proche.taux)),
+      l(u("suffit")(), U.suffit ? sec(U.suffit) : "—", U.suffit ? u("taux")({ t: pct(U.suffit.taux) }) : u("aucune")()),
+      l(u("hauteur")({ b: cm(I.b) }), U.hauteur ? `${fr(Math.ceil(U.hauteur * 100), 0)} cm` : "—", U.hauteur ? u("hauteur_note")() : u("hauteur_aucune")()),
+      l(u("emax")(), U.emax ? `${fr(Math.floor(U.emax * 100) / 100)} m` : "—", U.emax ? u(U.emax < I.e ? "emax_moins" : "emax_plus")({ e: fr(I.e) }) : u("emax_aucun")(), U.emax && U.emax >= I.e ? "" : "non")];
+    const dims = [...new Set(COMMERCE.map(s => s.b))].map(b => `<tr><td><b>${b}</b></td><td>${COMMERCE.filter(s => s.b === b).map(s => s.h).join(", ")}</td></tr>`).join(""); suffit = U.suffit ? sec(U.suffit) : u("aucun")();
+    $("usages").innerHTML = `<table class="tableau"><tbody>${lignes.join("")}</tbody></table>${solive ? `<h4>${u("entraxes")()}</h4><table class="tableau"><thead><tr><th>${u("entraxe")()}</th>${U.entraxes.map(x => `<th>${cm(x.e)} cm</th>`).join("")}</tr></thead><tbody><tr><td>${u("taux_nom")()}</td>${U.entraxes.map(x => `<td><b class="${coul(x.taux)}">${pct(x.taux)}</b></td>`).join("")}</tr></tbody></table>` : ""}<h4>${u("liste")()}</h4><table class="tableau dims"><thead><tr><th>${u("largeur")()}</th><th>${u("hauteurs")()}</th></tr></thead><tbody>${dims}</tbody></table><p class="aide">${u("note")()}${I.Qk > 0 || I.mode !== "repartie" ? "" : " " + u("sans_qk")()}</p>`;
   }
   const contourU = (S, x, y, k, s) => { const X = v => x + s * v * k, Y = v => y + v * k, a = S.r * k, o = s > 0 ? 1 : 0; return `M${X(0)} ${Y(0)}H${X(S.b)}V${Y(S.tf)}H${X(S.tw + S.r)}A${a} ${a} 0 0 ${1 - o} ${X(S.tw)} ${Y(S.tf + S.r)}V${Y(S.h - S.tf - S.r)}A${a} ${a} 0 0 ${1 - o} ${X(S.tw + S.r)} ${Y(S.h - S.tf)}H${X(S.b)}V${Y(S.h)}H${X(0)}Z`; };
   function coupe(I, r) {
@@ -159,12 +174,12 @@ export default ({ $, t, C, recalculer }) => {
     },
     calculer(E_, mode_) {
       E = E_; mode = mode_; groupe("liaison", C.nature === "aucun"); groupe("eclisse", C.nature !== "U"); const { I: Is, R } = entrees(E, mode, C), l = erreurs(Is), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
-      fixe = null; const I = fige(Is), r = verifier(I), nu = verifier({ ...I, R: null }), regle = elevation(I, r); coupe(I, r); partage(r); const z = fleches(I, r); dessinEclisse(I, r); percage(I, r); places(I, r); choix(I, R, r); deroule(I, r, z);
+      fixe = null; const I = fige(Is), r = verifier(I), nu = verifier({ ...I, R: null }), regle = elevation(I, r); coupe(I, r); usages(I); partage(r); const z = fleches(I, r); dessinEclisse(I, r); percage(I, r); places(I, r); choix(I, R, r); deroule(I, r, z);
       const K = courbes(I, r); $("tgP").textContent = t(r.S ? "vues.efforts.bois_renforce" : "vues.efforts.bois"); $("gP").innerHTML = trace(I.L, K.Mw, K.Vw, r.wf, r.MwRd, r.VwRd, r.limF, "kN·m", "kN"); lire($("gP"), I.L, K.Mw, K.Vw, r.wf, "kN·m", "kN", regle);
       $("gN").innerHTML = r.S ? trace(I.L, K.Mr, K.Vr, r.wf, r.MrRd, r.VrRd, r.limF, "kN·m", "kN") : `<p class="aide">${t("vues.partage.nu")}</p>`;
       si(mode === "ponctuelle" && E.x > E.L, "ramenee"); si(E.pa > 0, "abime", { p: fr(E.pa, 0) }); si(z.etat === "anormal", "fleche_anormale", { m: fr(E.fm, 0), b: fr(z.long, 1) }); si(I.Em && I.Em > I.bois.E, "module_haut"); si(C.service === "3", "humide");
       if (r.S) { si(I.R.n === 1, "un_cote"); si(!r.F.deux, "une_file"); si(r.F.deux && Math.min(Math.abs(r.F.haut - I.h / 2), Math.abs(r.F.bas - I.h / 2)) < .1 * I.h, "file_axe", { x: fr(1000 * Math.min(Math.abs(r.F.haut - I.h / 2), Math.abs(r.F.bas - I.h / 2)), 0) }); si(C.pose === "charge", "sans_etai"); si(C.appuiR === "poutre", "bouts"); si(r.D.poids > E.pmax + .5, "lourd", { p: fr(r.D.poids, 0), m: fr(E.pmax, 0) }); si(r.X?.jeu, "jeu", { w: fr(r.wj, 0), d: fr((r.X?.d0 || 0) - +C.diam, 0) }); si(C.serrage === "precontraint" && r.X, "precontrainte"); si(r.X?.deux && C.calage === "contact", "plat_haut", { e: fr(E.tp, 0) }); si(r.X && r.X.bord > 2 * r.X.pw + r.X.e1, "ame_courte"); si(C.nature === "U" && /^UP[EN] (2[2-9]|3|4)/.test(C.profilU), "delai"); }
-      const pire = x => maxi(x.V.map(v => v.taux)), resume = [["renfort", r.S ? `${r.n > 1 ? "2 " : ""}${nomS(r.S)}` : t("vues.coupe.nu")], ["nu", pct(pire(nu)), pire(nu) > 1 ? "non" : ""], ["renforce", pct(pire(r)), pire(r) > 1 ? "non" : ""], ["fleche", `${fr(r.fin, 1)} / ${fr(r.limF, 1)} mm`, r.fin > r.limF ? "non" : ""], ...(r.S ? [["pieces", `${r.D.n * r.n} × ${fr(r.D.poids, 0)} kg`, r.D.poids > E.pmax + .5 ? "non" : ""]] : [])];
+      const pire = x => maxi(x.V.map(v => v.taux)), resume = [elancement(t, E.L, E.h / 100, E.e <= 1 ? "solive" : "poutreBois"), ["usage", suffit], ["renfort", r.S ? `${r.n > 1 ? "2 " : ""}${nomS(r.S)}` : t("vues.coupe.nu")], ["nu", pct(pire(nu)), pire(nu) > 1 ? "non" : ""], ["renforce", pct(pire(r)), pire(r) > 1 ? "non" : ""], ["fleche", `${fr(r.fin, 1)} / ${fr(r.limF, 1)} mm`, r.fin > r.limF ? "non" : ""], ...(r.S ? [["pieces", `${r.D.n * r.n} × ${fr(r.D.poids, 0)} kg`, r.D.poids > E.pmax + .5 ? "non" : ""]] : [])];
       return { plan: { solive: { I, r, C: { ...C }, E: { ...E }, ecrou: ECROU, classe: nomC } }, V: r.V, groupes: ["bois", "renfort", "liaison", "eclisse", "fleches"].filter(g => r.V.some(v => v.ou === g)), resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: 1, lieu: mode !== "repartie", depart: { x: I.x }, glisser: (E, d, dx) => { E.x = borne(pas5(d.x + dx / ech), 0, E.L); } };
     },
   };
