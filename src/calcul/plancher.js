@@ -148,52 +148,52 @@ export default ({ $, t, C, recalculer }) => {
     if (!rC) $("coupe").onpointermove = $("coupe").onpointerdown = null;
   }
   function deroule(I, r, Z) {
-    const R = r.R, D = r.D, P = r.P, { h3, li, html } = tableau();
+    const R = r.R, D = r.D, P = r.P, { h3, li, html } = tableau(t);
     const f2 = v => fr(v, 2), f1 = v => fr(v, 1), cm2 = a => fr(a * 1e4, 2);
     h3(t("calcul.charges_permanentes_et_portees"));
-    li(t("calcul.poids_de_la_dalle"), "g = 25 h + revêtement", `25 × ${f2(I.h)} + ${f2(I.grev)}`, `${f2(R.g)} kN/m²`);
-    li(t("calcul.poids_porte_par_la_poutre"), "g<sub>p</sub> = g e + 25 b (h<sub>p</sub> − h)", `${f2(R.g)} × ${f2(I.e)} + 25 × ${f2(I.bw)} × ${f2(I.hp - I.h)}`, `${f2(R.gp)} kN/m`);
-    li(t("calcul.portee_de_calcul_de_la"), "L = l<sub>n</sub> + 2 min(h/2 ; b/2)", `${f2(R.ln)} + 2 × ${fr(R.ai, 3)}`, `${f2(R.L)} m`);
+    li("poids_de_la_dalle", "g = 25 h + revêtement", `25 × ${f2(I.h)} + ${f2(I.grev)}`, `${f2(R.g)} kN/m²`);
+    li("poids_porte_par_la_poutre", "g<sub>p</sub> = g e + 25 b (h<sub>p</sub> − h)", `${f2(R.g)} × ${f2(I.e)} + 25 × ${f2(I.bw)} × ${f2(I.hp - I.h)}`, `${f2(R.gp)} kN/m`);
+    li("portee_de_calcul_de_la", "L = l<sub>n</sub> + 2 min(h/2 ; b/2)", `${f2(R.ln)} + 2 × ${fr(R.ai, 3)}`, `${f2(R.L)} m`);
     h3(t("calcul.ce_que_la_dalle_peut"));
-    li(t("calcul.resistances_de_calcul"), "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", `${f1(I.fck)} / 1,5 ; ${fr(I.fyk, 0)} / 1,15`, `${f1(R.fcd)} et ${fr(R.fyd, 0)} MPa`);
-    li(t("calcul.section_d_acier_relevee"), "A<sub>s</sub> = (π Ø² / 4) / espacement", `Ø ${fr(E.o1, 0)} tous les ${f1(E.e1)} cm`, `${cm2(I.As)} cm²/m`);
-    li(t("calcul.sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", R.d.plast ? "" : `x / d = ${fr(R.d.xd, 2)}`, `${fr(R.d.sig, 0)} MPa`);
-    li(t("calcul.moment_resistant"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, avec z = d − 0,4 x", `${f1(R.d.F)} kN × ${fr(R.d.z, 3)} m`, `${f1(R.d.MRd)} kN·m/m`);
-    li(t("calcul.tranchant_resistant"), "V<sub>Rd,c</sub> = max(0,12 k (100 ρ f<sub>ck</sub>)<sup>1/3</sup> ; v<sub>min</sub>) d", `max(${fr(R.v.v, 3)} ; ${fr(R.v.vmin, 3)}) MPa × ${fr(I.d, 3)} m ; ${fr(E.anc, 0)} % des porteurs comptés dans ρ`, `${f1(R.v.VRd)} kN/m`);
+    li("resistances_de_calcul", "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", `${f1(I.fck)} / 1,5 ; ${fr(I.fyk, 0)} / 1,15`, `${f1(R.fcd)} et ${fr(R.fyd, 0)} MPa`);
+    li("section_d_acier_relevee", "A<sub>s</sub> = (π Ø² / 4) / espacement", `Ø ${fr(E.o1, 0)} tous les ${f1(E.e1)} cm`, `${cm2(I.As)} cm²/m`);
+    li("sigma", "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", `min(${fr(R.fyd, 0)} ; 0,0035 × 200 000 × (${fr(R.d.x / R.d.xd, 3)} − ${fr(R.d.x, 3)}) / ${fr(R.d.x, 3)})`, `${fr(R.d.sig, 0)} MPa`);
+    li("moment_resistant", "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z, avec z = d − 0,4 x", `${f1(R.d.F)} kN × ${fr(R.d.z, 3)} m`, `${f1(R.d.MRd)} kN·m/m`);
+    li("tranchant_resistant", "V<sub>Rd,c</sub> = max(0,12 k (100 ρ f<sub>ck</sub>)<sup>1/3</sup> ; v<sub>min</sub>) d", `max(${fr(R.v.v, 3)} ; ${fr(R.v.vmin, 3)}) MPa × ${fr(I.d, 3)} m ; ${fr(E.anc, 0)} % des porteurs comptés dans ρ`, `${f1(R.v.VRd)} kN/m`);
     h3(t("calcul.ce_que_la_charge_demande"));
     const p = D.plaque;
-    if (p) { li(t("calcul.plaque"), "plaque élastique sur quatre appuis, L<sub>x</sub> × L<sub>y</sub>, coefficient de Poisson nul", `${f2(R.L)} × ${f2(I.Lp)} m`, `x = ${f2(p.x)} ; y = ${f2(p.y)} m`); li(t("calcul.plaque_m"), "m<sub>x</sub> ; m<sub>y</sub> ; m<sub>xy</sub> (torsion)", `${f1(p.mx)} ; ${f1(p.my)} ; ${f1(p.xy)} kN·m/m, pour ${f1(R.d.MRd)} et ${f1(R.t.MRd)}`, pct(p.t)); li(t("calcul.plaque_choix"), "deux équilibres possibles : le plus favorable suffit", t(p.retenue ? "calcul.plaque_oui" : "calcul.plaque_non"), ""); }
+    if (p) { li("plaque", "plaque élastique sur quatre appuis, L<sub>x</sub> × L<sub>y</sub>, coefficient de Poisson nul", `${f2(R.L)} × ${f2(I.Lp)} m`, `x = ${f2(p.x)} ; y = ${f2(p.y)} m`); li("plaque_m", "m<sub>x</sub> ; m<sub>y</sub> ; m<sub>xy</sub> (torsion)", `${f1(p.mx)} ; ${f1(p.my)} ; ${f1(p.xy)} kN·m/m, pour ${f1(R.d.MRd)} et ${f1(R.t.MRd)}`, pct(p.t)); li("plaque_choix", "deux équilibres possibles : le plus favorable suffit", t(p.retenue ? "calcul.plaque_oui" : "calcul.plaque_non"), ""); }
     if (D.files && !p?.retenue) D.files.forEach((z, n) => {
-      li(t("calcul.file_appui", { n: n + 1 }), "b<sub>m</sub> = largeur de la charge + 2 (h + chape)", `${z.deux ? "deux pieds réunis" : "un pied seul"}`, `${f2(z.bm)} m`);
-      li(t("calcul.file_bande", { n: n + 1 }), "b<sub>em</sub> ≤ b<sub>m</sub> + 2 a (1 − a/L), limitée par les aciers de répartition", `au plus ${f2(z.bx)} m, à a = ${f2(z.pos)} m de l'appui`, `${f2(z.bem)} m`);
-      li(t("calcul.file_charge", { n: n + 1 }), "P = 1,5 Q / b<sub>em</sub>", `${f1(z.Q)} / ${f2(z.bem)}`, `${f1(z.Q / z.bem)} kN/m`);
+      li(["file_appui", { n: n + 1 }], "b<sub>m</sub> = largeur de la charge + 2 (h + chape)", `${z.deux ? "deux pieds réunis" : "un pied seul"}`, `${f2(z.bm)} m`);
+      li(["file_bande", { n: n + 1 }], "b<sub>em</sub> ≤ b<sub>m</sub> + 2 a (1 − a/L), limitée par les aciers de répartition", `au plus ${f2(z.bx)} m, à a = ${f2(z.pos)} m de l'appui`, `${f2(z.bem)} m`);
+      li(["file_charge", { n: n + 1 }], "P = 1,5 Q / b<sub>em</sub>", `${f1(z.Q)} / ${f2(z.bem)}`, `${f1(z.Q / z.bem)} kN/m`);
     });
-    li(t("calcul.charge_repartie_a_l_elu"), I.mode === "ilot" ? "1,35 g (l'îlot et le stockage s'y ajoutent sur leur emprise)" : "1,35 g + 1,5 q", `1,35 × ${f2(R.g)}${I.mode === "ilot" ? "" : ` + 1,5 × ${f2(r.q)}`}`, `${f2(D.u)} kN/m²`);
-    if (D.Ma > 0) li(t("calcul.chapeaux"), "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(R.Hd.MRd)} ; …)`, `${f1(D.Ma)} kN·m/m`);
-    if (!p?.retenue) li(t("calcul.flexion"), "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(D.MEd)} / ${f1(R.d.MRd)}`, pct(D.tM));
-    if (D.files && !p?.retenue) li(t("calcul.aciers_de_repartition"), "M<sub>Ed,t</sub> = Q<sub>Ed</sub> (b<sub>em</sub> − b<sub>m</sub>) / (8 a<sub>m</sub>), comparé à M<sub>Rd,t</sub>", `a<sub>m</sub> = ${f2(r.am)} m ; ${f1(D.trans * R.t.MRd)} / ${f1(R.t.MRd)} kN·m/m`, pct(D.trans));
-    li(t("calcul.tranchant"), "V<sub>Ed</sub> / V<sub>Rd,c</sub>", r.DV.court ? `${f1(r.DV.VEy)} / ${f1(R.vy.VRd)}, ${t("calcul.petit_cote")}` : `${f1(r.DV.VEd)} / ${f1(R.v.VRd)}`, pct(r.DV.tV));
-    if (r.po) li(t("calcul.poinconnement"), "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), u<sub>1</sub> à 2 d de la platine", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(r.po.d, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, pct(r.po.taux));
+    li("charge_repartie_a_l_elu", I.mode === "ilot" ? "1,35 g (l'îlot et le stockage s'y ajoutent sur leur emprise)" : "1,35 g + 1,5 q", `1,35 × ${f2(R.g)}${I.mode === "ilot" ? "" : ` + 1,5 × ${f2(r.q)}`}`, `${f2(D.u)} kN/m²`);
+    if (D.Ma > 0) li("chapeaux", "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(R.Hd.MRd)} ; …)`, `${f1(D.Ma)} kN·m/m`);
+    if (!p?.retenue) li("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(D.MEd)} / ${f1(R.d.MRd)}`, pct(D.tM));
+    if (D.files && !p?.retenue) li("aciers_de_repartition", "M<sub>Ed,t</sub> = Q<sub>Ed</sub> (b<sub>em</sub> − b<sub>m</sub>) / (8 a<sub>m</sub>), comparé à M<sub>Rd,t</sub>", `a<sub>m</sub> = ${f2(r.am)} m ; ${f1(D.trans * R.t.MRd)} / ${f1(R.t.MRd)} kN·m/m`, pct(D.trans));
+    li("tranchant", "V<sub>Ed</sub> / V<sub>Rd,c</sub>", r.DV.court ? `${f1(r.DV.VEy)} / ${f1(R.vy.VRd)}, ${t("calcul.petit_cote")}` : `${f1(r.DV.VEd)} / ${f1(R.v.VRd)}`, pct(r.DV.tV));
+    if (r.po) li("poinconnement", "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), u<sub>1</sub> à 2 d de la platine", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(r.po.d, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, pct(r.po.taux));
     h3(t("calcul.la_poutre"));
-    li(t("calcul.largeur_de_dalle_qui_aide"), "b<sub>eff</sub> = b + 2 min(0,2 b<sub>i</sub> + 0,1 L<sub>p</sub> ; 0,2 L<sub>p</sub> ; b<sub>i</sub>)", `${f2(I.bw)} + 2 × ${fr(R.bei, 3)}`, `${f2(R.beff)} m`);
-    li(t("calcul.sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", R.p.plast ? "" : `x / d = ${fr(R.p.xd, 2)}`, `${fr(R.p.sig, 0)} MPa`);
-    li(t("calcul.moment_resistant_2"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", `${cm2(I.Asp)} cm² ; ${f1(R.p.F)} kN × ${fr(R.p.z, 3)} m ; axe neutre dans ${R.p.ame ? "l'âme" : "la dalle"}`, `${f1(R.p.MRd)} kN·m`);
-    li(t("calcul.tranchant_resistant_2"), "V<sub>Rd</sub> = min(V<sub>Rd,s</sub> ; V<sub>Rd,max</sub>), cot θ = 2,5", `min(${f1(R.pv.VRds)} ; ${f1(R.pv.VRdmax)}) kN ; avec des bielles à 45°, les cadres seuls : ${f1(R.pv.VRds / R.pv.cot)} kN`, `${f1(R.pv.VRd)} kN`);
-    if (P.reac) li(t("calcul.part_de_la_charge_sur"), "chaque pied se partage entre deux poutres, selon sa distance", `${f1(P.reac)} kN, non pondérés, par rangée de pieds`, `${f1(P.reac * r.rangs.length)} kN`);
-    if (P.S) li(t("calcul.part_de_l_ilot_sur"), "largeur équivalente × charge de l'îlot", `${f2(P.S)} m × ${f1(r.qs)} kN/m²`, `${f1(P.S * r.qs)} kN/m`);
-    if (P.Ma > 0) li(t("calcul.chapeaux"), "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(R.Hp.MRd)} ; …), sur ${I.cont} appui${I.cont > 1 ? "s" : ""}`, `${f1(P.Ma)} kN·m`);
-    li(t("calcul.flexion"), "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(P.MEd)} / ${f1(R.p.MRd)}`, pct(P.tM));
-    li(t("calcul.tranchant"), "V<sub>Ed</sub> / V<sub>Rd</sub>", `${f1(r.PV.VEd)} / ${f1(R.pv.VRd)}`, pct(r.PV.tV));
+    li("largeur_de_dalle_qui_aide", "b<sub>eff</sub> = b + 2 min(0,2 b<sub>i</sub> + 0,1 L<sub>p</sub> ; 0,2 L<sub>p</sub> ; b<sub>i</sub>)", `${f2(I.bw)} + 2 × ${fr(R.bei, 3)}`, `${f2(R.beff)} m`);
+    li("sigma", "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", `min(${fr(R.fyd, 0)} ; 0,0035 × 200 000 × (${fr(R.p.x / R.p.xd, 3)} − ${fr(R.p.x, 3)}) / ${fr(R.p.x, 3)})`, `${fr(R.p.sig, 0)} MPa`);
+    li("moment_resistant_2", "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", `${cm2(I.Asp)} cm² ; ${f1(R.p.F)} kN × ${fr(R.p.z, 3)} m ; axe neutre dans ${R.p.ame ? "l'âme" : "la dalle"}`, `${f1(R.p.MRd)} kN·m`);
+    li("tranchant_resistant_2", "V<sub>Rd</sub> = min(V<sub>Rd,s</sub> ; V<sub>Rd,max</sub>), cot θ = 2,5", `min(${f1(R.pv.VRds)} ; ${f1(R.pv.VRdmax)}) kN ; avec des bielles à 45°, les cadres seuls : ${f1(R.pv.VRds / R.pv.cot)} kN`, `${f1(R.pv.VRd)} kN`);
+    if (P.reac) li("part_de_la_charge_sur", "chaque pied se partage entre deux poutres, selon sa distance", `${f1(P.reac)} kN, non pondérés, par rangée de pieds`, `${f1(P.reac * r.rangs.length)} kN`);
+    if (P.S) li("part_de_l_ilot_sur", "largeur équivalente × charge de l'îlot", `${f2(P.S)} m × ${f1(r.qs)} kN/m²`, `${f1(P.S * r.qs)} kN/m`);
+    if (P.Ma > 0) li("chapeaux", "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(R.Hp.MRd)} ; …), sur ${I.cont} appui${I.cont > 1 ? "s" : ""}`, `${f1(P.Ma)} kN·m`);
+    li("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(P.MEd)} / ${f1(R.p.MRd)}`, pct(P.tM));
+    li("tranchant", "V<sub>Ed</sub> / V<sub>Rd</sub>", `${f1(r.PV.VEd)} / ${f1(R.pv.VRd)}`, pct(r.PV.tV));
     h3(t("calcul.les_fleches_fluage_compris"));
-    li(t("calcul.module_du_beton_de_longue"), "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", `dalle : φ = ${f2(R.phiD)} ; poutre : φ = ${f2(R.phiP)}`, `${fr(R.Ed / 1000, 1)} et ${fr(R.Ep / 1000, 1)} GPa`);
-    for (const [n, f] of [["dalle", D.f], ["poutre", P.f]]) { li(t("calcul.fleche_totale", { ou: t("parties." + n) }), "limite L / 250", `${f1(f.max)} mm pour ${f1(f.l250)} mm`, pct(f.max / f.l250)); li(t("calcul.fleche_ajoutee", { ou: t("parties." + n) }), "limite L / 500", `${f1(f.ajout)} mm pour ${f1(f.l500)} mm`, pct(f.ajout / f.l500)); }
+    li("module_du_beton_de_longue", "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", `dalle : φ = ${f2(R.phiD)} ; poutre : φ = ${f2(R.phiP)}`, `${fr(R.Ed / 1000, 1)} et ${fr(R.Ep / 1000, 1)} GPa`);
+    for (const [n, f] of [["dalle", D.f], ["poutre", P.f]]) { li(["fleche_totale", { ou: t("parties." + n) }], "limite L / 250", `${f1(f.max)} mm pour ${f1(f.l250)} mm`, pct(f.max / f.l250)); li(["fleche_ajoutee", { ou: t("parties." + n) }], "limite L / 500", `${f1(f.ajout)} mm pour ${f1(f.l500)} mm`, pct(f.ajout / f.l500)); }
     h3(t("calcul.t6"));
     for (const [n, S] of [["porteurs", Z.X], ["repartition", Z.Y]]) {
-      li(`${t("calcul.requise")} : ${t("vues.armatures." + n).toLowerCase()}`, "M<sub>Rd</sub>(A<sub>s</sub>) = M<sub>Ed</sub>", `${f1(S.M)} kN·m/m`, S.As === null ? "—" : `${cm2(S.As)} cm²/m`);
-      li(t("calcul.minimum"), n === "porteurs" || Z.quatre ? "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) d (9.2.1.1)" : t("vues.armatures.vingt"), "", `${cm2(S.min)} cm²/m`);
-      if (S.choix[0]) li(t("calcul.commerce"), t("vues.armatures.pas", { o: S.choix[0].o, s: fr(S.choix[0].s * 100, 0) }), "", `${cm2(S.choix[0].A)} cm²/m`);
+      li(["requise", null, `${t("calcul.requise")} : ${t("vues.armatures." + n).toLowerCase()}`], "M<sub>Rd</sub>(A<sub>s</sub>) = M<sub>Ed</sub>", `${f1(S.M)} kN·m/m`, S.As === null ? "—" : `${cm2(S.As)} cm²/m`);
+      li("minimum", n === "porteurs" || Z.quatre ? "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) d (9.2.1.1)" : t("vues.armatures.vingt"), "", `${cm2(S.min)} cm²/m`);
+      if (S.choix[0]) li("commerce", t("vues.armatures.pas", { o: S.choix[0].o, s: fr(S.choix[0].s * 100, 0) }), "", `${cm2(S.choix[0].A)} cm²/m`);
     }
-    if (Z.poses[0]) li(t("calcul.treillis"), Z.poses[0].nom, `${cm2(Z.poses[0].As)} et ${cm2(Z.poses[0].Asr)} cm²/m`, pct(Z.poses[0].taux));
+    if (Z.poses[0]) li("treillis", Z.poses[0].nom, `${cm2(Z.poses[0].As)} et ${cm2(Z.poses[0].Asr)} cm²/m`, pct(Z.poses[0].taux));
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {

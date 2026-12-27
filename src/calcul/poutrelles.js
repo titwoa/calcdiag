@@ -85,27 +85,27 @@ export default ({ $, t, C, recalculer }) => {
     $("gN").innerHTML = SVG(W, 296, s, "Taux de travail selon le nombre de poutrelles") + `<p class="aide">${nMin === 1 ? t("vues.efforts.une") : nMin ? t("vues.efforts.plusieurs", { n: nMin, m: fr(nMin * I.chi, 1) }) : t("vues.efforts.aucune")} ${t("vues.efforts.profile")}</p>`;
   }
   function deroule(I, r) {
-    const { h3, li, html } = tableau(), f1 = v => fr(v, 1), f2 = v => fr(v, 2), tx = id => pct(r.V.find(v => v.id === id).taux), chi = fr(I.chi, 3), P = r.pieds.length;
+    const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v, 2), tx = id => pct(r.V.find(v => v.id === id).taux), chi = fr(I.chi, 3), P = r.pieds.length;
     const mom = (c, v) => P ? `${f2(c.u)} kN/m sur ${f2(I.L)} m, et ${c.P.map(([p, x]) => `${f1(p)} kN à ${f2(x)} m`).join(", ")}` : r.ilot ? `${f2(c.u)} kN/m sur ${f2(I.L)} m, et ${c.r.map(([p, a, b]) => `${f2(p)} kN/m de ${f2(a)} à ${f2(b)} m`).join(", ") || "aucune charge"}` : `${f2(c.u)} × ${f2(I.L)}² / 8`;
     h3(t("calcul.ce_que_porte_une_poutrelle"));
-    li(t("calcul.poids_permanent"), "g = P<sub>m</sub> + revêtement", `${f2(I.Pm)} + ${f2(I.grev)}`, `${f2(r.g)} kN/m²`);
-    li(t("calcul.poids_par_metre_de_poutrelle"), "g χ", `${f2(r.g)} × ${chi}`, `${f2(r.g * I.chi)} kN/m`);
-    if (P) li(t("calcul.charge_concentree_recue"), "un pied entier par rangée, ou deux si les files sont plus proches que l'entraxe", `${r.parNervure} × ${f1(r.Q)}`, `${f1(r.parNervure * r.Q)} kN`);
-    else li(t("calcul.charge_etalee_recue"), r.ilot ? "q<sub>s</sub> × largeur portée" : "q χ", r.ilot ? `${f2(r.qs)} × ${fr(r.larg, 3)}` : `${f2(r.q)} × ${chi}`, `${f2(r.ilot ? r.qs * r.larg : r.q * I.chi)} kN/m`);
+    li("poids_permanent", "g = P<sub>m</sub> + revêtement", `${f2(I.Pm)} + ${f2(I.grev)}`, `${f2(r.g)} kN/m²`);
+    li("poids_par_metre_de_poutrelle", "g χ", `${f2(r.g)} × ${chi}`, `${f2(r.g * I.chi)} kN/m`);
+    if (P) li("charge_concentree_recue", "un pied entier par rangée, ou deux si les files sont plus proches que l'entraxe", `${r.parNervure} × ${f1(r.Q)}`, `${f1(r.parNervure * r.Q)} kN`);
+    else li("charge_etalee_recue", r.ilot ? "q<sub>s</sub> × largeur portée" : "q χ", r.ilot ? `${f2(r.qs)} × ${fr(r.larg, 3)}` : `${f2(r.q)} × ${chi}`, `${f2(r.ilot ? r.qs * r.larg : r.q * I.chi)} kN/m`);
     h3(t("calcul.securite_charges_ponderees"));
-    li(t("calcul.moment_demande"), "M<sub>Ed</sub>, avec 1,35 g et 1,5 q (ou 1,5 Q)", mom(r.elu), `${f1(r.MEd)} kN·m`);
-    li(t("calcul.flexion"), "M<sub>Ed</sub> / M<sub>Rd,u</sub>", `${f1(r.MEd)} / ${f2(I.MRdu)}`, tx("M"));
-    li(t("calcul.tranchant_resistant"), "V<sub>Rd</sub> = min(V<sub>wu</sub> ; V<sub>cu</sub> ; V<sub>pu</sub>)", `min(${f2(I.Vwu)} ; ${f2(I.Vcu)} ; ${f2(I.Vpu)})`, `${f2(r.VRd)} kN`);
-    li(t("calcul.effort_tranchant"), "V<sub>Ed</sub> / V<sub>Rd</sub>", `${f1(r.VEd)} / ${f2(r.VRd)}`, tx("V"));
+    li("moment_demande", "M<sub>Ed</sub>, avec 1,35 g et 1,5 q (ou 1,5 Q)", mom(r.elu), `${f1(r.MEd)} kN·m`);
+    li("flexion", "M<sub>Ed</sub> / M<sub>Rd,u</sub>", `${f1(r.MEd)} / ${f2(I.MRdu)}`, tx("M"));
+    li("tranchant_resistant", "V<sub>Rd</sub> = min(V<sub>wu</sub> ; V<sub>cu</sub> ; V<sub>pu</sub>)", `min(${f2(I.Vwu)} ; ${f2(I.Vcu)} ; ${f2(I.Vpu)})`, `${f2(r.VRd)} kN`);
+    li("effort_tranchant", "V<sub>Ed</sub> / V<sub>Rd</sub>", `${f1(r.VEd)} / ${f2(r.VRd)}`, tx("V"));
     h3(t("calcul.service_traction_dans_le_bas"));
-    li(t("calcul.charge_entiere"), "M<sub>ser</sub> / M<sub>fi,c</sub>, avec g + q (ou g + Q)", `${f1(r.Mser)} / ${f2(I.Mfic)}`, tx("S"));
-    li(t("calcul.longue_duree"), `M<sub>qp</sub> / M<sub>fi,qp</sub>, avec g + ψ<sub>2</sub> q${P ? " ; la machine compte entière, car elle reste en place" : ""}`, `ψ<sub>2</sub> = ${f2(I.psi2)} ; ${f1(r.Mqp)} / ${f2(I.Mfiqp)}`, tx("P"));
+    li("charge_entiere", "M<sub>ser</sub> / M<sub>fi,c</sub>, avec g + q (ou g + Q)", `${f1(r.Mser)} / ${f2(I.Mfic)}`, tx("S"));
+    li("longue_duree", `M<sub>qp</sub> / M<sub>fi,qp</sub>, avec g + ψ<sub>2</sub> q${P ? " ; la machine compte entière, car elle reste en place" : ""}`, `ψ<sub>2</sub> = ${f2(I.psi2)} ; ${f1(r.Mqp)} / ${f2(I.Mfiqp)}`, tx("P"));
     if (r.po) { h3(t("calcul.un_pied_pose_entre_deux"));
-      li(t("calcul.contour_qui_resiste"), "u<sub>1</sub>, à 2 d du bord de la platine", `4 × ${f2(I.plat)} + 4 π × ${fr(I.dt, 3)}`, `${f2(r.po.u1)} m`);
-      li(t("calcul.poinconnement_de_la_dalle"), "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), comparé à v<sub>Rd,c</sub>", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(I.dt, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, tx("T")); }
+      li("contour_qui_resiste", "u<sub>1</sub>, à 2 d du bord de la platine", `4 × ${f2(I.plat)} + 4 π × ${fr(I.dt, 3)}`, `${f2(r.po.u1)} m`);
+      li("poinconnement_de_la_dalle", "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), comparé à v<sub>Rd,c</sub>", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(I.dt, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, tx("T")); }
     h3(t("calcul.titre_fleche", { n: r.po ? 5 : 4 }));
-    li(t("calcul.rigidite_de_longue_duree"), "E<sub>cm</sub> I / (1 + φ)", `${fr(r.Ecm, 0)} MPa × ${fr(E.I, 0)} cm⁴ / (1 + ${f2(r.phi)})`, `${fr(r.Ecm * 1000 * I.I / (1 + r.phi), 0)} kN·m²`);
-    li(t("calcul.fleche_ajoutee"), "limite L / 500 ; section supposée non fissurée", `${f1(r.wmax)} mm pour ${f1(r.lim)} mm`, tx("F"));
+    li("rigidite_de_longue_duree", "E<sub>cm</sub> I / (1 + φ)", `${fr(r.Ecm, 0)} MPa × ${fr(E.I, 0)} cm⁴ / (1 + ${f2(r.phi)})`, `${fr(r.Ecm * 1000 * I.I / (1 + r.phi), 0)} kN·m²`);
+    li("fleche_ajoutee", "limite L / 500 ; section supposée non fissurée", `${f1(r.wmax)} mm pour ${f1(r.lim)} mm`, tx("F"));
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {

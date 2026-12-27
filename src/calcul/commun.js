@@ -69,18 +69,24 @@ export const fleche = (x, y, h) => `<path d="M${x} ${y - h}V${y - 2}m-4 -8l4 8l4
 export const nappe = (x1, x2, y, h, lib, pas = 34) => { let o = LG(x1, y - h, x2, y - h, 'style="stroke:var(--rouge)" stroke-width="2"'); const n = Math.max(2, Math.round((x2 - x1) / pas)); for (let i = 0; i <= n; i++) o += fleche(x1 + (x2 - x1) * i / n, y, h); return o + (lib ? T((x1 + x2) / 2, y - h - 7, lib, `text-anchor="middle" ${RG}`) : ""); };
 export const etiquette = (x, y, t) => `<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="#8f1f1f" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`;
 
-export function tableau() {                                     // lignes du calcul déroulé
-  const O = [];
-  return { h3: t => O.push(`<tr><td colspan="3"><h3>${t}</h3></td></tr>`), li: (n, f, num, res) => O.push(`<tr><td>${n}</td><td>${f}<div class="num">${num}</div></td><td>${res}</td></tr>`), html: () => `<table>${O.join("")}</table>` };
+// Lignes du calcul déroulé. Une ligne est désignée par sa clé : « mrd » (calcul.mrd dans les textes de la page), « portance.facteur » (textes communs), ou [clé, valeurs du libellé, nom qui le remplace].
+// La clé donne le nom affiché et la règle suivie (textes/0-regles.md) ; la note et les contrôles les relisent dans data-cle et data-regle.
+export function tableau(t) {
+  const O = [], regles = t.regles;
+  const li = (cle, f, num, res) => { const [k, v, nom] = Array.isArray(cle) ? cle : [cle], r = regles?.[k]; O.push(`<tr data-cle="${k}"${r ? ` data-regle="${r}"` : ""}><td>${nom ?? t(k.includes(".") ? k : "calcul." + k, v)}</td><td>${f}<div class="num">${num}</div></td><td>${res}</td></tr>`); };
+  return { h3: t => O.push(`<tr><td colspan="3"><h3>${t}</h3></td></tr>`), li, html: () => `<table>${O.join("")}</table>`,
+    // Journal écrit par un moteur : [{ titre }] ou [{ cle, f, app, e, res }] ; seules les valeurs du moteur s'affichent, avec leur nombre de décimales
+    journal: l => { for (const p of l) p.titre ? O.push(`<tr><td colspan="3"><h3>${t("calcul." + p.titre)}</h3></td></tr>`) : li(p.cle, p.f, remplir(p.app || "", p.e), p.res.map(([v, d, u]) => u === "taux" ? pct(v) : `${fr(v, d)}${u ? ` ${u}` : ""}`).join(p.lien || " ; ")); } };
 }
+const remplir = (s, e) => s.replace(/\{(\w+)\}/g, (_, k) => fr(...e[k]));
 
 // Liste de choix d'un onglet : la valeur est dans C[cle], ses valeurs permises dans « choix » ; le titre est dans textes « listes.cle.titre »
 // Type de barre, demandé et non déduit de fyk ; relevés d'avant cette question : sous 300 MPa, l'acier était tenu pour lisse
 // Calcul déroulé des charges mobiles : l'essieu majoré par roue, puis la vérification qui commande
 export function derouleUsage(t, { h3, li }, V, c, Qk, sol) {
   const l = V.filter(v => v.d); if (!l.length) return; h3(t("calcul_usage.titre"));
-  if (c) li(t("calcul_usage.roue"), sol ? "trafic × 1,15 × essieu / 2" : "φ × essieu / 2", `${fr(sol ? c.sol / 1.15 : c.phi, 2)}${sol ? " × 1,15" : ""} × ${fr(c.axe, 0)} / 2`, `${fr((sol ? c.sol : c.phi) * c.axe / 2, 1)} kN`); if (Qk > 0) li(t("calcul_usage.qk"), "1,5 Q<sub>k</sub>, sans charge répartie", `1,5 × ${fr(Qk, 1)}`, `${fr(1.5 * Qk, 1)} kN`);
-  for (const v of l) li(`${v.ou ? t("parties." + v.ou) + ", " : ""}${t("verifs_usage." + v.id[0]).split("|")[0].trim().toLowerCase()}`, `${t("verifs." + v.d).split("|")[0].trim().toLowerCase()}, à la place la plus défavorable`, `${fr(v.a, 1)} ${t("verdict.pour")} ${fr(v.b, 1)} ${v.u}`, pct(v.taux));
+  if (c) li("calcul_usage.roue", sol ? "trafic × 1,15 × essieu / 2" : "φ × essieu / 2", `${fr(sol ? c.sol / 1.15 : c.phi, 2)}${sol ? " × 1,15" : ""} × ${fr(c.axe, 0)} / 2`, `${fr((sol ? c.sol : c.phi) * c.axe / 2, 1)} kN`); if (Qk > 0) li("calcul_usage.qk", "1,5 Q<sub>k</sub>, sans charge répartie", `1,5 × ${fr(Qk, 1)}`, `${fr(1.5 * Qk, 1)} kN`);
+  for (const v of l) li(["calcul_usage.verif", null, `${v.ou ? t("parties." + v.ou) + ", " : ""}${t("verifs_usage." + v.id[0]).split("|")[0].trim().toLowerCase()}`], `${t("verifs." + v.d).split("|")[0].trim().toLowerCase()}, à la place la plus défavorable`, `${fr(v.a, 1)} ${t("verdict.pour")} ${fr(v.b, 1)} ${v.u}`, pct(v.taux));
 }
 export const BARRE = ["relief", "lisse", "inconnue"], anciennes = (s, choix) => { if (!s.choix?.barre && s.E?.fyk < 300) choix.barre = "lisse"; };
 export const liste = (t, cle, valeurs, demi) => `<label class="choix${demi ? "" : " large"}" data-c="${cle}"><span class="nom">${t(`listes.${cle}.titre`)}</span><select data-choix="${cle}">${valeurs.map(v => `<option value="${v}">${t(`listes.${cle}.v_${v}`)}</option>`).join("")}</select></label>`;
@@ -93,7 +99,7 @@ const lu = s => { const x = String(s).replace(/\s/g, "").replace(",", "."); retu
 //   evaluer(E, mode) -> [vérifications] ou null, sans rien dessiner ; calculer(E, mode) -> { bloque } ou { bloque: [messages] } ou { V, groupes, avis, adm, unite, decimales, lieu, glisser }
 export function monter(racine, textes, faire, id, autres = {}) {
   const $ = id => racine.querySelector(`[data-id="${id}"]`), tous = s => racine.querySelectorAll(s), un = s => racine.querySelector(s);
-  const t = (cle, v = {}) => { const x = cle.split(".").reduce((o, k) => o?.[k], textes); if (x == null) throw new Error(`Texte absent des fichiers .md : ${cle}`); return String(x).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); };
+  const t = (cle, v = {}) => { const x = cle.split(".").reduce((o, k) => o?.[k], textes); if (x == null) throw new Error(`Texte absent des fichiers .md : ${cle}`); return String(x).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }; t.regles = textes.regles_page;
   const C = {}, o = faire({ $, t, C, textes, autres, recalculer: () => modifie() }), champs = plats(o), bornes = Object.fromEntries(champs.map(c => [c[0], c])), modes = o.modes || [];
   let S = etatDe(lireReleve(), id, o), E = S.E, dernier = null, attente = 0, prete = null; Object.assign(C, S.choix);
   const charger = () => { S = etatDe(lireReleve(), id, o); E = S.E; Object.assign(C, S.choix); };

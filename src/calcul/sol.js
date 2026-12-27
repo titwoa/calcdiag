@@ -27,15 +27,15 @@ export function legendeSol(t, r) {                                      // la co
 export function derouleSol(t, r, { h3, li }, methode, E) {
   const G = r.G, c = k => t("portance." + k), f0 = v => fr(v, 0), f1 = v => fr(v, 1), f2 = v => fr(v, 2);
   h3(c("titre"));
-  if (methode === "etude") { li(c("taux_els"), "p / pression admissible", `${f1(r.p / G.ie)} / ${f1(G.adm)}`, pct(G.V[0].taux)); return; }
-  if (methode === "penetro") li(c("calage"), "p<sub>l</sub>* = q<sub>d</sub> / β", `${f2(E.qd)} / ${f1(E.rb)}`, `${f2(G.pl)} MPa`);
-  li(c("facteur"), "k<sub>p</sub> = k<sub>p0</sub> + (a + b D<sub>e</sub>/B) (1 − e<sup>−c D<sub>e</sub>/B</sup>)", `D<sub>e</sub> / B = ${f2(G.DB)}`, f2(G.kp));
-  li(c("resistance"), "q<sub>net</sub> = k<sub>p</sub> p<sub>l</sub>*", `${f2(G.kp)} × ${f0(G.pl * 1000)}`, `${f0(G.qnet)} kPa`);
-  li(c("au_dessus"), "q<sub>0</sub> = 18 D", `18 × ${f2(r.ter.D)}`, `${f1(G.q0)} kPa`);
-  if (G.ie < 1) li(c("decalage"), "i<sub>e</sub> = 1 − 2 e / B", "", f2(G.ie));
-  li(c("taux_els"), "(p − q<sub>0</sub>) / (i<sub>e</sub> q<sub>net</sub> / (1,2 × 2,3))", `(${f1(r.p)} − ${f1(G.q0)}) / (${f2(G.ie)} × ${f1(G.rELS)})`, pct(G.V[0].taux));
-  li(c("taux_elu"), "(p<sub>u</sub> − q<sub>0</sub>) / (i<sub>e</sub> q<sub>net</sub> / (1,2 × 1,4))", `(${f1(r.pu)} − ${f1(G.q0)}) / (${f2(G.ieu)} × ${f1(G.rELU)})`, pct(G.V[1].taux));
-  if (r.w != null) li(c("enfoncement"), "s = α λ<sub>c</sub> B q / (9 E<sub>M</sub>) + 2 B<sub>0</sub> q (λ<sub>d</sub> B / B<sub>0</sub>)<sup>α</sup> / (9 E<sub>M</sub>)", `q = ${f1(r.pqp)} − ${f1(G.q0)} kPa ; E<sub>M</sub> = ${f1(E.EM)} MPa ; α = ${f2(E.al)}`, `${f1(r.w * 1000)} mm`);
+  if (methode === "etude") { li("portance.taux_els", "p / pression admissible", `${f1(r.p / G.ie)} / ${f1(G.adm)}`, pct(G.V[0].taux)); return; }
+  if (methode === "penetro") li("portance.calage", "p<sub>l</sub>* = q<sub>d</sub> / β", `${f2(E.qd)} / ${f1(E.rb)}`, `${f2(G.pl)} MPa`);
+  li("portance.facteur", "k<sub>p</sub> = k<sub>p0</sub> + (a + b D<sub>e</sub>/B) (1 − e<sup>−c D<sub>e</sub>/B</sup>)", `D<sub>e</sub> / B = ${f2(G.DB)}`, f2(G.kp));
+  li("portance.resistance", "q<sub>net</sub> = k<sub>p</sub> p<sub>l</sub>*", `${f2(G.kp)} × ${f0(G.pl * 1000)}`, `${f0(G.qnet)} kPa`);
+  li("portance.au_dessus", "q<sub>0</sub> = 18 D", `18 × ${f2(r.ter.D)}`, `${f1(G.q0)} kPa`);
+  if (G.ie < 1) li("portance.decalage", "i<sub>e</sub> = 1 − 2 e / B", "", f2(G.ie));
+  li("portance.taux_els", "(p − q<sub>0</sub>) / (i<sub>e</sub> q<sub>net</sub> / (1,2 × 2,3))", `(${f1(r.p)} − ${f1(G.q0)}) / (${f2(G.ie)} × ${f1(G.rELS)})`, pct(G.V[0].taux));
+  li("portance.taux_elu", "(p<sub>u</sub> − q<sub>0</sub>) / (i<sub>e</sub> q<sub>net</sub> / (1,2 × 1,4))", `(${f1(r.pu)} − ${f1(G.q0)}) / (${f2(G.ieu)} × ${f1(G.rELU)})`, pct(G.V[1].taux));
+  if (r.w != null) li("portance.enfoncement", "s = α λ<sub>c</sub> B q / (9 E<sub>M</sub>) + 2 B<sub>0</sub> q (λ<sub>d</sub> B / B<sub>0</sub>)<sup>α</sup> / (9 E<sub>M</sub>)", `q = ${f1(r.pqp)} − ${f1(G.q0)} kPa ; E<sub>M</sub> = ${f1(E.EM)} MPa ; α = ${f2(E.al)}`, `${f1(r.w * 1000)} mm`);
 }
 export function avisSol(t, r, E, C) {
   const l = [], G = r.G, a = (k, v) => l.push(t("portance." + k, v));

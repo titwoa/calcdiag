@@ -1,6 +1,6 @@
 // poutre.js — onglet « Poutre ». Les textes sont dans textes/5-poutre.md.
 import { diagV, reste } from "./moteur.js";
-import { verifier, admissible, armatures } from "./moteur-poutre.js";
+import { verifier, admissible, armatures, journal as journalDe } from "./moteur-poutre.js";
 import { fr, pct, aire, T, LG, RC, SVG, RG, AC, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, brisee, regles, BARRE, anciennes, derouleUsage } from "./commun.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
@@ -74,35 +74,13 @@ export default ({ $, t, C }) => {
     $("armatures").innerHTML = `<div class="deux"><div>${barres}</div><div>${choix}</div><div>${cad}</div><div>${pas}</div></div><p class="aide">${v("hypotheses")}</p>`;
   }
   function deroule(I, r, Z) {
-    const { h3, li, html } = tableau(), f1 = v => fr(v, 1), f2 = v => fr(v, 2), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), P = mode === "ponctuelle";
-    h3(c("t1"));
-    li(c("poids"), r.te ? "25 b (h − h<sub>f</sub>)" : "25 b h", `25 × ${f2(I.b)} × ${f2(I.h - r.hf)}`, `${f2(r.pp)} kN/m`);
-    li(c("permanent"), "g<sub>tot</sub>", `${f2(r.pp)} + ${f2(I.g)}`, `${f2(r.g)} kN/m`);
-    li(c("moment"), P ? "M<sub>Ed</sub>, avec 1,35 g<sub>tot</sub> + 1,5 q et 1,5 Q" : "M<sub>Ed</sub> = (1,35 g<sub>tot</sub> + 1,5 q) L² / 8", P ? `${f1(r.elu.u)} kN/m sur ${f2(I.L)} m, et ${f1(1.5 * r.Q)} kN à ${f2(I.x)} m` : `${f1(r.elu.u)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
-    li(c("tranchant"), "V<sub>Ed</sub>, à l'appui le plus chargé", "", `${f1(r.VEd)} kN`);
-    h3(c("t2"));
-    li(c("resistances"), "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", "", `${f1(r.fcd)} et ${fr(r.fyd, 0)} MPa`);
-    li(c("section"), "A<sub>s</sub> = n π Ø² / 4", `${fr(E.n, 0)} Ø ${fr(I.phi * 1000, 1)}${I.Asp ? ` + ${fr(E.nr, 0)} Ø ${fr(E.or, 0)} ajoutés, d moyen ${fr(r.dm * 100, 1)} cm` : ""}`, `${f2(r.As * 1e4)} cm²`);
-    li(c("axe"), "x, puis z", `x = ${fr(r.R.x * 100, 1)} cm ; x / d = ${f2(r.R.xd)}`, `z = ${fr(r.R.z, 3)} m`);
-    li(c("sigma"), "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", r.R.plast ? "" : `x / d = ${fr(r.R.xd, 2)}`, `${fr(r.R.sig, 0)} MPa`);
-    li(c("mrd"), "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", `${f1(r.R.F)} kN × ${fr(r.R.z, 3)} m`, `${f1(r.R.MRd)} kN·m`);
-    if (r.Ma > 0) li(c("chapeaux"), "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", `min(${f1(r.H.MRd)} ; …) ; x / d = ${f2(r.H.xd)}`, `${f1(r.Ma)} kN·m`);
-    li(c("flexion"), "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(r.MEd)} / ${f1(r.R.MRd)}`, tx("M"));
-    h3(c("t3"));
-    li(c("cadres"), "V<sub>Rd,s</sub> = (A<sub>sw</sub> / s) 0,9 d f<sub>yd</sub> × 2,5", `${f2(I.Asw * 1e4)} cm² tous les ${fr(E.ec, 0)} cm ; à 45° : ${f1(r.T.VRds / r.T.cot)} kN`, `${f1(r.T.VRds)} kN`);
-    li(c("bielles"), "V<sub>Rd,max</sub> = b 0,9 d ν<sub>1</sub> f<sub>cd</sub> / (2,5 + 0,4)", "", `${f1(r.T.VRdmax)} kN`);
-    li(c("effort_tranchant"), "V<sub>Ed</sub> / min(V<sub>Rd,s</sub> ; V<sub>Rd,max</sub>)", `${f1(r.VEd)} / ${f1(r.T.VRd)}`, tx("V"));
-    if (r.K) { li(c("ancrer"), "F<sub>Ed</sub> = V<sub>Ed</sub> cot θ / 2 (9.2.1.4)", `cot θ = ${f2(r.K.cot)}`, `${f1(r.K.F)} kN`); li(c("longueur"), "l<sub>bd</sub> = Ø σ<sub>sd</sub> / (4 f<sub>bd</sub>), au moins l<sub>b,min</sub> (8.4.4)", `σ<sub>sd</sub> = ${fr(r.K.sig, 0)} MPa ; f<sub>bd</sub> = ${f2(r.K.fbd)} MPa ; ${fr(r.K.lbd * 100, 0)} cm pour ${fr(E.la, 0)}`, tx("K")); }
-    h3(c("t4"));
-    li(c("module"), "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", `${fr(r.Ecm, 0)} / (1 + ${f2(r.phi)})`, `${fr(r.E / 1000, 1)} GPa`);
-    li(c("fissuration"), "M<sub>cr</sub> = f<sub>ctm</sub> I<sub>1</sub> / (h − x<sub>1</sub>)", "", `${f1(r.Mcr)} kN·m`);
-    li(c("totale"), "L / 250", `${f1(r.f.max)} / ${f1(r.f.l250)} mm`, tx("F"));
-    li(c("ajoutee"), "L / 500", `${f1(r.f.ajout)} / ${f1(r.f.l500)} mm`, tx("A"));
+    const { h3, li, html, journal } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v, 2), c = k => t("calcul." + k);
+    journal(journalDe(I, r));
     h3(c("t5"));
-    li(c("requise"), "M<sub>Rd</sub>(A<sub>s</sub>) = M<sub>Ed</sub>", Z.possible ? `d = ${fr(E.d, 1)} cm` : c("impossible"), Z.possible ? `${f2(Z.As * 1e4)} cm²` : "—");
-    li(c("minimum"), "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) b d (9.2.1.1)", "", `${f2(Z.min * 1e4)} cm²`);
-    if (Z.choix[0]) li(c("commerce"), `${Z.choix[0].n} HA ${Z.choix[0].o}${Z.choix[0].lits > 1 ? `, ${t("vues.armatures.lits")}` : ""}`, `M<sub>Rd</sub> = ${f1(Z.choix[0].MRd)} kN·m, d = ${f1(Z.choix[0].d * 100)} cm`, `${f2(Z.choix[0].A * 1e4)} cm²`);
-    li(c("cadres_requis"), "A<sub>sw</sub> / s = V<sub>Ed</sub> / (0,9 d f<sub>yd</sub> × 2,5), au moins 0,08 √f<sub>ck</sub> b / f<sub>yk</sub> (9.2.2)", Z.bielles ? `${f2(Z.calcul * 1e4)} ; ${f2(Z.wmin * 1e4)} cm²/m` : c("impossible_v"), Z.bielles ? `${f2(Z.aw * 1e4)} cm²/m` : "—");
+    li("requise", "M<sub>Rd</sub>(A<sub>s</sub>) = M<sub>Ed</sub>", Z.possible ? `d = ${fr(E.d, 1)} cm` : c("impossible"), Z.possible ? `${f2(Z.As * 1e4)} cm²` : "—");
+    li("minimum", "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) b d (9.2.1.1)", "", `${f2(Z.min * 1e4)} cm²`);
+    if (Z.choix[0]) li("commerce", `${Z.choix[0].n} HA ${Z.choix[0].o}${Z.choix[0].lits > 1 ? `, ${t("vues.armatures.lits")}` : ""}`, `M<sub>Rd</sub> = ${f1(Z.choix[0].MRd)} kN·m, d = ${f1(Z.choix[0].d * 100)} cm`, `${f2(Z.choix[0].A * 1e4)} cm²`);
+    li("cadres_requis", "A<sub>sw</sub> / s = V<sub>Ed</sub> / (0,9 d f<sub>yd</sub> × 2,5), au moins 0,08 √f<sub>ck</sub> b / f<sub>yk</sub> (9.2.2)", Z.bielles ? `${f2(Z.calcul * 1e4)} ; ${f2(Z.wmin * 1e4)} cm²/m` : c("impossible_v"), Z.bielles ? `${f2(Z.aw * 1e4)} cm²/m` : "—");
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {

@@ -94,31 +94,31 @@ export default ({ $, t, C }) => {
     $("pratique").innerHTML = `<table class="grandeurs"><tr>${["regle", "releve", "limite", "etat"].map(k => `<th>${t("vues.pratique." + k)}</th>`).join("")}</tr>` + l("mini", cm2(r.As), "≥ " + cm2(r.AsMin), r.As >= r.AsMin) + l("maxi", cm2(r.As), "≤ " + cm2(r.AsMax), r.As <= r.AsMax) + l("barres", `Ø ${fr(E.o, 0)}`, "≥ Ø 8", E.o >= 8) + l("cadres", `Ø ${fr(E.oc, 0)}`, `≥ Ø ${fr(Math.max(6, E.o / 4), 0)}`, E.oc >= Math.max(6, E.o / 4)) + l("courant", `${fr(E.ec, 0)} cm`, `≤ ${fr(smax, 0)} cm`, E.ec <= smax) + l("bouts", `${fr(E.ec, 0)} cm`, `≤ ${fr(.6 * smax, 0)} cm`, E.ec <= .6 * smax) + `</table>`;
   }
   function deroule(I, r, Z) {
-    const { h3, li, html } = tableau(), c = (k, v) => t("calcul." + k, v), f1 = v => fr(v, 1), f2 = v => fr(v, 2), mm = v => fr(v * 1000, 1);
+    const { h3, li, html } = tableau(t), c = (k, v) => t("calcul." + k, v), f1 = v => fr(v, 1), f2 = v => fr(v, 2), mm = v => fr(v * 1000, 1);
     h3(c("t1"));
-    li(c("poids"), "25 b h H", `25 × ${f2(I.b)} × ${f2(I.h)} × ${f2(I.H)}`, `${f1(r.pp)} kN`);
-    li(c("effort"), "N<sub>Ed</sub> = 1,35 (N<sub>G</sub> + poids) + 1,5 N<sub>Q</sub>", `1,35 × ${f1(I.NG + r.pp)} + 1,5 × ${f1(I.NQ)}`, `${f1(r.NEd)} kN`);
-    li(c("resistances"), "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", "", `${f1(r.fcd)} et ${fr(r.fyd, 0)} MPa`);
-    li(c("section"), "A<sub>s</sub> = n π Ø² / 4", "", `${f2(r.As * 1e4)} cm²`);
-    li(c("centre"), "N<sub>Rd</sub> = A<sub>c</sub> f<sub>cd</sub> + A<sub>s</sub> min(f<sub>yd</sub> ; 400)", `${fr(r.Ac * 1e4, 0)} cm² × ${f1(r.fcd)} + ${f2(r.As * 1e4)} cm² × ${fr(r.sc, 0)}`, `${fr(r.NRd, 0)} kN`);
-    li(c("compression"), "N<sub>Ed</sub> / N<sub>Rd</sub>", `${f1(r.NEd)} / ${f1(r.NRd)}`, pct(r.V[2].taux));
+    li("poids", "25 b h H", `25 × ${f2(I.b)} × ${f2(I.h)} × ${f2(I.H)}`, `${f1(r.pp)} kN`);
+    li("effort", "N<sub>Ed</sub> = 1,35 (N<sub>G</sub> + poids) + 1,5 N<sub>Q</sub>", `1,35 × ${f1(I.NG + r.pp)} + 1,5 × ${f1(I.NQ)}`, `${f1(r.NEd)} kN`);
+    li("resistances", "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", `${f1(I.fck)} / 1,5 ; ${fr(I.fyk, 0)} / 1,15`, `${f1(r.fcd)} et ${fr(r.fyd, 0)} MPa`);
+    li("section", "A<sub>s</sub> = n π Ø² / 4", "", `${f2(r.As * 1e4)} cm²`);
+    li("centre", "N<sub>Rd</sub> = A<sub>c</sub> f<sub>cd</sub> + A<sub>s</sub> min(f<sub>yd</sub> ; 400)", `${fr(r.Ac * 1e4, 0)} cm² × ${f1(r.fcd)} MPa + ${f2(r.As * 1e4)} cm² × ${fr(r.sc, 0)} MPa`, `${fr(r.NRd, 0)} kN`);
+    li("compression", "N<sub>Ed</sub> / N<sub>Rd</sub>", `${f1(r.NEd)} / ${f1(r.NRd)}`, pct(r.V[2].taux));
     for (const [i, k] of [[2, "X"], [3, "Y"]]) {
       const D = r[k]; h3(c("t" + k, { n: i }));
-      li(c("elancement"), "λ = l<sub>0</sub> √12 / h, avec l<sub>0</sub> = β H", `${f2(D.l0)} × 3,464 / ${f2(D.h)}`, f1(D.lam));
-      li(c("limite"), "λ<sub>lim</sub> = 20 A B C / √n (5.8.3.1)", `n = ${f2(D.n)} ; ω = ${f2(D.om)} ; C = 0,7`, f1(D.lim));
-      li(c("defaut"), "e<sub>i</sub> = l<sub>0</sub> / 400 (5.2) ; e<sub>0</sub> = max(h/30 ; 20 mm) (6.1)", `${mm(D.ei)} mm ; ${mm(D.e0)} mm`, "");
-      if (k === "X" && (I.M || I.ex)) li(c("decalage"), "M + N<sub>Ed</sub> e", `${f1(I.M)} + ${f1(D.N)} × ${f2(I.ex)}`, `${f1(D.M1)} kN·m`);
-      li(c("premier"), "M<sub>0</sub> = max(M<sub>1</sub> ; N e<sub>0</sub>) + N e<sub>i</sub>", `max(${f1(D.M1)} ; ${f1(D.N * D.e0)}) + ${f1(D.N * D.ei)}`, `${f1(D.M0)} kN·m`);
-      if (D.e2) li(c("second"), "e<sub>2</sub> = K<sub>r</sub> K<sub>φ</sub> (f<sub>yd</sub> / E<sub>s</sub>) / (0,45 d) × l<sub>0</sub>² / 10 (5.8.8)", `K<sub>r</sub> = ${f2(D.Kr)} ; K<sub>φ</sub> = ${f2(D.Kphi)} ; d = ${fr(D.d * 1000, 0)} mm`, `${mm(D.e2)} mm`);
-      else li(c("second"), "λ ≤ λ<sub>lim</sub>", c("neglige"), "0 mm");
-      li(c("total"), "M<sub>Ed</sub> = M<sub>0</sub> + N e<sub>2</sub>", `${f1(D.M0)} + ${f1(D.N * D.e2)}`, `${f1(D.MEd)} kN·m`);
-      li(c("composee"), "M<sub>Ed</sub> / M<sub>Rd</sub>(N<sub>Ed</sub>)", `${f1(D.MEd)} / ${f1(D.MRd)}`, pct(D.taux));
+      li("elancement", "λ = l<sub>0</sub> √12 / h, avec l<sub>0</sub> = β H", `${f2(D.l0)} × 3,464 / ${f2(D.h)}`, f1(D.lam));
+      li("limite", "λ<sub>lim</sub> = 20 A B C / √n (5.8.3.1)", `n = ${f2(D.n)} ; ω = ${f2(D.om)} ; C = 0,7`, f1(D.lim));
+      li("defaut", "e<sub>i</sub> = l<sub>0</sub> / 400 (5.2) ; e<sub>0</sub> = max(h/30 ; 20 mm) (6.1)", `${mm(D.ei)} mm ; ${mm(D.e0)} mm`, "");
+      if (k === "X" && (I.M || I.ex)) li("decalage", "M + N<sub>Ed</sub> e", `${f1(I.M)} + ${f1(D.N)} × ${f2(I.ex)}`, `${f1(D.M1)} kN·m`);
+      li("premier", "M<sub>0</sub> = max(M<sub>1</sub> ; N e<sub>0</sub>) + N e<sub>i</sub>", `max(${f1(D.M1)} ; ${f1(D.N * D.e0)}) + ${f1(D.N * D.ei)}`, `${f1(D.M0)} kN·m`);
+      if (D.e2) li("second", "e<sub>2</sub> = K<sub>r</sub> K<sub>φ</sub> (f<sub>yd</sub> / E<sub>s</sub>) / (0,45 d) × l<sub>0</sub>² / 10 (5.8.8)", `K<sub>r</sub> = ${f2(D.Kr)} ; K<sub>φ</sub> = ${f2(D.Kphi)} ; d = ${fr(D.d * 1000, 0)} mm`, `${mm(D.e2)} mm`);
+      else li("second", "λ ≤ λ<sub>lim</sub>", c("neglige"), "0 mm");
+      li("total", "M<sub>Ed</sub> = M<sub>0</sub> + N e<sub>2</sub>", `${f1(D.M0)} + ${f1(D.N * D.e2)}`, `${f1(D.MEd)} kN·m`);
+      li("composee", "M<sub>Ed</sub> / M<sub>Rd</sub>(N<sub>Ed</sub>)", `${f1(D.MEd)} / ${f1(D.MRd)}`, pct(D.taux));
     }
     const R = recoupe(donnees());
-    if (R) { h3(c("t4")); li(c("rp"), "N<sub>Rd</sub> = k<sub>h</sub> k<sub>s</sub> α (A<sub>c</sub> f<sub>cd</sub> + A<sub>s</sub> f<sub>yd</sub>)", `k<sub>h</sub> = ${f2(R.kh)} ; k<sub>s</sub> = ${f2(R.ks)} ; α = ${f2(R.al)}`, `${fr(R.NRd, 0)} kN`); li(c("rp_taux"), "N<sub>Ed</sub> / N<sub>Rd</sub>", `${f1(r.NEd)} / ${f1(R.NRd)}`, pct(R.taux)); }
+    if (R) { h3(c("t4")); li("rp", "N<sub>Rd</sub> = k<sub>h</sub> k<sub>s</sub> α (A<sub>c</sub> f<sub>cd</sub> + A<sub>s</sub> f<sub>yd</sub>)", `k<sub>h</sub> = ${f2(R.kh)} ; k<sub>s</sub> = ${f2(R.ks)} ; α = ${f2(R.al)}`, `${fr(R.NRd, 0)} kN`); li("rp_taux", "N<sub>Ed</sub> / N<sub>Rd</sub>", `${f1(r.NEd)} / ${f1(R.NRd)}`, pct(R.taux)); }
     if (Z) {
-      h3(c("t5", { n: R ? 5 : 4 })); li(c("requise"), "tous les taux ≤ 1, même disposition des barres", "", Z.As === null ? "—" : `${f2(Z.As * 1e4)} cm²`); li(c("minimum"), "max(0,10 N<sub>Ed</sub> / f<sub>yd</sub> ; 0,002 A<sub>c</sub>) (9.5.2)", "", `${f2(Z.min * 1e4)} cm²`);
-      if (Z.choix[0]) li(c("commerce"), `${Z.choix[0].n} HA ${Z.choix[0].o}`, c("commerce_taux", { p: pct(Z.choix[0].taux) }), `${f2(Z.choix[0].A * 1e4)} cm²`);
+      h3(c("t5", { n: R ? 5 : 4 })); li("requise", "tous les taux ≤ 1, même disposition des barres", "", Z.As === null ? "—" : `${f2(Z.As * 1e4)} cm²`); li("minimum", "max(0,10 N<sub>Ed</sub> / f<sub>yd</sub> ; 0,002 A<sub>c</sub>) (9.5.2)", "", `${f2(Z.min * 1e4)} cm²`);
+      if (Z.choix[0]) li("commerce", `${Z.choix[0].n} HA ${Z.choix[0].o}`, c("commerce_taux", { p: pct(Z.choix[0].taux) }), `${f2(Z.choix[0].A * 1e4)} cm²`);
     }
     $("calcul").innerHTML = html();
   }

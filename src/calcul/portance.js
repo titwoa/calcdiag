@@ -27,11 +27,11 @@ export default ({ $, t, C }) => {
     $("largeurs").innerHTML = `<table class="grandeurs"><tr>${["B", "p", "adm", "taux", "w"].map(k => `<th>${v(k)}</th>`).join("")}</tr>${l.map(B => { const x = verifier({ ...I, B, L: I.L / I.B * B }), m = Math.max(...x.V.map(y => y.taux)), g = B === I.B; return `<tr><td>${g ? "<b>" : ""}${fr(B)} m${g ? `</b> <span class="num">${v("releve")}</span>` : B0 && B === pas(B0) ? ` <span class="num">${v("mini")}</span>` : ""}</td><td>${fr(x.p, 0)} kPa</td><td>${fr(x.G.adm, 0)} kPa</td><td class="${classe(m) === "non" ? "nok" : "ok"}">${pct(m)}</td><td>${x.w == null ? "—" : `${fr(x.w * 1000, 0)} mm`}</td></tr>`; }).join("")}</table><p class="aide">${v(B0 ? "note" : "aucune")}</p>`;
   }
   function deroule(I, r) {
-    const tab = tableau(), { h3, li, html } = tab, c = k => t("calcul." + k), f1 = v => fr(v, 1), f2 = v => fr(v), S = filante() ? "B" : "(B L)", nS = filante() ? f2(I.B) : `(${f2(I.B)} × ${f2(I.L)})`;
+    const tab = tableau(t), { h3, li, html } = tab, c = k => t("calcul." + k), f1 = v => fr(v, 1), f2 = v => fr(v), S = filante() ? "B" : "(B L)", nS = filante() ? f2(I.B) : `(${f2(I.B)} × ${f2(I.L)})`;
     h3(c("t1"));
-    li(c("reelle"), `p = (N<sub>G</sub> + N<sub>Q</sub>) / ${S}`, `(${f1(I.NG)} + ${f1(I.NQ)}) / ${nS}`, `${f1(r.p)} kPa`);
-    li(c("majoree"), `p<sub>u</sub> = (1,35 N<sub>G</sub> + 1,5 N<sub>Q</sub>) / ${S}`, `(1,35 × ${f1(I.NG)} + 1,5 × ${f1(I.NQ)}) / ${nS}`, `${f1(r.pu)} kPa`);
-    derouleSol(t, r, tab, C.methode, E); const B0 = largeur(I); h3(c("t3")); li(c("largeur"), "la plus petite largeur B telle que tous les taux restent sous 1", B0 ? "" : c("impossible"), B0 ? `${f2(B0)} m` : "—");
+    li("reelle", `p = (N<sub>G</sub> + N<sub>Q</sub>) / ${S}`, `(${f1(I.NG)} + ${f1(I.NQ)}) / ${nS}`, `${f1(r.p)} kPa`);
+    li("majoree", `p<sub>u</sub> = (1,35 N<sub>G</sub> + 1,5 N<sub>Q</sub>) / ${S}`, `(1,35 × ${f1(I.NG)} + 1,5 × ${f1(I.NQ)}) / ${nS}`, `${f1(r.pu)} kPa`);
+    derouleSol(t, r, tab, C.methode, E); const B0 = largeur(I); h3(c("t3")); li("largeur", "la plus petite largeur B telle que tous les taux restent sous 1", B0 ? "" : c("impossible"), B0 ? `${f2(B0)} m` : "—");
     $("calcul").innerHTML = html();
   }
   const reporter = () => { const caches = cachesSol(C); maj(r => { const S = r.onglets.portance || {}; for (const [k, ck] of Object.entries(communsSol)) { if (caches.includes(k)) continue; r.communs[ck] = k in E ? E[k] : C[k]; for (const z of ["doutes", "origines"]) S[z]?.[k] ? r[z][ck] = S[z][k] : delete r[z][ck]; } }); $("reporte").textContent = t("reporter.fait"); };

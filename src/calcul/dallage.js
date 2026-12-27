@@ -116,27 +116,27 @@ export default ({ $, t, C }) => {
     return v[2];
   }
   function deroule(I, r) {
-    const { h3, li, html } = tableau(), c = (k, v) => t("calcul." + k, v), f1 = v => fr(v, 1), f2 = v => fr(v, 2), [m1, m2] = modules(E, essai), taux = id => pct(r.V.find(v => v.id === id).taux);
+    const { h3, li, html } = tableau(t), c = (k, v) => t("calcul." + k, v), f1 = v => fr(v, 1), f2 = v => fr(v, 2), [m1, m2] = modules(E, essai), taux = id => pct(r.V.find(v => v.id === id).taux);
     h3(c("t1"));
-    const mesure = (n, m) => { const nom = c("module_de", { s: t("couches." + (n === 1 ? "forme" : "sol")) }); if (essai === "panda") li(nom, "E<sub>s</sub> = k q<sub>d</sub>", `${f2(E["k" + n])} × ${f1(E["q" + n])}`, `${f1(m)} MPa`); else if (essai === "dcp") li(nom, "q<sub>d</sub> ≈ 100 / enfoncement par coup ; E<sub>s</sub> = k q<sub>d</sub>", `100 / ${f1(E["i" + n])} = ${f1(100 / E["i" + n])} MPa ; × ${f2(E["k" + n])}`, `${f1(m)} MPa`); else if (essai === "pressio" && n === 2) li(nom, "E<sub>s</sub> = E<sub>M</sub> / α", `${f1(E.EM)} / ${f2(E.al)}`, `${f1(m)} MPa`); else li(nom, c("saisi"), "", `${f1(m)} MPa`); };
-    if (E.e1) mesure(1, m1); mesure(2, m2); li(c("module_de", { s: t("couches.fond") }), c("saisi"), "", `${f1(E.E3)} MPa`);
+    const mesure = (n, m) => { const nom = c("module_de", { s: t("couches." + (n === 1 ? "forme" : "sol")) }); if (essai === "panda") li(["module_de", null, nom], "E<sub>s</sub> = k q<sub>d</sub>", `${f2(E["k" + n])} × ${f1(E["q" + n])}`, `${f1(m)} MPa`); else if (essai === "dcp") li(["module_de", null, nom], "q<sub>d</sub> ≈ 100 / enfoncement par coup ; E<sub>s</sub> = k q<sub>d</sub>", `100 / ${f1(E["i" + n])} = ${f1(100 / E["i" + n])} MPa ; × ${f2(E["k" + n])}`, `${f1(m)} MPa`); else if (essai === "pressio" && n === 2) li(["module_de", null, nom], "E<sub>s</sub> = E<sub>M</sub> / α", `${f1(E.EM)} / ${f2(E.al)}`, `${f1(m)} MPa`); else li(["module_de", null, nom], c("saisi"), "", `${f1(m)} MPa`); };
+    if (E.e1) mesure(1, m1); mesure(2, m2); li(["module_de", { s: t("couches.fond") }], c("saisi"), "", `${f1(E.E3)} MPa`);
     h3(c("t2"));
-    li(c("beton"), "E<sub>bv</sub> = E<sub>cm</sub> / (1 + φ)", `${fr(r.Ecm, 0)} / (1 + ${f2(r.phi)})`, `${fr(r.Eb, 0)} MPa`);
-    li(c("deq"), "1/K = Σ [I(h<sub>i</sub>) − I(b<sub>i</sub>)] (1 − ν²) D<sub>eq</sub> / E<sub>i</sub> ; D<sub>eq</sub> = 1,72 (E<sub>bv</sub> H³ / K)<sup>1/4</sup>", `K = ${fr(r.K, 0)} kN/m³`, `${f2(r.D)} m`);
-    li(c("part"), c("part_f"), r.detail.map(d => `${t("couches." + d.id)} : ${fr(d.part * 100, 0)} %`).join(" ; "), "");
-    li(c("limite"), "σ<sub>lim</sub> = 0,21 f<sub>ck</sub><sup>2/3</sup>", `0,21 × ${f1(I.fck)}<sup>2/3</sup>`, `${f2(r.sl)} MPa`);
+    li("beton", "E<sub>bv</sub> = E<sub>cm</sub> / (1 + φ)", `${fr(r.Ecm, 0)} / (1 + ${f2(r.phi)})`, `${fr(r.Eb, 0)} MPa`);
+    li("deq", "1/K = Σ [I(h<sub>i</sub>) − I(b<sub>i</sub>)] (1 − ν²) D<sub>eq</sub> / E<sub>i</sub> ; D<sub>eq</sub> = 1,72 (E<sub>bv</sub> H³ / K)<sup>1/4</sup>", `K = ${fr(r.K, 0)} kN/m³`, `${f2(r.D)} m`);
+    li("part", c("part_f"), r.detail.map(d => `${t("couches." + d.id)} : ${fr(d.part * 100, 0)} %`).join(" ; "), "");
+    li("limite", "σ<sub>lim</sub> = 0,21 f<sub>ck</sub><sup>2/3</sup>", `0,21 × ${f1(I.fck)}<sup>2/3</sup>`, `${f2(r.sl)} MPa`);
     h3(c("t3"));
-    if (r.q) { li(c("moment"), "M = 0,035 q D<sub>eq</sub>²", `0,035 × ${f1(I.q)} × ${f2(r.D)}²`, `${f2(r.q.M)} kN·m/m`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.q.M)} / ${fr(I.H, 3)}² = ${f2(r.q.sigma)} MPa, pour ${f2(r.sl)}`, taux("R")); }
+    if (r.q) { li("moment", "M = 0,035 q D<sub>eq</sub>²", `0,035 × ${f1(I.q)} × ${f2(r.D)}²`, `${f2(r.q.M)} kN·m/m`); li("contrainte", "σ = 6 M / H²", `6 × ${f2(r.q.M)} / ${fr(I.H, 3)}² = ${f2(r.q.sigma)} MPa, pour ${f2(r.sl)}`, taux("R")); }
     else {
-      li(c("seul"), "M = Q / 8", `${f1(r.Q)} / 8`, `${f2(r.Q / 8)} kN·m/m`);
-      if (r.P.length > 1) li(c("ensemble"), c("ensemble_f"), "", `${f2(r.C.M)} kN·m/m`);
-      li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.C.M)} / ${fr(I.H, 3)}² = ${f2(r.C.sigma)} MPa, pour ${f2(r.sl)}`, taux("C"));
-      li(c("tassement"), "w = 4 Q / (π D<sub>eq</sub>² K)", `4 × ${f1(r.Q)} / (π × ${f2(r.D)}² × ${fr(r.K, 0)})`, `${f1(r.w)} mm`);
+      li("seul", "M = Q / 8", `${f1(r.Q)} / 8`, `${f2(r.Q / 8)} kN·m/m`);
+      if (r.P.length > 1) li("ensemble", c("ensemble_f"), "", `${f2(r.C.M)} kN·m/m`);
+      li("contrainte", "σ = 6 M / H²", `6 × ${f2(r.C.M)} / ${fr(I.H, 3)}² = ${f2(r.C.sigma)} MPa, pour ${f2(r.sl)}`, taux("C"));
+      li("tassement", "w = 4 Q / (π D<sub>eq</sub>² K)", `4 × ${f1(r.Q)} / (π × ${f2(r.D)}² × ${fr(r.K, 0)})`, `${f1(r.w)} mm`);
       h3(c("t4"));
-      li(c("souleve"), "L<sub>s</sub> = (0,0375 ε E<sub>bv</sub> H / γ)<sup>1/2</sup>", `ε = ${fr(r.s.eps * 1e4, 2)} × 10⁻⁴`, `${f2(r.s.Ls)} m`);
-      if (r.B) { li(c("bord"), "Q<sub>e</sub> = (1 − ω) 6 H / (L + 6 H) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f1(r.B.om)} ; L = ${f2(r.B.L)} m ; ${c(r.B.Qe <= r.B.Qs ? "en_l_air" : "pose", { q: f1(r.B.Qs) })}`, `${f1(r.B.Qe)} kN`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.B.M)} / ${fr(I.H, 3)}² = ${f2(r.B.sigma)} MPa, pour ${f2(r.sl)}`, taux("B")); }
-      if (r.A) { li(c("angle"), "Q<sub>e</sub> = (1 − ω) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f2(r.A.om)} ; ${c(r.A.Qe <= r.A.Qs ? "en_l_air" : "pose", { q: f1(r.A.Qs) })}`, `${f1(r.A.Qe)} kN`); li(c("contrainte"), "σ = 6 M / H²", `6 × ${f2(r.A.M)} / ${fr(I.H, 3)}² = ${f2(r.A.sigma)} MPa, pour ${f2(r.sl)}`, taux("A")); }
-      if (!r.B && !r.A) li(c("loin"), c("loin_f"), "", "—");
+      li("souleve", "L<sub>s</sub> = (0,0375 ε E<sub>bv</sub> H / γ)<sup>1/2</sup>", `ε = ${fr(r.s.eps * 1e4, 2)} × 10⁻⁴`, `${f2(r.s.Ls)} m`);
+      if (r.B) { li("bord", "Q<sub>e</sub> = (1 − ω) 6 H / (L + 6 H) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f1(r.B.om)} ; L = ${f2(r.B.L)} m ; ${c(r.B.Qe <= r.B.Qs ? "en_l_air" : "pose", { q: f1(r.B.Qs) })}`, `${f1(r.B.Qe)} kN`); li("contrainte", "σ = 6 M / H²", `6 × ${f2(r.B.M)} / ${fr(I.H, 3)}² = ${f2(r.B.sigma)} MPa, pour ${f2(r.sl)}`, taux("B")); }
+      if (r.A) { li("angle", "Q<sub>e</sub> = (1 − ω) Σ Q (1 − d / L<sub>s</sub>)", `ω = ${f2(r.A.om)} ; ${c(r.A.Qe <= r.A.Qs ? "en_l_air" : "pose", { q: f1(r.A.Qs) })}`, `${f1(r.A.Qe)} kN`); li("contrainte", "σ = 6 M / H²", `6 × ${f2(r.A.M)} / ${fr(I.H, 3)}² = ${f2(r.A.sigma)} MPa, pour ${f2(r.sl)}`, taux("A")); }
+      if (!r.B && !r.A) li("loin", c("loin_f"), "", "—");
     }
     derouleUsage(t, { h3, li }, r.V, chariotDe(E, C), 0, true); $("calcul").innerHTML = html();
   }

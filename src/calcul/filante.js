@@ -76,21 +76,21 @@ export default ({ $, t, C }) => {
     $("pratique").innerHTML = regles(t, [["rigide", c1(I.d), `≥ ${c1(r.deb / 2)}`, r.rigide], ["mini", cm2(I.As), `≥ ${cm2(m)}`, I.As >= m], ["barres", `Ø ${fr(E.o, 0)}`, "≥ Ø 8", E.o >= 8], ["pas", `${fr(E.eo, 0)} cm`, `≤ ${fr(smax, 0)} cm`, E.eo <= smax], ["enrobage", `${fr(enr, 0)} mm`, "≥ 30 mm", enr >= 30 - 1e-6]]);
   }
   function deroule(I, r, Z, G) {
-    const tab = tableau(), { h3, li, html } = tab, c = k => t("calcul." + k), f1 = v => fr(v, 1), f2 = v => fr(v, 2), tx = id => pct(r.V.find(v => v.id === id).taux);
-    if (I.P) { const P = I.P, l = etalee(P); h3(c("t0")); li(c("diffusion"), `L<sub>d</sub> = a + ${P.mur === "maconnerie" ? "H" : "2 H"} ${P.mur === "seul" ? "/ 3" : "tan 30°"}${l > r.Ld + 1e-9 ? `, limitée à 2 c` : ""}`, `${f2(P.a)} + 2 × ${f2(hauteurDiffusion(P))} × ${fr(PENTE[P.mur], 3)} = ${f2(l)} m`, `${f2(r.Ld)} m`); li(c("ajout"), "P / L<sub>d</sub>, ajouté à N<sub>G</sub> et à N<sub>Q</sub>", `${f1(P.G)} / ${f2(r.Ld)} = ${f1(P.G / r.Ld)} ; ${f1(P.Q)} / ${f2(r.Ld)} = ${f1(P.Q / r.Ld)}`, `${f1(r.Nser)} kN/m`); }
+    const tab = tableau(t), { h3, li, html } = tab, c = k => t("calcul." + k), f1 = v => fr(v, 1), f2 = v => fr(v, 2), tx = id => pct(r.V.find(v => v.id === id).taux);
+    if (I.P) { const P = I.P, l = etalee(P); h3(c("t0")); li("diffusion", `L<sub>d</sub> = a + ${P.mur === "maconnerie" ? "H" : "2 H"} ${P.mur === "seul" ? "/ 3" : "tan 30°"}${l > r.Ld + 1e-9 ? `, limitée à 2 c` : ""}`, `${f2(P.a)} + 2 × ${f2(hauteurDiffusion(P))} × ${fr(PENTE[P.mur], 3)} = ${f2(l)} m`, `${f2(r.Ld)} m`); li("ajout", "P / L<sub>d</sub>, ajouté à N<sub>G</sub> et à N<sub>Q</sub>", `${f1(P.G)} / ${f2(r.Ld)} = ${f1(P.G / r.Ld)} ; ${f1(P.Q)} / ${f2(r.Ld)} = ${f1(P.Q / r.Ld)}`, `${f1(r.Nser)} kN/m`); }
     h3(c("t1"));
-    li(c("semelle"), "25 B h", `25 × ${f2(I.B)} × ${f2(I.h)}`, `${f1(r.pp)} kN/m`);
-    li(c("terre"), "18 (B − t) h<sub>t</sub>", `18 × ${f2(I.B - I.t)} × ${f2(I.ht)}`, `${f1(r.terre)} kN/m`);
-    li(c("pression"), "p = (N<sub>G</sub> + N<sub>Q</sub> + poids) / B", `(${f1(r.Nser)} + ${f1(r.pp + r.terre)}) / ${f2(I.B)}`, `${f1(r.p)} kPa`);
-    if (I.ex) li(c("excentre"), "1 − 2 e / B ≥ 1/2, avec e = e<sub>mur</sub> N / (N + poids)", `e = ${f1(r.e * 100)} cm ; 1 − 2 e / B = ${f2(r.ie)}`, tx("E"));
+    li("semelle", "25 B h", `25 × ${f2(I.B)} × ${f2(I.h)}`, `${f1(r.pp)} kN/m`);
+    li("terre", "18 (B − t) h<sub>t</sub>", `18 × ${f2(I.B - I.t)} × ${f2(I.ht)}`, `${f1(r.terre)} kN/m`);
+    li("pression", "p = (N<sub>G</sub> + N<sub>Q</sub> + poids) / B", `(${f1(r.Nser)} + ${f1(r.pp + r.terre)}) / ${f2(I.B)}`, `${f1(r.p)} kPa`);
+    if (I.ex) li("excentre", "1 − 2 e / B ≥ 1/2, avec e = e<sub>mur</sub> N / (N + poids)", `e = ${f1(r.e * 100)} cm ; 1 − 2 e / B = ${f2(r.ie)}`, tx("E"));
     derouleSol(t, r, tab, C.methode, E);
     h3(c("t2"));
-    li(c("elu"), "N<sub>Ed</sub> = 1,35 N<sub>G</sub> + 1,5 N<sub>Q</sub>", `1,35 × ${f1(r.NG)} + 1,5 × ${f1(r.NQ)} ; sous la semelle : ${f1(r.pd)} kPa`, `${f1(r.NEd)} kN/m`);
-    if (I.nue) li(c("nue"), "3 σ<sub>gd</sub> (a / 0,85 h)² ≤ f<sub>ctd,pl</sub> (12.9.3)", `a = ${f2(r.deb)} m ; h = ${f2(I.h)} m ; ${f2(r.C.a)} / ${f2(r.C.b)} MPa`, tx("C"));
-    else if (r.rigide) { li(c("rigide"), "d ≥ (B − t) / 4", `${f1(I.d * 100)} ≥ ${f1(r.deb * 50)} cm`, c("oui")); li(c("traction"), "T = p<sub>d</sub> B (B − t) / (8 d)", `${f1(r.pd)} × ${f2(I.B)} × ${f2(I.B - I.t)} / (8 × ${f2(I.d)})`, `${f1(r.Td)} kN/m`); li(c("aciers"), "T / (A<sub>s</sub> f<sub>yd</sub>)", `${f2(I.As * 1e4)} cm²/m × ${fr(r.fyd, 0)} MPa = ${f1(r.Rd)} kN/m`, tx("X")); }
-    else { li(c("rigide"), "d ≥ (B − t) / 4", `${f1(I.d * 100)} < ${f1(r.deb * 50)} cm`, c("non")); li(c("flexion"), "M<sub>Ed</sub> = p<sub>d</sub> l² / 2, l = débord + 0,15 t", `l = ${f2(r.M.l)} m ; ${f1(r.M.MEd)} / ${f1(r.M.R.MRd)} kN·m/m`, tx("M")); li(c("tranchant"), "V<sub>Ed</sub> / V<sub>Rd,c</sub>, à d du mur (6.2.2)", `${f1(r.T.VEd)} / ${f1(r.T.v.VRd)} kN/m`, tx("V")); }
-    h3(c("t3")); if (G) li(c("necessaire"), "p − q<sub>0</sub> ≤ i<sub>e</sub> q<sub>net</sub> / 2,76, ou p ≤ pression admissible", `${f2(G.B0)} m`, `${f2(G.B)} m`);
-    if (Z) { li(c("minimum"), "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) d (9.2.1.1)", `d = ${f1(I.d * 100)} cm`, `${f2(Z.min * 1e4)} cm²/m`); li(c("requise"), r.rigide ? "max(T / f<sub>yd</sub> ; minimum)" : "M<sub>Rd</sub> ≥ M<sub>Ed</sub> et V<sub>Rd,c</sub> ≥ V<sub>Ed</sub>", Z.choix[0] ? `${t("vues.armatures.pas", { o: Z.choix[0].o, s: ecr(Z.choix[0].s) })} : ${f2(Z.choix[0].A * 1e4)} cm²/m` : "", Z.requis === null ? "—" : `${f2(Z.requis * 1e4)} cm²/m`); }
+    li("elu", "N<sub>Ed</sub> = 1,35 N<sub>G</sub> + 1,5 N<sub>Q</sub>", `1,35 × ${f1(r.NG)} + 1,5 × ${f1(r.NQ)} ; sous la semelle : ${f1(r.pd)} kPa`, `${f1(r.NEd)} kN/m`);
+    if (I.nue) li("nue", "3 σ<sub>gd</sub> (a / 0,85 h)² ≤ f<sub>ctd,pl</sub> (12.9.3)", `a = ${f2(r.deb)} m ; h = ${f2(I.h)} m ; ${f2(r.C.a)} / ${f2(r.C.b)} MPa`, tx("C"));
+    else if (r.rigide) { li("rigide", "d ≥ (B − t) / 4", `${f1(I.d * 100)} ≥ ${f1(r.deb * 50)} cm`, c("oui")); li("traction", "T = p<sub>d</sub> B (B − t) / (8 d)", `${f1(r.pd)} × ${f2(I.B)} × ${f2(I.B - I.t)} / (8 × ${f2(I.d)})`, `${f1(r.Td)} kN/m`); li("aciers", "T / (A<sub>s</sub> f<sub>yd</sub>)", `${f2(I.As * 1e4)} cm²/m × ${fr(r.fyd, 0)} MPa = ${f1(r.Rd)} kN/m`, tx("X")); }
+    else { li("rigide", "d ≥ (B − t) / 4", `${f1(I.d * 100)} < ${f1(r.deb * 50)} cm`, c("non")); li("flexion", "M<sub>Ed</sub> = p<sub>d</sub> l² / 2, l = débord + 0,15 t", `l = ${f2(r.M.l)} m ; ${f1(r.M.MEd)} / ${f1(r.M.R.MRd)} kN·m/m`, tx("M")); li("tranchant", "V<sub>Ed</sub> / V<sub>Rd,c</sub>, à d du mur (6.2.2)", `${f1(r.T.VEd)} / ${f1(r.T.v.VRd)} kN/m`, tx("V")); }
+    h3(c("t3")); if (G) li("necessaire", "p − q<sub>0</sub> ≤ i<sub>e</sub> q<sub>net</sub> / 2,76, ou p ≤ pression admissible", `${f2(G.B0)} m`, `${f2(G.B)} m`);
+    if (Z) { li("minimum", "max(0,26 f<sub>ctm</sub> / f<sub>yk</sub> ; 0,0013) d (9.2.1.1)", `d = ${f1(I.d * 100)} cm`, `${f2(Z.min * 1e4)} cm²/m`); li("requise", r.rigide ? "max(T / f<sub>yd</sub> ; minimum)" : "M<sub>Rd</sub> ≥ M<sub>Ed</sub> et V<sub>Rd,c</sub> ≥ V<sub>Ed</sub>", Z.choix[0] ? `${t("vues.armatures.pas", { o: Z.choix[0].o, s: ecr(Z.choix[0].s) })} : ${f2(Z.choix[0].A * 1e4)} cm²/m` : "", Z.requis === null ? "—" : `${f2(Z.requis * 1e4)} cm²/m`); }
     $("calcul").innerHTML = html();
   }
   return {

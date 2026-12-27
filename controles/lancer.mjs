@@ -2,7 +2,7 @@
 // « node controles/lancer.mjs --figer » réécrit les témoins (temoins.json) : seulement après un changement voulu, contrôlé et expliqué dans le commit.
 // 1. Cas de référence : controles/cas.json, entrées et résultats attendus, avec leur source. 2. Invariants : ce qui doit rester vrai pour toute donnée, sur des cas tirés au hasard et aux limites. 3. Témoins : tous les taux de l'exemple d'ouverture de chaque page, dans chaque mode ; ils ne prouvent pas qu'un calcul est juste, ils empêchent qu'il change sans qu'on le voie.
 import { readFileSync, writeFileSync } from "node:fs";
-import { registerHooks } from "node:module";
+import "./lignes.mjs";                                                  // import des .json, comme dans le site
 import * as m from "../src/calcul/moteur.js";
 import * as poutre from "../src/calcul/moteur-poutre.js";
 import * as filante from "../src/calcul/moteur-filante.js";
@@ -75,10 +75,6 @@ for (let i = 0; i < 500; i++) {
 noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5, mur: "seul" }), 1.867, .001); noter("Mur", "2,5 m, appui de 20 cm, armé", m.longueur({ a: .2, H: 2.5, mur: "arme" }), 3.087, .001); noter("Mur", "2,5 m, appui de 20 cm, maçonnerie", m.longueur({ a: .2, H: 2.5, mur: "maconnerie" }), 1.643, .001);
 
 // ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
-registerHooks({ load: (url, ctx, suite) => {                             // comme Vite : un .json s'importe sans attribut, clé par clé
-  if (!url.endsWith(".json")) return suite(url, ctx);
-  const d = JSON.parse(readFileSync(new URL(url), "utf8")), cles = Array.isArray(d) ? [] : Object.keys(d).filter(k => /^[A-Za-z_]\w*$/.test(k)); return { format: "module", shortCircuit: true, source: `const d = ${JSON.stringify(d)}; export default d; ${cles.map(k => `const _${k} = d.${k}; export { _${k} as ${k} };`).join(" ")}` };
-} });
 {
   const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
   for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
@@ -111,6 +107,16 @@ registerHooks({ load: (url, ctx, suite) => {                             // comm
   { const D = { n: 2, cotes: 2, gt: 1, qt: 2, plus: 0, hm: 2.5, gm: 3, type: "seul", c: 5 }, Q = { g: 3, q: 4, L: 5, pose: [], large: 1 }, ent = O.surMur(Q, D).NQ, psi = O.surMur(Q, { ...D, psi: [.7, .5] }); noter("Descente", "planchers et neige en entier (kN/m)", ent, 2 * 4 * 5 + 2 * 5, 1e-9); noter("Descente", "planchers entiers, neige × 0,5 (kN/m)", psi.NQ, 45, 1e-9); noter("Descente", "au pied, niveau par niveau (kN/m)", O.niveaux(psi, { ...D, psi: [.7, .5] }).at(-1).cQ, 45, 1e-9); }
   const po = (await page("poteau", {})).I, X = (M, NG) => P.verifier({ ...po, M, NG, NQ: 600 }); for (let i = 0; i < 300; i++) { const M = al(5, 80), g = al(5, 400), r = X(M, g), seul = P.verifier({ ...po, M, NG: g, NQ: -(m.GG - 1) / m.GQ * (g + r.pp) }).V[0].taux; n++; vrai("Poteau", "le cas du poids seul à 1,0 est couvert", r.V[0].taux >= seul * (1 - 1e-6), `${r.V[0].taux} contre ${seul} ; M ${M}, G ${g}`); }
   const fi = (await page("filante", {})).I; for (let i = 0; i < 300; i++) { const I = { ...fi, ex: al(.01, .2) * fi.B, ht: al(.1, 2), terrain: { methode: "pressio", nature: "argile", pl: .8, EM: 8, al: .67, encastre: false } }, r = filante.verifier(I), u = r.V.find(v => v.id === "U"), W = r.pp + r.terre, NEd = r.NEd, e = I.ex * NEd / (NEd + W), ie = 1 - 2 * e / I.B, p = (NEd + W) / I.B; n++; vrai("Semelle filante", "poids favorable à 1,0 couvert", !u || ie < .02 || u.taux >= (p - r.G.q0) / (ie * r.G.rELU) * (1 - 1e-9), `${u?.taux}`); }
+}
+
+// ---- 8. Journal du calcul de la poutre : chaque étape refaite d'après sa formule écrite, puis l'équilibre de la section
+{
+  let faites = 0; for (let i = 0; i < 1500; i++) {
+    const h = al(.2, 1), b = al(.12, .5), te = i % 2, d = h - al(.03, .06), phi = [.012, .016, .02, .025][i % 4], nb = 2 + i % 5, I = { mode: i % 3 ? "repartie" : "ponctuelle", L: al(2, 10), b, h, hf: te ? al(.08, .16) : 0, beff: te ? b + al(.2, 1.5) : 0, n: nb, phi, As: nb * Math.PI * phi ** 2 / 4, d, cg: +(i % 5 === 0), cd: 0, Ash: i % 5 ? 0 : 2e-4, dh: d, na: nb, la: al(.1, .5), Asp: i % 7 ? 0 : 3e-4, dp: h + .02, Asw: 1e-4, s: al(.08, .4), fck: al(15, 50), fyk: 500, g: al(0, 20), q: al(0, 30), Q: al(0, 100), x: 1, psi2: .3 };
+    const r = poutre.verifier(I), e = poutre.equilibre(r); n++; vrai("Poutre", "le béton comprimé équilibre l'acier", Math.abs(e.Fc / e.Fs - 1) < 1e-9, `${e.Fc} contre ${e.Fs} kN`);
+    for (const p of poutre.journal(I, r)) { if (!p.refaire) continue; faites++; const v = [].concat(p.refaire()); n++; vrai("Poutre", `journal, étape ${p.cle}`, v.every((x, j) => Math.abs(x - p.res[j][0]) <= 1e-9 * Math.max(1, Math.abs(x))), `${v} au lieu de ${p.res.map(x => x[0])}`); }
+  }
+  vrai("Poutre", "journal", faites > 15000, `${faites} étapes refaites`);
 }
 
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);

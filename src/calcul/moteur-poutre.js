@@ -21,7 +21,7 @@ export function verifier(I, k = 1, o = {}) {
     const calcul = (Q, q, x) => verifier({ ...I, mode: "ponctuelle", Q, q, x }, 1, { n: 120, sansFleche: true, mobile: true }).V;
     if (I.chariot) V.push(...resume("h", [L / 2, ROUE / 2].map(x => calcul(I.chariot.phi * I.chariot.axe, q, x)))); if (I.Qk > 0 && !o.sansQk) V.push(...resume("k", [L / 2, CARRE / 2].map(x => calcul(I.Qk, 0, x))));
   }
-  const r = { V, H, souple, VRc, Ma, K, As, dm, te, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
+  const r = { V, H, souple, VRc, Ma, K, As, dm, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
   if (!o.sansFleche) {
     const perim = beff + (te ? beff - I.b : 0) + 2 * (I.h - hf) + (te ? 0 : I.b), h0 = 2 * (beff * hf + I.b * (I.h - hf)) / perim * 1000;   // te : dessus et dessous de dalle, joues, sans le dessous de l'âme
     const phi = fluage(I.fck, h0), E = Ecm / (1 + phi), hs = te ? hf : 0;
@@ -32,6 +32,44 @@ export function verifier(I, k = 1, o = {}) {
   qualifier(V, [[I.fck < FCK_MIN, null, "hors", "beton"], [!R.plast || As < asMin(fctm, I.fyk, I.b, dm), ["M"], "hors"], [cadresFaibles(I.Asw, I.s, I.b, I.d, I.fck, I.fyk), ["V"], "hors"], [lisses(I), [K ? "K" : "V"], "nonv", I.barre]]);
   return r;
 }
+// Journal du calcul, lu par la page, par la note et par les contrôles. Une étape : { cle (nom : calcul.cle ; règle : textes/0-regles.md), f (formule), app (application, {x} : valeur de e), e : { x: [valeur, décimales] }, res : [[valeur, décimales, unité]], refaire }
+// « refaire » recalcule le résultat d'après la formule écrite, sans passer par « verifier » : controles/lancer.mjs compare les deux sur des poutres tirées au hasard.
+export function journal(I, r) {
+  const v = id => r.V.find(x => x.id === id), taux = id => [[v(id).taux, 2, "taux"]], P = I.mode === "ponctuelle", R = r.R, T = r.T, K = r.K, l = [];
+  const pas = (cle, f, app, e, res, refaire) => l.push({ cle, f, app, e, res, refaire }), titre = t => l.push({ titre: t });
+  const rapport = (cle, f, id, a, b, d = 1, u = "") => pas(cle, f, `{a} / {b}${u}`, { a: [a, d], b: [b, d] }, taux(id), () => a / b);
+  titre("t1");
+  pas("poids", r.te ? "25 b (h − h<sub>f</sub>)" : "25 b h", `25 × {b} × {h}${I.Asp ? ", et le béton ajouté sous la poutre" : ""}`, { b: [I.b, 2], h: [I.h - r.hf, 2] }, [[r.pp, 2, "kN/m"]], I.Asp ? null : () => 25 * I.b * (I.h - r.hf));
+  pas("permanent", "g<sub>tot</sub>", "{p} + {g}", { p: [r.pp, 2], g: [I.g, 2] }, [[r.g, 2, "kN/m"]], () => r.pp + I.g);
+  if (P) pas("moment", "M<sub>Ed</sub>, avec 1,35 g<sub>tot</sub> + 1,5 q et 1,5 Q", "{u} kN/m sur {L} m, et {Q} kN à {x} m", { u: [r.elu.u, 1], L: [I.L, 2], Q: [GQ * r.Q, 1], x: [I.x, 2] }, [[r.MEd, 1, "kN·m"]]);
+  else pas("moment", `M<sub>Ed</sub> = (1,35 g<sub>tot</sub> + 1,5 q) L² / 8${r.Ma > 0 ? ", moins la part des appuis" : ""}`, `{u} × {L}² / 8${r.Ma > 0 ? " = {m} kN·m, moins la part des chapeaux" : ""}`, { u: [r.elu.u, 1], L: [I.L, 2], m: [r.elu.u * I.L ** 2 / 8, 1] }, [[r.MEd, 1, "kN·m"]], r.Ma > 0 ? null : () => (GG * r.g + GQ * r.q) * I.L ** 2 / 8);
+  pas("tranchant", "V<sub>Ed</sub>, à l'appui le plus chargé", "", {}, [[r.VEd, 1, "kN"]], P || r.Ma > 0 ? null : () => (GG * r.g + GQ * r.q) * I.L / 2);
+  titre("t2");
+  pas("resistances", "f<sub>cd</sub> = f<sub>ck</sub> / 1,5 ; f<sub>yd</sub> = f<sub>yk</sub> / 1,15", "{c} / 1,5 ; {s} / 1,15", { c: [I.fck, 1], s: [I.fyk, 0] }, [[r.fcd, 1, "MPa"], [r.fyd, 0, "MPa"]], () => [I.fck / 1.5, I.fyk / 1.15]);
+  pas("section", "A<sub>s</sub> = n π Ø² / 4", `{n} Ø {o}${I.Asp ? " + {p} cm² ajoutés ; d moyen {dm} cm" : ""}`, { n: [I.n, 0], o: [I.phi * 1000, 1], p: [(I.Asp || 0) * 1e4, 2], dm: [r.dm * 100, 1] }, [[r.As * 1e4, 2, "cm²"]], () => (I.n * Math.PI * I.phi ** 2 / 4 + (I.Asp || 0)) * 1e4);
+  pas("axe", "0,8 x b f<sub>cd</sub> = A<sub>s</sub> σ<sub>s</sub>", `x / d = {k}${R.ame ? " ; béton comprimé jusque dans l'âme" : ""}`, { k: [R.xd, 2] }, [[R.x * 100, 1, "cm"]], R.ame ? () => ((R.F - (r.beff - I.b) * r.hf * r.fcd * 1000) / (.8 * I.b * r.fcd * 1000)) * 100 : () => R.F / (.8 * r.beff * r.fcd * 1000) * 100);
+  pas("sigma", "σ<sub>s</sub> = min(f<sub>yd</sub> ; 0,0035 E<sub>s</sub> (d − x) / x)", "min({f} ; 0,0035 × 200 000 × ({d} − {x}) / {x})", { f: [r.fyd, 0], d: [r.dm, 3], x: [R.x, 3] }, [[R.sig, 0, "MPa"]], () => Math.min(r.fyd, .0035 * ES * (r.dm - R.x) / R.x));
+  pas("bras", R.ame ? "z, entre l'acier et la résultante du béton" : "z = d − 0,4 x", R.ame ? "" : "{d} − 0,4 × {x}", { d: [r.dm, 3], x: [R.x, 3] }, [[R.z, 3, "m"]], R.ame ? null : () => r.dm - .4 * R.x);
+  pas("mrd", "M<sub>Rd</sub> = A<sub>s</sub> σ<sub>s</sub> z", "{A} cm² × {s} MPa × {z} m", { A: [r.As * 1e4, 2], s: [R.sig, 0], z: [R.z, 3] }, [[R.MRd, 1, "kN·m"]], () => r.As * R.sig * 1000 * R.z);
+  if (r.Ma > 0) pas("chapeaux", "M<sub>a</sub> = min(M<sub>Rd</sub> des chapeaux ; la moitié du moment sans continuité)", "M<sub>Rd</sub> des chapeaux : {m} kN·m ; x / d = {k}", { m: [r.H.MRd, 1], k: [r.H.xd, 2] }, [[r.Ma, 1, "kN·m"]]);
+  rapport("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", "M", r.MEd, R.MRd);
+  titre("t3");
+  pas("cadres", "V<sub>Rd,s</sub> = (A<sub>sw</sub> / s) 0,9 d f<sub>yd</sub> × 2,5", "{A} cm² / {s} m × 0,9 × {d} m × {f} MPa × 2,5", { A: [I.Asw * 1e4, 2], s: [I.s, 2], d: [I.d, 3], f: [r.fyd, 0] }, [[T.VRds, 1, "kN"]], () => I.Asw / I.s * .9 * I.d * r.fyd * 1000 * 2.5);
+  pas("bielles", "V<sub>Rd,max</sub> = b 0,9 d ν<sub>1</sub> f<sub>cd</sub> / (2,5 + 0,4), ν<sub>1</sub> = 0,6 (1 − f<sub>ck</sub> / 250)", "{b} m × 0,9 × {d} m × {n} × {f} MPa / 2,9", { b: [I.b, 3], d: [I.d, 3], n: [.6 * (1 - I.fck / 250), 3], f: [r.fcd, 2] }, [[T.VRdmax, 1, "kN"]], () => I.b * .9 * I.d * .6 * (1 - I.fck / 250) * r.fcd * 1000 / 2.9);
+  rapport("effort_tranchant", "V<sub>Ed</sub> / min(V<sub>Rd,s</sub> ; V<sub>Rd,max</sub>)", "V", r.VEd, T.VRd);
+  if (K) {
+    pas("ancrer", "F<sub>Ed</sub> = V<sub>Ed</sub> cot θ / 2 (9.2.1.4)", "cot θ = {c}", { c: [K.cot, 2] }, [[K.F, 1, "kN"]]);
+    pas("longueur", "l<sub>bd</sub> = Ø σ<sub>sd</sub> / (4 f<sub>bd</sub>), au moins l<sub>b,min</sub> (8.4.4)", "σ<sub>sd</sub> = {s} MPa ; f<sub>bd</sub> = {f} MPa ; {l} cm pour {a}", { s: [K.sig, 0], f: [K.fbd, 2], l: [K.lbd * 100, 0], a: [I.la * 100, 0] }, taux("K"), () => Math.max(Math.max(I.crosse ? .7 * I.phi * K.sig / (4 * K.fbd) : I.phi * K.sig / (4 * K.fbd), K.lmin) / I.la, K.sig / r.fyd));
+  }
+  if (!r.f) return l;
+  titre("t4");
+  pas("module", "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", "{E} / (1 + {p})", { E: [r.Ecm, 0], p: [r.phi, 2] }, [[r.E / 1000, 1, "GPa"]], () => r.Ecm / (1 + r.phi) / 1000);
+  pas("fissuration", "M<sub>cr</sub> = f<sub>ctm</sub> I<sub>1</sub> / (h − x<sub>1</sub>)", "f<sub>ctm</sub> = {f} MPa", { f: [r.fctm, 2] }, [[r.Mcr, 1, "kN·m"]]);
+  rapport("totale", "L / 250", "F", r.f.max, r.f.l250, 1, " mm"); rapport("ajoutee", "L / 500", "A", r.f.ajout, r.f.l500, 1, " mm");
+  return l;
+}
+// Contrôle interne de la flexion : résultante du béton comprimé contre traction de l'acier (kN)
+export const equilibre = r => { const R = r.R, f = r.fcd * 1000; return { Fc: R.ame ? (r.beff - r.bw) * r.hf * f + .8 * R.x * r.bw * f : .8 * R.x * r.beff * f, Fs: r.As * R.sig * 1000 }; };
 export function admissible(I) {
   const J = { ...I, [I.mode === "ponctuelle" ? "Q" : "q"]: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, n: 240, sansQk: true }).V, 20);
   return { resistance: max(true), tout: max(false) };

@@ -154,7 +154,8 @@ calcul:
   t2: "2. Flexion (6.1)"
   resistances: "Résistances de calcul"
   section: "Section d'acier relevée"
-  axe: "Axe neutre et bras de levier"
+  axe: "Axe neutre"
+  bras: "Bras de levier"
   sigma: "Contrainte de l'acier"
   mrd: "Moment résistant"
   chapeaux: "Moment repris par les appuis"
@@ -226,7 +227,7 @@ On divise d'abord les résistances par un coefficient de sécurité.
 
 Le béton comprimé en haut équilibre les barres tendues en bas. On en tire la hauteur comprimée x, puis le bras de levier z, la distance entre les deux forces.
 
-[formule] Axe neutre et bras de levier | x = A<sub>s</sub> σ<sub>s</sub> / (0,8 b f<sub>cd</sub>) &nbsp;&nbsp; z = d − 0,4 x
+[formule] Axe neutre | x = A<sub>s</sub> σ<sub>s</sub> / (0,8 b f<sub>cd</sub>) &nbsp;&nbsp; z = d − 0,4 x
 
 [formule] Contrainte de l'acier | σ<sub>s</sub> = le plus petit de f<sub>yd</sub> et de 0,0035 × 200 000 × (d − x) / x, en MPa (3.1.7 et 6.1)
 

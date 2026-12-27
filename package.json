@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "controle": "node controles/lancer.mjs"
+    "controle": "node controles/lancer.mjs && node controles/affichage.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "5.3.1",

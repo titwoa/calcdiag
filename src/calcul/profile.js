@@ -44,34 +44,34 @@ export default ({ $, t, C, recalculer }) => {
     $("choix").innerHTML = `<table class="grandeurs"><tr>${["serie", "profil", "masse", "taux"].map(k => `<th>${v(k)}</th>`).join("")}</tr><tr><td><b>${v("releve")}</b></td><td><b>${nomProfil(t, E)}</b></td><td>${masse(ici)} kg/m</td><td class="${classe(m) === "non" ? "nok" : "ok"}">${pct(m)}</td></tr>${Z.map(z => `<tr><td>${z.serie}</td>${z.p ? `<td>${z.p.nom}</td><td>${fr(z.m, 0)} kg/m</td><td class="ok">${pct(z.taux)}</td>` : `<td colspan="3">${v("aucun")}</td>`}</tr>`).join("")}</table><p class="aide">${v("note")}</p>`;
   }
   function deroule(I, r) {
-    const { h3, li, html } = tableau(), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), P = r.pieds.length, cl = r.C.classe, S = r.S;
+    const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), P = r.pieds.length, cl = r.C.classe, S = r.S;
     h3(c("t1"));
-    li(c("poids"), "77 A", `77,0 × ${fr(S.A * 1e4, 1)} cm²`, `${f2(S.g)} kN/m`);
-    li(c("moment"), P ? "M<sub>Ed</sub>, avec 1,35 g + 1,5 q et 1,5 Q" : "M<sub>Ed</sub> = (1,35 g + 1,5 q) L² / 8", P ? `${f1(r.elu.u)} kN/m sur ${f2(I.L)} m, et ${r.pieds.map(x => `${f1(r.F)} kN à ${f2(x)} m`).join(", ")}` : `${f1(r.elu.u)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
-    li(c("tranchant"), "V<sub>Ed</sub>, à l'appui le plus chargé", "", `${f1(r.VEd)} kN`);
+    li("poids", "77 A", `77,0 × ${fr(S.A * 1e4, 1)} cm²`, `${f2(S.g)} kN/m`);
+    li("moment", P ? "M<sub>Ed</sub>, avec 1,35 g + 1,5 q et 1,5 Q" : "M<sub>Ed</sub> = (1,35 g + 1,5 q) L² / 8", P ? `${f1(r.elu.u)} kN/m sur ${f2(I.L)} m, et ${r.pieds.map(x => `${f1(r.F)} kN à ${f2(x)} m`).join(", ")}` : `${f1(r.elu.u)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
+    li("tranchant", "V<sub>Ed</sub>, à l'appui le plus chargé", "", `${f1(r.VEd)} kN`);
     h3(c("t2"));
-    li(c("epsilon"), "ε = √(235 / f<sub>y</sub>)", `f<sub>y</sub> = ${f0(I.fy)} MPa (tableau 3.1)`, f2(r.C.e));
-    li(c("semelle"), "c / t<sub>f</sub> ≤ 9 ε ; 10 ε ; 14 ε", `${f1(r.C.cs)} pour ${[9, 10, 14].map(x => f1(x * r.C.e)).join(" ; ")}`, `${c("classe")} ${r.C.semelle}`);
-    li(c("ame"), "c / t<sub>w</sub> ≤ 72 ε ; 83 ε ; 124 ε", `${f1(r.C.ca)} pour ${[72, 83, 124].map(x => f1(x * r.C.e)).join(" ; ")}`, `${c("classe")} ${r.C.ame}`);
+    li("epsilon", "ε = √(235 / f<sub>y</sub>)", `f<sub>y</sub> = ${f0(I.fy)} MPa (tableau 3.1)`, f2(r.C.e));
+    li("semelle", "c / t<sub>f</sub> ≤ 9 ε ; 10 ε ; 14 ε", `${f1(r.C.cs)} pour ${[9, 10, 14].map(x => f1(x * r.C.e)).join(" ; ")}`, `${c("classe")} ${r.C.semelle}`);
+    li("ame", "c / t<sub>w</sub> ≤ 72 ε ; 83 ε ; 124 ε", `${f1(r.C.ca)} pour ${[72, 83, 124].map(x => f1(x * r.C.e)).join(" ; ")}`, `${c("classe")} ${r.C.ame}`);
     h3(c("t3"));
-    li(c("flexion_resistante"), `M<sub>c,Rd</sub> = W<sub>${cl < 3 ? "pl" : "el"},y</sub> f<sub>y</sub> / γ<sub>M0</sub>`, `${f0((cl < 3 ? S.Wpl : S.Wel) * 1e6)} cm³ × ${f0(I.fy)} MPa`, `${f1(r.Mc)} kN·m`);
-    li(c("flexion"), "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(r.V[0].a)} / ${f1(r.MRd)}`, tx("M"));
-    li(c("tranchant_resistant"), "V<sub>pl,Rd</sub> = A<sub>v</sub> f<sub>y</sub> / (√3 γ<sub>M0</sub>)", `${f1(S.Av * 1e4)} cm² × ${f0(I.fy)} / √3`, `${f1(r.Vpl)} kN`);
-    li(c("effort_tranchant"), "V<sub>Ed</sub> / V<sub>pl,Rd</sub>", `${f1(r.VEd)} / ${f1(r.Vpl)}`, tx("V"));
+    li("flexion_resistante", `M<sub>c,Rd</sub> = W<sub>${cl < 3 ? "pl" : "el"},y</sub> f<sub>y</sub> / γ<sub>M0</sub>`, `${f0((cl < 3 ? S.Wpl : S.Wel) * 1e6)} cm³ × ${f0(I.fy)} MPa`, `${f1(r.Mc)} kN·m`);
+    li("flexion", "M<sub>Ed</sub> / M<sub>Rd</sub>", `${f1(r.V[0].a)} / ${f1(r.MRd)}`, tx("M"));
+    li("tranchant_resistant", "V<sub>pl,Rd</sub> = A<sub>v</sub> f<sub>y</sub> / (√3 γ<sub>M0</sub>)", `${f1(S.Av * 1e4)} cm² × ${f0(I.fy)} MPa / √3`, `${f1(r.Vpl)} kN`);
+    li("effort_tranchant", "V<sub>Ed</sub> / V<sub>pl,Rd</sub>", `${f1(r.VEd)} / ${f1(r.Vpl)}`, tx("V"));
     h3(c("t4"));
-    if (r.D.Mcr === Infinity) li(c("tenue"), "χ<sub>LT</sub> = 1", "", "1,00");
+    if (r.D.Mcr === Infinity) li("tenue", "χ<sub>LT</sub> = 1", "", "1,00");
     else {
-      li(c("critique"), C.tenue === "points" && I.Lc < I.L ? "M<sub>cr</sub>, sur L<sub>c</sub>, moment uniforme" : "M<sub>cr</sub>, par l'énergie, charge en haut du profilé", `longueur ${f2(C.tenue === "points" ? Math.min(I.Lc, I.L) : I.L)} m`, `${f1(r.D.Mcr)} kN·m`);
-      li(c("elancement"), "λ<sub>LT</sub> = √(W<sub>y</sub> f<sub>y</sub> / M<sub>cr</sub>)", `√(${f1(r.Mc)} / ${f1(r.D.Mcr)})`, f2(r.D.lambda));
-      li(c("reduction"), "χ<sub>LT</sub> = 1 / (Φ + √(Φ² − λ²)) (6.56)", `α<sub>LT</sub> = ${f2(r.D.al)} ; Φ = ${f2(r.D.phi)}`, f2(r.D.chi));
+      li("critique", C.tenue === "points" && I.Lc < I.L ? "M<sub>cr</sub>, sur L<sub>c</sub>, moment uniforme" : "M<sub>cr</sub>, par l'énergie, charge en haut du profilé", `longueur ${f2(C.tenue === "points" ? Math.min(I.Lc, I.L) : I.L)} m`, `${f1(r.D.Mcr)} kN·m`);
+      li("elancement", "λ<sub>LT</sub> = √(W<sub>y</sub> f<sub>y</sub> / M<sub>cr</sub>)", `√(${f1(r.Mc)} / ${f1(r.D.Mcr)})`, f2(r.D.lambda));
+      li("reduction", "χ<sub>LT</sub> = 1 / (Φ + √(Φ² − λ²)) (6.56)", `α<sub>LT</sub> = ${f2(r.D.al)} ; Φ = ${f2(r.D.phi)}`, f2(r.D.chi));
     }
-    li(c("deversement"), "M<sub>Ed</sub> / (χ<sub>LT</sub> M<sub>c,Rd</sub>)", `${f1(r.MEd)} / ${f1(r.MbRd)}`, tx("D"));
+    li("deversement", "M<sub>Ed</sub> / (χ<sub>LT</sub> M<sub>c,Rd</sub>)", `${f1(r.MEd)} / ${f1(r.MbRd)}`, tx("D"));
     h3(c("t5"));
-    const ame = (n, a, id, F) => li(c(n), "F<sub>Ed</sub> / (χ<sub>F</sub> l<sub>y</sub> t<sub>w</sub> f<sub>y</sub> / γ<sub>M1</sub>)", `l<sub>y</sub> = ${f0(a.ly * 1000)} mm ; λ<sub>F</sub> = ${f2(a.lambda)} ; χ<sub>F</sub> = ${f2(a.chi)} ; ${f1(F)} / ${f1(a.FRd)} kN`, tx(id));
-    ame("appui", r.B, "R", r.VEd); if (r.W) { ame("pied", r.W, "W", r.F); li(c("interaction"), "η<sub>2</sub> + 0,8 η<sub>1</sub> ≤ 1,4 (EN 1993-1-5, 7.2)", `${f2(r.F / r.W.FRd)} + 0,8 × ${f2(r.n1)}`, tx("I")); }
+    const ame = (n, a, id, F) => li(n, "F<sub>Ed</sub> / (χ<sub>F</sub> l<sub>y</sub> t<sub>w</sub> f<sub>y</sub> / γ<sub>M1</sub>)", `l<sub>y</sub> = ${f0(a.ly * 1000)} mm ; λ<sub>F</sub> = ${f2(a.lambda)} ; χ<sub>F</sub> = ${f2(a.chi)} ; ${f1(F)} / ${f1(a.FRd)} kN`, tx(id));
+    ame("appui", r.B, "R", r.VEd); if (r.W) { ame("pied", r.W, "W", r.F); li("interaction", "(η<sub>2</sub> + 0,8 η<sub>1</sub>) / 1,4 (EN 1993-1-5, 7.2)", `(${f2(r.F / r.W.FRd)} + 0,8 × ${f2(r.n1)}) / 1,4`, tx("I")); }
     h3(c("t6"));
-    li(c("rigidite"), "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
-    li(c("totale"), `L / ${f0(I.lT)}`, `${f1(r.max)} / ${f1(r.limT)} mm`, tx("F")); li(c("ajoutee"), `L / ${f0(I.lA)}`, `${f1(r.ajout)} / ${f1(r.limA)} mm`, tx("A"));
+    li("rigidite", "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
+    li("totale", `L / ${f0(I.lT)}`, `${f1(r.max)} / ${f1(r.limT)} mm`, tx("F")); li("ajoutee", `L / ${f0(I.lA)}`, `${f1(r.ajout)} / ${f1(r.limA)} mm`, tx("A"));
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {

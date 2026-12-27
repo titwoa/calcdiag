@@ -110,36 +110,36 @@ export default ({ $, t, C, recalculer }) => {
     $("choix").innerHTML = `<div class="table-large"><table class="grandeurs"><tr>${["serie", "renfort", "masse", "pieces", "boulons", "taux"].map(k => `<th>${v(k)}</th>`).join("")}</tr>${ici}${Z.map(z => `<tr><td>${z.serie}, ${v(z.n > 1 ? "deux" : "un")}</td>${z.S ? `<td>${z.n} ${nomS(z.S)}</td>${M(z.m, z.pieces, z.poids)}<td>${z.nf ? `${z.nf} + ${z.nw}` : "—"}</td><td class="ok">${pct(z.taux)}</td>` : `<td colspan="5">${v("aucun")}</td>`}</tr>`).join("")}</table></div><p class="aide">${v("note")}</p>`;
   }
   function deroule(I, r, z) {
-    const { h3, li, html } = tableau(), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), S = r.S, B = I.bois, P = r.X, acier = S?.genre === "U", km = r.km;
+    const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), S = r.S, B = I.bois, P = r.X, acier = S?.genre === "U", km = r.km;
     h3(c("t1"));
-    li(c("poids"), "ρ<sub>m</sub> b h", `${f0(B.rm)} kg/m³ × ${f1(E.b)} × ${f1(E.h)} cm`, `${f2(r.pp)} kN/m`);
-    li(c("permanente"), "g e + poids propre", `${f2(I.g)} × ${f2(I.e)} + ${f2(r.pp)}`, `${f2(r.g)} kN/m`);
-    li(c("moment"), "M<sub>Ed</sub>, avec 1,35 g + 1,5 q", mode === "ponctuelle" ? `et 1,5 × ${f1(I.Q)} kN à ${f2(r.x)} m` : `${f2(r.C.u + r.C.du)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
+    li("poids", "ρ<sub>m</sub> b h", `${f0(B.rm)} kg/m³ × ${f1(E.b)} × ${f1(E.h)} cm`, `${f2(r.pp)} kN/m`);
+    li("permanente", "g e + poids propre", `${f2(I.g)} × ${f2(I.e)} + ${f2(r.pp)}`, `${f2(r.g)} kN/m`);
+    li("moment", "M<sub>Ed</sub>, avec 1,35 g + 1,5 q", mode === "ponctuelle" ? `et 1,5 × ${f1(I.Q)} kN à ${f2(r.x)} m` : `${f2(r.C.u + r.C.du)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
     h3(c("t2"));
-    li(c("kmod"), "k<sub>mod</sub> (tableau 3.1)", `${t("listes.duree.v_" + C.duree)} ; ${t("listes.service.v_" + C.service)}`, f2(km));
-    li(c("rigidite_bois"), "E I", `${f0(r.E)} MPa × ${f0(r.Iw * 1e8)} cm⁴`, `${f0(r.Ew)} kN·m²`);
-    if (S) { li(c("rigidite_renfort"), acier ? "E<sub>s</sub> I<sub>y</sub>" : "E<sub>k</sub> I", `${r.n} × ${acier ? "210 000" : "13 800"} MPa × ${f0(S.I * 1e8)} cm⁴`, `${f0(r.Er)} kN·m²`); li(c("part_debut"), "E<sub>r</sub> I<sub>r</sub> / Σ E I", `${f0(r.Er)} / ${f0(r.Er + r.Ew)}`, `${f0(100 * r.ri)} %`); li(c("part_fin"), "bois divisé par 1 + k<sub>def</sub> (2.3.2.2)", `k<sub>def</sub> = ${f2(r.kd)}`, `${f0(100 * r.rf)} %`); }
+    li("kmod", "k<sub>mod</sub> (tableau 3.1)", `${t("listes.duree.v_" + C.duree)} ; ${t("listes.service.v_" + C.service)}`, f2(km));
+    li("rigidite_bois", "E I", `${f0(r.E)} MPa × ${f0(r.Iw * 1e8)} cm⁴`, `${f0(r.Ew)} kN·m²`);
+    if (S) { li("rigidite_renfort", acier ? "E<sub>s</sub> I<sub>y</sub>" : "E<sub>k</sub> I", `${r.n} × ${acier ? "210 000" : "13 800"} MPa × ${f0(S.I * 1e8)} cm⁴`, `${f0(r.Er)} kN·m²`); li("part_debut", "E<sub>r</sub> I<sub>r</sub> / Σ E I", `${f0(r.Er)} / ${f0(r.Er + r.Ew)}`, `${f0(100 * r.ri)} %`); li("part_fin", "bois divisé par 1 + k<sub>def</sub> (2.3.2.2)", `k<sub>def</sub> = ${f2(r.kd)}`, `${f0(100 * r.rf)} %`); }
     h3(c("t3"));
-    li(c("flexion"), "M / W ≤ k<sub>mod</sub> k<sub>h</sub> f<sub>m,k</sub> / γ<sub>M</sub>", `${f1(r.bM.a * r.W * 1000)} kN·m / ${f0(r.W * 1e6)} cm³ = ${f1(r.bM.a)} ; ${f2(r.bM.k)} × ${f2(r.kh)} × ${f0(B.fm)} / 1,3 = ${f1(r.bM.b)} MPa`, tx("bM"));
-    li(c("cisaillement"), "1,5 V / (0,67 b h) ≤ k<sub>mod</sub> f<sub>v,k</sub> / γ<sub>M</sub>", `${f1(r.bV.v)} kN ; ${f2(r.bV.a)} / ${f2(r.bV.b)} MPa`, tx("bV"));
-    li(c("appui"), "V / (b l<sub>ef</sub>) ≤ k<sub>mod</sub> f<sub>c,90,k</sub> / γ<sub>M</sub>", `l<sub>ef</sub> = ${f1(r.lef * 100)} cm ; ${f2(r.bR.a)} / ${f2(r.bR.b)} MPa`, tx("bR"));
+    li("flexion", "M / W ≤ k<sub>mod</sub> k<sub>h</sub> f<sub>m,k</sub> / γ<sub>M</sub>", `${f1(r.bM.a * r.W * 1000)} kN·m / ${f0(r.W * 1e6)} cm³ = ${f1(r.bM.a)} MPa ; ${f2(r.bM.k)} × ${f2(r.kh)} × ${f0(B.fm)} / 1,3 = ${f1(r.bM.b)} MPa`, tx("bM"));
+    li("cisaillement", "1,5 V / (0,67 b h) ≤ k<sub>mod</sub> f<sub>v,k</sub> / γ<sub>M</sub>", `${f1(r.bV.v)} kN ; ${f2(r.bV.a)} / ${f2(r.bV.b)} MPa`, tx("bV"));
+    li("appui", "V / (b l<sub>ef</sub>) ≤ k<sub>mod</sub> f<sub>c,90,k</sub> / γ<sub>M</sub>", `l<sub>ef</sub> = ${f1(r.lef * 100)} cm ; ${f2(r.bR.a)} / ${f2(r.bR.b)} MPa`, tx("bR"));
     if (S) {
       h3(c("t4"));
-      li(c("renfort_flexion"), acier ? "M / (W<sub>el,y</sub> f<sub>y</sub>)" : "M / (W k<sub>mod</sub> k<sub>h</sub> f<sub>m,k</sub> / 1,2)", `${f1(r.Mr)} / ${f1(r.MrRd)} kN·m`, tx("rM")); li(c("renfort_tranchant"), acier ? "V / (A<sub>vz</sub> f<sub>y</sub> / √3)" : "1,5 V / (b h k<sub>mod</sub> f<sub>v,k</sub> / 1,2)", `${f1(r.Vr)} / ${f1(r.VrRd)} kN`, tx("rV"));
+      li("renfort_flexion", acier ? "M / (W<sub>el,y</sub> f<sub>y</sub>)" : "M / (W k<sub>mod</sub> k<sub>h</sub> f<sub>m,k</sub> / 1,2)", `${f1(r.Mr)} / ${f1(r.MrRd)} kN·m`, tx("rM")); li("renfort_tranchant", acier ? "V / (A<sub>vz</sub> f<sub>y</sub> / √3)" : "1,5 V / (b h k<sub>mod</sub> f<sub>v,k</sub> / 1,2)", `${f1(r.Vr)} / ${f1(r.VrRd)} kN`, tx("rV"));
       h3(c("t5"));
-      li(c("boulon_resistance"), "k<sub>mod</sub> F<sub>v,Rk</sub> / 1,3 (8.2)", `F<sub>v,Rk</sub> = ${f2(r.FRk)} kN par plan, M${C.vis} classe ${nomC(C.clb)}`, `${f2(r.FRd)} kN`); li(c("boulon"), "charge transmise × espacement", `${f2(r.pr)} kN/m × ${f2(r.sbe)} m${r.C.P ? ` + ${f1(r.rf * r.C.P / r.n)} / 2` : ""} = ${f2(r.FB)} kN`, tx("lB"));
-      if (r.Fe && I.R.appui !== "mur") li(c("bouts"), "V du renfort / nombre de boulons", `${f1(r.Vr)} / ${I.R.nbout} = ${f2(r.Fe)} kN`, tx("lE")); li(c("fendage"), "F<sub>90,Rk</sub> = 14 b √(h<sub>e</sub> / (1 − h<sub>e</sub>/h)) (8.4)", `h<sub>e</sub> = ${f1(r.he * r.h * 100)} cm ; ${f2(r.F9)} / ${f2(r.F90)} kN`, tx("lF"));
-      li(c("distances"), "4 d, au bord chargé (tableau 8.4)", `files à ${f0(r.F.haut * 1000)}${r.F.deux ? ` et ${f0(r.F.bas * 1000)}` : ""} mm du dessus ; ${f0(r.F.min * 1000)} pour ${f0(r.F.reel * 1000)} mm`, tx("lD")); h3(c("t6")); li(c("masse"), "masse × longueur", `${f1(S.m)} kg/m × ${f2(r.D.lr)} m = ${f0(r.D.P)} kg`, `${r.D.n} × ${f0(r.D.poids)} kg`);
+      li("boulon_resistance", "k<sub>mod</sub> F<sub>v,Rk</sub> / 1,3 (8.2)", `F<sub>v,Rk</sub> = ${f2(r.FRk)} kN par plan, M${C.vis} classe ${nomC(C.clb)}`, `${f2(r.FRd)} kN`); li("boulon", "charge transmise × espacement", `${f2(r.pr)} kN/m × ${f2(r.sbe)} m${r.C.P ? ` + ${f1(r.rf * r.C.P / r.n)} / 2` : ""} = ${f2(r.FB)} kN`, tx("lB"));
+      if (r.Fe && I.R.appui !== "mur") li("bouts", "V du renfort / nombre de boulons", `${f1(r.Vr)} / ${I.R.nbout} = ${f2(r.Fe)} kN`, tx("lE")); li("fendage", "F<sub>90,Rk</sub> = 14 b √(h<sub>e</sub> / (1 − h<sub>e</sub>/h)) (8.4)", `h<sub>e</sub> = ${f1(r.he * r.h * 100)} cm ; ${f2(r.F9)} / ${f2(r.F90)} kN`, tx("lF"));
+      li("distances", "4 d, au bord chargé (tableau 8.4)", `files à ${f0(r.F.haut * 1000)}${r.F.deux ? ` et ${f0(r.F.bas * 1000)}` : ""} mm du dessus ; ${f0(r.F.min * 1000)} pour ${f0(r.F.reel * 1000)} mm`, tx("lD")); h3(c("t6")); li("masse", "masse × longueur", `${f1(S.m)} kg/m × ${f2(r.D.lr)} m = ${f0(r.D.P)} kg`, `${r.D.n} × ${f0(r.D.poids)} kg`);
       if (P) {
-        li(c("moment_eclisse"), "M du U, au bord de l'éclisse", `éclisse à ${f2(P.z)} m ; V = ${f1(P.V)} kN`, `${f1(P.M)} kN·m`);
-        li(c("section_plats"), "I<sub>net</sub>, trous déduits", `âme ${f0(P.hp)} × ${f0(E.ta)}, aile${P.deux ? "s" : ""} ${f0(S.b * 1000)} × ${f0(E.tp)} mm`, `${f0(P.I / 1e4)} cm⁴`); li(c("plat"), "M y / I<sub>net</sub> ≤ f<sub>y</sub>", `${f0(P.sig)} / ${f0(P.fp)} MPa`, tx("xP")); li(c("plat_tranchant"), "V ≤ A<sub>net</sub> f<sub>y</sub> / (1,5 √3)", `${f1(P.V)} / ${f1(P.VaRd)} kN`, tx("xV"));
-        li(c("effort_aile"), "contrainte moyenne × section nette", `sous l'aile basse${P.deux ? " et sur l'aile haute" : ", rendu par l'âme"}`, `${f1(P.N)} kN`); li(c("boulon_eclisse"), "N / n ≤ min (F<sub>v,Rd</sub> ; F<sub>b,Rd</sub>)", `${f1(P.N)} / ${P.nf} = ${f1(P.F)}, pour ${f1(P.Fvf)} et ${f1(P.Fb)} kN`, tx("xB"));
-        li(c("moment_groupe"), "M<sub>âme</sub> + V a", `${f1(P.Ma / 1000)} + ${f1(P.V)} × ${f0(P.a)} mm`, `${f1(P.Mg / 1000)} kN·m`); li(c("boulon_ame"), "√((N / n + M z / Σr²)² + (V / n + M x / Σr²)²)", `Σr² = ${f0(P.J / 100)} cm² ; ${f1(P.Fa)} / ${f1(P.FaRd)} kN`, tx("xW"));
-        li(c("section_nette"), "M / (W<sub>net</sub> f<sub>y</sub>), trous déduits", `${f1(P.M)} / ${f1(P.MnRd)} kN·m`, tx("xN")); if (P.Fs < Infinity) li(c("glissement"), "μ 0,7 f<sub>ub</sub> A<sub>s</sub> / 1,1 (3.9)", `${f1(P.glisse)} / ${f1(P.Fs)} kN, en service`, tx("xS"));
+        li("moment_eclisse", "M du U, au bord de l'éclisse", `éclisse à ${f2(P.z)} m ; V = ${f1(P.V)} kN`, `${f1(P.M)} kN·m`);
+        li("section_plats", "I<sub>net</sub>, trous déduits", `âme ${f0(P.hp)} × ${f0(E.ta)}, aile${P.deux ? "s" : ""} ${f0(S.b * 1000)} × ${f0(E.tp)} mm`, `${f0(P.I / 1e4)} cm⁴`); li("plat", "M y / I<sub>net</sub> ≤ f<sub>y</sub>", `${f0(P.sig)} / ${f0(P.fp)} MPa`, tx("xP")); li("plat_tranchant", "V ≤ A<sub>net</sub> f<sub>y</sub> / (1,5 √3)", `${f1(P.V)} / ${f1(P.VaRd)} kN`, tx("xV"));
+        li("effort_aile", "contrainte moyenne × section nette", `sous l'aile basse${P.deux ? " et sur l'aile haute" : ", rendu par l'âme"}`, `${f1(P.N)} kN`); li("boulon_eclisse", "N / n ≤ min (F<sub>v,Rd</sub> ; F<sub>b,Rd</sub>)", `${f1(P.N)} / ${P.nf} = ${f1(P.F)}, pour ${f1(P.Fvf)} et ${f1(P.Fb)} kN`, tx("xB"));
+        li("moment_groupe", "M<sub>âme</sub> + V a", `${f1(P.Ma / 1000)} + ${f1(P.V)} × ${f0(P.a)} mm`, `${f1(P.Mg / 1000)} kN·m`); li("boulon_ame", "√((N / n + M z / Σr²)² + (V / n + M x / Σr²)²)", `Σr² = ${f0(P.J / 100)} cm² ; ${f1(P.Fa)} / ${f1(P.FaRd)} kN`, tx("xW"));
+        li("section_nette", "M / (W<sub>net</sub> f<sub>y</sub>), trous déduits", `${f1(P.M)} / ${f1(P.MnRd)} kN·m`, tx("xN")); if (P.Fs < Infinity) li("glissement", "μ 0,7 f<sub>ub</sub> A<sub>s</sub> / 1,1 (3.9)", `${f1(P.glisse)} / ${f1(P.Fs)} kN, en service`, tx("xS"));
       }
     }
-    h3(c(S ? "t7" : "t4b")); li(c("fleche_debut"), "sous g + q, dès la mise en charge", `${f1(r.inst)} / ${f1(r.limI)} mm (L / ${f0(I.lI)})`, tx("wI")); li(c("fleche_finale"), "fluage du bois compris, avec ψ<sub>2</sub> q", `${f1(r.fin)} / ${f1(r.limF)} mm (L / ${f0(I.lF)})`, tx("wF"));
-    if (z.E) li(c("module"), "E × flèche calculée / flèche mesurée", `${f0(I.bois.E)} × ${f1(z.long)} / ${f0(E.fm)}`, `${f0(z.E)} MPa`);
+    h3(c(S ? "t7" : "t4b")); li("fleche_debut", "sous g + q, dès la mise en charge", `${f1(r.inst)} / ${f1(r.limI)} mm (L / ${f0(I.lI)})`, tx("wI")); li("fleche_finale", "fluage du bois compris, avec ψ<sub>2</sub> q", `${f1(r.fin)} / ${f1(r.limF)} mm (L / ${f0(I.lF)})`, tx("wF"));
+    if (z.E) li("module", "E × flèche calculée / flèche mesurée", `${f0(I.bois.E)} × ${f1(z.long)} / ${f0(E.fm)}`, `${f0(z.E)} MPa`);
     derouleUsage(t, { h3, li }, r.V, null, I.Qk); $("calcul").innerHTML = html();
   }
   return {

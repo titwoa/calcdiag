@@ -59,20 +59,20 @@ export default ({ $, t, C, autres = {} }) => {
     $("niveaux").innerHTML = `<table class="grandeurs cumul"><tr>${["niveau", "G", "Q", "cG", "cQ", "ELS", "ELU"].map(k => `<th>${v(k)}</th>`).join("")}</tr>${R.N.map((x, i) => `<tr${i === n - 1 ? ' class="pied"' : ""}><td>${x.nom === "toit" ? v("toit") : v("plancher", { i: x.i })}${i === n - 1 ? ` <span class="num">${v("pied")}</span>` : ""}</td>${[x.G, x.Q, x.cG, x.cQ, x.ELS].map(y => `<td>${f(y)}</td>`).join("")}<td><b>${f(x.ELU)}</b></td></tr>`).join("")}</table><p class="aide">${v("note", { u: R.u })}</p>`;
   }
   function deroule(R, E) {
-    const { h3, li, html } = tableau(), D = R.D, I = R.I, f1 = v => fr(v, 1), f2 = v => fr(v, 2), c = k => t("calcul." + k), u = R.u, n = Math.round(E.n);
+    const { h3, li, html } = tableau(t), D = R.D, I = R.I, f1 = v => fr(v, 1), f2 = v => fr(v, 2), c = k => t("calcul." + k), u = R.u, n = Math.round(E.n);
     h3(c("surface"));
     if (C.chaine === "poteau") {
-      const [fe, fl] = PART[C.place]; li(c("aire"), "S = part × e × L<sub>p</sub>", `${f2(fe)} × ${f2(I.e)} × ${f2(fl)} × ${f2(I.Lp)}`, `${f2(D.S)} m²`);
-      h3(c("permanent")); li(c("planchers"), "n × g × S × majoration", `${n} × ${f2(25 * I.h + I.grev)} × ${f2(D.S)} × ${f2(E.cont)}`, `${f1(D.planchers)} kN`); li(c("poutres"), "n × 25 b (h<sub>p</sub> − h) × L<sub>p</sub> × part", `${n} × ${f2(25 * I.bw * (I.hp - I.h))} × ${f2(I.Lp)} × ${f2(fl)} × ${f2(E.cont)}`, `${f1(D.poutres)} kN`);
-      if (D.toit) li(c("toit"), "g<sub>t</sub> × S", `${f2(E.gt)} × ${f2(D.S)} × ${f2(E.cont)}`, `${f1(D.toit)} kN`); if (D.dessus) li(c("dessus"), "poteaux × 25 b h H", `${D.etages} × ${f1(R.poids)}`, `${f1(D.dessus)} kN`);
+      const [fe, fl] = PART[C.place]; li("aire", "S = part × e × L<sub>p</sub>", `${f2(fe)} × ${f2(I.e)} × ${f2(fl)} × ${f2(I.Lp)}`, `${f2(D.S)} m²`);
+      h3(c("permanent")); li("planchers", "n × g × S × majoration", `${n} × ${f2(25 * I.h + I.grev)} × ${f2(D.S)} × ${f2(E.cont)}`, `${f1(D.planchers)} kN`); li("poutres", "n × 25 b (h<sub>p</sub> − h) × L<sub>p</sub> × part", `${n} × ${f2(25 * I.bw * (I.hp - I.h))} × ${f2(I.Lp)} × ${f2(fl)} × ${f2(E.cont)}`, `${f1(D.poutres)} kN`);
+      if (D.toit) li("toit", "g<sub>t</sub> × S", `${f2(E.gt)} × ${f2(D.S)} × ${f2(E.cont)}`, `${f1(D.toit)} kN`); if (D.dessus) li("dessus", "poteaux × 25 b h H", `${D.etages} × ${f1(R.poids)}`, `${f1(D.dessus)} kN`);
     } else {
-      li(c("largeur"), "portée / 2, de chaque côté qui s'appuie", `${C.cotes} × ${f2(I.L)} / 2`, `${f2(D.S)} m`);
-      h3(c("permanent")); li(c("planchers"), "n × g × largeur", `${n} × ${f2(I.Pm + I.grev)} × ${f2(D.S)}`, `${f1(D.planchers)} kN/m`); li(c("mur"), "n × hauteur × poids du mur", `${n} × ${f2(E.hm)} × ${f2(E.gm)}`, `${f1(D.mur)} kN/m`); if (D.toit) li(c("toit"), "g<sub>t</sub> × largeur", `${f2(E.gt)} × ${f2(D.S)}`, `${f1(D.toit)} kN/m`);
+      li("largeur", "portée / 2, de chaque côté qui s'appuie", `${C.cotes} × ${f2(I.L)} / 2`, `${f2(D.S)} m`);
+      h3(c("permanent")); li("planchers", "n × g × largeur", `${n} × ${f2(I.Pm + I.grev)} × ${f2(D.S)}`, `${f1(D.planchers)} kN/m`); li("mur", "n × hauteur × poids du mur", `${n} × ${f2(E.hm)} × ${f2(E.gm)}`, `${f1(D.mur)} kN/m`); if (D.toit) li("toit", "g<sub>t</sub> × largeur", `${f2(E.gt)} × ${f2(D.S)}`, `${f1(D.toit)} kN/m`);
     }
-    li(c("total_g"), "N<sub>G</sub>", "", `${f1(D.NG)} ${u}`);
-    h3(c("exploitation")); li(c("etalee"), "n × q × S", `${n} × ${f2(I.q)} × ${f2(D.S)}`, `${f1(D.etalee)} ${u}`); if (D.neige) li(c("neige"), "q<sub>t</sub> × S", `${f2(E.qt)} × ${f2(D.S)}`, `${f1(D.neige)} ${u}`);
-    if (D.posee > 0) li(c("posee"), C.chaine === "poteau" ? "chaque pied se partage selon sa distance aux quatre poteaux" : `réaction sur le mur, étalée ${C.mur === "seul" ? "à 1 pour 3 sur la hauteur du mur" : C.mur === "arme" ? "à 30° sur la hauteur du mur" : "à 30° sur la moitié de la hauteur du mur"}${D.pied < D.libre - 1e-9 ? ", limitée par le bout du mur" : ""}`, C.chaine === "poteau" ? "" : `${f1(D.R)} kN sur ${f2(D.pied)} m`, `${f1(D.posee)} ${u}`);
-    li(c("total_q"), "N<sub>Q</sub>", "", `${f1(D.NQ)} ${u}`); if (R.M) li(c("moment"), "M = 0,15 M<sub>travée</sub> (9.2.1.2)", "", `${f1(R.M)} kN·m`);
+    li("total_g", "N<sub>G</sub>", "", `${f1(D.NG)} ${u}`);
+    h3(c("exploitation")); li("etalee", "n × q × S", `${n} × ${f2(I.q)} × ${f2(D.S)}`, `${f1(D.etalee)} ${u}`); if (D.neige) li("neige", "q<sub>t</sub> × S", `${f2(E.qt)} × ${f2(D.S)}`, `${f1(D.neige)} ${u}`);
+    if (D.posee > 0) li("posee", C.chaine === "poteau" ? "chaque pied se partage selon sa distance aux quatre poteaux" : `réaction sur le mur, étalée ${C.mur === "seul" ? "à 1 pour 3 sur la hauteur du mur" : C.mur === "arme" ? "à 30° sur la hauteur du mur" : "à 30° sur la moitié de la hauteur du mur"}${D.pied < D.libre - 1e-9 ? ", limitée par le bout du mur" : ""}`, C.chaine === "poteau" ? "" : `${f1(D.R)} kN sur ${f2(D.pied)} m`, `${f1(D.posee)} ${u}`);
+    li("total_q", "N<sub>Q</sub>", "", `${f1(D.NQ)} ${u}`); if (R.M) li("moment", "M = 0,15 M<sub>travée</sub> (9.2.1.2)", "", `${f1(R.M)} kN·m`);
     $("calcul").innerHTML = html();
   }
   return {

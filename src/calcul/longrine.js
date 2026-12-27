@@ -49,24 +49,24 @@ export default ({ $, t, C, recalculer }) => {
     $("longueurs").innerHTML = SVG(W, y0 + h + 62, s, "Taux de la poutrelle la plus chargée selon la longueur des longrines") + `<p class="aide">${ok ? v("suffit", { l: fr(ok.Lr, 1) }) : v("aucune")}</p>`;
   }
   function deroule(I, r, seul) {
-    const { h3, li, html } = tableau(), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), S = r.S, P = cas => `${f2(cas.u)} kN/m sur ${f2(I.L)} m, et ${cas.P.map(([p, x]) => `${f1(p)} kN à ${f2(x)} m`).join(", ")}`, y = r.files[0], b = I.L - y, EIp = r.Ecm * 1000 * I.I, k1 = 3 * EIp * I.L / (y * b) ** 2;
+    const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), S = r.S, P = cas => `${f2(cas.u)} kN/m sur ${f2(I.L)} m, et ${cas.P.map(([p, x]) => `${f1(p)} kN à ${f2(x)} m`).join(", ")}`, y = r.files[0], b = I.L - y, EIp = r.Ecm * 1000 * I.I, k1 = 3 * EIp * I.L / (y * b) ** 2;
     h3(c("t1"));
-    li(c("raideur"), "k = 3 E<sub>cm</sub> I L / (y² (L − y)²)", `3 × ${f0(EIp)} kN·m² × ${f2(I.L)} / (${f2(y)}² × ${f2(b)}²)`, `${f0(k1)} kN/m`);
-    li(c("rigidite"), "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
-    li(c("poids"), "77 A", `77,0 × ${f1(S.A * 1e4)} cm²`, `${f2(S.g)} kN/m`);
+    li("raideur", "k = 3 E<sub>cm</sub> I L / (y² (L − y)²)", `3 × ${f0(EIp)} kN·m² × ${f2(I.L)} / (${f2(y)}² × ${f2(b)}²)`, `${f0(k1)} kN/m`);
+    li("rigidite", "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
+    li("poids", "77 A", `77,0 × ${f1(S.A * 1e4)} cm²`, `${f2(S.g)} kN/m`);
     h3(c("t2"));
-    li(c("equilibre"), "Σ R = pieds + poids de la longrine", `${r.pieds.map(p => f1(p[0])).join(" + ")} + ${f2(S.g)} × ${f2(I.Lr)}`, `${f1(r.G.R[0].reduce((a, b) => a + b, 0))} kN`);
-    li(c("reaction"), "R<sub>max</sub>, poutre sur appuis élastiques, sans soulèvement", c(r.dec ? "entre" : "dessus"), `${r.R.map(f1).join(" ; ")} kN`);
+    li("equilibre", "Σ R = pieds + poids de la longrine", `${r.pieds.map(p => f1(p[0])).join(" + ")} + ${f2(S.g)} × ${f2(I.Lr)}`, `${f1(r.G.R[0].reduce((a, b) => a + b, 0))} kN`);
+    li("reaction", "R<sub>max</sub>, poutre sur appuis élastiques, sans soulèvement", c(r.dec ? "entre" : "dessus"), `${r.R.map(f1).join(" ; ")} kN`);
     h3(c("t3"));
-    li(c("moment"), "M<sub>Ed</sub> / M<sub>Rd,u</sub>, avec 1,35 g et 1,5 R", `${P(r.elu)} : ${f1(r.MEd)} / ${f2(I.MRdu)} kN·m`, tx("M"));
-    li(c("tranchant"), "V<sub>Ed</sub> / min(V<sub>wu</sub> ; V<sub>cu</sub> ; V<sub>pu</sub>)", `${f1(r.VEd)} / ${f2(r.VRd)} kN`, tx("V"));
-    li(c("entiere"), "M<sub>ser</sub> / M<sub>fi,c</sub>", `${f1(r.Mser)} / ${f2(I.Mfic)} kN·m`, tx("S")); li(c("longue"), "M<sub>qp</sub> / M<sub>fi,qp</sub>, machine comptée entière", `${f1(r.Mqp)} / ${f2(I.Mfiqp)} kN·m`, tx("P"));
-    li(c("fleche"), "sous R et ψ<sub>2</sub> q, module E<sub>cm</sub> / (1 + φ) ; limite L / 500", `φ = ${f2(r.phi)} ; ${f1(r.wmax)} / ${f1(r.lim)} mm`, tx("F"));
-    if (seul != null) li(c("sans"), "un pied entier par poutrelle", "", pct(seul));
+    li("moment", "M<sub>Ed</sub> / M<sub>Rd,u</sub>, avec 1,35 g et 1,5 R", `${P(r.elu)} : ${f1(r.MEd)} / ${f2(I.MRdu)} kN·m`, tx("M"));
+    li("tranchant", "V<sub>Ed</sub> / min(V<sub>wu</sub> ; V<sub>cu</sub> ; V<sub>pu</sub>)", `${f1(r.VEd)} / ${f2(r.VRd)} kN`, tx("V"));
+    li("entiere", "M<sub>ser</sub> / M<sub>fi,c</sub>", `${f1(r.Mser)} / ${f2(I.Mfic)} kN·m`, tx("S")); li("longue", "M<sub>qp</sub> / M<sub>fi,qp</sub>, machine comptée entière", `${f1(r.Mqp)} / ${f2(I.Mfiqp)} kN·m`, tx("P"));
+    li("fleche", "sous R et ψ<sub>2</sub> q, module E<sub>cm</sub> / (1 + φ) ; limite L / 500", `φ = ${f2(r.phi)} ; ${f1(r.wmax)} / ${f1(r.lim)} mm`, tx("F"));
+    if (seul != null) li("sans", "un pied entier par poutrelle", "", pct(seul));
     h3(c("t4"));
-    li(c("flexion"), "1,5 M / (χ<sub>LT</sub> W f<sub>y</sub> / γ<sub>M0</sub>)", `classe ${r.C.classe} ; χ<sub>LT</sub> = ${f2(r.red.chi)} ; ${f1(r.ML)} / ${f1(r.red.chi * r.Mc)} kN·m`, tx("H"));
-    li(c("cisaillement"), "1,5 V / (A<sub>v</sub> f<sub>y</sub> / (√3 γ<sub>M0</sub>))", `${f1(r.VL)} / ${f1(r.Vpl)} kN`, tx("C"));
-    li(c("ame"), "1,5 Q / (χ<sub>F</sub> l<sub>y</sub> t<sub>w</sub> f<sub>y</sub> / γ<sub>M1</sub>)", `l<sub>y</sub> = ${f0(r.W.ly * 1000)} mm ; χ<sub>F</sub> = ${f2(r.W.chi)} ; ${f1(1.5 * r.Q)} / ${f1(r.W.FRd)} kN`, tx("W"));
+    li("flexion", "1,5 M / (χ<sub>LT</sub> W f<sub>y</sub> / γ<sub>M0</sub>)", `classe ${r.C.classe} ; χ<sub>LT</sub> = ${f2(r.red.chi)} ; ${f1(r.ML)} / ${f1(r.red.chi * r.Mc)} kN·m`, tx("H"));
+    li("cisaillement", "1,5 V / (A<sub>v</sub> f<sub>y</sub> / (√3 γ<sub>M0</sub>))", `${f1(r.VL)} / ${f1(r.Vpl)} kN`, tx("C"));
+    li("ame", "1,5 Q / (χ<sub>F</sub> l<sub>y</sub> t<sub>w</sub> f<sub>y</sub> / γ<sub>M1</sub>)", `l<sub>y</sub> = ${f0(r.W.ly * 1000)} mm ; χ<sub>F</sub> = ${f2(r.W.chi)} ; ${f1(1.5 * r.Q)} / ${f1(r.W.FRd)} kN`, tx("W"));
     $("calcul").innerHTML = html();
   }
   return {
