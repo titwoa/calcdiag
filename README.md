@@ -65,6 +65,7 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 | `controles/` | Les cas de référence (dont des valeurs publiées par la validation de code_aster) les invariants et la relecture des lignes affichées, lancés par `npm run controle` et par GitHub avant toute publication |
 | `src/note/` | La note en PDF, composée par Typst dans le navigateur |
 | `src/composants/`, `src/pages/` | Les pages, construites avec Astro |
+| `public/classeurs/` | Les classeurs Excel proposés au téléchargement |
 | `public/guides/` | Les deux guides PDF joints au site |
 | `.github/workflows/` | La construction et la mise en ligne automatiques |
 | `LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
@@ -73,7 +74,7 @@ Les commandes `just` citées dans `LISEZMOI.md` servent sur le poste de l'auteur
 
 ## Licence
 
-Le programme et les textes du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Le programme, les textes et les classeurs Excel du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 

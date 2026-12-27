@@ -63,6 +63,7 @@ accueil:
 pages:
   aide: { nom: "Aide" }
   methode: { nom: "Méthode" }
+  classeurs: { nom: "Classeurs" }
   participer: { nom: "Participer" }
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"

@@ -1,0 +1,11 @@
+---
+// Les classeurs Excel à télécharger : fichiers de public/classeurs, textes dans textes/0-classeurs.md. Pour le fichier unique, ils sont dans un dossier « classeurs » posé à côté.
+import { existsSync, statSync } from 'node:fs';
+import { seul } from '../elements';
+import { lire } from '../textes';
+const m = lire('0-classeurs').meta, base = seul ? '' : import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const liste = m.classeurs.map((c: any) => { const f = `public/classeurs/${c.fichier}`; if (!existsSync(f)) throw new Error(`Classeur absent : web/${f}. Lancer « just classeurs-site ».`); return { ...c, version: m.version.replace('{poids}', `${Math.round(statSync(f).size / 1000)}\u00a0ko`) }; });
+---
+<div class="classeurs">{liste.map((c: any) => <section class="classeur"><h2>{c.titre}</h2><p>{c.texte}</p>
+  <p class="appels"><a class="appel" href={`${base}classeurs/${c.fichier}`} download>{m.telecharger}</a></p><p class="mot">{c.version}</p>
+  {[['pour_titre', c.pour], ['limites_titre', c.limites], ['corrections_titre', c.corrections]].map(([t, l]) => <><h3>{m[t]}</h3><ul>{l.map((x: string) => <li>{x}</li>)}</ul></>)}</section>)}</div>
