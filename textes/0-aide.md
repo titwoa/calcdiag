@@ -39,7 +39,7 @@ Avec des valeurs basses et hautes, la page refait le calcul avec les unes et les
 
 ## Chercher un renfort
 
-Quand le verdict est « Dépassé », cinq pages proposent « Chercher un renfort qui convient » : poutre et poteau en béton, poutre en bois, poutre en profilé, longrine de répartition. La page essaie les renforts qu'elle sait calculer et garde ceux dont le taux ne dépasse pas 1.
+Quand le verdict est « Dépassé », six pages proposent « Chercher un renfort qui convient » : poutre et poteau en béton, poutre en bois, poutre en profilé, longrine de répartition, mur en pierre ou en brique. La page essaie les renforts qu'elle sait calculer et garde ceux dont le taux ne dépasse pas 1.
 
 « Essayer » remplit la saisie avec ce renfort et garde le résultat précédent comme « avant ». Si rien ne suffit, la page dit ce qui bloque encore.
 

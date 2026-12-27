@@ -25,6 +25,11 @@ export function surMur(P, D) {
   const R = Math.max(P.pose.reduce((s, [Q, y]) => s + Q * (1 - y / P.L), 0), P.pose.reduce((s, [Q, y]) => s + Q * y / P.L, 0)), pied = longueur({ a: P.large, H: D.hm, mur: D.type, c: D.c });
   return { S, planchers, mur, toit, etalee, neige, R, pied, libre: longueur({ a: P.large, H: D.hm, mur: D.type }), posee: R / pied, NG: planchers + mur + toit + D.plus, NQ: ensemble(etalee + R / pied, neige, D) };
 }
+// Ce que reçoit le mur de l'étage le plus bas, pour l'onglet Mur : sa charge venant d'au-dessus (s) et celle de son plancher (f), G et Q par mètre. R : résultat de surMur ; D : ses données. Planchers des deux côtés : un seul est compté décalé, l'autre au milieu du mur, ce qui est prudent. Le poids de l'étage étudié est ôté : l'onglet Mur l'ajoute lui-même.
+export function versMur(R, D) {
+  const part = D.n * D.cotes, NGf = R.planchers / part, NQf = R.etalee / part + R.posee;
+  return { NGs: Math.max(0, R.NG - NGf - R.mur / D.n), NQs: Math.max(0, R.NQ - NQf), NGf, NQf };
+}
 // Cumul niveau par niveau, de la toiture au pied. R : résultat de surPoteau ou de surMur ; D : ses données ; { nom, i, G, Q (apportés), cG, cQ (cumulés), ELS, ELU }. La charge posée est comptée au plancher le plus bas ; chaque poteau pèse au niveau qu'il porte.
 export function niveaux(R, D) {
   const n = D.n, poteau = R.dessus === undefined ? 0 : D.poteau, l = [], toit = D.gt > 0 || D.qt > 0 || D.plus > 0;

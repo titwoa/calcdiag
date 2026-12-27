@@ -3,7 +3,7 @@
 import { spawn } from "node:child_process";
 import { jouer, textesDe } from "./lignes.mjs";
 import { toutDeSuite } from "../src/calcul/recherche.js";
-const PAGES = ["longrine", "profile", "poutre", "poteau", "solive"], CAS = +process.env.CAS || 16, seule = process.argv[2];
+const PAGES = ["longrine", "profile", "poutre", "poteau", "solive", "mur"], CAS = +process.env.CAS || 16, seule = process.argv[2];
 if (!seule) {
   const S = await Promise.all(PAGES.map(p => new Promise(r => { let s = "", e = ""; const c = spawn(process.execPath, ["--no-warnings", import.meta.filename, p]); c.stdout.on("data", d => { s += d; }); c.stderr.on("data", d => { e += d; }); c.on("close", code => r({ p, code, s, e })); })));
   console.log("\n| Page | Verdicts « non » | Avec solution | Solutions posées et recalculées | Recherche la plus longue |\n|---|---|---|---|---|"); for (const { s } of S) process.stdout.write(s);

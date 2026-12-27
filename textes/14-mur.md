@@ -30,7 +30,7 @@ champs:
 aides:
   geometrie: "Un trumeau est le morceau de mur entre deux ouvertures. Sa charge comprend celle qui passe au-dessus des ouvertures voisines."
   maconnerie: "Mortier ancien : 1,4 à 2,9 MPa mesurés dans des bâtiments de Cracovie. Mortier récent à la chaux hydraulique NHL 3,5 : de 3,5 à 10 MPa en laboratoire, à 28 jours. γM : de 2,0 à 3,0 dans l'Eurocode pour des blocs ordinaires, 3,0 étant le plus prudent ; l'annexe nationale française n'a pas été lue."
-  dessus: "Par mètre de mur, sans majoration, juste au-dessus du plancher étudié. La page Descente de charges aide à l'additionner."
+  dessus: "Par mètre de mur, sans majoration, juste au-dessus du plancher étudié. La page Descente de charges peut les calculer et les reporter ici."
   charge: "Par mètre de mur pour le plancher, en kN pour la poutre, sans majoration. La réaction d'une poutre sur deux appuis est la moitié de sa charge, si celle-ci est répartie."
 listes:
   sain: { titre: "État du mur", v_oui: "Sain : ni fissure, ni ventre, ni vide", v_non: "Fissuré, bombé, creux, ou inconnu" }
@@ -115,6 +115,16 @@ alertes:
   petit: "Petite section, moins de 0,1 m² : la résistance est réduite (6.1.2.1 (3))."
   aplomb: "Défaut mesuré de {w} mm, ajouté à l'écart des charges. L'Eurocode compte {n} mm d'office."
   poutre_axe: "Une poutre qui fléchit appuie surtout sur le bord du mur. Une cale placée au milieu de l'appui garde la charge à l'endroit calculé."
+chercher:
+  page: "Essaie une platine ou un sommier sous la poutre, jusqu'à 2 m de long, et un plancher posé plus loin dans le mur."
+  page_rien: "Il faut moins de charge, un poteau contre le mur, un appui de plus, ou un mur réparé."
+  platine: "Platine de {l} × {p} cm"
+  sommier: "Sommier de {l} × {p} cm"
+  plancher: "Plancher posé sur {a} cm"
+  centre: "longueur le long du mur × profondeur, poutre au milieu ; épaisseur à calculer"
+  profond: "la charge se rapproche de l'axe du mur"
+  sous_poutre: "Sous la poutre"
+  sous_plancher: "Sous le plancher"
 calcul_note: "Charges permanentes majorées par 1,35, ou prises à 1,0 si elles aident ; charges variables par 1,5, ou absentes. Chaque ligne montre le cas le plus sévère. Entre parenthèses, l'article de l'EN 1996-1-1."
 calcul:
   t1: "1. Résistance de la maçonnerie (3.6.1.2)"
@@ -234,6 +244,8 @@ Il porte aussi ce qui passe au-dessus des fenêtres. Divisez toute cette charge 
 - **Les attaches** entre plancher et mur.
 
 ## Que faire si la limite est dépassée ?
+
+« Chercher un renfort » essaie un appui plus grand sous la poutre, et un plancher posé plus loin dans le mur. L'épaisseur de la platine ou du sommier reste à calculer.
 
 | Ce qui bloque | Pistes, de la plus simple à la plus lourde |
 |---|---|

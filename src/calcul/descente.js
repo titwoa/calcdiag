@@ -1,6 +1,6 @@
 // descente.js — onglet « Descente de charges » : reprend les autres onglets, additionne ce qui descend et cherche le maillon faible. Textes : textes/9-descente.md.
 import { issue } from "./moteur.js";
-import { surPoteau, surMur, niveaux } from "./moteur-ouvrage.js";
+import { surPoteau, surMur, versMur, niveaux } from "./moteur-ouvrage.js";
 import { fr, pct, T, LG, RC, SVG, tableau, liste, classe } from "./commun.js";
 import { lire, maj } from "./releve.js";
 import { etatDe, sansPage } from "./onglet.js";
@@ -30,9 +30,9 @@ export default ({ $, t, C, autres = {} }) => {
     }
     if (I.mode !== "repartie") I.y = borne(I.y, 0, I.L);
     const pose = I.mode === "machine" ? [-1, 1].map(i => [2 * I.Q, I.y + i * I.a / 2]) : I.mode === "pied" ? [[I.Q, I.y]] : I.mode === "ilot" ? [[(I.qs - I.q) * I.lx * I.ly, I.y]] : [], large = I.mode === "machine" ? I.c + I.plat : I.mode === "pied" ? I.plat : I.mode === "ilot" ? I.ly : 1;
-    const Fi = autre(r, "filante"), psi = C.cumul === "psi0" ? [E.p0q, E.p0n] : null, donnees = { psi, n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm, type: C.mur, c: E.cb }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ });
-    const l = [un("poutrelle", pire(V), { onglet: "poutrelles" }), { id: "mur", taux: null, onglet: null, passe: [D.NG, D.NQ] }, un("filante", vF && pire(vF.filter(v => !SOL.includes(v.id))), { onglet: "filante", passe: [D.NG, D.NQ] }), un("sol", vF && pire(vF.filter(v => SOL.includes(v.id))), { onglet: "filante" })];
-    return { l, D, N: niveaux(D, donnees), I, u: "kN/m", report: { filante: { NG: D.NG, NQ: D.NQ } }, exemples: [["poutrelles", P], ["filante", Fi]].filter(x => !x[1].S.touche).map(x => x[0]) };
+    const Fi = autre(r, "filante"), psi = C.cumul === "psi0" ? [E.p0q, E.p0n] : null, donnees = { psi, n: Math.round(E.n), cotes: +C.cotes, gt: E.gt, qt: E.qt, plus: E.plusm, hm: E.hm, gm: E.gm, type: C.mur, c: E.cb }, D = surMur({ g: I.Pm + I.grev, q: I.q, L: I.L, pose, large }, donnees), vF = Fi.taux({ NG: D.NG, NQ: D.NQ }), Mu = C.mur === "maconnerie" ? autre(r, "mur") : null, W = Mu && versMur(D, donnees), vM = Mu && Mu.taux(W);
+    const l = [un("poutrelle", pire(V), { onglet: "poutrelles" }), Mu ? un("mur", vM && pire(vM), { onglet: "mur", passe: [W.NGs + W.NGf, W.NQs + W.NQf] }) : { id: "mur", taux: null, onglet: null, passe: [D.NG, D.NQ] }, un("filante", vF && pire(vF.filter(v => !SOL.includes(v.id))), { onglet: "filante", passe: [D.NG, D.NQ] }), un("sol", vF && pire(vF.filter(v => SOL.includes(v.id))), { onglet: "filante" })];
+    return { l, D, N: niveaux(D, donnees), I, u: "kN/m", report: { ...(W ? { mur: W } : {}), filante: { NG: D.NG, NQ: D.NQ } }, exemples: [["poutrelles", P], ...(Mu ? [["mur", Mu]] : []), ["filante", Fi]].filter(x => !x[1].S.touche).map(x => x[0]) };
   }
   const calcules = R => { const V = R.l.filter(x => x && x.taux != null), trous = R.l.filter(x => x && x.taux == null); if (trous.length) V.manque = trous.map(x => t("verifs." + x.id).split("|")[0].trim().toLowerCase()).join(" ; "); return V; };       // un maillon non calculé, comme le mur : pas de « OK » pour la chaîne
   function dessin(R) {
@@ -82,7 +82,7 @@ export default ({ $, t, C, autres = {} }) => {
     evaluer: E => { const R = chaine(E); return R && calcules(R); },
     calculer(E) {
       const R = chaine(E); $("saisie").querySelector('[data-groupe="mur"]').hidden = C.chaine === "poteau"; if (!R) return { bloque: [t("alertes.impossible")] };
-      const avis = [], V = calcules(R); if (R.exemples.length) avis.push(t("alertes.exemples", { l: R.exemples.map(x => t("noms." + x)).join(", ") })); if (R.l.some(x => !x)) avis.push(t("alertes.incomplet")); if (C.chaine === "mur") avis.push(t("alertes.mur")); if (E.n > 1) avis.push(t("alertes.etages"));
+      const avis = [], V = calcules(R); if (R.exemples.length) avis.push(t("alertes.exemples", { l: R.exemples.map(x => t("noms." + x)).join(", ") })); if (R.l.some(x => !x)) avis.push(t("alertes.incomplet")); if (C.chaine === "mur") avis.push(t(C.mur === "maconnerie" ? "alertes.mur_onglet" : "alertes.mur")); if (E.n > 1) avis.push(t("alertes.etages"));
       dessin(R); cumul(R); apports(R); deroule(R, E); const p = R.N.at(-1), resume = [["ELU", `${fr(p.ELU, 1)} ${R.u}`], ["ELS", `${fr(p.ELS, 1)} ${R.u}`], ["G", `${fr(p.cG, 1)} ${R.u}`], ["Q", `${fr(p.cQ, 1)} ${R.u}`], ["surface", C.chaine === "poteau" ? `${fr(R.D.S)} m²` : `${fr(R.D.S)} m`]]; return { V, resume, avis };
     },
   };

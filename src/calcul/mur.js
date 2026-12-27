@@ -1,6 +1,7 @@
 // mur.js — onglet « Mur et appui de poutre », en pierre ou en brique. Les textes sont dans textes/14-mur.md.
 import { GG, GQ } from "./moteur.js";
 import { verifier, admissible, longueurAppui, resistance, ELANCEMENT, TAN } from "./moteur-mur.js";
+import { premier } from "./recherche.js";
 import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, tableau, liste, brisee, briseeH, nappe, classe } from "./commun.js";
 
 export const champs = {
@@ -97,6 +98,14 @@ export default ({ $, t, C }) => {
     genres: { t: "epaisseur", h: "portee_courte", fb: "bloc", fm: "mortier", fk: "maconnerie", NGs: "charge", NQs: "charge", NGf: "charge", NQf: "charge", PG: "charge", PQ: "charge", a: "appui_mur", pb: "appui_mur" },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; [E, mode] = g; return non ? null : verifier(I).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
+    // Renfort : répartir la charge de la poutre par une platine ou un sommier centré sur elle, et poser le plancher plus loin dans le mur. Au-delà de 40 cm, un sommier (choix du site)
+    renforts(E_, mode_) {
+      E = E_; mode = mode_; const I = donnees(), faible = verifier(I).V.some(v => v.id !== "C" && v.taux > 1), plus = (v, l) => [...new Set(l.map(x => Math.min(E.t, Math.ceil(x - 1e-9))))].filter(x => x > v + 1e-9), arrondi = v => +v.toFixed(4);
+      const As = plus(E.a, [E.t / 2, E.t * 2 / 3, E.t]), poses = !I.P ? [] : [E.pb, ...plus(E.pb, [E.t / 2, E.t * 2 / 3, E.t])].map(pb => { const l = []; for (let lb = E.lb; lb <= 200; lb = Math.floor(lb / 5 + 1 + 1e-9) * 5) { const a1 = arrondi(E.a1 - (lb - E.lb) / 200); if (a1 < 0 || a1 + lb / 100 > E.Lw || lb / 100 > E.s) break; if (lb > E.lb || pb > E.pb) l.push({ lb, pb, a1 }); } return l; });
+      const juger = x => verifier({ ...I, a: (x.a ?? E.a) / 100, ...(x.lb ? { lb: x.lb / 100, pb: x.pb / 100, a1: x.a1 } : {}) }).V, plancher = x => t("chercher.plancher", { a: fr(x.a, 0) }), dire = x => ({ nom: x.lb ? t(x.lb > 40 ? "chercher.sommier" : "chercher.platine", { l: fr(x.lb, 0), p: fr(x.pb, 0) }) : plancher(x), detail: x.lb && x.a ? plancher(x) : t(x.lb ? "chercher.centre" : "chercher.profond"), poids: (x.lb || 0) * (x.pb || 0) + (x.a || 0) / 1000, rang: x.a ? 1 : 0, E: { ...x }, C: {} });
+      const sousPoutre = t("chercher.sous_poutre"), sousPlancher = t("chercher.sous_plancher");
+      return { max: 4, cles: ["lb", "pb", "a1", "a"], essais: [...poses.map(l => premier(l, juger, dire, sousPoutre)), ...(faible || !I.P ? [premier(As.map(a => ({ a })), juger, dire, sousPlancher), ...As.flatMap(a => poses.map(l => premier(l.map(x => ({ ...x, a })), juger, dire, sousPoutre)))] : [])] };
+    },
     calculer(E_, mode_) {
       E = E_; mode = mode_; const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
       const r = verifier(I); si(I.matiere === "connue", "moellons"); si(I.matiere !== "connue" && E.fm > 3, "mortier"); si(I.matiere === "pierre", "taille"); si(I.a < I.t * 2 / 3 - 1e-9, "appui_court"); si(r.eMax > I.t / 4, "excentre"); si(r.f.petit < 1, "petit"); si(I.w > 0, "aplomb", { w: fr(E.w, 0), n: fr(r.hef / .45, 0) }); si(I.P, "poutre_axe");

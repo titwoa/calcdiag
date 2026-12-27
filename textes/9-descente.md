@@ -64,7 +64,7 @@ vues:
 reporter:
   bouton: "Reporter ces charges dans les onglets"
   fait: "C'est fait : les onglets du bas de la chaîne ont reçu ces charges."
-noms: { plancher: "Plancher dalle pleine", poutrelles: "Plancher poutrelles-hourdis", poteau: "Poteau", semelle: "Semelle isolée", filante: "Semelle filante" }
+noms: { plancher: "Plancher dalle pleine", poutrelles: "Plancher poutrelles-hourdis", poteau: "Poteau", semelle: "Semelle isolée", filante: "Semelle filante", mur: "Mur et appui de poutre" }
 resume:
   ELU: "NEd (ELU)"
   ELS: "N (ELS)"
@@ -85,7 +85,8 @@ alertes:
   impossible: "Le plancher ne peut pas être calculé : ouvrez son onglet et corrigez ses données."
   exemples: "Encore l'exemple imaginaire, pas votre ouvrage : {l}."
   incomplet: "Un élément de la chaîne a des données impossibles : ouvrez son onglet."
-  mur: "Le mur n'est pas vérifié : ni sa résistance, ni ses ouvertures."
+  mur: "Un mur en béton n'est pas vérifié ici : ni sa résistance, ni ses ouvertures."
+  mur_onglet: "Mur calculé à son étage le plus bas, avec l'épaisseur, la hauteur et la maçonnerie de l'onglet Mur : vérifiez qu'elles s'accordent avec le poids et la hauteur saisis ici."
   etages: "Tous les planchers sont comptés chargés en même temps, sans réduction : c'est prudent. La machine n'est comptée qu'une fois."
 calcul_note: "Valeurs réelles, non majorées : chaque onglet applique ensuite ses coefficients 1,35 et 1,5."
 calcul:
@@ -160,10 +161,10 @@ La page compare les taux de tous les éléments, du plancher au sol. Le plus él
 
 ## Comment se servir de cette page ?
 
-1. Remplissez d'abord les onglets de votre bâtiment : le plancher, puis le poteau et sa semelle, ou la semelle filante sous le mur.
+1. Remplissez d'abord les onglets de votre bâtiment : le plancher, puis le poteau et sa semelle, ou le mur et sa semelle filante.
 2. Choisissez ici le chemin de la charge et la place du poteau ou du mur.
 3. Lisez le schéma : l'élément au cadre épais décide pour tous les autres.
-4. Cliquez sur « Reporter » : les onglets Poteau et Semelle reçoivent les charges, marquées « descente de charges ». Vous n'avez rien à recopier.
+4. Cliquez sur « Reporter » : les onglets Poteau et Semelle, ou Mur et Semelle filante, reçoivent les charges, marquées « descente de charges ». Vous n'avez rien à recopier.
 
 ## Cas particuliers
 
@@ -189,12 +190,15 @@ Un mur porte la moitié de la portée des poutrelles, d'un côté ou des deux. L
 
 [formule] Mur | n × hauteur × poids du mur au m²
 
+Un mur en pierre ou en brique est vérifié à son étage le plus bas, avec les dimensions de l'onglet Mur. S'il porte des planchers des deux côtés, la page place la charge d'un seul côté hors de l'axe du mur, et l'autre au milieu : c'est prudent.
+
 Une machine ou un îlot appuie sur un bout de mur seulement. La charge s'étale en descendant, comme dans l'onglet Semelle filante : à 30° de la verticale dans un mur en béton armé, à 1 de côté pour 3 de hauteur sans armatures. En maçonnerie, les 30° ne sont comptés que sur la moitié haute du mur : c'est la hauteur pour laquelle l'Eurocode 6 (6.1.3) les donne. Près d'un bout de mur, la longueur est limitée à deux fois la distance au bout.
 
 ## Ce que cette page ne fait pas
 
 - Elle suppose tous les étages identiques. Sinon, ajoutez la différence dans « Autre charge permanente ».
-- Elle ne vérifie pas le mur, ni les appuis des poutrelles dedans.
+- Elle ne vérifie pas un mur en béton.
+- Elle ne vérifie pas l'écrasement de la maçonnerie sous une poutrelle : une charge posée est comptée déjà étalée.
 - Elle ne compte ni le vent, ni le séisme.
 - Elle ne reprend pas les doutes des autres onglets : chacun garde les siens, réunis dans le tableau de la page Relevé.
 
