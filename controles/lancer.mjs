@@ -135,6 +135,12 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
   }
 }
 
+// ---- 12. Photos : chacune a son fichier et son style, sinon la page montre un cadre vide
+{
+  const { existsSync } = await import("node:fs"), lire = f => readFileSync(new URL(f, import.meta.url), "utf8"), site = lire("../textes/0-site.md"), css = lire("../src/style.css"), bloc = site.slice(site.search(/^photos:/m), site.indexOf("# Page d'accueil")), noms = [...bloc.matchAll(/^ {2}(\w+): \{ alt/gm)].map(m => m[1]);
+  vrai("Photos", "liste lue", noms.length > 5, noms.join()); for (const k of noms) vrai("Photos", k, css.includes(`.photo-${k} {`) && existsSync(new URL(`../src/images/photo-${k}_c.webp`, import.meta.url)), "style ou fichier absent");
+}
+
 // ---- 11. Linteau : ce qui doit rester vrai
 {
   const Y = await import("../src/calcul/moteur-linteau.js"), pire = r => Math.max(...r.V.filter(v => v.r).map(v => v.taux)), T = r => r.V.filter(v => "MVKC".includes(v.id)).map(v => v.taux);
