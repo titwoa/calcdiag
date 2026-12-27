@@ -65,7 +65,7 @@ function poser(D, l, h, ecart) {
 export const feuille = (D, P, l, h, k = 1) => { const bas = Math.max(...D.map((d, i) => P[i].y + d.h)), dy = Math.min(6, (h - bas) / 2); return `<svg xmlns="http://www.w3.org/2000/svg" width="${l}mm" height="${h}mm" viewBox="0 0 ${l} ${h}" font-family="Atkinson Hyperlegible, Noto Sans">${defs(k)}${D.map((d, i) => `<g transform="translate(${r3(P[i].x)} ${r3(P[i].y + dy)})">${d.svg.replace(/@([\d.]+)@/g, (_, x) => r3(x / k))}</g>`).join("")}</svg>`; };
 
 // ---- Croquis de la page repris au trait : couleurs ôtées, matières hachurées dans les coupes ------------------------
-const MATIERE = { e9ecea: "beton", cfd6d2: "beton", b9c2bd: "beton", "8b958f": "beton", "9fc6d8": "acier", cfe1ea: "acier", "6fa8c4": "acier", "1f6f8b": "acier", e3cfa4: "bois", cfa96b: "bois", e6dcc6: "sol", f3ead9: "sol", d9cbae: "sol", efe3c9: "sol", f5ecdc: "sol" };
+const MATIERE = { e8ebee: "beton", cfd5dc: "beton", b7c0c9: "beton", "8a95a0": "beton", "a9c3db": "acier", d3e0ec: "acier", "7fa6c9": "acier", "1f4e79": "acier", e3cfa4: "bois", cfa96b: "bois", e6dcc6: "sol", f3ead9: "sol", d9cbae: "sol", efe3c9: "sol", f5ecdc: "sol" };
 export const matiere = c => { const m = String(c || "").match(/#([0-9a-f]{6})/i); return m && MATIERE[m[1].toLowerCase()]; };
 export function autrait(svg, hachures) {
   const c = svg.cloneNode(true); c.querySelector(".lect")?.remove(); c.querySelectorAll("image, title").forEach(x => x.remove());
@@ -75,7 +75,7 @@ export function autrait(svg, hachures) {
     const px = parseFloat(val(e, "stroke-width")) || 1, tirets = val(e, "stroke-dasharray");
     for (const k of ["stroke-width", "fill", "stroke", "fill-opacity", "opacity"]) { e.style.removeProperty(k); e.removeAttribute(k); }
     if (/^t(ext|span)$/.test(e.tagName)) { e.setAttribute("fill", "#000"); if (e.tagName === "text") textes.push(e); continue; }
-    const petit = e.tagName === "circle" ? +e.getAttribute("r") < 7 : e.tagName === "rect" && Math.min(+e.getAttribute("width"), +e.getAttribute("height")) < 7, m = matiere(f), noir = /^(#1d2521|#000|black|)$/i.test(f), vide = f === "none" || e.tagName === "line";
+    const petit = e.tagName === "circle" ? +e.getAttribute("r") < 7 : e.tagName === "rect" && Math.min(+e.getAttribute("width"), +e.getAttribute("height")) < 7, m = matiere(f), noir = /^(#16202a|#000|black|)$/i.test(f), vide = f === "none" || e.tagName === "line";
     e.setAttribute("fill", vide || (o < .6 && !blanc(f)) ? "none" : blanc(f) ? "#fff" : noir || (petit && !m) || (petit && m === "acier") ? "#000" : hachures && m ? `url(#${m}-w)` : "#fff");
     e.setAttribute("stroke", s && s !== "none" ? (blanc(s) ? "#fff" : "#000") : vide || blanc(f) ? "none" : "#000"); const trace = s && s !== "none"; e.setAttribute("stroke-width", mm(!trace ? FIN : hachures && m && m !== "sol" && o >= .6 && !petit ? FORT : trait(px, tirets))); if (o < .6 && !blanc(f) && !vide) e.setAttribute("stroke-dasharray", "5 3");
   }

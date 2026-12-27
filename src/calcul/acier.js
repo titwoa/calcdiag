@@ -20,8 +20,8 @@ export function contour(S, X, Y, k) {
 }
 export function dessinProfil(S, E, W = 400) {
   const k = Math.min(210 / S.b, 300 / S.h), x0 = W / 2, y0 = 52, X = x => x0 + x * k, Y = z => y0 + z * k, mm = v => fr(v, Math.abs(v - Math.round(v)) < .01 ? 0 : 1), p = E.pe;
-  let s = `<path d="${contour(S, X, Y, k)}" fill="#9fc6d8" stroke="#1d2521" stroke-width="1.6"/>` + LG(X(-S.b / 2) - 14, Y(S.h / 2), X(S.b / 2) + 14, Y(S.h / 2), 'stroke-width=".9" stroke-dasharray="12 3 3 3"') + LG(X(0), Y(0) - 10, X(0), Y(S.h) + 10, 'stroke-width=".9" stroke-dasharray="12 3 3 3"');
-  s += coteH(X(-S.b / 2), X(S.b / 2), Y(0) - 22, `b = ${mm(E.b - 2 * p)}`, Y(0) - 4) + coteV(Y(0), Y(S.h), X(-S.b / 2) - 40, `h = ${mm(E.h - 2 * p)}`, X(-S.b / 2) - 5) + coteV(Y(0), Y(S.tf), X(S.b / 2) + 34, "", X(S.b / 2) + 5) + `<text x="${X(S.b / 2) + 44}" y="${Y(S.tf / 2) + 4}" font-size="13" fill="#1d2521">tf = ${mm(E.tf - 2 * p)}</text>` + coteH(X(-S.tw / 2), X(S.tw / 2), Y(S.h * .72), `tw = ${mm(E.tw - 2 * p)}`);
+  let s = `<path d="${contour(S, X, Y, k)}" fill="#a9c3db" stroke="#16202a" stroke-width="1.6"/>` + LG(X(-S.b / 2) - 14, Y(S.h / 2), X(S.b / 2) + 14, Y(S.h / 2), 'stroke-width=".9" stroke-dasharray="12 3 3 3"') + LG(X(0), Y(0) - 10, X(0), Y(S.h) + 10, 'stroke-width=".9" stroke-dasharray="12 3 3 3"');
+  s += coteH(X(-S.b / 2), X(S.b / 2), Y(0) - 22, `b = ${mm(E.b - 2 * p)}`, Y(0) - 4) + coteV(Y(0), Y(S.h), X(-S.b / 2) - 40, `h = ${mm(E.h - 2 * p)}`, X(-S.b / 2) - 5) + coteV(Y(0), Y(S.tf), X(S.b / 2) + 34, "", X(S.b / 2) + 5) + `<text x="${X(S.b / 2) + 44}" y="${Y(S.tf / 2) + 4}" font-size="13" fill="#16202a">tf = ${mm(E.tf - 2 * p)}</text>` + coteH(X(-S.tw / 2), X(S.tw / 2), Y(S.h * .72), `tw = ${mm(E.tw - 2 * p)}`);
   return { s, H: Y(S.h) + 26, W };
 }
 export { RC };

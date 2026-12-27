@@ -22,12 +22,12 @@ export default ({ $, t, C }) => {
   const erreurs = I => [...(I.d >= I.h || (I.cg && I.dh >= I.h) ? ["d"] : []), ...(I.hf >= I.h ? ["hf"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
     const W = 776, x0 = 96, k = 580 / I.L, kv = Math.min(k, 110 / I.h), y0 = 78, X = x => x0 + x * k, Y = z => y0 + z * kv, b = .1, H = Y(I.h) + (mode === "repartie" ? 74 : 94); ech = k;
-    let s = RC(X(-b), Y(0), (I.L + 2 * b) * k, I.h * kv, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + (r.te ? LG(X(-b), Y(I.hf), X(I.L + b), Y(I.hf), 'stroke-width=".8" stroke-dasharray="6 3"') : "");
+    let s = RC(X(-b), Y(0), (I.L + 2 * b) * k, I.h * kv, 'fill="#e8ebee" stroke="#16202a" stroke-width="1.5"') + (r.te ? LG(X(-b), Y(I.hf), X(I.L + b), Y(I.hf), 'stroke-width=".8" stroke-dasharray="6 3"') : "");
     for (let x = I.s / 2; x < I.L; x += I.s) s += LG(X(x), Y(.03), X(x), Y(I.h - .025), AC + ' stroke-width="1"');
     s += LG(X(-b + .03), Y(I.d), X(I.L + b - .03), Y(I.d), AC + ' stroke-width="3"');
     if (r.H) for (const [oui, x1, x2] of [[I.cg, -b, .25 * I.L], [I.cd, .75 * I.L, I.L + b]]) if (oui) s += LG(X(x1), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), X(x2), Y(I.h - I.dh > 0 ? I.h - I.dh : .04), AC + ' stroke-width="3"');
     if (I.Asp) s += LG(X(.1), Y(I.dp), X(I.L - .1), Y(I.dp), 'style="stroke:var(--accent)" stroke-width="3"');
-    for (const x of [0, I.L]) s += `<path d="M${X(x)} ${Y(I.h)}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
+    for (const x of [0, I.L]) s += `<path d="M${X(x)} ${Y(I.h)}l-8 14h16z" fill="#fff" stroke="#16202a"/>`;
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);
     else {
       if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(I.L) + 10, y0 - 6, `${fr(I.q, 1)} kN/m`, RG);
@@ -40,9 +40,9 @@ export default ({ $, t, C }) => {
   }
   // La poutre remplit le dessin ; la dalle, s'il y en a une, est coupée par une ligne brisée de chaque côté
   function coupe(I, r) {
-    const W = 400, k = Math.min(150 / I.b, 330 / I.h), m = I.b / 2, reel = r.beff / 2, M = r.te ? Math.min(reel, m + 44 / k) : m, coupee = M < reel - 1e-6, x0 = 196, y0 = 34, X = x => x0 + x * k, Y = z => y0 + z * k, H = Y(I.h) + 44, bas = Math.min(.8 * r.R.x, I.h), noir = 'stroke="#1d2521" stroke-width="1.6"';
-    let s = r.te ? `<path d="M${X(-M)} ${Y(0)}H${X(M)}V${Y(I.hf)}H${X(m)}V${Y(I.h)}H${X(-m)}V${Y(I.hf)}H${X(-M)}Z" fill="#e9ecea"/>` : RC(X(-m), Y(0), I.b * k, I.h * k, 'fill="#e9ecea"');
-    s += RC(X(-M), Y(0), 2 * M * k, Math.min(bas, r.te ? I.hf : bas) * k, 'fill="#2e7d5b" fill-opacity=".32"') + (r.te && bas > I.hf ? RC(X(-m), Y(I.hf), I.b * k, (bas - I.hf) * k, 'fill="#2e7d5b" fill-opacity=".32"') : "");
+    const W = 400, k = Math.min(150 / I.b, 330 / I.h), m = I.b / 2, reel = r.beff / 2, M = r.te ? Math.min(reel, m + 44 / k) : m, coupee = M < reel - 1e-6, x0 = 196, y0 = 34, X = x => x0 + x * k, Y = z => y0 + z * k, H = Y(I.h) + 44, bas = Math.min(.8 * r.R.x, I.h), noir = 'stroke="#16202a" stroke-width="1.6"';
+    let s = r.te ? `<path d="M${X(-M)} ${Y(0)}H${X(M)}V${Y(I.hf)}H${X(m)}V${Y(I.h)}H${X(-m)}V${Y(I.hf)}H${X(-M)}Z" fill="#e8ebee"/>` : RC(X(-m), Y(0), I.b * k, I.h * k, 'fill="#e8ebee"');
+    s += RC(X(-M), Y(0), 2 * M * k, Math.min(bas, r.te ? I.hf : bas) * k, 'fill="#2b6cb0" fill-opacity=".32"') + (r.te && bas > I.hf ? RC(X(-m), Y(I.hf), I.b * k, (bas - I.hf) * k, 'fill="#2b6cb0" fill-opacity=".32"') : "");
     s += r.te ? `<path d="M${X(-M)} ${Y(0)}H${X(M)}M${X(M)} ${Y(I.hf)}H${X(m)}V${Y(I.h)}H${X(-m)}V${Y(I.hf)}H${X(-M)}" fill="none" ${noir}/>` + [-M, M].map(x => coupee ? brisee(X(x), Y(0) - 8, Y(I.hf) + 8) : LG(X(x), Y(0), X(x), Y(I.hf), 'stroke-width="1.6"')).join("") : RC(X(-m), Y(0), I.b * k, I.h * k, `fill="none" ${noir}`);
     // Cadre, avec son crochet ; barres
     const oc = E.oc / 1000, enr = borne(I.h - I.d - E.o / 2000 - oc, .015, .06), e = Math.min(enr + oc / 2, I.b / 4), ec = Math.max(2, oc * k), cr = Math.min(18, I.b * k / 5);
@@ -54,7 +54,7 @@ export default ({ $, t, C }) => {
     const g = X(-M), d = X(M), f1 = v => fr(v * 100, 1);
     s += coteV(Y(0), Y(r.R.x), g - 24, `x = ${f1(r.R.x)}`, g - 4) + coteV(Y(0), Y(I.h), g - 56, `h = ${fr(E.h, 0)}`, g - 28) + coteV(Y(0), Y(r.dm), d + 30, `d = ${f1(r.dm)}`, d + 4) + coteV(Y(r.dm - r.R.z), Y(r.dm), d + 60, `z = ${f1(r.R.z)}`, d + 34) + coteH(X(-m), X(m), Y(I.h) + 26, `b = ${fr(E.b, 0)}`, Y(I.h) + 5);
     const leg = (f, x) => `<span><i style="${f}"></i>${x}</span>`, v = (k, o) => t("vues.coupe." + k, o);
-    $("coupe").innerHTML = SVG(W, Math.max(H, Y(r.dm) + 20), s, "Coupe de la poutre : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("border:0;border-top:3px solid var(--acier);height:0", v("barres", { n: fr(E.n, 0), o: fr(E.o, 0), a: fr(I.As * 1e4), oc: fr(E.oc, 0), s: fr(E.ec, 0) }))}${leg("background:#b1cdc0", v("comprime", { x: f1(.8 * r.R.x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(r.R.x) }))}${r.te ? leg("border:0;border-left:1px solid #1d2521;width:1px", v(coupee ? "dalle_coupee" : "dalle", { b: fr(r.beff * 100, 0) })) : ""}<span>${v("enrobage", { c: fr(enr * 1000, 0) })}</span></div>`;
+    $("coupe").innerHTML = SVG(W, Math.max(H, Y(r.dm) + 20), s, "Coupe de la poutre : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("border:0;border-top:3px solid var(--acier);height:0", v("barres", { n: fr(E.n, 0), o: fr(E.o, 0), a: fr(I.As * 1e4), oc: fr(E.oc, 0), s: fr(E.ec, 0) }))}${leg("background:#b3cae5", v("comprime", { x: f1(.8 * r.R.x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(r.R.x) }))}${r.te ? leg("border:0;border-left:1px solid #16202a;width:1px", v(coupee ? "dalle_coupee" : "dalle", { b: fr(r.beff * 100, 0) })) : ""}<span>${v("enrobage", { c: fr(enr * 1000, 0) })}</span></div>`;
   }
   function grandeurs(I, r) {
     const v = k => t("vues.grandeurs." + k), n = (k, f, x) => `<tr><td>${v(k)}<div class="num">${f}</div></td><td>${x}</td></tr>`, cm = x => `${fr(x * 100, 1)} cm`, kN = x => `${fr(x, 1)} kN`, m = x => `${fr(x, 1)} kN·m`;

@@ -68,10 +68,10 @@ listes:
 vues:
   elev:
     titre: "Élévation"
-    texte: "Charge q non pondérée, hors poids du plancher. Faites glisser la flèche rouge d'une charge concentrée. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche."
+    texte: "Charge q non pondérée, hors poids du plancher. Faites glisser la flèche d'une charge concentrée. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche."
   coupe:
     titre: "Coupe"
-    texte: "Cotes en mm. En pointillé rouge, le bois sain."
+    texte: "Cotes en mm. En pointillé bleu, le bois sain."
     nom: "{n}, {m} kg par mètre de poutre"
     nu: "Bois seul"
   partage:

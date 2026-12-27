@@ -20,10 +20,10 @@ export default ({ $, t, C, recalculer }) => {
   const erreurs = I => [...(fauxProfil(E) ? ["cotes"] : []), ...(mode === "machine" && I.c >= I.L ? ["ecart"] : [])].map(k => t("alertes." + k));
   function elevation(I, r) {
     const W = 776, x0 = 96, k = 580 / I.L, h = Math.min(90, Math.max(22, r.S.h * k)), y0 = 84, X = x => x0 + x * k, b = .1 * Math.min(1, I.L / 4), H = y0 + h + (mode === "repartie" ? 82 : 102), tf = Math.max(3, r.S.tf / r.S.h * h); ech = k;
-    let s = RC(X(-b), y0, (I.L + 2 * b) * k, h, 'fill="#cfe1ea" stroke="#1d2521" stroke-width="1.5"') + RC(X(-b), y0, (I.L + 2 * b) * k, tf, 'fill="#9fc6d8" stroke="#1d2521"') + RC(X(-b), y0 + h - tf, (I.L + 2 * b) * k, tf, 'fill="#9fc6d8" stroke="#1d2521"');
-    for (const x of [0, I.L]) s += `<path d="M${X(x)} ${y0 + h}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
-    const tenus = C.tenue === "points" ? Array.from({ length: Math.max(0, Math.ceil(I.L / I.Lc - 1e-6) - 1) }, (_, i) => (i + 1) * I.Lc) : []; for (const x of [0, ...tenus, I.L]) s += `<path d="M${X(x) - 5} ${y0 + tf / 2 - 5}l10 10m0 -10l-10 10" stroke="#9a6200" stroke-width="2.2"/>`;
-    if (C.tenue === "continue") s += LG(X(0), y0 + tf / 2, X(I.L), y0 + tf / 2, 'style="stroke:#9a6200" stroke-width="2.4" stroke-dasharray="3 4"');
+    let s = RC(X(-b), y0, (I.L + 2 * b) * k, h, 'fill="#d3e0ec" stroke="#16202a" stroke-width="1.5"') + RC(X(-b), y0, (I.L + 2 * b) * k, tf, 'fill="#a9c3db" stroke="#16202a"') + RC(X(-b), y0 + h - tf, (I.L + 2 * b) * k, tf, 'fill="#a9c3db" stroke="#16202a"');
+    for (const x of [0, I.L]) s += `<path d="M${X(x)} ${y0 + h}l-8 14h16z" fill="#fff" stroke="#16202a"/>`;
+    const tenus = C.tenue === "points" ? Array.from({ length: Math.max(0, Math.ceil(I.L / I.Lc - 1e-6) - 1) }, (_, i) => (i + 1) * I.Lc) : []; for (const x of [0, ...tenus, I.L]) s += `<path d="M${X(x) - 5} ${y0 + tf / 2 - 5}l10 10m0 -10l-10 10" stroke="#7a4100" stroke-width="2.2"/>`;
+    if (C.tenue === "continue") s += LG(X(0), y0 + tf / 2, X(I.L), y0 + tf / 2, 'style="stroke:#7a4100" stroke-width="2.4" stroke-dasharray="3 4"');
     if (mode === "repartie") s += nappe(X(0), X(I.L), y0, 30, `${fr(I.q, 1)} kN/m`);
     else {
       if (I.q) s += nappe(X(0), X(I.L), y0, 16) + T(X(I.L) + 10, y0 - 6, `${fr(I.q, 1)} kN/m`, RG);
@@ -31,7 +31,7 @@ export default ({ $, t, C, recalculer }) => {
       s += chaine(X, [0, ...r.pieds, I.L], y0 + h + 36, y0 + h + 18);
     }
     s += coteV(y0, y0 + h, X(-b) - 24, `${fr(E.h, 0)} mm`, X(-b) - 4) + coteH(X(0), X(I.L), y0 + h + (mode === "repartie" ? 62 : 82), `L = ${fr(I.L)} m`, y0 + h + 18);
-    $("elev").innerHTML = SVG(W, H, s, "Élévation du profilé, de ses appuis et de ses charges") + `<div class="legende"><span><i style="border:0;border-top:3px solid #9a6200;height:0"></i>${t("legende." + C.tenue)}</span></div>`;
+    $("elev").innerHTML = SVG(W, H, s, "Élévation du profilé, de ses appuis et de ses charges") + `<div class="legende"><span><i style="border:0;border-top:3px solid #7a4100;height:0"></i>${t("legende." + C.tenue)}</span></div>`;
     return { z: $("elev"), X, y2: y0 + h, W };
   }
   function coupe(I, r) { const d = dessinProfil(r.S, E); $("coupe").innerHTML = SVG(d.W, d.H, d.s, "Section du profilé") + `<div class="legende"><span>${t("vues.coupe.nom", { n: nomProfil(t, E), f: fr(I.fy, 0), m: fr(r.S.g / 9.81 * 1000, 1) })}</span></div>`; }

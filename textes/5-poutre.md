@@ -51,7 +51,7 @@ listes:
 vues:
   elev:
     titre: "Élévation"
-    texte: "Charges non pondérées, hors charge permanente. En charge concentrée, faites glisser la flèche rouge. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche à cet endroit."
+    texte: "Charges non pondérées, hors charge permanente. En charge concentrée, faites glisser la flèche. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche à cet endroit."
   coupe:
     titre: "Coupe"
     texte: "Au milieu de la portée. Cotes en cm."

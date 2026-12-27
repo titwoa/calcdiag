@@ -51,28 +51,28 @@ export default ({ $, t, C, recalculer }) => {
     const e = I.e, bord = e * 0.45, k = Math.min(640 / (e + 2 * bord), 460 / I.Lp), W = 760, x0 = (W - e * k) / 2 + 20, y0 = 46, H = I.Lp * k + y0 + 52;
     const X = x => x0 + x * k, Y = y => y0 + (I.Lp - y) * k, g = X(-bord), d = X(e + bord);
     ech = k;
-    let s = RC(g, y0, d - g, I.Lp * k, 'fill="#fff" stroke="#b9c2bd" stroke-dasharray="5 4"');
+    let s = RC(g, y0, d - g, I.Lp * k, 'fill="#fff" stroke="#b7c0c9" stroke-dasharray="5 4"');
     const T0 = r.D, f = T0.plaque?.retenue ? null : T0.files;
-    if (f) for (const z of f) { const bem = Math.min(z.bem, I.Lp), c = z.deux ? [I.y] : r.rangs; for (const y of c) { const a = Math.max(0, y - bem / 2), b = Math.min(I.Lp, y + bem / 2); s += RC(X(T0.i * e + r.R.dec), Y(b), r.R.L * k, (b - a) * k, 'fill="#dcebf3" opacity=".75"'); } }
+    if (f) for (const z of f) { const bem = Math.min(z.bem, I.Lp), c = z.deux ? [I.y] : r.rangs; for (const y of c) { const a = Math.max(0, y - bem / 2), b = Math.min(I.Lp, y + bem / 2); s += RC(X(T0.i * e + r.R.dec), Y(b), r.R.L * k, (b - a) * k, 'fill="#dbe6f0" opacity=".75"'); } }
     s += '<g data-lit="1">'; for (let y = I.s ? E.e1 / 200 : 0; y < I.Lp; y += E.e1 / 100) s += LG(X(I.bw / 2 - .1), Y(y), X(e - I.bw / 2 + .1), Y(y), 'style="stroke:var(--acier)" stroke-width=".9"'); s += '</g><g data-lit="2">';
     for (let x = I.bw / 2 + E.e2 / 200; x < e - I.bw / 2; x += E.e2 / 100) s += LG(X(x), Y(0), X(x), Y(I.Lp), 'style="stroke:var(--acier)" stroke-width=".6" stroke-dasharray="7 3"');
     s += '</g>';
-    for (const x of [0, e]) s += RC(X(x - I.bw / 2), y0, I.bw * k, I.Lp * k, 'fill="#cfd6d2" fill-opacity=".85" stroke="#1d2521"') + LG(X(x), y0 - 8, X(x), Y(0) + 8, 'stroke-width=".8" stroke-dasharray="12 3 3 3"');
-    if (I.cotes === 4) for (const y of [0, I.Lp]) s += RC(g, Y(y) - 5, d - g, 10, 'fill="#cfd6d2" stroke="#1d2521"');
+    for (const x of [0, e]) s += RC(X(x - I.bw / 2), y0, I.bw * k, I.Lp * k, 'fill="#cfd5dc" fill-opacity=".85" stroke="#16202a"') + LG(X(x), y0 - 8, X(x), Y(0) + 8, 'stroke-width=".8" stroke-dasharray="12 3 3 3"');
+    if (I.cotes === 4) for (const y of [0, I.Lp]) s += RC(g, Y(y) - 5, d - g, 10, 'fill="#cfd5dc" stroke="#16202a"');
     // Chapeaux : 0,2 fois la portée depuis l'appui (9.3.1.2) ; relevés, ou zone où les chercher
-    const lc = .2 * r.R.ln, lcy = .2 * I.Lp, ch = I.Ah > 0, zone = (x, y, l, h) => RC(x, y, l, h, 'fill="#9a6200" fill-opacity=".09"');
+    const lc = .2 * r.R.ln, lcy = .2 * I.Lp, ch = I.Ah > 0, zone = (x, y, l, h) => RC(x, y, l, h, 'fill="#7a4100" fill-opacity=".09"');
     for (const [a, b] of [[I.bw / 2, I.bw / 2 + lc], [e - I.bw / 2 - lc, e - I.bw / 2]]) { s += zone(X(a), y0, (b - a) * k, I.Lp * k) + LG(X(a < e / 2 ? b : a), y0, X(a < e / 2 ? b : a), Y(0), 'style="stroke:var(--ambre)" stroke-dasharray="4 3"'); if (ch) for (let y = E.e3 / 200; y < I.Lp; y += E.e3 / 100) s += LG(X(a), Y(y) + 2, X(b), Y(y) + 2, 'style="stroke:var(--ambre)" stroke-width="1.2"'); }
     if (I.cotes === 4) for (const y of [lcy, I.Lp]) s += zone(X(I.bw / 2), Y(y), (e - I.bw) * k, lcy * k) + LG(X(I.bw / 2), Y(y === lcy ? lcy : I.Lp - lcy), X(e - I.bw / 2), Y(y === lcy ? lcy : I.Lp - lcy), 'style="stroke:var(--ambre)" stroke-dasharray="4 3"');
     const yc = mode === "repartie" ? I.Lp / 2 : I.y;
     s += LG(g - 14, Y(yc), g + 14, Y(yc), 'stroke-width="1.6"') + LG(d - 14, Y(yc), d + 14, Y(yc), 'stroke-width="1.6"') + T(g - 26, Y(yc) + 5, "A", 'font-weight="700"') + T(d + 18, Y(yc) + 5, "A", 'font-weight="700"');
-    const rg = 'style="fill:var(--rouge);stroke:var(--rouge)"';
-    if (mode === "repartie") s += RC(X(e / 2) - 88, Y(I.Lp / 2) - 15, 176, 26, 'rx="4" fill="#fff" stroke="#b52a2a"') + T(X(e / 2), Y(I.Lp / 2) + 3, `${fr(I.q, 1)} kN/m² partout`, 'text-anchor="middle"');
+    const rg = 'style="fill:var(--charge);stroke:var(--charge)"';
+    if (mode === "repartie") s += RC(X(e / 2) - 88, Y(I.Lp / 2) - 15, 176, 26, 'rx="4" fill="#fff" stroke="#2b6cb0"') + T(X(e / 2), Y(I.Lp / 2) + 3, `${fr(I.q, 1)} kN/m² partout`, 'text-anchor="middle"');
     else {
       const lx = mode === "machine" ? I.a + I.plat : mode === "pied" ? I.plat : I.lx, ly = 2 * demi(I), marge = Math.max(0, 40 - Math.min(lx, ly) * k) / 2;
-      s += `<g data-charge>` + RC(X(I.x - lx / 2) - marge, Y(I.y + ly / 2) - marge, lx * k + 2 * marge, ly * k + 2 * marge, 'fill="#fff" fill-opacity="0"') + RC(X(I.x - lx / 2), Y(I.y + ly / 2), lx * k, ly * k, `fill="#b52a2a" fill-opacity="${mode === "ilot" ? .3 : .1}" stroke="#b52a2a" stroke-width="1.4"`);
+      s += `<g data-charge>` + RC(X(I.x - lx / 2) - marge, Y(I.y + ly / 2) - marge, lx * k + 2 * marge, ly * k + 2 * marge, 'fill="#fff" fill-opacity="0"') + RC(X(I.x - lx / 2), Y(I.y + ly / 2), lx * k, ly * k, `fill="#2b6cb0" fill-opacity="${mode === "ilot" ? .3 : .1}" stroke="#2b6cb0" stroke-width="1.4"`);
       if (mode !== "ilot") for (const fx of r.files) for (const y of r.rangs) s += RC(X(fx - I.plat / 2), Y(y + I.plat / 2), I.plat * k, I.plat * k, rg);
       const txt = mode === "ilot" ? `${fr(I.qs, 1)} kN/m²` : `${mode === "machine" ? "4 × " : ""}${fr(I.Q, 0)} kN`;
-      s += `<text x="${X(I.x)}" y="${mode === "pied" ? Y(I.y) - I.plat * k / 2 - 7 : Y(I.y) + 5}" font-size="14" font-weight="700" fill="#8f1f1f" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${txt}</text></g>`;
+      s += `<text x="${X(I.x)}" y="${mode === "pied" ? Y(I.y) - I.plat * k / 2 - 7 : Y(I.y) + 5}" font-size="14" font-weight="700" fill="#1f4e79" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${txt}</text></g>`;
       if (I.x * k > 12) s += coteH(X(0), X(I.x), y0 - 14, `${fr(I.x)} m`);
       s += coteV(Y(I.y), Y(0), d + 62, `${fr(I.y)} m`, d + 40);
     }
@@ -80,21 +80,21 @@ export default ({ $, t, C, recalculer }) => {
     s += coteH(X(0), X(e), Y(0) + 34, `e = ${fr(e)} m`, Y(0) + 10) + coteV(y0, Y(0), g - 40, `Lp = ${fr(I.Lp)} m`, g - 6);
     $("plan").innerHTML = SVG(W, H, s, "Plan de la travée de dalle, des poutres, des aciers et de la charge");
     $("aidePlan").textContent = t(mode === "repartie" ? "vues.plan.partout" : "vues.plan.glisser");
-    $("legPlan").innerHTML = `<span><i style="background:#cfd6d2;border-color:#1d2521"></i>${t("legende.poutre")}</span><span data-lit="1"><b class="lit">1</b>${t("legende.porteurs", { o: fr(E.o1, 0), e: fr(E.e1, 0) })}</span><span data-lit="2"><b class="lit">2</b>${t("legende.repartition", { o: fr(E.o2, 0), e: fr(E.e2, 0) })}</span>${f ? `<span><i style="background:var(--bande)"></i>${t("legende.bande", { b: fr(f[0].bem) })}</span>` : ""}<span><i style="background:#f5ecdc;border:1px dashed var(--ambre)"></i>${t(ch ? "legende.chapeaux" : "legende.chapeaux_non", { o: fr(E.o3, 0), e: fr(E.e3, 0), l: fr(lc), ly: I.cotes === 4 ? t("legende.chapeaux_y", { l: fr(lcy) }) : "" })}</span><span class="aide">${t("legende.survol")}</span>`;
+    $("legPlan").innerHTML = `<span><i style="background:#cfd5dc;border-color:#16202a"></i>${t("legende.poutre")}</span><span data-lit="1"><b class="lit">1</b>${t("legende.porteurs", { o: fr(E.o1, 0), e: fr(E.e1, 0) })}</span><span data-lit="2"><b class="lit">2</b>${t("legende.repartition", { o: fr(E.o2, 0), e: fr(E.e2, 0) })}</span>${f ? `<span><i style="background:var(--bande)"></i>${t("legende.bande", { b: fr(f[0].bem) })}</span>` : ""}<span><i style="background:#f5ecdc;border:1px dashed var(--ambre)"></i>${t(ch ? "legende.chapeaux" : "legende.chapeaux_non", { o: fr(E.o3, 0), e: fr(E.e3, 0), l: fr(lc), ly: I.cotes === 4 ? t("legende.chapeaux_y", { l: fr(lcy) }) : "" })}</span><span class="aide">${t("legende.survol")}</span>`;
   }
   function coupe(I, r) {
     const e = I.e, bord = e * 0.3, W = 760, k = 560 / (e + 2 * bord), kv = 2 * k, x0 = 90 + bord * k, y0 = 92, X = x => x0 + x * k, Y = z => y0 + z * kv, g = X(-bord), d = X(e + bord), H = Y(I.hp) + 62;
     const c = [[g, Y(0)], [d, Y(0)], [d, Y(I.h)], [X(e + I.bw / 2), Y(I.h)], [X(e + I.bw / 2), Y(I.hp)], [X(e - I.bw / 2), Y(I.hp)], [X(e - I.bw / 2), Y(I.h)], [X(I.bw / 2), Y(I.h)], [X(I.bw / 2), Y(I.hp)], [X(-I.bw / 2), Y(I.hp)], [X(-I.bw / 2), Y(I.h)], [g, Y(I.h)]];
     const ac = 'style="stroke:var(--acier)"', pt = (x, z, o) => `<circle cx="${X(x)}" cy="${Y(z)}" r="${Math.max(2, o / 2000 * k * 1.4)}" style="fill:var(--acier)"/>`;
-    let s = (I.chape ? RC(g, Y(-I.chape), d - g, I.chape * kv, 'fill="#fff" stroke="#8b958f" stroke-width=".8"') : "") + `<path d="M${c.map(p => p.join(" ")).join("L")}Z" fill="#e9ecea"/><path d="M${g} ${Y(0)}H${d}M${c.slice(2).map(p => p.join(" ")).join("L")}" fill="none" stroke="#1d2521" stroke-width="1.5"/>`;
+    let s = (I.chape ? RC(g, Y(-I.chape), d - g, I.chape * kv, 'fill="#fff" stroke="#8a95a0" stroke-width=".8"') : "") + `<path d="M${c.map(p => p.join(" ")).join("L")}Z" fill="#e8ebee"/><path d="M${g} ${Y(0)}H${d}M${c.slice(2).map(p => p.join(" ")).join("L")}" fill="none" stroke="#16202a" stroke-width="1.5"/>`;
     for (const x of [g, d]) s += brisee(x, Y(-I.chape) - 8, Y(I.h) + 8);
     s += LG(g + 4, Y(I.d), d - 4, Y(I.d), ac + ` stroke-width="${Math.max(2, E.o1 / 1000 * kv)}"`);
     for (let x = I.bw / 2 + E.e2 / 200; x < e - I.bw / 2; x += E.e2 / 100) s += pt(x, I.dr, E.o2);
     for (const a of [0, e]) { const b = I.bw / 2 - .03; s += RC(X(a - b), Y(.03), 2 * b * k, (I.hp - .055) * kv, `fill="none" ${ac} stroke-width="1.6" rx="3"`); const n = Math.min(E.np, 8), l = b - .015; for (let i = 0; i < n; i++) s += pt(n < 2 ? a : a - l + 2 * l * i / (n - 1), I.dp, E.op); }
-    const fl = (x, lib) => { const y = Y(-I.chape); return `<path d="M${X(x)} ${y - 34}V${y - 3}m-4 -9l4 9l4 -9" fill="none" stroke="#b52a2a" stroke-width="2"/>` + (lib ? T(X(x), y - 40, lib, 'text-anchor="middle" style="fill:var(--rouge)" font-weight="700"') : ""); };
-    if (mode === "machine" || mode === "pied") for (const f of r.files) s += RC(X(f - I.plat / 2), Y(-I.chape) - 3, I.plat * k, 3, 'fill="#b52a2a"') + fl(f, r.files.length > 1 && I.a * k < 90 ? (f === r.files[0] ? "" : "") : `${mode === "machine" ? "2 × " : ""}${fr(I.Q, 0)} kN`);
-    if (mode === "machine" && I.a * k < 90) s += T(X(I.x), Y(-I.chape) - 40, `2 files de 2 × ${fr(I.Q, 0)} kN`, 'text-anchor="middle" style="fill:var(--rouge)" font-weight="700"');
-    if (mode === "ilot" || mode === "repartie") { const [a, b] = mode === "ilot" ? [I.x - I.lx / 2, I.x + I.lx / 2] : [-bord, e + bord], n = Math.max(3, Math.round((b - a) * k / 45)); s += LG(X(a), Y(-I.chape) - 34, X(b), Y(-I.chape) - 34, 'style="stroke:var(--rouge)" stroke-width="2"'); for (let i = 0; i <= n; i++) s += fl(a + (b - a) * i / n); s += T(X((a + b) / 2), Y(-I.chape) - 41, `${fr(mode === "ilot" ? I.qs : I.q, 1)} kN/m²`, 'text-anchor="middle" style="fill:var(--rouge)" font-weight="700"'); }
+    const fl = (x, lib) => { const y = Y(-I.chape); return `<path d="M${X(x)} ${y - 34}V${y - 3}m-4 -9l4 9l4 -9" fill="none" stroke="#2b6cb0" stroke-width="2"/>` + (lib ? T(X(x), y - 40, lib, 'text-anchor="middle" style="fill:var(--charge)" font-weight="700"') : ""); };
+    if (mode === "machine" || mode === "pied") for (const f of r.files) s += RC(X(f - I.plat / 2), Y(-I.chape) - 3, I.plat * k, 3, 'fill="#2b6cb0"') + fl(f, r.files.length > 1 && I.a * k < 90 ? (f === r.files[0] ? "" : "") : `${mode === "machine" ? "2 × " : ""}${fr(I.Q, 0)} kN`);
+    if (mode === "machine" && I.a * k < 90) s += T(X(I.x), Y(-I.chape) - 40, `2 files de 2 × ${fr(I.Q, 0)} kN`, 'text-anchor="middle" style="fill:var(--charge)" font-weight="700"');
+    if (mode === "ilot" || mode === "repartie") { const [a, b] = mode === "ilot" ? [I.x - I.lx / 2, I.x + I.lx / 2] : [-bord, e + bord], n = Math.max(3, Math.round((b - a) * k / 45)); s += LG(X(a), Y(-I.chape) - 34, X(b), Y(-I.chape) - 34, 'style="stroke:var(--charge)" stroke-width="2"'); for (let i = 0; i <= n; i++) s += fl(a + (b - a) * i / n); s += T(X((a + b) / 2), Y(-I.chape) - 41, `${fr(mode === "ilot" ? I.qs : I.q, 1)} kN/m²`, 'text-anchor="middle" style="fill:var(--charge)" font-weight="700"'); }
     s += coteV(Y(0), Y(I.h), d + 26, `h = ${fr(E.h, 0)}`, d + 4) + coteV(Y(0), Y(I.d), d + 82, `d = ${fr(E.d, 1)}`, d + 30) + coteV(Y(0), Y(I.hp), g - 24, `${fr(E.hp, 0)}`, g - 4) + coteV(Y(0), Y(I.dp), g - 50, `d = ${fr(E.dp, 1)}`, g - 30);
     s += coteH(X(-I.bw / 2), X(I.bw / 2), Y(I.hp) + 24, `${fr(E.bw, 0)}`, Y(I.hp) + 5) + coteH(X(I.bw / 2), X(e - I.bw / 2), Y(I.hp) + 24, `${fr(r.R.ln * 100, 0)} entre poutres`, Y(I.h) + 8) + coteH(X(0), X(e), Y(I.hp) + 50, `entraxe ${fr(e * 100, 0)}`);
     $("coupe").innerHTML = SVG(W, H, s, "Coupe en travers des poutres");
@@ -103,14 +103,14 @@ export default ({ $, t, C, recalculer }) => {
   // Un mètre de dalle au milieu de la portée, à l'échelle : la coupe est parallèle aux poutres, les porteurs s'y voient en bout
   function bande(I, r, Z) {
     const R = r.R, W = 760, k = Math.min(540, 210 / I.h), l = k, x0 = (W - l) / 2 - 6, y0 = 26, X = x => x0 + x * l, Y = z => y0 + z * k, H = Y(I.h) + 74, x = R.d.x, f1 = v => fr(v * 100, 1), ry = o => Math.max(2.5, o / 2000 * k);
-    let s = RC(X(0), Y(0), l, I.h * k, 'fill="#e9ecea"') + RC(X(0), Y(0), l, .8 * x * k, 'fill="#2e7d5b" fill-opacity=".32"') + LG(X(0), Y(0), X(1), Y(0), 'stroke-width="1.6"') + LG(X(0), Y(I.h), X(1), Y(I.h), 'stroke-width="1.6"') + [0, 1].map(v => brisee(X(v), Y(0) - 8, Y(I.h) + 8)).join("");
+    let s = RC(X(0), Y(0), l, I.h * k, 'fill="#e8ebee"') + RC(X(0), Y(0), l, .8 * x * k, 'fill="#2b6cb0" fill-opacity=".32"') + LG(X(0), Y(0), X(1), Y(0), 'stroke-width="1.6"') + LG(X(0), Y(I.h), X(1), Y(I.h), 'stroke-width="1.6"') + [0, 1].map(v => brisee(X(v), Y(0) - 8, Y(I.h) + 8)).join("");
     s += LG(X(0) - 6, Y(x), X(1) + 6, Y(x), 'style="stroke:var(--acier)" stroke-width="1.6" stroke-dasharray="7 4"') + `<g data-lit="2">${LG(X(0) + 5, Y(I.dr), X(1) - 5, Y(I.dr), `style="stroke:var(--acier)" stroke-width="${Math.max(2, I.o2 / 1000 * k)}" stroke-opacity=".6"`)}</g>`;
     const n = Math.floor(.499 / I.e1), pos = Array.from({ length: 2 * n + 1 }, (_, i) => .5 + (i - n) * I.e1); for (const p of pos) s += `<circle data-lit="1" cx="${X(p)}" cy="${Y(I.d)}" r="${ry(I.o1)}" style="fill:var(--acier)"/>`;
     s += coteV(Y(0), Y(x), X(0) - 22, `x = ${f1(x)}`, X(0) - 4) + coteV(Y(0), Y(I.h), X(0) - 60, `h = ${fr(E.h, 0)}`, X(0) - 26) + coteV(Y(0), Y(I.d), X(1) + 30, `d = ${f1(I.d)}`, X(1) + 4) + coteV(Y(I.d - R.d.z), Y(I.d), X(1) + 64, `z = ${f1(R.d.z)}`, X(1) + 34);
     if (pos.length > 1) s += coteH(X(pos[n]), X(pos[n + 1] ?? pos[n]), Y(I.h) + 26, `e = ${fr(E.e1, 0)}`, Y(I.h) + 5);
     s += coteH(X(0), X(1), Y(I.h) + 56, "100", Y(I.h) + 12);
     const leg = (f, x, l) => `<span${l ? ` data-lit="${l}"` : ""}><i style="${f}"></i>${x}</span>`, v = (c, o) => t("vues.bande." + c, o), a = (S, A) => ({ a: fr(A * 1e4), r: S.requis === null ? "—" : fr(S.requis * 1e4) });
-    $("bande").innerHTML = SVG(W, H, s, "Coupe d'un mètre de dalle : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("background:var(--acier);border-radius:50%;width:10px;height:10px", v("porteurs", { o: fr(I.o1, 0), e: fr(E.e1, 0), ...a(Z.X, I.As) }), 1)}${leg("border:0;border-top:3px solid var(--acier);height:0;opacity:.6", v("repartition", { o: fr(I.o2, 0), e: fr(E.e2, 0), ...a(Z.Y, I.Asr) }), 2)}${leg("background:#b1cdc0", v("comprime", { x: f1(.8 * x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(x) }))}<span>${v("enrobage", { c: fr((I.h - I.d) * 1000 - E.o1 / 2, 0) })}</span></div>`;
+    $("bande").innerHTML = SVG(W, H, s, "Coupe d'un mètre de dalle : aciers, béton comprimé, axe neutre et bras de levier") + `<div class="legende">${leg("background:var(--acier);border-radius:50%;width:10px;height:10px", v("porteurs", { o: fr(I.o1, 0), e: fr(E.e1, 0), ...a(Z.X, I.As) }), 1)}${leg("border:0;border-top:3px solid var(--acier);height:0;opacity:.6", v("repartition", { o: fr(I.o2, 0), e: fr(E.e2, 0), ...a(Z.Y, I.Asr) }), 2)}${leg("background:#b3cae5", v("comprime", { x: f1(.8 * x) }))}${leg("border:0;border-top:2px dashed var(--acier);height:0", v("neutre", { x: f1(x) }))}<span>${v("enrobage", { c: fr((I.h - I.d) * 1000 - E.o1 / 2, 0) })}</span></div>`;
   }
   function grandeurs(I, r, Z) {
     const R = r.R, D = r.D, P = r.P, v = (k, o) => t("vues.grandeurs." + k, o), n = (k, f, x, c = "") => `<tr><td>${v(k)}<div class="num">${f}</div></td><td class="${c}">${x}</td></tr>`, cm = x => `${fr(x * 100, 1)} cm`, f1 = x => fr(x, 1), ilot = I.mode === "ilot";
@@ -125,15 +125,15 @@ export default ({ $, t, C, recalculer }) => {
     $("armatures").innerHTML = `<div class="deux">${sens(Z.X, v("porteurs"), I.As, I.o1, I.e1, "9.2.1.1")}${sens(Z.Y, v("repartition"), I.Asr, I.o2, I.e2, Z.quatre ? "9.2.1.1" : v("vingt"))}</div>${nappes}<p class="aide">${v("hypotheses")}${Z.quatre ? ` ${v("angles")}` : ""}</p>`;
   }
   function elevation(I, r) {
-    const W = 760, x0 = 96, k = 580 / I.Lp, kv = Math.min(k, 95 / I.hp), y0 = 70, X = x => x0 + x * k, Y = z => y0 + z * kv, P = r.P, H = Y(I.hp) + 74, ac = 'style="stroke:var(--acier)"', rg = 'style="stroke:var(--rouge)" stroke-width="2"', b = .1;
-    let s = RC(X(-b), Y(0), (I.Lp + 2 * b) * k, I.hp * kv, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + LG(X(-b), Y(I.h), X(I.Lp + b), Y(I.h), 'stroke-width=".8" stroke-dasharray="6 3"');
+    const W = 760, x0 = 96, k = 580 / I.Lp, kv = Math.min(k, 95 / I.hp), y0 = 70, X = x => x0 + x * k, Y = z => y0 + z * kv, P = r.P, H = Y(I.hp) + 74, ac = 'style="stroke:var(--acier)"', rg = 'style="stroke:var(--charge)" stroke-width="2"', b = .1;
+    let s = RC(X(-b), Y(0), (I.Lp + 2 * b) * k, I.hp * kv, 'fill="#e8ebee" stroke="#16202a" stroke-width="1.5"') + LG(X(-b), Y(I.h), X(I.Lp + b), Y(I.h), 'stroke-width=".8" stroke-dasharray="6 3"');
     for (let x = I.s / 2; x < I.Lp; x += I.s) s += LG(X(x), Y(.03), X(x), Y(I.hp - .025), ac + ' stroke-width="1"');
     s += LG(X(-b + .03), Y(I.dp), X(I.Lp + b - .03), Y(I.dp), ac + ' stroke-width="3"');
-    for (const x of [0, I.Lp]) s += `<path d="M${X(x)} ${Y(I.hp)}l-8 14h16z" fill="#fff" stroke="#1d2521"/>`;
-    const fl = (x, h) => `<path d="M${X(x)} ${Y(0) - h}V${Y(0) - 2}m-4 -8l4 8l4 -8" fill="none" ${rg}/>`, nappe = (a, c, h, lib) => { let o = LG(X(a), Y(0) - h, X(c), Y(0) - h, rg); const n = Math.max(2, Math.round((c - a) * k / 34)); for (let i = 0; i <= n; i++) o += fl(a + (c - a) * i / n, h); return o + T(X((a + c) / 2), Y(0) - h - 7, lib, 'text-anchor="middle" style="fill:var(--rouge)" font-weight="700"'); };
+    for (const x of [0, I.Lp]) s += `<path d="M${X(x)} ${Y(I.hp)}l-8 14h16z" fill="#fff" stroke="#16202a"/>`;
+    const fl = (x, h) => `<path d="M${X(x)} ${Y(0) - h}V${Y(0) - 2}m-4 -8l4 8l4 -8" fill="none" ${rg}/>`, nappe = (a, c, h, lib) => { let o = LG(X(a), Y(0) - h, X(c), Y(0) - h, rg); const n = Math.max(2, Math.round((c - a) * k / 34)); for (let i = 0; i <= n; i++) o += fl(a + (c - a) * i / n, h); return o + T(X((a + c) / 2), Y(0) - h - 7, lib, 'text-anchor="middle" style="fill:var(--charge)" font-weight="700"'); };
     const c = P.cas, autour = r.q * I.e;
-    if (autour) s += c.P.length || c.r.length ? nappe(0, I.Lp, 18, "") + T(X(0), Y(0) - 25, `autour : ${fr(autour, 1)} kN/m`, 'style="fill:var(--rouge)"') : nappe(0, I.Lp, 26, `${fr(autour, 1)} kN/m`);
-    for (const [, y] of c.P) s += fl(y, 36) + T(X(y), Y(0) - 42, `${fr(P.reac, 1)} kN`, 'text-anchor="middle" style="fill:var(--rouge)" font-weight="700"');
+    if (autour) s += c.P.length || c.r.length ? nappe(0, I.Lp, 18, "") + T(X(0), Y(0) - 25, `autour : ${fr(autour, 1)} kN/m`, 'style="fill:var(--charge)"') : nappe(0, I.Lp, 26, `${fr(autour, 1)} kN/m`);
+    for (const [, y] of c.P) s += fl(y, 36) + T(X(y), Y(0) - 42, `${fr(P.reac, 1)} kN`, 'text-anchor="middle" style="fill:var(--charge)" font-weight="700"');
     for (const [, a, z] of c.r) s += nappe(a, z, 32, `${fr(P.S * r.qs, 1)} kN/m`);
     s += coteV(Y(0), Y(I.hp), X(-b) - 24, `${fr(E.hp, 0)} cm`, X(-b) - 4) + coteH(X(0), X(I.Lp), Y(I.hp) + 40, `Lp = ${fr(I.Lp)} m`, Y(I.hp) + 18) + T(X(0), Y(I.hp) + 64, `${fr(E.np, 0)} barres Ø ${fr(E.op, 0)} en bas ; cadres Ø ${fr(E.oc, 0)} tous les ${fr(E.ec, 0)} cm`, 'style="fill:var(--acier)"');
     $("elev").innerHTML = SVG(W, H, s, "Élévation de la poutre, de ses aciers et de ses charges");

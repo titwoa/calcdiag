@@ -37,11 +37,11 @@ export default ({ $, t, C, autres = {} }) => {
   const calcules = R => { const V = R.l.filter(x => x && x.taux != null), trous = R.l.filter(x => x && x.taux == null); if (trous.length) V.manque = trous.map(x => t("verifs." + x.id).split("|")[0].trim().toLowerCase()).join(" ; "); return V; };       // un maillon non calculé, comme le mur : pas de « OK » pour la chaîne
   function dessin(R) {
     const faible = pire(calcules(R)), W = 760, h = 58, pas = 92, x0 = 150, l = 330; let y = 14, s = "";
-    const couleur = { ok: ["#e6f1ec", "#2e7d5b"], juste: ["#fdf1dc", "#9a6200"], non: ["#fbe9e9", "#b52a2a"], rien: ["#e9ecea", "#5f6b65"] };
+    const couleur = { ok: ["#e2f1e8", "#1c6b45"], juste: ["#fcefd9", "#7a4100"], non: ["#fae5e3", "#a32020"], rien: ["#e8ebee", "#4a5662"] };
     R.l.forEach((x, i) => {
       if (!x) return; const [f, c] = couleur[x.taux == null ? "rien" : x.etat && x.taux <= 1 ? "juste" : classe(x.taux)], fort = x === faible;
-      if (i) s += LG(x0 + l / 2, y - pas + h, x0 + l / 2, y - 4, 'stroke-width="2"') + `<path d="M${x0 + l / 2 - 5} ${y - 12}l5 9l5 -9" fill="none" stroke="#1d2521" stroke-width="2"/>`;
-      if (x.passe) s += T(x0 + l / 2 + 14, y - 12, t("vues.chaine.passe", { g: fr(x.passe[0], 0), q: fr(x.passe[1], 0), u: R.u }), 'style="fill:var(--rouge)"');
+      if (i) s += LG(x0 + l / 2, y - pas + h, x0 + l / 2, y - 4, 'stroke-width="2"') + `<path d="M${x0 + l / 2 - 5} ${y - 12}l5 9l5 -9" fill="none" stroke="#16202a" stroke-width="2"/>`;
+      if (x.passe) s += T(x0 + l / 2 + 14, y - 12, t("vues.chaine.passe", { g: fr(x.passe[0], 0), q: fr(x.passe[1], 0), u: R.u }), 'style="fill:var(--charge)"');
       s += RC(x0, y, l, h, `rx="6" fill="${f}" stroke="${c}" stroke-width="${fort ? 3.4 : 1.4}"`) + T(x0 + 16, y + 25, t("verifs." + x.id).split("|")[0], 'font-weight="700"') + T(x0 + 16, y + 45, x.taux == null ? t("vues.chaine.non_calcule") : `${fr(x.a, 1)} ${t("verdict.pour")} ${fr(x.b, 1)} ${x.u}`) + (x.taux == null ? "" : `<text x="${x0 + l - 16}" y="${y + 38}" font-size="24" font-weight="700" text-anchor="end" fill="${c}">${pct(x.taux)}</text>`);
       if (fort) s += `<path d="M${x0 + l + 12} ${y + 29}l10 -6v12z" fill="${c}"/>` + T(x0 + l + 28, y + 34, t("vues.chaine.faible"), 'font-weight="700"'); y += pas;
     });
@@ -49,8 +49,8 @@ export default ({ $, t, C, autres = {} }) => {
   }
   function apports(R) {
     const D = R.D, cles = C.chaine === "poteau" ? ["planchers", "poutres", "toit", "dessus", "etalee", "neige", "posee"] : ["planchers", "mur", "toit", "etalee", "neige", "posee"], lignes = cles.map(k => [k, D[k]]).filter(x => x[1] > .005), m = Math.max(...lignes.map(x => x[1]), 1), W = 760, x0 = 300;
-    let s = ""; lignes.forEach(([k, v], i) => { const y = 10 + i * 32, q = ["etalee", "neige", "posee"].includes(k); s += T(x0 - 12, y + 17, t("vues.apports." + k), 'text-anchor="end"') + RC(x0, y, 360 * v / m, 22, `fill="${q ? "#b52a2a" : "#8b958f"}" fill-opacity=".75"`) + T(x0 + 360 * v / m + 8, y + 17, `${fr(v, 1)} ${R.u}`, 'font-weight="700"'); });
-    $("apports").innerHTML = SVG(W, 16 + lignes.length * 32, s, "Ce que porte l'appui, origine par origine") + `<div class="legende"><span><i style="background:#8b958f"></i>${t("vues.apports.permanent")}</span><span><i style="background:#cc6f6c"></i>${t("vues.apports.exploitation")}</span></div><p class="report"><button type="button" data-id="reporter">${t("reporter.bouton")}</button> <span data-id="reporte" role="status"></span></p>`;
+    let s = ""; lignes.forEach(([k, v], i) => { const y = 10 + i * 32, q = ["etalee", "neige", "posee"].includes(k); s += T(x0 - 12, y + 17, t("vues.apports." + k), 'text-anchor="end"') + RC(x0, y, 360 * v / m, 22, `fill="${q ? "#2b6cb0" : "#8a95a0"}" fill-opacity=".75"`) + T(x0 + 360 * v / m + 8, y + 17, `${fr(v, 1)} ${R.u}`, 'font-weight="700"'); });
+    $("apports").innerHTML = SVG(W, 16 + lignes.length * 32, s, "Ce que porte l'appui, origine par origine") + `<div class="legende"><span><i style="background:#8a95a0"></i>${t("vues.apports.permanent")}</span><span><i style="background:#2b6cb0"></i>${t("vues.apports.exploitation")}</span></div><p class="report"><button type="button" data-id="reporter">${t("reporter.bouton")}</button> <span data-id="reporte" role="status"></span></p>`;
     $("reporter").onclick = () => { maj(r => { for (const [id, v] of Object.entries(R.report)) { const { o } = sansPage(autres[id]), S = etatDe(r, id, o), arr = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, +x.toFixed(1)])), or = Object.fromEntries(Object.keys(v).map(k => [k, "descente"])); for (const k of Object.keys(v)) delete S.doutes[k];
       r.onglets[id] = { E: { ...S.E, ...arr }, mode: S.mode || "", choix: S.choix, doutes: S.doutes, origines: { ...S.origines, ...or }, libres: [...S.libres], ...(S.avant ? { avant: S.avant } : {}) }; } }); $("reporte").textContent = t("reporter.fait"); };
   }

@@ -1,6 +1,6 @@
 ---
 // Un onglet en trois volets : données à gauche, schémas ou note de calcul au centre, vérifications à droite. Le contenu vient de textes/<nom>.md ; les vues de « vues », dans l'ordre du fichier.
-import { elements, familleDe, seul, site } from '../elements';
+import { elements, familleDe, lien, relectureDe, seul, site } from '../elements';
 import { icone } from '../icones.js';
 import Menu from './Menu.astro';
 import Ouvrage from './Ouvrage.astro';
@@ -11,12 +11,14 @@ const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['c
 ---
 <section class="element" id={`panneau-${id}`} data-element={id} data-mat={familleDe(id).id} aria-label={seul ? m.titre : undefined} hidden={seul}>
   <div class="poste"><Menu id={id} />
+  {id !== 'ouvrage' && <div class="tete-page">
+    <div class="titre"><Fragment set:html={icone(id)} />{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p><p class="nom-ouvrage" data-id="ouvrage"></p></div>
+    <a class="statut" href={lien('methode')}>{relectureDe(id)}</a>
+    <div class="actions">{!seul && <label class="coche annexe"><input type="checkbox" data-id="annexe" /> <span>{mots.version.annexe}</span></label>}<button data-id="imprimer" class="fort">{seul ? mots.boutons.imprimer : mots.boutons.imprimer_pdf}</button><button data-id="raz">{mots.boutons.raz}</button></div>
+  </div>}
   {id === 'ouvrage' ? <Ouvrage meta={m} /> : <div class="outil">
     <div class="entree">
-      <div class="titre"><Fragment set:html={icone(id)} />{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p><p class="nom-ouvrage" data-id="ouvrage"></p></div>
       <form class="saisie" data-id="saisie" autocomplete="off"></form>
-      <div class="actions"><button data-id="imprimer" class="fort">{seul ? mots.boutons.imprimer : mots.boutons.imprimer_pdf}</button><button data-id="raz">{mots.boutons.raz}</button></div>
-      {!seul && <label class="coche annexe"><input type="checkbox" data-id="annexe" /> <span>{mots.version.annexe}</span></label>}
     </div>
     <div class="centre">
       <div class="bandeau">

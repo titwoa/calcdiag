@@ -1,10 +1,7 @@
 ---
 // Le cadre commun à toutes les pages : titre, menu, textes utiles au calcul.
-import '@fontsource-variable/jost';
-import '@fontsource/atkinson-hyperlegible/400.css';
-import '@fontsource/atkinson-hyperlegible/700.css';
 import '../style.css';
-import icone from '../images/favicon-regrain.png?inline';                                    // icône du BET Regrain (https://regrain.fr/)
+import icone from '../images/favicon.svg?inline';
 import Documents from './Documents.astro';
 import { icone as picto } from '../icones.js';
 import { familleDe, familles, glossaire, infos, lien, seul, site, textesDe } from '../elements';
@@ -18,14 +15,15 @@ const V = __VERSION__, dire = s.commun.version, version = V.commit ? dire.texte.
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href={icone}>
+  <link rel="icon" type="image/svg+xml" href={icone}>
+  <meta property="og:title" content={titre ?? s.titre}><meta property="og:description" content={description ?? s.sous_titre}><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">{Astro.site && <meta property="og:image" content={new URL(`${lien()}partage.png`, Astro.site).href}>}
   <title>{titre ? `${titre} · ${s.titre}` : s.titre}</title>
   <meta name="description" content={description ?? s.sous_titre}>
 </head>
 <body>
-  <header>
-    <a class="logo" href={lien()} aria-label={`${s.titre} : ${s.accueil_lien}`} title={s.accueil_lien}><img src={icone} alt="" width="94" height="102"></a>
-    <div>{titre ? <p class="marque"><a href={lien()}>{s.titre}</a></p> : <h1 class="marque"><a href={lien()}>{s.titre}</a></h1>}<p>{s.sous_titre}</p></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="beton-coupe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f3f5f7"/><path d="M0 0V9" stroke="#aab4be" stroke-width="1"/></pattern></defs></svg>
+  <header class="bandeau-site">
+    {titre ? <p class="marque"><a class="logo" href={lien()} title={s.accueil_lien}>{s.titre}</a></p> : <h1 class="marque"><a class="logo" href={lien()} title={s.accueil_lien}>{s.titre}</a></h1>}
     <nav class="familles" aria-label={s.menu_familles} data-seul={seul ? '' : undefined}>
       {familles.map((f) => f.elements.length
         ? <a href={lien(f.elements[0].id)} data-mat={f.id} data-famille={f.elements.map((e) => e.id).join(' ')} aria-current={actif && familleDe(actif) === f ? 'true' : undefined}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</a>
@@ -34,7 +32,7 @@ const V = __VERSION__, dire = s.commun.version, version = V.commit ? dire.texte.
     </nav>
   </header>
   <main><slot /></main>
-  <footer><strong>{s.titre}</strong><p>{s.pied}</p>{version && <p class="version">{version}</p>}<div class="docs"><Documents court />{infos.map((i) => <p><a href={lien(i.id)}>{i.nom}</a></p>)}</div></footer>
+  <footer><strong>{s.titre}</strong><p>{s.pied} <Fragment set:html={s.auteur} /></p>{version && <p class="version">{version}</p>}<div class="docs"><Documents court />{infos.map((i) => <p><a href={lien(i.id)}>{i.nom}</a></p>)}</div></footer>
   {ids.length > 0 && <script is:inline type="application/json" id="glossaire" set:html={JSON.stringify(glossaire).replaceAll('<', '\\u003c')}></script>}
   {ids.length > 0 && <script is:inline type="application/json" id="textes" set:html={JSON.stringify(Object.fromEntries(ids.map((id) => [id, textesDe(id)]))).replaceAll('<', '\\u003c')}></script>}
 </body>

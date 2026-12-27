@@ -10,8 +10,7 @@
     "controle": "node controles/lancer.mjs && node controles/affichage.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/jost": "5.3.1",
-    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
     "@myriaddreamin/typst-ts-web-compiler": "0.8.0-rc4",
     "@myriaddreamin/typst.ts": "0.8.0-rc4",
     "astro": "7.5.3",

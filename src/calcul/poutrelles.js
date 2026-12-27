@@ -24,47 +24,47 @@ export default ({ $, t, C, recalculer }) => {
   function plan(I, r) {
     const larg = mode === "machine" ? I.c : mode === "ilot" ? I.ly : 0, n = Math.min(24, Math.max(6, Math.ceil(larg / I.chi) + 4)), W = 760, k = Math.min(560 / I.L, 400 / (n * I.chi)), x0 = (W - I.L * k) / 2 + 10, y0 = 46, B = n * I.chi, H = y0 + B * k + 56;
     const X = x => x0 + x * k, Y = z => y0 + z * k, i0 = Math.max(1, Math.floor((n - larg / I.chi) / 2)), z0 = (i0 + .5) * I.chi, ch = chargees(I).map(j => j + i0), mur = 16;
-    let s = RC(X(0), y0, I.L * k, B * k, 'fill="#fff" stroke="#b9c2bd" stroke-dasharray="5 4"');
-    for (let j = 0; j < n; j++) { const z = (j + .5) * I.chi, on = ch.includes(j) || (mode === "ilot" && Math.abs(z - B / 2) < I.ly / 2 + I.chi / 2 - 1e-9); if (on) s += RC(X(0), Y(z - I.chi / 2), I.L * k, I.chi * k, 'fill="#dcebf3"'); s += RC(X(0), Y(z) - 3.5, I.L * k, 7, `fill="#cfd6d2" stroke="#1d2521" stroke-width=".8"`); }
-    for (const x of [X(0) - mur, X(I.L)]) s += RC(x, y0 - 6, mur, B * k + 12, 'fill="#8b958f" stroke="#1d2521"');
+    let s = RC(X(0), y0, I.L * k, B * k, 'fill="#fff" stroke="#b7c0c9" stroke-dasharray="5 4"');
+    for (let j = 0; j < n; j++) { const z = (j + .5) * I.chi, on = ch.includes(j) || (mode === "ilot" && Math.abs(z - B / 2) < I.ly / 2 + I.chi / 2 - 1e-9); if (on) s += RC(X(0), Y(z - I.chi / 2), I.L * k, I.chi * k, 'fill="#dbe6f0"'); s += RC(X(0), Y(z) - 3.5, I.L * k, 7, `fill="#cfd5dc" stroke="#16202a" stroke-width=".8"`); }
+    for (const x of [X(0) - mur, X(I.L)]) s += RC(x, y0 - 6, mur, B * k + 12, 'fill="#8a95a0" stroke="#16202a"');
     const xa = X(mode === "repartie" ? I.L / 2 : I.y);
     s += LG(xa, y0 - 30, xa, y0 - 10, 'stroke-width="1.6"') + LG(xa, Y(B) + 6, xa, Y(B) + 18, 'stroke-width="1.6"') + T(xa + 8, y0 - 18, "A", 'font-weight="700"') + T(xa + 8, Y(B) + 18, "A", 'font-weight="700"');
-    const zc = mode === "machine" ? z0 + I.c / 2 : mode === "pied" ? z0 : B / 2, txt = (x, y, t) => `<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="#8f1f1f" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`;
+    const zc = mode === "machine" ? z0 + I.c / 2 : mode === "pied" ? z0 : B / 2, txt = (x, y, t) => `<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="#1f4e79" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`;
     if (mode === "repartie") s += txt(xa, Y(zc) + 5, `${fr(I.q, 1)} kN/m² partout`);
     else {
       const l = 2 * demi(I), h = mode === "machine" ? I.c + I.plat : mode === "pied" ? I.plat : I.ly, m = Math.max(0, 40 - Math.min(l, h) * k) / 2;
-      s += `<g data-charge>` + RC(X(I.y - l / 2) - m, Y(zc - h / 2) - m, l * k + 2 * m, h * k + 2 * m, 'fill="#fff" fill-opacity="0"') + RC(X(I.y - l / 2), Y(zc - h / 2), l * k, h * k, `fill="#b52a2a" fill-opacity="${mode === "ilot" ? .3 : .1}" stroke="#b52a2a" stroke-width="1.4"`);
-      if (mode !== "ilot") for (const x of r.pieds) for (const z of mode === "machine" ? [z0, z0 + I.c] : [z0]) s += RC(X(x - I.plat / 2), Y(z - I.plat / 2), I.plat * k, I.plat * k, 'fill="#b52a2a"');
+      s += `<g data-charge>` + RC(X(I.y - l / 2) - m, Y(zc - h / 2) - m, l * k + 2 * m, h * k + 2 * m, 'fill="#fff" fill-opacity="0"') + RC(X(I.y - l / 2), Y(zc - h / 2), l * k, h * k, `fill="#2b6cb0" fill-opacity="${mode === "ilot" ? .3 : .1}" stroke="#2b6cb0" stroke-width="1.4"`);
+      if (mode !== "ilot") for (const x of r.pieds) for (const z of mode === "machine" ? [z0, z0 + I.c] : [z0]) s += RC(X(x - I.plat / 2), Y(z - I.plat / 2), I.plat * k, I.plat * k, 'fill="#2b6cb0"');
       s += txt(xa, mode === "pied" ? Y(z0) - I.plat * k / 2 - 8 : Y(zc) + 5, mode === "ilot" ? `${fr(I.qs, 1)} kN/m²` : `${mode === "machine" ? "4 × " : ""}${fr(I.Q, 0)} kN`) + "</g>";
       if (I.y * k > 40) s += coteH(X(0), xa, y0 - 14, `${fr(I.y)} m`);
     }
     s += coteH(X(0), X(I.L), Y(B) + 40, `L = ${fr(I.L)} m`, Y(B) + 12) + coteV(Y(.5 * I.chi), Y(1.5 * I.chi), X(0) - 34, "", X(0) - mur) + T(X(0) - 42, Y(I.chi) + 4, `${fr(E.chi, 1)} cm`, 'text-anchor="end"');
     $("plan").innerHTML = SVG(W, H, s, "Plan des poutrelles, des murs et de la charge"); ech = k;
     $("aidePlan").textContent = t(mode === "repartie" ? "vues.plan.partout" : "vues.plan.glisser");
-    $("legPlan").innerHTML = `<span><i style="background:#8b958f;border-color:#1d2521"></i>${t("legende.mur")}</span><span><i style="background:#cfd6d2;border-color:#1d2521"></i>${t("legende.poutrelle")}</span>${mode === "repartie" ? "" : `<span><i style="background:var(--bande)"></i>${t("legende.bande")}</span>`}`;
+    $("legPlan").innerHTML = `<span><i style="background:#8a95a0;border-color:#16202a"></i>${t("legende.mur")}</span><span><i style="background:#cfd5dc;border-color:#16202a"></i>${t("legende.poutrelle")}</span>${mode === "repartie" ? "" : `<span><i style="background:var(--bande)"></i>${t("legende.bande")}</span>`}`;
   }
   function coupe(I, r) {
     const ch = chargees(I), der = ch.length > 1 ? ch[1] : 0, n = Math.min(12, Math.max(4, der + 3)), W = 760, k = 600 / (n * I.chi), x0 = 84, y0 = 84, X = x => x0 + x * k, Y = z => y0 + z * k, B = n * I.chi, H = Y(I.ht) + 74, he = I.ht - I.hf, t = .055, am = .03, ht = Math.min(.045, he / 3), P0 = 1;
     let s = "";
     for (let j = 0; j <= n; j++) {                     // entrevous, coupés aux deux bords de la vue
       const a = Math.max(0, (j - .5) * I.chi + t - .015), b = Math.min(B, (j + .5) * I.chi - t + .015); if (b <= a) continue;
-      s += RC(X(a), Y(I.hf), (b - a) * k, (he - ht) * k, 'fill="#fff" stroke="#1d2521" stroke-width=".9"');
-      const nb = Math.max(1, Math.round((b - a) / .16)), l = (b - a) / nb; for (let i = 0; i < nb; i++) s += RC(X(a + i * l + .015), Y(I.hf + .025), (l - .03) * k, (he - ht - .05) * k, 'fill="#f5f7f6" stroke="#8b958f" stroke-width=".7" rx="4"');
+      s += RC(X(a), Y(I.hf), (b - a) * k, (he - ht) * k, 'fill="#fff" stroke="#16202a" stroke-width=".9"');
+      const nb = Math.max(1, Math.round((b - a) / .16)), l = (b - a) / nb; for (let i = 0; i < nb; i++) s += RC(X(a + i * l + .015), Y(I.hf + .025), (l - .03) * k, (he - ht - .05) * k, 'fill="#f5f7f6" stroke="#8a95a0" stroke-width=".7" rx="4"');
     }
-    s += RC(X(0), Y(0), B * k, I.hf * k, 'fill="#e9ecea"') + LG(X(0), Y(0), X(B), Y(0), 'stroke-width="1.2"') + LG(X(0), Y(I.hf), X(B), Y(I.hf), 'stroke-width="1.2"') + LG(X(0), Y(I.dt), X(B), Y(I.dt), 'style="stroke:var(--acier)" stroke-width="1.6" stroke-dasharray="9 3"');
-    for (let j = 0; j < n; j++) { const x = (j + .5) * I.chi, on = ch.includes(j - P0); s += RC(X(x - t + .015), Y(I.hf) - 1, 2 * (t - .015) * k, (he - ht) * k + 1, 'fill="#e9ecea"') + `<path d="M${X(x - t)} ${Y(I.ht)}H${X(x + t)}V${Y(I.ht - ht)}H${X(x + am)}V${Y(I.hf + he * .3)}H${X(x - am)}V${Y(I.ht - ht)}H${X(x - t)}Z" fill="${on ? "#9fc6d8" : "#cfd6d2"}" stroke="#1d2521" stroke-width="1.2"/>`; for (const e of [-.025, 0, .025]) s += `<circle cx="${X(x + e)}" cy="${Y(I.ht - ht / 2)}" r="2" style="fill:var(--acier)"/>`; }
+    s += RC(X(0), Y(0), B * k, I.hf * k, 'fill="#e8ebee"') + LG(X(0), Y(0), X(B), Y(0), 'stroke-width="1.2"') + LG(X(0), Y(I.hf), X(B), Y(I.hf), 'stroke-width="1.2"') + LG(X(0), Y(I.dt), X(B), Y(I.dt), 'style="stroke:var(--acier)" stroke-width="1.6" stroke-dasharray="9 3"');
+    for (let j = 0; j < n; j++) { const x = (j + .5) * I.chi, on = ch.includes(j - P0); s += RC(X(x - t + .015), Y(I.hf) - 1, 2 * (t - .015) * k, (he - ht) * k + 1, 'fill="#e8ebee"') + `<path d="M${X(x - t)} ${Y(I.ht)}H${X(x + t)}V${Y(I.ht - ht)}H${X(x + am)}V${Y(I.hf + he * .3)}H${X(x - am)}V${Y(I.ht - ht)}H${X(x - t)}Z" fill="${on ? "#a9c3db" : "#cfd5dc"}" stroke="#16202a" stroke-width="1.2"/>`; for (const e of [-.025, 0, .025]) s += `<circle cx="${X(x + e)}" cy="${Y(I.ht - ht / 2)}" r="2" style="fill:var(--acier)"/>`; }
     for (const x of [X(0), X(B)]) s += brisee(x, Y(0) - 8, Y(I.ht) + 6);
-    if (ch.length) (mode === "machine" ? [0, I.c] : [0]).forEach((c, i, l) => { const x = (P0 + .5) * I.chi + c, serre = I.c * k < 100 && l.length > 1; s += RC(X(x - I.plat / 2), Y(0) - 4, I.plat * k, 4, 'fill="#b52a2a"') + fleche(X(x), Y(0) - 3, 32); if (!serre || !i) s += T(X(x + (serre ? I.c / 2 : 0)), Y(0) - 42, serre ? `2 files de 2 × ${fr(I.Q, 0)} kN` : `${mode === "machine" ? "2 × " : ""}${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`); });
-    else { s += LG(X(0), Y(0) - 32, X(B), Y(0) - 32, 'style="stroke:var(--rouge)" stroke-width="2"'); for (let i = 0; i <= 14; i++) s += fleche(X(B * i / 14), Y(0), 32); s += T(X(B / 2), Y(0) - 40, `${fr(mode === "ilot" ? I.qs : I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
+    if (ch.length) (mode === "machine" ? [0, I.c] : [0]).forEach((c, i, l) => { const x = (P0 + .5) * I.chi + c, serre = I.c * k < 100 && l.length > 1; s += RC(X(x - I.plat / 2), Y(0) - 4, I.plat * k, 4, 'fill="#2b6cb0"') + fleche(X(x), Y(0) - 3, 32); if (!serre || !i) s += T(X(x + (serre ? I.c / 2 : 0)), Y(0) - 42, serre ? `2 files de 2 × ${fr(I.Q, 0)} kN` : `${mode === "machine" ? "2 × " : ""}${fr(I.Q, 0)} kN`, `text-anchor="middle" ${RG}`); });
+    else { s += LG(X(0), Y(0) - 32, X(B), Y(0) - 32, 'style="stroke:var(--charge)" stroke-width="2"'); for (let i = 0; i <= 14; i++) s += fleche(X(B * i / 14), Y(0), 32); s += T(X(B / 2), Y(0) - 40, `${fr(mode === "ilot" ? I.qs : I.q, 1)} kN/m²`, `text-anchor="middle" ${RG}`); }
     s += coteH(X((n - 2.5) * I.chi), X((n - 1.5) * I.chi), Y(I.ht) + 26, `${fr(E.chi, 1)}`, Y(I.ht) + 5) + coteV(Y(0), Y(I.ht), X(0) - 26, fr(E.ht, 0), X(0) - 4) + coteV(Y(0), Y(I.hf), X(B) + 26, fr(E.hf, 1), X(B) + 4);
     if (mode === "machine" && I.c >= I.chi) s += coteH(X((P0 + .5) * I.chi), X((P0 + .5) * I.chi + I.c), Y(I.ht) + 54, `pieds : ${fr(I.c * 100, 0)}`);
     $("coupe").innerHTML = SVG(W, H, s, "Coupe en travers : poutrelles, entrevous, dalle de compression et charge");
   }
   function elevation(I, r) {
     const W = 760, x0 = 100, k = 560 / I.L, y0 = 76, h = Math.min(60, Math.max(26, I.ht * k)), X = x => x0 + x * k, H = y0 + h + 88, c = r.els;
-    let s = RC(X(0) - 18, y0, I.L * k + 36, h, 'fill="#e9ecea" stroke="#1d2521" stroke-width="1.5"') + LG(X(0) - 18, y0 + h * I.hf / I.ht, X(I.L) + 18, y0 + h * I.hf / I.ht, 'stroke-width=".8" stroke-dasharray="6 3"') + LG(X(0) - 14, y0 + h * .9, X(I.L) + 14, y0 + h * .9, 'style="stroke:var(--acier)" stroke-width="2.4"');
-    for (const x of [X(0) - 18, X(I.L)]) s += RC(x, y0 + h, 18, 34, 'fill="#8b958f" stroke="#1d2521"');
-    const nappe = (a, b, t, v) => { let o = LG(X(a), y0 - t, X(b), y0 - t, 'style="stroke:var(--rouge)" stroke-width="2"'); const n = Math.max(2, Math.round((b - a) * k / 34)); for (let i = 0; i <= n; i++) o += fleche(X(a + (b - a) * i / n), y0, t); return o + (v ? T(X((a + b) / 2), y0 - t - 7, v, `text-anchor="middle" ${RG}`) : ""); };
+    let s = RC(X(0) - 18, y0, I.L * k + 36, h, 'fill="#e8ebee" stroke="#16202a" stroke-width="1.5"') + LG(X(0) - 18, y0 + h * I.hf / I.ht, X(I.L) + 18, y0 + h * I.hf / I.ht, 'stroke-width=".8" stroke-dasharray="6 3"') + LG(X(0) - 14, y0 + h * .9, X(I.L) + 14, y0 + h * .9, 'style="stroke:var(--acier)" stroke-width="2.4"');
+    for (const x of [X(0) - 18, X(I.L)]) s += RC(x, y0 + h, 18, 34, 'fill="#8a95a0" stroke="#16202a"');
+    const nappe = (a, b, t, v) => { let o = LG(X(a), y0 - t, X(b), y0 - t, 'style="stroke:var(--charge)" stroke-width="2"'); const n = Math.max(2, Math.round((b - a) * k / 34)); for (let i = 0; i <= n; i++) o += fleche(X(a + (b - a) * i / n), y0, t); return o + (v ? T(X((a + b) / 2), y0 - t - 7, v, `text-anchor="middle" ${RG}`) : ""); };
     const autour = r.q * I.chi;
     if (autour) s += mode === "repartie" ? nappe(0, I.L, 28, `${fr(autour)} kN/m`) : nappe(0, I.L, 16) + (c.P.length && Math.min(...c.P.map(p => p[1])) < I.L - Math.max(...c.P.map(p => p[1])) ? T(X(I.L), y0 - 24, `autour : ${fr(autour)} kN/m`, `text-anchor="end" ${RG}`) : T(X(0), y0 - 24, `autour : ${fr(autour)} kN/m`, RG));
     for (const [P, x] of c.P) s += fleche(X(x), y0, 38) + T(X(x), y0 - 45, `${fr(P, 1)} kN`, `text-anchor="middle" ${RG}`);
@@ -80,7 +80,7 @@ export default ({ $, t, C, recalculer }) => {
     if (!r.pieds.length) { $("gN").innerHTML = `<p class="aide">${t("vues.efforts.sans_objet")}</p>`; return; }
     let nMin = 0; for (let n = 1; n <= 60 && !nMin; n++) if (partage(I, n) <= 1) nMin = n;
     const ns = [...new Set([1, 2, 4, 8, 12, 16, 20, ...(nMin ? [nMin] : [])])].sort((a, b) => a - b), taux = ns.map(n => partage(I, n)), W = 400, m = Math.max(...taux, 1.2), h = 210, y = v => 250 - h * v / m, l = 360 / ns.length;
-    let s = ""; ns.forEach((n, i) => { const x = 30 + i * l, c = taux[i] > 1 ? "#b52a2a" : "#2e7d5b"; s += RC(x + 4, y(taux[i]), l - 8, 250 - y(taux[i]), `fill="${c}" fill-opacity=".75"`) + T(x + l / 2, y(taux[i]) - 5, fr(taux[i]), 'text-anchor="middle"') + T(x + l / 2, 266, n, `text-anchor="middle"${n === nMin ? ' font-weight="700"' : ""}`); });
+    let s = ""; ns.forEach((n, i) => { const x = 30 + i * l, c = taux[i] > 1 ? "#a32020" : "#1c6b45"; s += RC(x + 4, y(taux[i]), l - 8, 250 - y(taux[i]), `fill="${c}" fill-opacity=".75"`) + T(x + l / 2, y(taux[i]) - 5, fr(taux[i]), 'text-anchor="middle"') + T(x + l / 2, 266, n, `text-anchor="middle"${n === nMin ? ' font-weight="700"' : ""}`); });
     s += LG(26, 250, 394, 250) + LG(26, y(1), 394, y(1), 'stroke-width="1.4" stroke-dasharray="7 4"') + T(24, y(1) + 4, "1", 'text-anchor="end"') + T(210, 286, t("vues.efforts.axe"), 'text-anchor="middle"') + T(30, 16, t("vues.efforts.taux"), 'font-weight="700"');
     $("gN").innerHTML = SVG(W, 296, s, "Taux de travail selon le nombre de poutrelles") + `<p class="aide">${nMin === 1 ? t("vues.efforts.une") : nMin ? t("vues.efforts.plusieurs", { n: nMin, m: fr(nMin * I.chi, 1) }) : t("vues.efforts.aucune")} ${t("vues.efforts.profile")}</p>`;
   }

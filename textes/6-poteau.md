@@ -32,7 +32,7 @@ champs:
   cj: "Barres neuves : de la face à leur centre"
 aides:
   geometrie: "Appuis : rotules en cas de doute, c'est prudent si des murs ou des croix tiennent le bâtiment ; sinon, tête déplaçable. Sur la coupe, b est le côté horizontal et h le côté vertical."
-  decalage: "Laisser 0 dans le cas courant. Sinon, la charge se décale vers le haut de la coupe : on peut aussi y faire glisser la croix rouge. Le moment sert pour un poteau de rive ou d'angle coulé avec la poutre ; il pousse dans le même sens."
+  decalage: "Laisser 0 dans le cas courant. Sinon, la charge se décale vers le haut de la coupe : on peut aussi y faire glisser la croix bleue. Le moment sert pour un poteau de rive ou d'angle coulé avec la poutre ; il pousse dans le même sens."
   charge: "Vous ne les connaissez pas ? L'onglet Descente de charges les calcule à partir du plancher et les reporte ici. Ne pas compter le poids du poteau : la page l'ajoute."
   aciers: "Les barres d'angle comptent deux fois : un poteau à 4 barres se saisit 2 et 2."
   reglages: "φef = 2 : valeur courante si l'on ne sait rien. La réduire suppose un calcul (5.8.4)."
@@ -63,7 +63,7 @@ vues:
     el: "Libre en tête : rien ne retient le haut, le poteau balance comme un mât. l0 = 2 H."
   coupe:
     titre: "Coupe A-A"
-    texte: "Cotes en cm. Faites glisser la croix rouge vers le haut pour décaler la charge."
+    texte: "Cotes en cm. Faites glisser la croix bleue vers le haut pour décaler la charge."
     barres: "{n} Ø {o}, {a} cm²"
     requis: " pour {r} requis"
     cadres: "cadre Ø {o}, enrobage {c} mm"
@@ -344,7 +344,7 @@ Des barres trop fines ou des cadres trop espacés laissent les barres se tordre,
 
 ### La charge n'est pas au milieu
 
-C'est rare en bâtiment : une poutre posée sur un corbeau, ou un poteau décalé de celui du dessus. Ouvrez « Cas rare : charge pas au milieu » et saisissez le décalage en cm, ou faites glisser la croix rouge sur la coupe. Il s'ajoute alors à l'écart de l'étape 5.
+C'est rare en bâtiment : une poutre posée sur un corbeau, ou un poteau décalé de celui du dessus. Ouvrez « Cas rare : charge pas au milieu » et saisissez le décalage en cm, ou faites glisser la croix bleue sur la coupe. Il s'ajoute alors à l'écart de l'étape 5.
 
 [formule] Moment dû au décalage et à la poutre | M<sub>1</sub> = M + N<sub>Ed</sub> × décalage
 

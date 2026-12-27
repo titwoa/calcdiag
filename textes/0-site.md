@@ -1,9 +1,10 @@
 ---
 titre: "CalcDiag"
+auteur: 'Un outil du bureau d’études <a href="https://regrain.fr/">Regrain</a>.'
 sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, acier : vérification d'après les mesures faites sur place."
 # Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
 familles:
-  - { id: ouvrage, nom: "Ouvrage", elements: [ouvrage, descente] }
+  - { id: ouvrage, nom: "Relevé", elements: [ouvrage, descente] }
   - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
   - { id: pierre, nom: "Pierre" }
   - { id: bois, nom: "Bois", elements: [solive], voir: [profile] }
@@ -29,19 +30,18 @@ photos:
 accueil:
   titre: "Vérifier un ouvrage existant"
   texte: "Saisissez ce que vous avez mesuré sur place : la page calcule la charge admissible, montre ce qui limite et indique ce qu'il faut encore mesurer."
-  commencer: "Commencer par l'ouvrage"
+  commencer: "Commencer par le relevé"
   voir_note: "Voir une note de calcul"
   participer: "Participer"
   dessin: "Coupe d'un bâtiment en béton armé : planchers, poutre, poteaux, mur, semelles, dallage et sol. Chaque étiquette ouvre un onglet."
-  legende: "Bâtiment imaginaire. Chaque étiquette donne le taux de travail de l'exemple de l'onglet, avec ses propres charges, et ouvre cet onglet."
+  legende: "Bâtiment imaginaire. Chaque étiquette ouvre la page de l'élément."
   etiquettes: { plancher: "Dalle pleine", poutrelles: "Poutrelles-hourdis" }
-  exemple: "Taux de l'exemple"
   releve: ["béton", "acier", "sol", "charges"]
   elements_titre: "Que voulez-vous vérifier ?"
   etapes_titre: "Saisir, vérifier, justifier"
   etapes:
     - nom: "Saisir"
-      textes: ["Choisissez un matériau en haut, puis un élément à gauche. Les valeurs de l'onglet Ouvrage servent ensuite partout.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
+      textes: ["Choisissez un matériau en haut, puis un élément dessous. Les valeurs de la page Relevé servent ensuite partout.", "Le bouton ± note vos doutes : une valeur au plus bas, une au plus haut."]
     - nom: "Vérifier"
       textes: ["Le verdict donne le taux de travail et la charge admissible. Avec des doutes, la réponse est oui, non, « à confirmer » ou « mesurez d'abord ».", "La descente de charges suit la charge jusqu'au sol et désigne l'élément le plus faible."]
     - nom: "Justifier"
@@ -344,13 +344,14 @@ commun:
     al_tassement: "Enfoncement calculé de {w} mm : au-delà de 10 mm, à faire juger par un géotechnicien."
     al_hausse: "La charge dépasse de {h} % celle déjà portée sans désordre."
     al_moins: "La charge reste inférieure de {h} % à celle déjà portée sans désordre. C'est rassurant, mais ce n'est pas une preuve."
+  aide_ouvrir: "Aide pour ces valeurs"
   sommaire: "Sur cette page"
   dans_guide: "Dans les guides"
   autres: "Autres éléments"
   calcul_titre: "Note de calcul"
   verdict:
     titre: "Verdict"
-    taux: "taux de travail le plus élevé"
+    taux: "taux de travail"
     ok: "Vérifié"
     juste: "Marge faible"
     non_resistance: "Dépassé : résistance"

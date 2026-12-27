@@ -196,7 +196,7 @@ Une machine ou un îlot appuie sur un bout de mur seulement. La charge s'étale 
 - Elle suppose tous les étages identiques. Sinon, ajoutez la différence dans « Autre charge permanente ».
 - Elle ne vérifie pas le mur, ni les appuis des poutrelles dedans.
 - Elle ne compte ni le vent, ni le séisme.
-- Elle ne reprend pas les doutes des autres onglets : chacun garde les siens, réunis dans le tableau de l'onglet Ouvrage.
+- Elle ne reprend pas les doutes des autres onglets : chacun garde les siens, réunis dans le tableau de la page Relevé.
 
 ## Questions fréquentes
 

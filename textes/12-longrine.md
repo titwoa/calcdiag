@@ -61,7 +61,7 @@ vues:
     texte: ""
   coupe:
     titre: "Coupe le long d'une longrine"
-    texte: "En vert : ce que reçoit chaque poutrelle, en kN, poids de la longrine compris. Profilé, poutrelles et dalle : schéma, sans échelle en hauteur."
+    texte: "En bleu : ce que reçoit chaque poutrelle, en kN, poids de la longrine compris. Profilé, poutrelles et dalle : schéma, sans échelle en hauteur."
     partage: "{n} poutrelles travaillent. La plus chargée reçoit {r} kN par longrine, soit {p} % ; {d}."
     dessus: "machine centrée sur une poutrelle"
     entre: "machine centrée entre deux poutrelles"
@@ -76,7 +76,7 @@ vues:
     titre: "Ce que subit la poutrelle la plus chargée"
     texte: "Moment et tranchant pondérés (ELU) ; déformée ajoutée, fluage compris."
     poutrelle: "Une poutrelle (portée {L} m)"
-legende: { mur: "mur porteur", poutrelle: "poutrelle, d'autant plus verte qu'elle est chargée", longrine: "longrine" }
+legende: { mur: "mur porteur", poutrelle: "poutrelle, d'autant plus foncée qu'elle est chargée", longrine: "longrine" }
 resume:
   longrine: "Longrines"
   reaction: "Poutrelle la plus chargée, par longrine"

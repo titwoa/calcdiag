@@ -1,6 +1,6 @@
 ---
-onglet: "Ouvrage"
-titre: "L'ouvrage et son relevé"
+onglet: "Relevé"
+titre: "Relevé de l'ouvrage"
 chapeau: "Le point de départ : ce qui vaut pour tout le bâtiment. Les autres onglets reprennent ces valeurs."
 groupes: { ouvrage: "Relevé", charges: "Charge d'exploitation", materiaux: "Béton et acier", sol: "Sol" }
 fiche: { nom: "Nom de l'ouvrage", date: "Date du relevé", auteur: "Relevé par" }

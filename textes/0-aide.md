@@ -67,7 +67,7 @@ Un plancher passe au-dessus du vide et s'appuie sur des poutres ou des murs. Un 
 
 ### Mes données sont-elles envoyées quelque part ?
 
-Non. Les calculs se font dans votre navigateur, et vos saisies y restent d'une visite à l'autre. Effacer les données du navigateur les efface aussi : enregistrez le relevé dans un fichier, depuis l'onglet Ouvrage, pour le garder ou le transmettre.
+Non. Les calculs se font dans votre navigateur, et vos saisies y restent d'une visite à l'autre. Effacer les données du navigateur les efface aussi : enregistrez le relevé dans un fichier, depuis la page Relevé, pour le garder ou le transmettre.
 
 ### Ce site remplace-t-il un ingénieur structure ?
 

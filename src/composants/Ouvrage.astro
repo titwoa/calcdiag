@@ -4,9 +4,9 @@ import { seul, site } from '../elements';
 import { icone } from '../icones.js';
 const { meta: m } = Astro.props as { meta: Record<string, any> }, f = m.fichier;
 ---
+<div class="tete-page"><div class="titre"><Fragment set:html={icone('ouvrage')} />{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p></div></div>
 <div class="outil">
   <div class="entree">
-    <div class="titre"><Fragment set:html={icone('ouvrage')} />{seul ? <h2>{m.titre}</h2> : <h1>{m.titre}</h1>}<p>{m.chapeau}</p></div>
     <form class="saisie" data-id="saisie" autocomplete="off"></form>
   </div>
   <div class="centre">

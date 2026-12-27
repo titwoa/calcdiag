@@ -12,8 +12,8 @@ export const terrain = (E, C) => ({ sol: E.qadm, EM: C.methode === "etude" ? 0 :
 
 // De l'essai à la pression admissible, en marches ; puis la pression réelle, à la même échelle
 export function dessinSol(t, r) {
-  const G = r.G, W = 760, x0 = 300, l = 380, etude = G.adm === G.V[0].b && !G.qnet, p = r.p / G.ie, lignes = etude ? [["admise", G.adm, "#2e7d5b"]] : [["essai", G.pl * 1000, "#8b958f"], ["net", G.qnet, "#8b958f"], ["securite", G.rELS * G.ie, "#2e7d5b"], ["terres", G.adm, "#2e7d5b"]];
-  lignes.push(["reelle", r.p, r.p > G.adm ? "#b52a2a" : "#1f6f8b"]); const m = Math.max(...lignes.map(x => x[1])) * 1.12, X = v => x0 + l * v / m; let y = 18, s = "";
+  const G = r.G, W = 760, x0 = 300, l = 380, etude = G.adm === G.V[0].b && !G.qnet, p = r.p / G.ie, lignes = etude ? [["admise", G.adm, "#1c6b45"]] : [["essai", G.pl * 1000, "#8a95a0"], ["net", G.qnet, "#8a95a0"], ["securite", G.rELS * G.ie, "#1c6b45"], ["terres", G.adm, "#1c6b45"]];
+  lignes.push(["reelle", r.p, r.p > G.adm ? "#2b6cb0" : "#1f4e79"]); const m = Math.max(...lignes.map(x => x[1])) * 1.12, X = v => x0 + l * v / m; let y = 18, s = "";
   s += LG(X(G.adm), 12, X(G.adm), 18 + 40 * lignes.length - 4, 'stroke-width="1.4" stroke-dasharray="7 4"');
   for (const [k, v, c] of lignes) { s += T(x0 - 12, y + 19, t("portance." + k), `text-anchor="end"${k === "reelle" || k === "terres" || k === "admise" ? ' font-weight="700"' : ""}`) + RC(x0, y, X(v) - x0, 28, `fill="${c}" fill-opacity="${k === "essai" || k === "net" ? .35 : .8}"`) + T(X(v) + 7, y + 19, `${fr(v, 0)} kPa`, 'font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke"') + (k === "terres" ? RC(x0, y, X(G.q0) - x0, 28, 'fill="#c9a24b"') : ""); y += 40; }
   return SVG(W, y + 6, s, "De l'essai de sol à la pression admissible, comparée à la pression réelle");
