@@ -135,6 +135,16 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
   }
 }
 
+// ---- 10. Dessin des murs : hauteurs et joints entre les valeurs relevées, extrêmes compris ; aucun bloc hors du mur
+{
+  const { appareil, assises, dimensions } = await import("../src/calcul/appareil.js");
+  for (let i = 0; i < 300; i++) {
+    const E = { hb1: Math.round(al(4, 20)), hb2: Math.round(al(20, 40)), jb1: Math.round(al(2, 10)), jb2: Math.round(al(10, 40)) }, D = dimensions(["brique", "pierre", "connue"][i % 3], E), A = assises(D, 300), H = A.map(a => a.h), J = A.map(a => a.j * 10); n += 2;
+    vrai("Mur", "assises entre les hauteurs et les joints relevés", Math.min(...H) === E.hb1 && Math.max(...H) === E.hb2 && Math.abs(Math.min(...J) - E.jb1) < 1e-6 && Math.abs(Math.max(...J) - E.jb2) < 1e-6, JSON.stringify(E));
+    const d = appareil(D, { x: 0, y: 0, l: 230, h: 300, k: 4, coupe: i % 2 > 0, seul: i % 4 === 1, fond: "#fff" }).dessin.match(/ d="([^"]+)"/)[1], M = [...d.matchAll(/M([-\d.]+) ([-\d.]+)h([\d.]+)v([\d.]+)/g)].map(m => m.slice(1).map(Number)); vrai("Mur", "blocs dans le mur", !/NaN|Infinity/.test(d) && M.every(([x, y, l, h]) => x >= -.1 && y >= -.1 && x + l <= 230.2 && y + h <= 300.2), JSON.stringify(E));
+  }
+}
+
 const nb = v => Number.isFinite(v) ? v.toLocaleString("fr-FR", { maximumSignificantDigits: 5 }) : String(v);
 console.log("| Page | Grandeur | Obtenu | Attendu | Écart |\n|---|---|---|---|---|"); for (const l of lignes) console.log(`| ${l.page} | ${l.quoi} | ${nb(l.x)} | ${nb(l.ref)} | ${(l.e * 100).toFixed(2).replace(".", ",")} %${l.bon ? "" : " NON"} |`);
 console.log(`\n${lignes.length} valeurs de référence, ${n} invariants, ${temoins} taux témoins.`);

@@ -3,7 +3,7 @@ onglet: "Mur et appui de poutre"
 titre: "Mur en pierre ou en brique"
 normes: "Eurocode 0 (EN 1990) ; Eurocode 6 (EN 1996-1-1)"
 chapeau: "Le mur porte-t-il le plancher qu'on veut charger ? La poutre peut-elle s'appuyer directement dessus ?"
-groupes: { geometrie: "Le mur", maconnerie: "Maçonnerie", dessus: "Ce qui vient d'au-dessus", charge: "Charge à étudier" }
+groupes: { geometrie: "Le mur", maconnerie: "Maçonnerie", blocs: "Hauteur des blocs et des joints", dessus: "Ce qui vient d'au-dessus", charge: "Charge à étudier" }
 modes: { plancher: "Plancher", poutre: "Plancher et poutre" }
 unites: { plancher: "kN/m", poutre: "kN" }
 champs:
@@ -16,6 +16,10 @@ champs:
   fk: "Résistance de la maçonnerie fk"
   gm: "Poids du mur"
   gM: "Coefficient de sécurité γM"
+  hb1: "Blocs : la plus petite hauteur"
+  hb2: "Blocs : la plus grande hauteur"
+  jb1: "Joints : le plus mince"
+  jb2: "Joints : le plus épais"
   NGs: "Charge permanente : murs, planchers, toit"
   NQs: "Charge variable : planchers, neige"
   NGf: "Plancher : charge permanente"
@@ -30,6 +34,7 @@ champs:
 aides:
   geometrie: "Un trumeau est le morceau de mur entre deux ouvertures. Sa charge comprend celle qui passe au-dessus des ouvertures voisines."
   maconnerie: "Mortier ancien : 1,4 à 2,9 MPa mesurés dans des bâtiments de Cracovie. Mortier récent à la chaux hydraulique NHL 3,5 : de 3,5 à 10 MPa en laboratoire, à 28 jours. γM : de 2,0 à 3,0 dans l'Eurocode pour des blocs ordinaires, 3,0 étant le plus prudent ; l'annexe nationale française n'a pas été lue."
+  blocs: "À mesurer sur un mètre de haut, enduit ôté. Ces valeurs servent au dessin ; l'épaisseur des joints dit aussi si la formule de l'Eurocode 6 convient. À 0, le dessin prend des dimensions d'exemple."
   dessus: "Par mètre de mur, sans majoration, juste au-dessus du plancher étudié. La page Descente de charges peut les calculer et les reporter ici."
   charge: "Par mètre de mur pour le plancher, en kN pour la poutre, sans majoration. La réaction d'une poutre sur deux appuis est la moitié de sa charge, si celle-ci est répartie."
 listes:
@@ -49,6 +54,12 @@ vues:
     de_la_poutre: "poutre : {n} kN, à {e} cm de l'axe"
     tiers: "moitié centrale du mur : la charge de la poutre doit y tomber"
     elu: "charges majorées"
+    blocs: "blocs, cm"
+    joints: "joints, mm"
+    exemple: "blocs et joints : dimensions d'exemple, à remplacer par les vôtres"
+    exemple_h: "joints relevés ; hauteur des blocs d'exemple"
+    exemple_j: "blocs relevés ; joints d'exemple"
+    releves: "blocs et joints dessinés entre les valeurs relevées"
   elev:
     titre: "Le mur, vu de face"
     texte: "Charges majorées. La charge d'une poutre s'étale à 60° jusqu'à mi-hauteur du mur."
@@ -110,6 +121,7 @@ alertes:
   moellons: "Résistance saisie à la main. L'Eurocode 6 ne donne pas de formule pour les moellons : cette valeur doit venir d'un essai sur place ou d'un ingénieur."
   mortier: "Mortier de plus de 3 MPa : c'est possible pour une chaux hydraulique ou un mortier au ciment, rarement pour une chaux ancienne. À confirmer par un essai."
   taille: "Pierres de taille : la formule suppose des pierres régulières et des joints pleins. Un mur fait de deux parements et d'un remplissage résiste bien moins : le sonder."
+  joints: "Joints en dehors de 6 à 15 mm : la formule de résistance de l'Eurocode 6 est écrite pour des joints de cette épaisseur (8.1.5). Des joints plus épais donnent un mur plus faible : choisir « résistance connue » et demander un essai."
   appui_court: "Le plancher s'appuie sur moins des deux tiers du mur : sa hauteur entière est comptée pour le flambement. Vérifier aussi qu'il est ancré au mur : sans attache, il ne le tient pas."
   excentre: "Charge très décalée : une fissure peut s'ouvrir sur la face opposée."
   petit: "Petite section, moins de 0,1 m² : la résistance est réduite (6.1.2.1 (3))."
@@ -239,6 +251,7 @@ Il porte aussi ce qui passe au-dessus des fenêtres. Divisez toute cette charge 
 
 - **L'épaisseur**, enduits déduits, à une ouverture ou par un trou.
 - **Les fissures, les ventres et les vides** : frapper le mur, tendre un fil à plomb.
+- **La hauteur des blocs et l'épaisseur des joints**, les plus petites et les plus grandes, sur un mètre de haut.
 - **Le mortier** : s'il se gratte à l'ongle, il est très faible.
 - **Les appuis** : ouvrir un empochement pour mesurer la profondeur, et voir l'état du bois ou de l'acier.
 - **Les attaches** entre plancher et mur.

@@ -1,16 +1,18 @@
 // mur.js — onglet « Mur et appui de poutre », en pierre ou en brique. Les textes sont dans textes/14-mur.md.
 import { GG, GQ } from "./moteur.js";
 import { verifier, admissible, longueurAppui, resistance, ELANCEMENT, TAN } from "./moteur-mur.js";
+import { appareil, dimensions } from "./appareil.js";
 import { premier } from "./recherche.js";
 import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, tableau, liste, brisee, briseeH, nappe, classe } from "./commun.js";
 
 export const champs = {
   geometrie: [["t", "cm", 50, 8, 200], ["h", "m", 3.5, .5, 12], ["Lw", "m", 5, .2, 100], ["w", "mm", 0, 0, 300]],
   maconnerie: [["fb", "MPa", 12, 1, 150], ["fm", "MPa", 2, .1, 20], ["fk", "MPa", 1.5, .1, 30], ["gm", "kN/m³", 20, 10, 30], ["gM", "", 3, 1.5, 6]],
+  blocs: [["hb1", "cm", 0, 0, 100], ["hb2", "cm", 0, 0, 100], ["jb1", "mm", 0, 0, 100], ["jb2", "mm", 0, 0, 100]],
   dessus: [["NGs", "kN/m", 40, 0, 3000], ["NQs", "kN/m", 5, 0, 2000]],
   charge: [["NGf", "kN/m", 3, 0, 1000], ["NQf", "kN/m", 10, 0, 1000], ["a", "cm", 20, 3, 200], ["PG", "kN", 10, 0, 3000], ["PQ", "kN", 30, 0, 3000], ["lb", "cm", 20, 3, 300], ["pb", "cm", 25, 3, 200], ["a1", "m", 2, 0, 50], ["s", "m", 4, .2, 50]],
 };
-const MATIERE = ["brique", "pierre", "connue"], JOINT = ["oui", "non"], PLANCHER = ["bois", "beton"], SAIN = ["oui", "non"], ROUGE = "#efc9b0", etalee = ["NGf", "NQf", "a"];
+const MATIERE = ["brique", "pierre", "connue"], JOINT = ["oui", "non"], PLANCHER = ["bois", "beton"], SAIN = ["oui", "non"], ROUGE = "#efc9b0", JOINTS = "#f7efe6", etalee = ["NGf", "NQf", "a"];
 export default ({ $, t, C }) => {
   let E, mode;
   const donnees = () => ({ t: E.t / 100, h: E.h, Lw: E.Lw, w: E.w / 1000, matiere: C.matiere, joint: C.joint !== "non", fb: E.fb, fm: E.fm, fk: E.fk, gM: E.gM, gm: E.gm, plancher: C.plancher, sain: C.sain !== "non", NGs: E.NGs, NQs: E.NQs, NGf: E.NGf, NQf: E.NQf, a: E.a / 100, lb: E.lb / 100, pb: E.pb / 100, a1: E.a1, s: E.s, P: mode === "poutre" ? { G: E.PG, Q: E.PQ } : null });
@@ -20,29 +22,37 @@ export default ({ $, t, C }) => {
   // Coupe dans l'épaisseur, au niveau du plancher : où chaque charge appuie
   function coupe(I, r) {
     const W = 760, k = 230 / I.t, x0 = 215, X = z => x0 + z * k, ys = 172, bas = 372, v = (q, o) => t("vues.coupe." + q, o), p = I.P ? I.pb : I.a, ep = 34, axe = X(I.t / 2), xf = X(I.t - I.a / 3), xp = X(I.t - I.pb / 2);
-    let s = `<path d="M${X(0)} 58H${X(I.t)}V${ys - ep}H${X(I.t - p)}V${ys}H${X(I.t)}V${bas}H${X(0)}Z" fill="${ROUGE}"/>` + LG(X(0), 58, X(0), bas, 'stroke-width="1.6"') + LG(X(I.t), 58, X(I.t), ys - ep, 'stroke-width="1.6"') + LG(X(I.t), ys, X(I.t), bas, 'stroke-width="1.6"') + briseeH(58, X(0) - 8, X(I.t) + 8) + briseeH(bas, X(0) - 8, X(I.t) + 8);
+    const D = dimensions(I.matiere, E), kc = k / 100, A = appareil(D, { x: X(0), y: 58, l: 230, h: bas - 58, k: kc, coupe: true, seul: I.matiere !== "connue" && !I.joint, fond: ROUGE });
+    let s = RC(X(0), 58, 230, bas - 58, `fill="${A ? JOINTS : ROUGE}"`) + (A ? A.dessin : "") + RC(X(I.t - p), ys - ep, p * k, ep, 'fill="#fff"') + LG(X(0), 58, X(0), bas, 'stroke-width="1.6"') + LG(X(I.t), 58, X(I.t), ys - ep, 'stroke-width="1.6"') + LG(X(I.t), ys, X(I.t), bas, 'stroke-width="1.6"') + briseeH(58, X(0) - 8, X(I.t) + 8) + briseeH(bas, X(0) - 8, X(I.t) + 8);
     s += RC(X(I.t - p), ys - ep, 640 - X(I.t - p), ep, `fill="${I.P ? "#d3e0ec" : I.plancher === "bois" ? "#e3cfa4" : "#e8ebee"}" stroke="#16202a" stroke-width="1.5"`) + brisee(640, ys - ep - 6, ys + 6) + T(X(I.t) + 60, ys - ep / 2 + 5, v(I.P ? "poutre" : "plancher"), 'font-weight="700"');
-    s += LG(axe, 40, axe, bas + 14, 'stroke-width=".9" stroke-dasharray="12 4 2 4"') + T(axe, bas + 28, v("axe"), 'text-anchor="middle"');
-    s += fleche(axe, 100, 46) + T(X(0) - 12, 84, v("dessus", { n: fr(GG * I.NGs + GQ * I.NQs, 1) }), `text-anchor="end" ${RG}`);
+    s += LG(axe, 40, axe, bas + 3, 'stroke-width=".9" stroke-dasharray="12 4 2 4"') + T(axe, bas + 46, v("axe"), 'text-anchor="middle"');
+    s += fleche(axe, 100, 46) + T(axe - 14, 34, v("dessus", { n: fr(GG * I.NGs + GQ * I.NQs, 1) }), `text-anchor="end" ${RG}`);
     const n = GG * I.NGf + GQ * I.NQf; if (n > 0) s += fleche(xf, ys + 50, 46) + T(X(I.t) + 14, ys + (I.P ? 66 : 44), v("du_plancher", { n: fr(n, 1), e: fr(r.ef * 100, 1) }), RG) + LG(xf, ys + 54, xf, ys + 60);
     if (I.P) s += `<path d="M${xp} ${ys + 4}V${ys + 34}m-6 -11l6 11l6 -11" fill="none" stroke="#2b6cb0" stroke-width="3.5"/>` + T(X(I.t) + 14, ys + 34, v("de_la_poutre", { n: fr(r.C.NEd, 1), e: fr(r.C.e * 100, 1) }), RG);
-    s += coteH(X(0), X(I.t), bas - 26, `t = ${fr(E.t, 0)} cm`) + coteH(X(I.t - p), X(I.t), ys - ep - 14, fr(p * 100, 0), ys - ep);
+    s += coteH(X(0), X(I.t), bas + 24, `t = ${fr(E.t, 0)} cm`, bas + 6) + coteH(X(I.t - p), X(I.t), 34, fr(p * 100, 0), 50);
+    // Cotes des blocs et des joints, à gauche : autant d'assises que la place le permet, sous la charge
+    if (A) {
+      const xb = X(0) - 14, xj = X(0) - 96; let libre = 66, n = 0; const vus = A.assises.filter(a => 58 + (a.y + a.h) * kc < bas - 4);
+      for (const a of vus) { const y1 = 58 + a.y * kc, y2 = y1 + a.h * kc, m = (y1 + y2) / 2, yj = y2 + a.j * kc / 2; if (m - 7 < libre + 14 || n > 7 || yj + 6 > bas) continue; s += LG(xb, y1, xb, y2, 'stroke-width=".8"') + [y1, y2].map(y => LG(xb - 4, y, X(0) - 3, y, 'stroke-width=".8"')).join("") + T(xb - 7, m + 4, fr(a.h, a.h % 1 ? 1 : 0), 'text-anchor="end"') + LG(xj + 4, yj, X(0) - 3, yj, 'stroke-width=".6" stroke-dasharray="2 2"') + T(xj, yj + 4, fr(a.j * 10, 0), 'text-anchor="end"'); libre = yj - 7; n++; }
+      if (n) s += T(xb - 4, 74, v("blocs"), 'text-anchor="end" font-weight="700"') + T(xj, 74, v("joints"), 'text-anchor="end" font-weight="700"');
+    }
     // Les quarts du mur : zone où une charge concentrée doit tomber
     if (I.P) s += RC(X(I.t / 4), ys + 74, I.t / 2 * k, 9, 'fill="#1c6b45" fill-opacity=".35"');
-    $("coupe").innerHTML = SVG(W, bas + 40, s, "Coupe du mur au niveau du plancher : position des charges") + `<div class="legende">${I.P ? leg("background:#1c6b4559", v("tiers")) : ""}${leg("", v("elu"))}</div>`;
+    $("coupe").innerHTML = SVG(W, bas + 56, s, "Coupe du mur au niveau du plancher : position des charges") + `<div class="legende">${I.P ? leg("background:#1c6b4559", v("tiers")) : ""}${leg("", v("elu"))}${A ? leg("", v(D.exemple.h && D.exemple.j ? "exemple" : D.exemple.h ? "exemple_h" : D.exemple.j ? "exemple_j" : "releves")) : ""}</div>`;
   }
   // Élévation : le mur de face, et la charge de la poutre qui s'y étale
   function elevation(I, r) {
     const W = 760, H = 250, k = Math.min(H / I.h, 560 / Math.min(I.Lw, 2.4 * I.h)), c = I.P ? I.a1 + I.lb / 2 : I.Lw / 2, xc = I.P ? Math.max(W / 2 - 140, Math.min(W / 2, 90 + c * k)) : W / 2, g = Math.min(290, c * k), d = Math.min(290, (I.Lw - c) * k), xg = xc - g, xd = xc + d, y0 = 96, yb = y0 + I.h * k, bouts = [c * k <= 290, (I.Lw - c) * k <= 290], v = (q, o) => t("vues.elev." + q, o);
-    let s = RC(xg, y0, g + d, yb - y0, `fill="${ROUGE}" fill-opacity=".45"`) + LG(xg, y0, xd, y0, 'stroke-width="1.5"') + LG(xg, yb, xd, yb, 'stroke-width="1.5"'); for (const [x, plein] of [[xg, bouts[0]], [xd, bouts[1]]]) s += plein ? LG(x, y0, x, yb, 'stroke-width="1.5"') : brisee(x, y0, yb);
+    const A = appareil(dimensions(I.matiere, E), { x: xg, y: y0, l: g + d, h: yb - y0, k: k / 100, fond: "#f7e6da" });
+    let s = RC(xg, y0, g + d, yb - y0, `fill="${A ? "#fff" : "#f7e6da"}"`) + (A ? A.dessin : "") + LG(xg, y0, xd, y0, 'stroke-width="1.5"') + LG(xg, yb, xd, yb, 'stroke-width="1.5"'); for (const [x, plein] of [[xg, bouts[0]], [xd, bouts[1]]]) s += plein ? LG(x, y0, x, yb, 'stroke-width="1.5"') : brisee(x, y0, yb);
     s += nappe(xg, xd, y0 - 6, 22, "") + T(xg, y0 - 40, v("lineaire", { n: fr(GG * (I.NGs + I.NGf) + GQ * (I.NQs + I.NQf), 0) }), RG);
     const milieu = (y0 + yb) / 2;
     if (I.P) {
       const a = I.lb / 2 * k, demi = I.h / 2 * TAN, mg = Math.min(demi, I.a1) * k, md = Math.min(demi, Math.max(0, I.Lw - I.a1 - I.lb)) * k, bord = (x, q, m) => `M${x} ${y0}L${x + q * m} ${y0 + m / k / TAN * k}V${milieu}`;
       s += `<path d="${bord(xc - a, -1, mg)}H${xc + a + md}V${y0 + md / k / TAN * k}L${xc + a} ${y0}Z" fill="#2b6cb0" fill-opacity=".16"/>`; for (const p of [bord(xc - a, -1, mg), bord(xc + a, 1, md)]) s += `<path d="${p}" fill="none" style="stroke:var(--charge)" stroke-width="1.6" stroke-dasharray="7 4"/>`;
-      s += RC(xc - a, y0 - 6, 2 * a, 6, 'fill="#4a5662"') + `<path d="M${xc} 14V${y0 - 10}m-6 -11l6 11l6 -11" fill="none" stroke="#2b6cb0" stroke-width="3.5"/>` + T(xc + 12, 24, v("concentree", { p: fr(r.C.NEd, 0) }), RG) + coteH(xc - a - mg, xc + a + md, milieu + 26, `${fr(I.lb + (mg + md) / k)} m`, milieu);
+      s += RC(xc - a, y0 - 6, 2 * a, 6, 'fill="#4a5662"') + `<path d="M${xc} 14V${y0 - 10}m-6 -11l6 11l6 -11" fill="none" stroke="#2b6cb0" stroke-width="3.5"/>` + T(xc + 12, 24, v("concentree", { p: fr(r.C.NEd, 0) }), RG) + coteH(xc - a - mg, xc + a + md, milieu + 26, `${fr(I.lb + (mg + md) / k)} m`, milieu).replace("<text", '<text paint-order="stroke" style="stroke:#fff;stroke-width:4px"');
       if (I.a1 * k > 26 && bouts[0]) s += coteH(xg, xc - a, yb + 26, `${fr(I.a1)} m`, yb + 4);
-    } else s += LG(xg, milieu, xd, milieu, 'stroke-width="1" stroke-dasharray="6 5"') + T(xc, milieu - 6, v("milieu"), 'text-anchor="middle"');
+    } else s += LG(xg, milieu, xd, milieu, 'stroke-width="1" stroke-dasharray="6 5"') + T(xc, milieu - 6, v("milieu"), 'text-anchor="middle" font-weight="700" paint-order="stroke" style="stroke:#fff;stroke-width:4px"');
     s += coteV(y0, yb, xd + 30, `h = ${fr(I.h)} m`, xd + 5);
     $("elev").innerHTML = SVG(W, yb + 44, s, "Mur vu de face, et diffusion des charges") + `<div class="legende">${I.P ? leg("background:#2b6cb029;border-color:#2b6cb0", v("diffusion", { l: fr(r.C.le) })) : ""}${leg("", v(bouts[0] && bouts[1] ? "entier" : "coupe", { L: fr(I.Lw, 1) }))}</div>`;
   }
@@ -94,7 +104,7 @@ export default ({ $, t, C }) => {
   return {
     champs, modes: ["plancher", "poutre"], visible: { plancher: etalee, poutre: [...etalee, "PG", "PQ", "lb", "pb", "a1", "s"] }, choix: { matiere: MATIERE, joint: JOINT, plancher: PLANCHER, sain: SAIN }, communs: {},
     aides: { geometrie: liste(t, "sain", SAIN), maconnerie: liste(t, "matiere", MATIERE) + liste(t, "joint", JOINT), charge: liste(t, "plancher", PLANCHER) },
-    caches: (E, m, C) => C.matiere === "connue" ? ["fb", "fm", "joint"] : ["fk"],
+    plies: ["blocs"], caches: (E, m, C) => C.matiere === "connue" ? ["fb", "fm", "joint"] : ["fk"],
     genres: { t: "epaisseur", h: "portee_courte", fb: "bloc", fm: "mortier", fk: "maconnerie", NGs: "charge", NQs: "charge", NGf: "charge", NQf: "charge", PG: "charge", PQ: "charge", a: "appui_mur", pb: "appui_mur" },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; [E, mode] = g; return non ? null : verifier(I).V; },
     entrees(E_, mode_) { E = E_; mode = mode_; return donnees(); },
@@ -108,7 +118,7 @@ export default ({ $, t, C }) => {
     },
     calculer(E_, mode_) {
       E = E_; mode = mode_; const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
-      const r = verifier(I); si(I.matiere === "connue", "moellons"); si(I.matiere !== "connue" && E.fm > 3, "mortier"); si(I.matiere === "pierre", "taille"); si(I.a < I.t * 2 / 3 - 1e-9, "appui_court"); si(r.eMax > I.t / 4, "excentre"); si(r.f.petit < 1, "petit"); si(I.w > 0, "aplomb", { w: fr(E.w, 0), n: fr(r.hef / .45, 0) }); si(I.P, "poutre_axe");
+      const r = verifier(I); si(I.matiere === "connue", "moellons"); si(I.matiere !== "connue" && E.fm > 3, "mortier"); si(I.matiere === "pierre", "taille"); { const j = [E.jb1, E.jb2].filter(x => x > 0); si(I.matiere !== "connue" && j.length && (Math.min(...j) < 6 || Math.max(...j) > 15), "joints"); } si(I.a < I.t * 2 / 3 - 1e-9, "appui_court"); si(r.eMax > I.t / 4, "excentre"); si(r.f.petit < 1, "petit"); si(I.w > 0, "aplomb", { w: fr(E.w, 0), n: fr(r.hef / .45, 0) }); si(I.P, "poutre_axe");
       coupe(I, r); elevation(I, r); niveaux(I, r); appuis(I, r); sensible(I); deroule(I, r);
       const resume = [["mur", `${fr(E.t, 0)} cm × ${fr(I.h)} m`], ["fk", `${fr(r.f.fk)} / ${fr(r.f.fd)} MPa`], ["pire", `${fr(r.M.NEd, 0)} / ${fr(r.M.NRd, 0)} kN/m`, r.M.NEd > r.M.NRd ? "non" : ""], ...(I.P ? [["appui", `${fr(r.C.NEd, 0)} / ${fr(r.C.NRd, 0)} kN`, r.C.NEd > r.C.NRd ? "non" : ""]] : [])];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "poutre" ? 0 : 1 };
