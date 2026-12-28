@@ -565,7 +565,7 @@ def main():
     for k, (n, pire) in res.items():
         print(f"{k:<11}{n:>5} contrôles, écart maximal {pire:.2%}".replace(".", ","))
     print(f"textes     {textes():>5} clés présentes")
-    cites = {k for f in (PROJET / "web/textes").glob("*.md") for k in re.findall(r"\{renvoi:([\w-]+)\}", f.read_text(encoding="utf-8"))}
+    cites = {k for f in (PROJET / "web/textes").glob("*.md") for k in re.findall(r"\brenvoi:(?: \")?([\w-]+)[\"}]", f.read_text(encoding="utf-8"))}
     (PROJET / "web/src/donnees.json").write_text(json.dumps(dict(renvois={k: RV[k] for k in sorted(cites)}, controles={k: [n, f"{p * 100:.2f}".replace(".", ",")] for k, (n, p) in res.items()}, treillis=[{k: p[k] for k in ("nom", "D", "E", "d", "e")} | a for l, a in (("panneaux", {}), ("anciens", dict(annee=2007))) for p in AC[l]], dta=dta, kn=[[l["n"], l["k"]] for l in D.lire("investigations.json")["carottes"]["kn"]]), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

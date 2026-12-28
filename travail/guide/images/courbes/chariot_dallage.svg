@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-27T19:36:42.000968</dc:date>
+    <dc:date>2026-12-28T15:51:40.642592</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 425.053882 154.73625
 L 425.053882 135.67875 
 L 104.87125 135.67875 
 z
-" clip-path="url(#p86793b31d8)" style="fill: #257de0"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: #257de0"/>
    </g>
    <g id="patch_4">
     <path d="M 104.87125 120.08625 
@@ -51,7 +51,7 @@ L 308.16181 120.08625
 L 308.16181 101.02875 
 L 104.87125 101.02875 
 z
-" clip-path="url(#p86793b31d8)" style="fill: #257de0"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: #257de0"/>
    </g>
    <g id="patch_5">
     <path d="M 104.87125 85.43625 
@@ -59,7 +59,7 @@ L 237.010114 85.43625
 L 237.010114 66.37875 
 L 104.87125 66.37875 
 z
-" clip-path="url(#p86793b31d8)" style="fill: #257de0"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: #257de0"/>
    </g>
    <g id="patch_6">
     <path d="M 104.87125 50.78625 
@@ -67,7 +67,7 @@ L 252.18325 50.78625
 L 252.18325 31.72875 
 L 104.87125 31.72875 
 z
-" clip-path="url(#p86793b31d8)" style="fill: #f47230"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: #f47230"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -1229,12 +1229,12 @@ z
    <g id="line2d_11">
     <path d="M 249.549952 162.5325 
 L 249.549952 23.9325 
-" clip-path="url(#p86793b31d8)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 1.2"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 1.2"/>
    </g>
    <g id="line2d_12">
     <path d="M 309.021053 162.5325 
 L 309.021053 23.9325 
-" clip-path="url(#p86793b31d8)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 1.2"/>
+" clip-path="url(#pcc7dc9d12f)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 1.2"/>
    </g>
    <g id="patch_7">
     <path d="M 104.87125 162.5325 
@@ -1629,7 +1629,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p86793b31d8">
+  <clipPath id="pcc7dc9d12f">
    <rect x="104.87125" y="23.9325" width="368.28" height="138.6"/>
   </clipPath>
  </defs>

@@ -48,6 +48,9 @@ RH, T0, T_ANCIEN = 50.0, 28.0, 25 * 365.0
 h0 = 2 * (chi * P["hf"]) / chi * 1000           # table de compression, séchage par le dessus
 PHI = C.fluage_final(P["fck"], max(h0, 100.0), RH, T_ANCIEN)
 EI = C.module_ecm(P["fck"]) * 1000 * cat["I"]
+EPS_RESTE = C.retrait_a_venir(P["fck"], max(h0, 100.0), RH, T_ANCIEN)
+retrait_dalle = lambda eps: C.fleche_retrait_dalle(L, chi, cat["Ht"], P["hf"], cat["I"], eps)
+W_RETRAIT = retrait_dalle(EPS_RESTE)
 a1, a2 = L / 2 - M["entraxe_court"] / 2, L / 2 + M["entraxe_court"] / 2
 
 
@@ -60,9 +63,10 @@ def nervure(ponct=(), rep=(), psi2=1.0) -> dict:
     w = sum(p * C.fleche_influence_isostatique(EI, L, a, L / 2) for p, a in ponct)
     for p, u, v in rep:
         w += sum(p * (v - u) / n * C.fleche_influence_isostatique(EI, L, u + (i + .5) * (v - u) / n, L / 2) for i in range(n))
-    w *= psi2 * (1 + PHI) * 1000
+    w *= psi2 * (1 + PHI) * 1000                                # charge ajoutée seule : comparée à Pynite et à CalculiX
+    w_aj = w + W_RETRAIT
     return dict(MEd=elu["Mmax"], VEd=elu["Vmax"], Mser=els["Mmax"], taux=elu["Mmax"] / cat["MRdu"], taux_V=elu["Vmax"] / Z["VRd"],
-                taux_els=els["Mmax"] / cat["Mfic"], Mqp=qp["Mmax"], taux_qp=qp["Mmax"] / cat["Mfiqp"], w=w, lim500=L * 2, taux_f=w / (L * 2),
+                taux_els=els["Mmax"] / cat["Mfic"], Mqp=qp["Mmax"], taux_qp=qp["Mmax"] / cat["Mfiqp"], w=w, w_aj=w_aj, lim500=L * 2, taux_f=w_aj / (L * 2),
                 fissure=els["Mmax"] > cat["Mfic"] or qp["Mmax"] > cat["Mfiqp"])
 
 
@@ -198,7 +202,7 @@ assert abs(ctrl["rect"] / ctrl["disque"] - 1) < 0.03
 
 
 def main():
-    res = dict(C=dict(q=Q_BUREAU, psi2=PSI2_BUREAU, phi=PHI, EI=EI, nervure=NERV, mur=MURC, profil=dict(taux=H3["sur_murs"]["taux_M"], taux_V=H3["sur_murs"]["taux_V"],
+    res = dict(C=dict(q=Q_BUREAU, psi2=PSI2_BUREAU, phi=PHI, EI=EI, retrait=dict(eps=EPS_RESTE, w=W_RETRAIT, w_an=retrait_dalle(C.retrait_a_venir(P["fck"], max(h0, 100.0), RH, 365.0)), w_neuf=retrait_dalle(C.retrait_final(P["fck"], max(h0, 100.0), RH))), nervure=NERV, mur=MURC, profil=dict(taux=H3["sur_murs"]["taux_M"], taux_V=H3["sur_murs"]["taux_V"],
                       w=H3["sur_murs"]["fleche_mm"], taux_f=H3["sur_murs"]["fleche_mm"] / (L * 2))),
                A=dict(q=Q_HALL, cas=CAS, tassement=TAS, desaffleur=DES, incertitudes=INC, controle=ctrl, d_ecart=1.3 * Deq))
     f = lambda o: {k: f(v) for k, v in o.items()} if isinstance(o, dict) else [f(v) for v in o] if isinstance(o, (list, tuple)) else round(o, 9) if isinstance(o, float) else o

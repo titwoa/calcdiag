@@ -892,3 +892,35 @@ aqc-b09:
   url:
     value: https://qualiteconstruction.com/ressource/fiches-pathologie-batiment/soulevement-dallages-usage-industriel/
     date: 2026-12-22
+
+ec5:
+  type: report
+  title: "EN 1995-1-1 : Eurocode 5, conception et calcul des structures en bois, partie 1-1 : généralités, règles communes et règles pour les bâtiments"
+  organization: CEN
+  date: 2004
+  serial-number: EN 1995-1-1:2004 et A1:2008
+  note: "lue dans la version anglaise ; annexe nationale non consultée"
+
+codifab-charpente:
+  type: report
+  title: "Initiation à la charpente"
+  organization: Codifab
+  note: "extrait de la NF EN 338 : classes C18 et C24"
+
+codifab-diagnostic:
+  type: report
+  title: "Guide diagnostic solidité des structures bois des bâtiments existants"
+  organization: Codifab et association IBC
+  date: 2025-12-19
+  url:
+    value: https://www.codifab.fr/uploads/media/696e6a80b361a/guide-diag-ibc-2025-12-19.pdf
+    date: 2026-12-28
+
+poznan-bois:
+  type: web
+  title: "Structural timber theory, support de cours"
+  organization: Université technique de Poznań
+  date: 2020-05
+  url:
+    value: https://zbmb.put.poznan.pl/wp-content/uploads/2020/05/5_Structural_timber_theory.pdf
+    date: 2026-12-28

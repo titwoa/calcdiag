@@ -1,5 +1,5 @@
 // moteur-poutre.js — poutre rectangulaire ou en té sur deux appuis simples, aciers relevés (Eurocode 2).
-import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantCadres, tranchantSans, fluage, section, reprise, ancrage, appuis, diagM, maxi, fleches, cherche } from "./moteur.js";
+import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantCadres, tranchantSans, fluage, retrait, courber, section, reprise, ancrage, appuis, diagM, maxi, fleches, cherche } from "./moteur.js";
 import { resume, ROUE, CARRE } from "./moteur-usage.js";
 import { flexion, tranchant, sansRenfort, largeurs, fctk, FTK_MIN } from "./moteur-carbone.js";
 import { moise, profils, fleche, loge, gU, colle, combinaisons, ECLISSE } from "./moteur-moise.js";
@@ -28,13 +28,13 @@ export function verifier(I, k = 1, o = {}) {
   const r = { V, um, Mb, cb, bd, VRd, H, souple, VRc, Ma, K, As, dm, te, bw: I.b, beff, hf, fcd, fyd, fctm, Ecm, pp, g, q, Q, R, T, elu, qp, M, MEd, VEd };
   if (um || !o.sansFleche) {
     const perim = beff + (te ? beff - I.b : 0) + 2 * (I.h - hf) + (te ? 0 : I.b), h0 = 2 * (beff * hf + I.b * (I.h - hf)) / perim * 1000;   // te : dessus et dessous de dalle, joues, sans le dessous de l'âme
-    const phi = fluage(I.fck, h0), E = Ecm / (1 + phi), hs = te ? hf : 0;
-    const s0 = section(As, dm, beff, I.b, hs, I.h, ES / Ecm), s = section(As, dm, beff, I.b, hs, I.h, ES / E);
+    const phi = fluage(I.fck, h0), E = Ecm / (1 + phi), hs = te ? hf : 0, ret = retrait(I.fck, h0);
+    const s0 = section(As, dm, beff, I.b, hs, I.h, ES / Ecm), s = courber(section(As, dm, beff, I.b, hs, I.h, ES / E), As, dm, ret.cs, E);
     if (um) { um.S = profils(I, { ...base, VRc }, um, E * s.I2); um.colle = { ici: colle(I, base, Ecm), milieu: colle(I, base, Ecm, I.h / 2), libre: um.EIu + um.EIb }; V.push(...um.S.V); }
     if (!o.sansFleche) {
-    r.phi = phi; r.E = E; r.s = s; r.Mcr = fctm * 1000 * s0.I1 / (I.h - s0.x1); r.f = fleches(L, qp, g, s, r.Mcr, E);
-    if (cb) {                                                              // carbone : la flèche des charges permanentes est déjà prise sans lui ; il ne raidit que pour la suite, compté en section d'acier équivalente
-      const eq = cb.Af * cb.Ed / ES, A = As + eq, dc = (As * dm + eq * I.h) / A, fc = fleches(L, qp, g, section(A, dc, beff, I.b, hs, I.h, ES / E), r.Mcr, E), sans = r.f, vides = fleches(L, { u: g, P: [], r: [] }, g, s, r.Mcr, E).w, videc = fleches(L, { u: g, P: [], r: [] }, g, section(A, dc, beff, I.b, hs, I.h, ES / E), r.Mcr, E).w;
+    r.phi = phi; r.ret = ret; r.E = E; r.s = s; r.Mcr = fctm * 1000 * s0.I1 / (I.h - s0.x1); r.f = fleches(L, qp, g, s, r.Mcr, E);
+    if (cb) {                                                              // carbone : la flèche des charges permanentes est déjà prise sans lui ; il ne raidit que pour la suite, compté en section d'acier équivalente ; le retrait est déjà pris, lui aussi
+      const eq = cb.Af * cb.Ed / ES, A = As + eq, dc = (As * dm + eq * I.h) / A, sc = { ...section(A, dc, beff, I.b, hs, I.h, ES / E), k1: s.k1, k2: s.k2 }, fc = fleches(L, qp, g, sc, r.Mcr, E), sans = r.f, vides = fleches(L, { u: g, P: [], r: [] }, g, s, r.Mcr, E).w, videc = fleches(L, { u: g, P: [], r: [] }, g, sc, r.Mcr, E).w;
       const w = fc.w.map((x, i) => vides[i] + x - videc[i]); r.f = { ...sans, w, max: maxi(w), ajout: fc.ajout, sans: sans.max };
     }
     if (um) r.f = fleche(I, r, um);
@@ -138,6 +138,8 @@ export function journal(I, r) {
   titre("t4");
   pas("module", "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", "{E} / (1 + {p})", { E: [r.Ecm, 0], p: [r.phi, 2] }, [[r.E / 1000, 1, "GPa"]], () => r.Ecm / (1 + r.phi) / 1000);
   pas("fissuration", "M<sub>cr</sub> = f<sub>ctm</sub> I<sub>1</sub> / (h − x<sub>1</sub>)", "f<sub>ctm</sub> = {f} MPa", { f: [r.fctm, 2] }, [[r.Mcr, 1, "kN·m"]]);
+  pas("retrait", "ε<sub>cs</sub> = k<sub>h</sub> ε<sub>cd,0</sub> + ε<sub>ca</sub>", "{k} × {c} ‰ + {a} ‰", { k: [r.ret.kh, 2], c: [r.ret.cd0 * 1000, 3], a: [r.ret.ca * 1000, 3] }, [[r.ret.cs * 1000, 2, "‰"]], () => (r.ret.kh * r.ret.cd0 + r.ret.ca) * 1000);
+  pas("courbure", "1 / r<sub>cs</sub> = ε<sub>cs</sub> (E<sub>s</sub> / E<sub>c,eff</sub>) A<sub>s</sub> (d − x) / I", "section non fissurée, puis fissurée", {}, [[r.s.k1 * 1000, 2, "‰/m"], [r.s.k2 * 1000, 2, "‰/m"]], () => [[r.s.x1, r.s.I1], [r.s.x2, r.s.I2]].map(([x, J]) => r.ret.cs * ES / r.E * r.As * (r.dm - x) / J * 1000));
   rapport("totale", "L / 250", "F", r.f.max, r.f.l250, 1, " mm"); rapport("ajoutee", "L / 500", "A", r.f.ajout, r.f.l500, 1, " mm");
   return l;
 }

@@ -129,6 +129,7 @@ calcul:
   tranchant: "Effort tranchant de la poutrelle"
   entiere: "Service, charge entière"
   longue: "Service, longue durée"
+  retrait: "Retrait à venir de la dalle"
   fleche: "Flèche ajoutée"
   sans: "Pour comparer : sans longrine"
   t4: "4. La longrine"
@@ -180,6 +181,8 @@ Elle porte sa bande de plancher, le stockage autour, et une réaction sous chaqu
 [formule] Flexion de la poutrelle | M<sub>Ed</sub> / M<sub>Rd,u</sub>, avec 1,35 g et 1,5 R
 
 [formule] Service, longue durée | M<sub>qp</sub> / M<sub>fi,qp</sub>, la machine comptée entière
+
+[formule] Retrait à venir de la dalle | courbure ε<sub>reste</sub> χ h<sub>f</sub> e / I, puis flèche = courbure × L² / 8
 
 [exemple] Flexion : {exemple:lo_M} / {exemple:lo_MR} = **{exemple:lo_tM}**. Longue durée : {exemple:lo_Mq} / {exemple:lo_Mqp} = **{exemple:lo_tP}**. Sans longrine, le taux serait de {exemple:lo_nu}.
 

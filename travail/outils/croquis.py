@@ -890,12 +890,37 @@ def b_poteaux():
     c.enregistrer()
 
 
+def d_bois():
+    """Poutre en bois sur deux murs : portée, appuis, charge de la bande, et sa coupe (bois.json)."""
+    b = json.loads((RACINE / "guide" / "donnees" / "bois.json").read_text(encoding="utf-8"))["donnees"]
+    c = Croquis("d_bois", 50)
+    L, h, la, bw = b["L"], b["h"], b["la"], b["b"]
+    c.rect(-la, 0, L + 2 * la, h)
+    for x0, sens in ((0, -1), (L, 1)):
+        pts = [(x0, 0), (x0 + sens * 0.4, 0), (x0 + sens * 0.4, -0.5), (x0, -0.5)]
+        c.polyligne(pts, ferme=True)
+        c.hachure(pts, "ANSI31", 0.5)
+    c.rect(-la, h + 0.03, L + 2 * la, 0.22, "CHARGES")
+    for i in range(11):
+        c.fleche_charge(L * i / 10, h + 0.03, 4)
+    c.texte(f"bande de {nb(b['e'], 1)} m : g = {nb(b['g'], 1)} et q = {nb(b['q'], 1)} kN/m²", (L / 2, h + 0.25), align=TextEntityAlignment.BOTTOM_CENTER, couleur=ROUGE, decal=(0, 1))
+    c.cote((0, 0), (L, 0), -8, texte=f"L = {nb(L)} m")
+    c.repere(f"appui de {nb(la * 100, 0)} cm", (L + la / 2, 0), (12, -26))
+    xs = L + 1.2
+    c.rect(xs, 0, bw, h)
+    c.hachure([(xs, 0), (xs + bw, 0), (xs + bw, h), (xs, h)], "ANSI31", 0.3, solide=None)
+    c.cote((xs, 0), (xs + bw, 0), -8, unite="CM", texte=f"{nb(bw * 100, 0)}")
+    c.cote((xs + bw, 0), (xs + bw, h), 8, unite="CM", angle=90, texte=f"{nb(h * 100, 0)}")
+    c.coin_echelle = (-la, -1.5)
+    c.enregistrer()
+
+
 def main():
     if fonts.find_font_face("isocpeur.ttf").filename.lower() != "isocpeur.ttf":
         fonts.build_system_font_cache()   # police installée depuis le dernier passage ?
     print("Croquis :")
     for f in (a_coupe_forage, a_sondage_pressio, a_plan_calepinage, a_angle, a_joints, b_poteaux, c_descente, b_coupe, b_charge_concentree, c_coupe, c_renfort,
-              a_carte_plan, a_mecanisme, b_mecanisme, c_mecanisme, b_etai):
+              a_carte_plan, a_mecanisme, b_mecanisme, c_mecanisme, b_etai, d_bois):
         f()
     for cas in ("conforme", "arrets_lisses"):
         a_carte_detail(cas)

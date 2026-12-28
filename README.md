@@ -41,7 +41,7 @@ La descente de charges suit ensuite la charge du plancher jusqu'au sol, et dési
 - **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
 - **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Ce qu'il reste à faire** : la liste est dans [web/textes/0-participer.md](web/textes/0-participer.md), et sur la page Participer du site.
-- **Une relecture** : la fiche à remplir est sur la page Méthode.
+- **Une relecture** : la fiche à remplir est sur la page Méthode ; `just relecture` prépare un dossier complet pour Poutre, Plancher et Dallage, dans `livrables/relecture/`.
 
 ## Auditer les calculs
 
@@ -69,7 +69,7 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 
 ## Refaire les guides en PDF
 
-Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10.
+Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10. ImageMagick et Ghostscript sont cherchés dans le `PATH`, puis dans les dossiers écrits en tête du `justfile`. [Rhino](https://www.rhino3d.com/) 9 ne sert qu'à refaire la maquette et ses trois vues (`just maquette`), déjà versionnées ; [FreeCAD](https://www.freecad.org/) 26.3 ne sert qu'à `just comparer`, pour CalculiX qu'il contient.
 
 ```sh
 just installer     # bibliothèques Python, dans .venv
@@ -78,6 +78,19 @@ just publier       # les deux guides, comme ils sont publiés
 ```
 
 Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guide/textes/` (Markdown), la mise en page et les tableaux dans `travail/guide/content/` (Typst), les nombres dans `travail/guide/donnees/`, écrits par les programmes. Les croquis et les courbes sont versionnés ; `just croquis` et `just courbes` les redessinent.
+
+### Garder le site et les guides d'accord
+
+La table `travail/guide/donnees/correspondance.yml` relie chaque règle du site à la section du guide, au programme Python et au classeur. `just correspondance` la contrôle, à la fin de `just web` aussi :
+
+| Ce qui est comparé | Ce qui arrête le contrôle |
+|---|---|
+| Règles et formules | une règle ou une formule changée d'un seul côté, une section ou une fonction disparue |
+| Constantes (γ, αcc, kmod…) | deux valeurs différentes |
+| Exemples affichés | un nombre du site qui n'est plus celui du guide |
+| Limites déclarées | une limite ajoutée ou retirée d'un côté |
+
+Quand il s'arrête sur une règle : relire l'autre côté, le corriger s'il le faut, puis figer, par exemple `just correspondance-revue ec2-fleches`.
 
 **Deux choses manquent, faute de droit de les diffuser :**
 

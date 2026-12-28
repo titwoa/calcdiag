@@ -321,6 +321,7 @@ calcul:
   fleche_finale: "Flèche finale"
   module: "Module que donne la mesure"
 guide:
+  - "{renvoi:p-bois} : les planchers en bois"
   - "{renvoi:ch-comp-renforts} : comparer les renforts"
 ---
 
@@ -472,7 +473,7 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 
 Hypothèses : appuis simples ; filetage des boulons dans le plan de cisaillement ; effet de corde négligé ; valeurs recommandées par les Eurocodes. Les annexes nationales françaises n'ont pas été lues : elles peuvent modifier ces valeurs.
 
-Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; classes de bois : extrait de la NF EN 338 dans le guide d'initiation à la charpente du Codifab ; Kerto-S : déclaration de performances de Metsä Wood du 10 juillet 2023 ; profilés : catalogue ArcelorMittal V2026-3, pages 104 à 109.
+Sources : EN 1995-1-1:2004 et A1:2008 ; EN 1993-1-1:2005 ; EN 1993-1-8:2005 ; classes C18 et C24 : extrait de la NF EN 338 dans le guide d'initiation à la charpente du Codifab ; classe D24 : EN 338:2016, d'après un [cours de l'université technique de Poznań](https://zbmb.put.poznan.pl/wp-content/uploads/2020/05/5_Structural_timber_theory.pdf) ; Kerto-S : déclaration de performances de Metsä Wood du 10 juillet 2023 ; profilés : catalogue ArcelorMittal V2026-3, pages 104 à 109.
 
 ## Comment ce calcul est contrôlé
 

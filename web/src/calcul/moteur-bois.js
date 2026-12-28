@@ -4,7 +4,7 @@
 import { GG, GQ, maxi, cherche, deformee, N } from "./moteur.js";
 import { resume, CARRE } from "./moteur-usage.js";
 import { E as EA, limite } from "./moteur-acier.js";
-export const CLASSES = { C18: { fm: 18, fv: 3.4, fc: 2.2, E: 9000, rk: 320, rm: 380 }, C24: { fm: 24, fv: 4, fc: 2.5, E: 11000, rk: 350, rm: 420 }, D24: { fm: 24, fv: 4, fc: 7.8, E: 10000, rk: 485, rm: 580, dur: true } };      // NF EN 338, d'après le guide du Codifab
+export const CLASSES = { C18: { fm: 18, fv: 3.4, fc: 2.2, E: 9000, rk: 320, rm: 380 }, C24: { fm: 24, fv: 4, fc: 2.5, E: 11000, rk: 350, rm: 420 }, D24: { fm: 24, fv: 3.7, fc: 4.9, E: 10000, rk: 485, rm: 580, dur: true } };      // C18 et C24 : NF EN 338, d'après le guide du Codifab ; D24 : EN 338:2016, d'après un cours de l'université technique de Poznań
 export const KERTO = { fm: 44, s: .12, fv: 4.2, E: 13800, rk: 480, rm: 510 };
 export const KMOD = { permanent: [.6, .6, .5], long: [.7, .7, .55], moyen: [.8, .8, .65], court: [.9, .9, .7] }, KDEF = [.6, .8, 2];
 // Classes de boulons (EN 1993-1-8, tableaux 3.1 et 3.4) : fub, αv filetage dans le plan de cisaillement, précontrainte permise (3.1.2)

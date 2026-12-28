@@ -85,7 +85,13 @@ La charge admissible est la plus petite des quatre. La dernière limite n'est pa
 
 Le DTA limite la flèche active à $L slash 500$ et la flèche totale à $L slash 250$ (hypothèses des portées limites). La flèche totale ne se calcule pas de façon fiable ici : la précontrainte donne à la poutrelle une contre-flèche que le tableau des valeurs d'utilisation ne chiffre pas. *On la mesure*, au niveau, plancher vide. La flèche _ajoutée_ par une charge, elle, se calcule avec l'inertie du DTA :
 
-#formule($w_"aj"$, $(1 + phi) times w_"élastique" (psi_2 Q, E_"cm" I)$, donne: $"flèche ajoutée par nervure"$, avec: $"limite" L slash 500$, lab: "eq-pp-fleche")
+#formule($w_"aj"$, $(1 + phi) times w_"élastique" (psi_2 Q, E_"cm" I) + w_"cs"$, donne: $"flèche ajoutée par nervure"$, avec: $"limite" L slash 500$, lab: "eq-pp-fleche")
+
+La dalle coulée sur place se raccourcit en séchant ; la poutrelle, plus ancienne, l'en empêche, et le plancher se courbe vers le bas. Seul compte le retrait $epsilon_"reste"$ encore à venir à l'âge du béton (NF EN 1992-1-1, 3.1.4 (6)) :
+
+#formule($w_"cs"$, $epsilon_"reste" times (chi h_f e) / I times L^2 / 8$, donne: $"flèche due au retrait à venir"$, lab: "eq-pp-retrait", ou: (($h_f$, [épaisseur de la dalle de compression], [m]), ($e$, [distance du milieu de la dalle au centre de gravité de la nervure, pris sur une section en T de même inertie $I$], [m]),))
+
+Sur le fil rouge, à 25 ans, il reste #u(ET.C.retrait.w, "mm", d: 2) : presque rien. Le même plancher prendrait encore #u(ET.C.retrait.w_an, "mm", d: 1) à un an, et #u(ET.C.retrait.w_neuf, "mm", d: 1) depuis le coulage. Ce sont des valeurs hautes : le fluage de la dalle, qui relâche une partie de cet effort, n'est pas compté.
 
 #attention[Cette inertie est celle de la section _non fissurée_. Si la traction en service dépasse $M_"fi,c"$ ou, sous la charge qui demeure, $M_"fi,qp"$, la poutrelle fissure et fléchit davantage : la valeur calculée n'est plus qu'un minimum.]
 
@@ -155,7 +161,7 @@ Sous l'usage de bureaux (#u(ET.C.q, "kN/m²", d: 1)), une nervure travaille ains
 
 #verdict([état présent, traction de longue durée ($psi_2$ = #n(C.psi2.bureau, d: 1))], N.present.taux_qp)
 
-#verdict([état présent, flèche ajoutée (#u(N.present.w, "mm", d: 1) pour #u(N.present.lim500, "mm", d: 0))], N.present.taux_f)
+#verdict([état présent, flèche ajoutée (#u(N.present.w_aj, "mm", d: 1) pour #u(N.present.lim500, "mm", d: 0))], N.present.taux_f)
 
 #attention[Le calcul dépasse la limite de #n((N.present.taux - 1) * 100, d: 1)~% en flexion. L'écart est plus petit que l'incertitude sur les revêtements ou la portée, et ne met pas les occupants en danger ; mais il interdit d'écrire « vérifié ». Consigne : afficher *2,4 kN/m²* (taux #n(N.limite.taux)), et *ne rien ajouter* : ni cloison, ni armoire d'archives, ni chape.]
 
@@ -180,7 +186,7 @@ Une file de deux pieds (à #u(M.entraxe_court, "m") l'un de l'autre, de part et 
 
 #verdict([presse, pied posé sur la dalle entre deux poutrelles (poinçonnement de la table)], C.machine_table.taux)
 
-#verdict([presse, flèche ajoutée (au moins #u(N.presse.w, "mm", d: 0) pour #u(N.presse.lim500, "mm", d: 0))], N.presse.taux_f)
+#verdict([presse, flèche ajoutée (au moins #u(N.presse.w_aj, "mm", d: 0) pour #u(N.presse.lim500, "mm", d: 0))], N.presse.taux_f)
 
 === L'îlot de big-bags
 
@@ -195,7 +201,7 @@ Une file de deux pieds (à #u(M.entraxe_court, "m") l'un de l'autre, de part et 
 
 #verdict([îlot, traction de longue durée ($psi_2$ = #n(C.psi2.stock, d: 1))], s.taux_qp)
 
-#verdict([îlot, flèche ajoutée (au moins #u(N.ilot.w, "mm", d: 0) pour #u(N.ilot.lim500, "mm", d: 0))], N.ilot.taux_f)
+#verdict([îlot, flèche ajoutée (au moins #u(N.ilot.w_aj, "mm", d: 0) pour #u(N.ilot.lim500, "mm", d: 0))], N.ilot.taux_f)
 
 == État renforcé : contourner les poutrelles <ch-pp-renforts>
 

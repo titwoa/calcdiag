@@ -25,7 +25,9 @@ venv     := if path_exists(commun / ".venv") == "true" { commun / ".venv" } else
 # Scripts communs : Travail/publication, ou Travail/regrain/publication ; ailleurs que sur le poste de l'auteur, leur copie dans travail/publication
 scripts  := if path_exists(commun / "publication") == "true" { commun / "publication/scripts" } else if path_exists(commun / "regrain/publication") == "true" { commun / "regrain/publication/scripts" } else { copie }
 copie    := justfile_directory() / "travail/publication/scripts"
-freecad  := "C:/Program Files/FreeCAD 26.3/bin/freecad.exe"   # maquette 3D (recette « maquette »)
+rhino    := "C:/Program Files/Rhino 9/System/Rhino.exe"       # maquette 3D (recette « maquette »)
+# Dossiers d'ImageMagick et de Ghostscript, que leurs installeurs n'ajoutent pas toujours au PATH ; les scripts de publication les appellent par leur nom court
+export PATH := env("PATH") + ";C:/Program Files/ImageMagick-7.1.1-Q16-HDRI;C:/Program Files/gs/gs10.08.1/bin"
 python   := venv / "Scripts" / "python.exe"
 
 # Sans argument : affiche la liste des recettes
@@ -34,7 +36,7 @@ default:
     @just --list --unsorted
 
 # Relance TOUT : bibliothèques si besoin -> calculs du fil rouge -> croquis -> publication du guide -> fiche d'analyse
-all: installer profils calculs mezzanine poteaux etats-ac portance investigations exercices geometrie releves maquette croquis courbes valider comparer complements classeur figures-logiciels (dossier "Combe") publier explorateur web fiche
+all: installer profils calculs mezzanine poteaux etats-ac portance bois investigations exercices geometrie releves maquette croquis courbes valider comparer complements classeur figures-logiciels (dossier "Combe") publier explorateur web fiche
 
 # Publie les deux guides : images -> renvois -> Typst -> compression si besoin -> liens entre PDF -> métadonnées, protection
 publier: _copie-scripts compresser-images images-absentes renvois (_un guide1 pdf1) (_un guide2 pdf2) && guides-site
@@ -44,6 +46,19 @@ guides-site:
     if (-not (Test-Path {{pdf1}}) -or -not (Test-Path {{pdf2}})) { Copy-Item web/public/guides/*.pdf livrables/ }
     New-Item -ItemType Directory -Force web/public/guides | Out-Null; Copy-Item {{pdf1}}, {{pdf2}} web/public/guides/
     & '{{python}}' travail/outils/renvois_site.py; if ($LASTEXITCODE) { exit 1 }
+    & '{{python}}' travail/outils/correspondance.py; if ($LASTEXITCODE) { exit 1 }
+
+# Le site et les guides disent-ils la même chose ? Règles, constantes, exemples et limites (table : travail/guide/donnees/correspondance.yml)
+correspondance:
+    & '{{python}}' travail/outils/correspondance.py
+
+# Dossiers à remettre à un ingénieur relecteur : Poutre, Plancher, Dallage → livrables/relecture/
+relecture:
+    & '{{python}}' travail/outils/relecture.py
+
+# Après avoir relu les deux côtés : figer l'état, pour tout ou pour les règles et pages nommées (ex. : just correspondance-revue ec2-fleches)
+correspondance-revue *noms:
+    & '{{python}}' travail/outils/correspondance.py --revue {{noms}}
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)
 dossier nom="Combe":
@@ -88,6 +103,10 @@ etats-ac:
 # Chariots, pieds inégaux, ancrage des barres, remblai mou (complements.json et deux figures ; après calculs, mezzanine et comparer)
 complements:
     & '{{python}}' travail/outils/complements.py
+
+# Poutre en bois de la partie « Planchers en bois » du guide 2 (bois.json)
+bois:
+    & '{{python}}' travail/outils/bois.py
 
 # Portance du sol sous semelles, massifs, murs et dallage (portance.json ; après mezzanine, poteaux et etats-ac)
 portance:
@@ -169,10 +188,10 @@ releves:
     & '{{python}}' travail/outils/releves.py exporter
     & '{{python}}' travail/outils/croquis_atelier.py
 
-# Reconstruit la maquette 3D (livrables/Atelier_Combe.FCStd et .step) et ses vues ; FreeCAD s'ouvre quelques secondes
+# Reconstruit la maquette 3D (livrables/Atelier_Combe.3dm et .step) et ses vues ; Rhino s'ouvre une demi-minute puis se ferme
 maquette: geometrie
-    $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $j = 'travail/guide/images/vues3d/journal.txt'; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{freecad}}' -ArgumentList '"travail/outils/atelier_3d.py"' -PassThru; if (-not $p.WaitForExit(120000)) { $p.Kill(); 'FreeCAD : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }
-    foreach ($v in 'exterieur', 'interieur', 'ecorche') { magick "travail/guide/images/vues3d/$v.png" -trim +repage -define png:color-type=2 "travail/guide/images/vues3d/$v.png" }
+    $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $j = 'travail/guide/images/vues3d/journal.txt'; New-Item -ItemType Directory -Force livrables | Out-Null; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/atelier_3d.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }
+    foreach ($v in 'exterieur', 'interieur', 'ecorche') { magick "travail/guide/images/vues3d/$v.png" -background white -alpha remove -trim +repage -define png:color-type=2 "travail/guide/images/vues3d/$v.png" }
 
 # Redessine les croquis ezdxf (DXF + SVG dans travail/guide/images/croquis)
 croquis:
@@ -224,12 +243,12 @@ apercu page="1" n="1":
 # Fiche d'analyse : livrables, textes, images, format, encre, logiciels -> travail/fiche-analyse.html (réglages : travail/suivi.yml)
 # Un seul document : just fiche travail/note/Note.typ livrables/dossiers/Combe/Note_Combe.pdf -> travail/note/Note_analyse.html
 fiche typ="" pdf="":
-    & '{{python}}' -X utf8 '{{scripts}}/fiche.py' '{{typ}}' '{{pdf}}' --ouvrir; if ($LASTEXITCODE) { exit 1 }
+    if (-not (Test-Path '{{scripts}}/fiche.py')) { 'Fiche d''analyse : non refaite, fiche.py ne se trouve que dans le dossier de publication commun.'; exit 0 }; & '{{python}}' -X utf8 '{{scripts}}/fiche.py' '{{typ}}' '{{pdf}}' --ouvrir; if ($LASTEXITCODE) { exit 1 }
 
 # Contrôle des adresses web citées dans les textes (interroge les sites), puis fiche d'analyse
 liens: && fiche
-    & '{{python}}' -X utf8 '{{scripts}}/liens-web.py'; if ($LASTEXITCODE) { exit 1 }
+    if (-not (Test-Path '{{scripts}}/liens-web.py')) { 'liens-web.py ne se trouve que dans le dossier de publication commun, absent ici.'; exit 1 }; & '{{python}}' -X utf8 '{{scripts}}/liens-web.py'; if ($LASTEXITCODE) { exit 1 }
 
 # Copie autonome du projet, à emporter sur un autre ordinateur (ex. : just exporter E:/) ; mode d'emploi dans INSTALLER.md
 exporter destination="../a-emporter":
-    & '{{scripts}}/exporter-projet.ps1' -Projet '{{justfile_directory()}}' -Destination '{{destination}}' -Historique '*guide-planchers*'
+    if (-not (Test-Path '{{scripts}}/exporter-projet.ps1')) { 'exporter-projet.ps1 ne se trouve que dans le dossier de publication commun, absent ici.'; exit 1 }; & '{{scripts}}/exporter-projet.ps1' -Projet '{{justfile_directory()}}' -Destination '{{destination}}' -Historique '*guide-planchers*'

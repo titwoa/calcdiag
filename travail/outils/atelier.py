@@ -1,4 +1,4 @@
-"""atelier.py — géométrie de l'atelier de la Combe (bâtiment fictif), partagée par la maquette FreeCAD (atelier_3d.py) et
+"""atelier.py — géométrie de l'atelier de la Combe (bâtiment fictif), partagée par la maquette Rhino (atelier_3d.py) et
 par les plans (croquis_atelier.py). Longueurs en m. Repère : origine à l'angle intérieur sud-ouest du hall, x vers l'est,
 y vers le nord, z = 0 sur le dallage fini. Portées, entraxes, sections, panneaux, presse et îlot viennent du fil rouge ;
 le reste (murs, hauteurs, baies, toitures, parcelle) est une hypothèse de dessin, sans effet sur les calculs.

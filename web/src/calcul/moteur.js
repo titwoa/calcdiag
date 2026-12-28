@@ -48,6 +48,16 @@ export function poinconnement(Qd, c, d, rx, ry, fck) {
 export function fluage(fck, h0mm, RH = 50, t0 = 28) {      // annexe B, forme de base ; au-delà de fcm = 35 MPa elle majore le fluage
   return (1 + (1 - RH / 100) / (0.1 * Math.cbrt(h0mm))) * 16.8 / Math.sqrt(fck + 8) / (0.1 + t0 ** 0.2);
 }
+// Retrait final (3.1.4 et annexe B.2, ciment de classe N) : cd0 (séchage, avant l'effet de l'épaisseur), kh, ca (endogène), cs (total)
+export function retrait(fck, h0mm, RH = 50) {
+  const T = [[100, 1], [200, .85], [300, .75], [500, .7]], i = T.findIndex(([h]) => h0mm <= h), kh = i < 0 ? .7 : i === 0 ? 1 : T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (h0mm - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+  const cd0 = .85 * (220 + 110 * 4) * Math.exp(-.12 * (fck + 8) / 10) * 1.55 * (1 - (RH / 100) ** 3) * 1e-6, ca = 2.5 * Math.max(0, fck - 10) * 1e-6;
+  return { kh, cd0, ca, cs: kh * cd0 + ca };
+}
+// Part du retrait encore à venir quand le béton a t jours : 3.1.4 (6), expressions (3.10), (3.12) et (3.13), séchage compté dès le coulage
+export function retraitRestant(fck, h0mm, t, RH = 50) { const r = retrait(fck, h0mm, RH), s = .04 * h0mm ** 1.5; return r.kh * r.cd0 * s / (t + s) + r.ca * Math.exp(-.2 * Math.sqrt(t)); }
+// Courbures dues au retrait (7.21), section non fissurée (k1) et fissurée (k2), en 1/m ; E : module effectif du béton (MPa)
+export const courber = (s, As, d, cs, E) => { const c = cs * ES / E * As; return { ...s, k1: c * (d - s.x1) / s.I1, k2: c * (d - s.x2) / s.I2 }; };
 export function section(As, d, beff, bw, hf, h, n) {
   const A1 = beff * hf, A2 = bw * (h - hf), a = (n - 1) * As;
   const x1 = (A1 * hf / 2 + A2 * (hf + h) / 2 + a * d) / (A1 + A2 + a);
@@ -88,8 +98,8 @@ export function diagV(L, c, n = N) {
 }
 export const maxi = t => t.reduce((a, b) => Math.max(a, b), -Infinity);
 
-export function deformee(L, diag, s, Mcr, E) {             // flèche (mm) : courbures 7.4.3 (ζ, β = 0,5) puis double intégration
-  const dx = L / N, k = diag.map(m => { const z = m > Mcr ? 1 - 0.5 * (Mcr / m) ** 2 : 0; return (z * m / s.I2 + (1 - z) * m / s.I1) / (E * 1000); });
+export function deformee(L, diag, s, Mcr, E) {             // flèche (mm) : courbures 7.4.3 (ζ, β = 0,5), retrait compris si s.k1 et s.k2 existent, puis double intégration
+  const dx = L / N, k1 = s.k1 || 0, k2 = s.k2 || 0, k = diag.map(m => { const z = m > Mcr ? 1 - 0.5 * (Mcr / m) ** 2 : 0; return (z * m / s.I2 + (1 - z) * m / s.I1) / (E * 1000) + z * k2 + (1 - z) * k1; });
   const g = [0], d = [0];
   for (let i = 1; i <= N; i++) { g.push(g[i - 1] + k[i] * i * dx * dx); d.push(d[i - 1] + k[N - i] * i * dx * dx); }
   return k.map((ki, i) => ((L - i * dx) / L * g[i] + i * dx / L * (d[N - i] - ki * (N - i) * dx * dx)) * 1000);

@@ -6,7 +6,9 @@ Usage : classeurs_site.py            écrit et contrôle tous les classeurs, un 
         classeurs_site.py mur poteau seulement ceux-là ; graine=7 : d'autres cas tirés au hasard, sans écrire les fichiers
 """
 import datetime, math, random, shutil, statistics, subprocess, sys, tempfile, zipfile
+from copy import copy
 from pathlib import Path
+import numpy as np
 import openpyxl
 from lxml import etree
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -17,7 +19,7 @@ RACINE = Path(__file__).resolve().parents[2]
 SOURCES = RACINE / "travail/classeurs"
 CIBLE = RACINE / "web/public/classeurs"
 SOFFICE = Path(shutil.which("soffice") or "C:/Program Files/LibreOffice/program/soffice.com")
-JOUR = datetime.date(2026, 12, 27)                    # date de cette version des classeurs : à changer avec leur contenu
+JOUR = datetime.date(2026, 12, 28)                    # date de cette version des classeurs : à changer avec leur contenu
 MENTION = f"Version du site CalcDiag, {JOUR:%d/%m/%Y}. Pas encore relue par un ingénieur extérieur. Licence EUPL 1.2. Les corrections faites sur l'original sont listées dans la page « Classeurs » du site."
 
 
@@ -43,6 +45,27 @@ def poutre(b):
         if not x.startswith("=(-(") or f"{D}59*{D}60" not in x: sys.exit(f"poutre, Calculs!{c}43 a changé")
         x = x[1:]; f[f"{c}43"] = f"=IF({D}59*{D}60*({x}-{c}35)<-{c}24*{x},({c}30+{c}31)/10000*{c}24/(0.8*{D}13*{c}17),{x})"
     remplacer(f, "F43", "racine de 0,8·b·fcd·x² + (As'·Es·εcu − As·fyd)·x − As'·Es·εcu·d' = 0", "racine de 0,8·b·fcd·x² + (As'·Es·εcu − As·fyd)·x − As'·Es·εcu·d' = 0 ; si As' plastifie en traction : (As + As')·fyd/(0,8·b·fcd)")
+    # Retrait (7.4.3 (6)) : absent de l'original ; déformation et courbures ajoutées sous les calculs, puis comptées dans les courbures de la feuille Efforts
+    for r, modele, l in ((137, 130, ("12. RETRAIT DU BÉTON (humidité 50 %, ciment de classe N)",)), (138, 133, ("Retrait final", "εcs", "‰", "=(IF({h0}<=100,1,IF({h0}<=200,1-0.15*({h0}-100)/100,IF({h0}<=300,0.85-0.1*({h0}-200)/100,MAX(0.7,0.75-0.05*({h0}-300)/200))))*0.85*660*EXP(-0.12*({c}11+8)/10)*1.55*(1-0.5^3)+2.5*MAX(0,{c}11-10))/1000", "kh·εcd,0 + εca, avec h0 = b·h/(b + h) en mm", "EC2 §3.1.4 et annexe B.2")),
+                         (139, 133, ("Courbure de retrait, section non fissurée", "κcs,I", "10⁻³/m", "={c}138*{c}102*({c}30*({c}34-{c}103)-{c}31*({c}103-{c}35))/10000/{c}104", "εcs·αe·S/II", "EC2 §7.4.3(6) (7.21)")),
+                         (140, 133, ("Courbure de retrait, section fissurée", "κcs,II", "10⁻³/m", "={c}138*{c}102*({c}30*({c}34-{c}106)-{c}31*({c}106-{c}35))/10000/{c}107", "εcs·αe·S/III", "EC2 §7.4.3(6) (7.21)"))):
+        for c in "ABCDEFG": f[f"{c}{r}"]._style = copy(f[f"{c}{modele}"]._style)
+        f.row_dimensions[r].height = f.row_dimensions[modele].height
+        for c, x in zip("ABCDFG", l):
+            for k in ("DE" if c == "D" else c): f[f"{k}{r}"] = x.format(c=k, h0=f"(Données!${k}$13*Données!${k}$14/(Données!${k}$13+Données!${k}$14)*1000)") if c == "D" else x
+        if len(l) > 1: f[f"D{r}"].number_format = f[f"E{r}"].number_format = "0.000"
+    for c in "DE": remplacer(f, f"{c}134", "Retrait non pris en compte (§7.4.3(6)) : le majorer si la poutre est récente.", "Retrait compris (§7.4.3(6)) : voir la partie 12.")
+    remplacer(f, "F131", "∫ κ(x)·m̄(x) dx avec κ = ζ·κII + (1 − ζ)·κI", "∫ κ(x)·m̄(x) dx avec κ = ζ·κII + (1 − ζ)·κI, retrait compris")
+    g = b["Lisez-moi"]; x = g["B27"].value; g["B27"] = x.replace("retrait non pris en compte", "retrait compris") if "retrait non pris en compte" in x else sys.exit("poutre, Lisez-moi!B27 a changé")
+    g = b["Efforts"]
+    for r in range(5, 46):
+        for col, c in (("Z", "D"), ("AA", "E")):
+            x = g[f"{col}{r}"].value
+            for i, k in ((107, 140), (104, 139)):
+                a = f"*X{r}/(Calculs!${c}$16*1000*Calculs!${c}${i})"
+                if x.count(a) != 1: sys.exit(f"poutre, Efforts!{col}{r} a changé")
+                x = x.replace(a, f"*(X{r}/(Calculs!${c}$16*1000*Calculs!${c}${i})+Calculs!${c}${k}/1000)")
+            g[f"{col}{r}"] = x
     d = b["Données"]; v = DataValidation(type="custom", formula1="FALSE", showErrorMessage=True, errorTitle="Valeur commune", error="Cette valeur est commune aux deux états : la modifier dans la colonne D.")
     d.add_data_validation(v)
     for r in (11, 12, 41, 67):
@@ -212,7 +235,9 @@ def residuel(P, X, mx, vm, mqp, aire):
     B = n * (A + A3) / b_; xf = -B + math.sqrt(B * B + 2 * n * (A * d + A3 * d3) / b_); If = b_ * xf ** 3 / 3 + n * (A * (d - xf) ** 2 + A3 * (xf - d3) ** 2); Mc = fctm * 1000 * Ii / (h_ - xi); q = mx["qp"]
     sc = q * xf / If / 1000; ss = n * mx["car"] * (d - xf) / If / 1000; sq = n * q * (d - xf) / If / 1000; r = A / b_ / min(2.5 * (h_ - d), (h_ - xf) / 3, h_ / 2); eps = max(sq - .4 * fctm / r * (1 + E / Ecm * r), .6 * sq) / E; oe = (X["n1"] * X["o1"] ** 2 + X["n2"] * X["o2"] ** 2) / (X["n1"] * X["o1"] + X["n2"] * X["o2"])
     wk = (3.4 * (X["c"] + X["pt"]) + (1.6 if lisse else .8) * .5 * .425 * oe / r) * eps; Ee = Ecm / (1 + X["phi"]) * 1000
-    def courbure(m): u = 0 if m <= Mc else 1 - .5 * (Mc / m) ** 2; return m / Ee * (u / If + (1 - u) / Ii)
+    h0 = 1000 * b_ * h_ / (b_ + h_); ecs = (np.interp(h0, [100, 200, 300, 500], [1, .85, .75, .7]) * 561 * math.exp(-.012 * (fck + 8)) * 1.35625 + 2.5 * max(0, fck - 10)) * 1e-6
+    ri, rf = (n * ecs * (A * (d - x_) - A3 * (x_ - d3)) / J_ for x_, J_ in ((xi, Ii), (xf, If)))
+    def courbure(m): u = 0 if m <= Mc else 1 - .5 * (Mc / m) ** 2; return u * (m / Ee / If + rf) + (1 - u) * (m / Ee / Ii + ri)
     N = 400; f = sum(courbure(mqp(x)) * min(x, L - x) / 2 * (L / N) for x in (L * (i + .5) / N for i in range(N))) * 1000
     return [mx["ELU"] / MR, vm(d) / V1, vn / Vb, vm(P["x2"]) / V2, FE / FR, sc / .45 / fck, ss / .8 / fyk, wk / .4, f / (L * 4)]
 

@@ -24,9 +24,9 @@ TOL = 0.002
 def tableau_dta() -> list[dict]:
     """Montages à entrevous béton de la page 24 : un dictionnaire par poutrelle, daN convertis en kN."""
     source = PROJET / "DE/catalogues/kp1/ATEC_KP1_UQOC-4.txt"
-    if not source.exists():                       # document du fabricant, absent du dépôt public : la seule poutrelle du guide
-        print("Poutrelles : avis technique KP1 absent (DE/), contrôle limité à la poutrelle du guide ; le tableau de la page 24 n'est pas relu.")
-        return [dict(montage="16+4", nom=K["poutrelle"], ht=K["Ht"] * 100, hf=P["hf"] * 100, chi=K["chi"] * 100, I=K["I"] * 1e8, **{k: K[k] for k in ("Pm", "Vwu", "Vcu", "Vpu", "Mfiqp", "Mfic", "MRdu")})]
+    if not source.exists():                       # document du fabricant, absent du dépôt public : les valeurs déjà lues, versionnées avec le site
+        print("Poutrelles : avis technique KP1 absent (DE/), la page 24 n'est pas relue ; valeurs reprises de web/src/donnees.json.")
+        return json.loads((PROJET / "web/src/donnees.json").read_text(encoding="utf-8"))["dta"]
     page = source.read_text(encoding="utf-8").split("=== page 24")[1].split("=== page 25")[0]
     mots = [m for x in page.splitlines() if (m := x.strip())]
     lignes, cle, montage, avant, i = [], re.compile(r"(S|X|GP)\d+$"), None, [], 0
@@ -63,7 +63,7 @@ def base(**k) -> dict:
 
 def moteur(cas: list) -> list:
     return node("import * as m from './moteur-poutrelles.js'; const calc = ([I, n]) => { const r = m.verifier(I), t = {}; r.V.forEach(v => t[v.id] = v.taux);"
-                "return { t, w: r.wmax, phi: r.phi, adm: m.admissible(I), part: n ? m.partage(I, n) : 0 }; };", cas)
+                "return { t, w: r.wmax, wr: r.ret.w, phi: r.phi, adm: m.admissible(I), part: n ? m.partage(I, n) : 0 }; };", cas)
 
 
 def controler(dta: list) -> tuple[int, float]:
@@ -89,6 +89,7 @@ def controler(dta: list) -> tuple[int, float]:
         for a, b in (("M", "taux"), ("V", "taux_V"), ("S", "taux_els"), ("P", "taux_qp"), ("F", "taux_f")):
             egal(f"{nom} {a}", r[k]["t"][a], g[b])
     egal("fluage", r[0]["phi"], EA["phi"])
+    egal("retrait à venir", r[0]["wr"], EA["retrait"]["w"])
     egal("poinçonnement de la table", r[1]["t"]["T"], Z["machine_table"]["taux"])
     for x, k in zip(rep, r[4:]):
         egal(f"répartiteur, {x['n']} nervures", k["part"], x["maxi"])
@@ -104,7 +105,7 @@ def controler(dta: list) -> tuple[int, float]:
     for _ in range(60):
         d, L = al.choice(dta), al.uniform(3, 6.5)
         mode = al.choice(["repartie", "machine", "pied", "ilot"])
-        cas.append([base(mode=mode, L=L, y=al.uniform(1.3, L - 1.3), q=al.uniform(0, 3), chi=d["chi"] / 100, I=d["I"] * 1e-8, psi2=al.uniform(.2, .9), c=al.choice([.4, 1.6]),
+        cas.append([base(mode=mode, L=L, y=al.uniform(1.3, L - 1.3), q=al.uniform(0, 3), chi=d["chi"] / 100, I=d["I"] * 1e-8, psi2=al.uniform(.2, .9), age=al.choice([.1, .5, 2, 25]), ht=d["ht"] / 100, hf=d["hf"] / 100, c=al.choice([.4, 1.6]),
                          **{k: d[k] for k in ("Pm", "MRdu", "Mfic", "Mfiqp", "Vwu", "Vcu", "Vpu")}), 0])
     for (I, _), k in zip(cas, moteur(cas)):
         L, chi, y, mode, g = I["L"], I["chi"], I["y"], I["mode"], I["Pm"] + I["grev"]
@@ -121,6 +122,8 @@ def controler(dta: list) -> tuple[int, float]:
         egal(f"hasard {mode} V", t["V"], e1["Vmax"] / min(I["Vwu"], I["Vcu"], I["Vpu"]))
         egal(f"hasard {mode} S", t["S"], e2["Mmax"] / I["Mfic"])
         egal(f"hasard {mode} P", t["P"], e3["Mmax"] / I["Mfiqp"])
+        eps = C.retrait_a_venir(I["fck"], max(2000 * I["hf"], 100.0), 50.0, I["age"] * 365)
+        egal(f"hasard {mode} retrait", k["wr"], C.fleche_retrait_dalle(L, chi, I["ht"], I["hf"], I["I"], eps))
     if faux:
         print(*faux[:40], sep="\n")
         raise SystemExit(f"{len(faux)} écart(s) sur {n} contrôles (poutrelles)")

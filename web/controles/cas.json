@@ -34,5 +34,6 @@
     "fonction": "verifier",
     "entrees": { "mode": "repartie", "L0": 1.8, "a": 0.25, "b": 0.4, "h": 0.25, "d": 0.21, "n": 4, "phi": 0.014, "phic": 0.006, "br": 2, "s": 0.15, "la": 0.22, "crosse": 0, "fck": 20, "fyk": 500, "barre": "relief", "tm": 0.4, "hm": 3, "gm": 20, "decharge": "triangle", "g": 8, "q": 8, "PG": 0, "PQ": 0, "x": 0.9, "psi2": 0.3, "matiere": "brique", "joint": true, "fb": 12, "fm": 2, "fk": 1.5, "gM": 3, "Lt": 1.2, "Hp": 2.1 },
     "attendus": { "L": [2.05, 0.0001], "C.ht": [1.775, 0.001], "C.W": [14.56, 0.001], "MEd": [20.46, 0.001], "VEd": [36.66, 0.001], "R.MRd": [49.5, 0.002] }
-  }
+  },
+  {"id": "portance-marnes", "page": "Portance", "source": "Cas réel, anonyme : rapport géotechnique d'un bâtiment ancien, semelle filante sur marnes. Le rapport donne qnet = 1150 kPa, puis 420 kPa à l'ELS quasi permanent et 680 kPa à l'ELU, arrondis. Il ne donne pas pl* : 1,4375 MPa est la valeur qui redonne qnet avec kp = 0,8. Seuls les coefficients de sécurité sont donc contrôlés (1,2 × 2,3 et 1,2 × 1,4).", "moteur": "portance", "fonction": "verifier", "entrees": {"B": 0.6, "L": 1000000, "NG": 100, "NQ": 0, "psi2": 0.3, "D": 1.5, "terrain": {"methode": "pressio", "nature": "marne", "pl": 1.4375, "encastre": false}}, "attendus": {"G.qnet": [1150, 0.001], "G.rELS": [420, 0.01], "G.rELU": [680, 0.01]}}
 ]

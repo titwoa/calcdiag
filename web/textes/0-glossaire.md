@@ -116,6 +116,7 @@ symboles:
   "λ_lim": "Élancement limite : λlim = 20 A B C / √n (EN 1992-1-1, 5.8.3.1)."
   "λ": "Élancement : λ = l0 / i, i étant le rayon de giration de la section non fissurée."
   "φ_ef": "Coefficient de fluage effectif : φef = φ(∞, t0) M0Eqp / M0Ed (EN 1992-1-1, 5.8.4)."
+  "ε_cs": "Déformation finale de retrait du béton : séchage et retrait endogène (EN 1992-1-1, 3.1.4)."
   "φ": "Coefficient de fluage : rapport de la déformation de fluage à la déformation élastique."
   "ψ_2": "Coefficient de la valeur quasi permanente d'une action variable (EN 1990) : 0,3 pour des bureaux, 0,8 pour du stockage."
   "β": "Poteau : coefficient de longueur de flambement, β = l0 / H. Sol : rapport de corrélation qd / pl*."

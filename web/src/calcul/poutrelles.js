@@ -106,7 +106,8 @@ export default ({ $, t, C, recalculer }) => {
       li("poinconnement_de_la_dalle", "v<sub>Ed</sub> = 1,5 Q / (u<sub>1</sub> d), comparé à v<sub>Rd,c</sub>", `${f1(1.5 * r.Q)} kN / (${f2(r.po.u1)} × ${fr(I.dt, 3)} m²) = ${f2(r.po.vEd)} MPa, pour ${f2(r.po.vRd)} MPa`, tx("T")); }
     h3(t("calcul.titre_fleche", { n: r.po ? 5 : 4 }));
     li("rigidite_de_longue_duree", "E<sub>cm</sub> I / (1 + φ)", `${fr(r.Ecm, 0)} MPa × ${fr(E.I, 0)} cm⁴ / (1 + ${f2(r.phi)})`, `${fr(r.Ecm * 1000 * I.I / (1 + r.phi), 0)} kN·m²`);
-    li("fleche_ajoutee", "limite L / 500 ; section supposée non fissurée", `${f1(r.wmax)} mm pour ${f1(r.lim)} mm`, tx("F"));
+    li("retrait", "ε<sub>reste</sub> χ h<sub>f</sub> e / I, puis L² / 8", `${fr(r.ret.eps * 1000, 3)} ‰ ; e = ${f1(r.ret.e * 100)} cm`, `${fr(r.ret.w, 2)} mm`);
+    li("fleche_ajoutee", "limite L / 500 ; section supposée non fissurée, retrait à venir compris", `${f1(r.wmax)} mm pour ${f1(r.lim)} mm`, tx("F"));
     derouleUsage(t, { h3, li }, r.V, I.chariot, I.Qk); $("calcul").innerHTML = html();
   }
   return {

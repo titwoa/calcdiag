@@ -118,7 +118,7 @@ Ces taux supposent le plancher *vidé autour* de la presse ou de l'îlot. Avec l
    + $q_"adm"$ : la plus petite des valeurs dalle et poutre.
    + Charge concentrée : largeur $b_"em"$ (#formule-de(<eq-bem>)), aciers de répartition (#formule-de(<eq-db-met>)), poinçonnement.
    + Trois états : présent, projeté (avec le stockage qui reste), renforcé.
-   + Trois critères, dalle et poutre : flexion, tranchant, flèche (#formule-de(<eq-db-courbure>), #formule-de(<eq-db-ajout>)) ; puis fissures (#formule-de(<eq-db-wk>)).
+   + Trois critères, dalle et poutre : flexion, tranchant, flèche (#formule-de(<eq-db-courbure>), #formule-de(<eq-db-retrait>), #formule-de(<eq-db-ajout>)) ; puis fissures (#formule-de(<eq-db-wk>)).
    + Descendre : poteau (#formule-de(<eq-db-pot-m>)), semelle, sol ; sinon renforts.],
   [- $q_"adm"$ ≈ #u(B.q_adm, "kN/m²", d: 1), fixé par la poutre ; la dalle seule admet #u(B.dalle.q_adm_M, "kN/m²", d: 0).
    - Charge isolée ≈ #u(B.conc.Q_adm, "kN", d: 0) au milieu de la dalle.],

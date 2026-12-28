@@ -15,8 +15,8 @@
   mots_cles: ("dallage", "DTU 13.3", "Eurocode 2", "poutrelles", "hourdis", "charge admissible", "renfort", "Panda"),
   langue: "fr-FR",
   droits: "Tous droits réservés",
-  date: "2026-12-27",
-  version: "B5",
+  date: "2026-12-28",
+  version: "B6",
 )
 #metadata(meta) <pdfmeta>
 
@@ -29,7 +29,7 @@
   entete:     "Contre-calcul des planchers 2 : Référence",
   surtitre:   "Contre-calcul des planchers · guide 2",
   credit:     "Guide de travail. L'atelier de la Combe est un bâtiment imaginaire ; ses données sont fictives. Les formules du DTU 13.3 sont celles de l'édition de 2005 : voir l'avertissement.",
-  version:    [Version B5 du 27 décembre 2026],
+  version:    [Version B6 du 28 décembre 2026],
   illustration: image("images/vues3d/interieur.png", width: 82%),
   parties:    true,
   recto:      false,
@@ -51,6 +51,7 @@
 #include "content/20_dallage.typ"
 #include "content/30_dalle-poutres.typ"
 #include "content/40_poutrelles.typ"
+#include "content/42_bois.typ"
 #include "content/45_logiciels.typ"
 #include "content/annexes.typ"
 

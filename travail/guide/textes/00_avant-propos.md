@@ -64,7 +64,7 @@ L'atelier de conditionnement de la Combe est un bâtiment imaginaire, construit 
 
 ## ch-fil-rouge-2
 
-Les portées, entraxes, sections, panneaux et charges sont ceux des calculs. Le reste (murs, hauteurs, baies, toitures, parcelle) est inventé pour le dessin et n'entre dans aucun calcul. Les vues viennent d'une maquette FreeCAD, `livrables/Atelier_Combe.FCStd`, construite sur la même géométrie que les plans ; le relevé codé du bâtiment est au chapitre {numero:ch-inv-releves}.
+Les portées, entraxes, sections, panneaux et charges sont ceux des calculs. Le reste (murs, hauteurs, baies, toitures, parcelle) est inventé pour le dessin et n'entre dans aucun calcul. Les vues viennent d'une maquette Rhino, `livrables/Atelier_Combe.3dm`, construite sur la même géométrie que les plans ; le relevé codé du bâtiment est au chapitre {numero:ch-inv-releves}.
 
 ## ch-fil-rouge-3
 

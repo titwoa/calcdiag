@@ -204,7 +204,7 @@ calcul:
   tranchant_resistant_2: "Tranchant résistant (6.2.3)"
   part_de_la_charge_sur: "Part de la charge sur cette poutre"
   part_de_l_ilot_sur: "Part de l'îlot sur cette poutre"
-  les_fleches_fluage_compris: "5. Les flèches, fluage compris"
+  les_fleches_fluage_compris: "5. Les flèches, fluage et retrait compris"
   module_du_beton_de_longue: "Module du béton de longue durée"
   t6: "6. Armatures nécessaires dans la dalle pour cette charge"
   requise: "Section d'acier nécessaire"
@@ -214,6 +214,9 @@ calcul:
   file_appui: "File {n} : largeur d'appui"
   file_bande: "File {n} : bande qui porte"
   file_charge: "File {n} : charge par mètre"
+  retrait: "{ou} : retrait final du béton (3.1.4)"
+  courbure: "{ou} : courbure due au retrait (7.4.3 (6))"
+  courbure_etats: "section non fissurée, puis fissurée"
   fleche_totale: "{ou} : flèche totale"
   fleche_ajoutee: "{ou} : flèche ajoutée par la charge"
 guide:
@@ -308,6 +311,10 @@ On prend les charges réelles. Le béton chargé se raccourcit avec le temps : o
 
 [formule] Module du béton de longue durée | E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)
 
+Le béton se raccourcit aussi en séchant, même sans charge : c'est le retrait, ε<sub>cs</sub>. Les aciers du bas le retiennent, pas le haut : la pièce se courbe vers le bas.
+
+[formule] Dalle ou poutre : courbure due au retrait (7.4.3 (6)) | 1 / r<sub>cs</sub> = ε<sub>cs</sub> (E<sub>s</sub> / E<sub>c,eff</sub>) A<sub>s</sub> (d − x) / I
+
 [formule] Flèche totale | au plus L / 250
 
 [formule] Flèche ajoutée | au plus L / 500, pour protéger cloisons et carrelage
@@ -394,9 +401,9 @@ Le détail des renforts est dans le {renvoi:ch-db-renforts}.
 - Ancrage des barres, liaison entre dalle et poutre, ouverture des fissures, feu, chocs, vibrations, freinage des chariots.
 - Corrosion et fissures existantes : elles diminuent la résistance calculée ici.
 
-Hypothèses : coefficients 1,35 et 1,5 ; béton 1,5 ; acier 1,15 ; humidité 50 %, chargement à 28 jours ; charge d'une machine considérée comme permanente pour les flèches ; bande de dalle sous charge concentrée par analogie avec l'EN 1994-1-1, 9.4.3 ; v<sub>min</sub> à sa valeur recommandée, annexe nationale française à vérifier. Avec un fck supérieur à 27 MPa, le fluage est un peu surestimé, donc les flèches aussi. Autour d'une machine, le stockage saisi est compté partout, même sous la machine.
+Hypothèses : coefficients 1,35 et 1,5 ; béton 1,5 ; acier 1,15 ; humidité 50 %, chargement à 28 jours ; charge d'une machine considérée comme permanente pour les flèches ; bande de dalle sous charge concentrée par analogie avec l'EN 1994-1-1, 9.4.3 ; v<sub>min</sub> à sa valeur recommandée, annexe nationale française à vérifier. Avec un fck supérieur à 27 MPa, le fluage est un peu surestimé, donc les flèches aussi. Retrait final de l'Eurocode 2 (3.1.4, annexe B, ciment de classe N) : un plancher jeune n'en a pris qu'une partie. Autour d'une machine, le stockage saisi est compté partout, même sous la machine.
 
-Dalle sur quatre côtés : plaque élastique simplement appuyée, coefficient de Poisson nul. Sans aciers en haut dans les angles, la dalle s'y fissure et se soulève un peu ; la torsion est donc comptée sur les aciers du bas. La flèche est celle de la bande entre poutres, réduite dans le rapport des flèches élastiques : c'est une approximation. Sous une charge étalée, les moments retrouvent la table du livre de l'ADETS (« Le treillis soudé », page 96).
+Dalle sur quatre côtés : plaque élastique simplement appuyée, coefficient de Poisson nul. Sans aciers en haut dans les angles, la dalle s'y fissure et se soulève un peu ; la torsion est donc comptée sur les aciers du bas. La flèche est celle de la bande entre poutres, réduite dans le rapport des flèches élastiques : c'est une approximation. La part du retrait est réduite à part, car une plaque carrée en garde 59 %. Sous une charge étalée, les moments retrouvent la table du livre de l'ADETS (« Le treillis soudé », page 96).
 
 ## Comment ce calcul est contrôlé
 

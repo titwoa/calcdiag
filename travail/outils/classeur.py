@@ -508,6 +508,9 @@ def dalle_poutres(wb):
                 "", "annexe B (fck ≤ 27 MPa)", "0.00")
         F.ligne("n" + s, f"{nom} : équivalence, longue durée", "n", f"={F['ncm']}*(1+{F['ph' + s]})", "", "7.4.3 (5)", "0.00")
         n_ = F["n" + s]
+        h0_ = F["h0" + s]
+        F.ligne("cs" + s, f"{nom} : retrait final", "εcs", f"=(IF({h0_}<=100,1,IF({h0_}<=200,1-0.15*({h0_}-100)/100,IF({h0_}<=300,0.85-0.1*({h0_}-200)/100,MAX(0.7,0.75-0.05*({h0_}-300)/200))))"
+                f"*0.85*660*EXP(-0.12*({F['fck']}+8)/10)*1.55*(1-({F['RH']}/100)^3)+2.5*MAX(0,{F['fck']}-10))/1000", "‰", "3.1.4 et annexe B.2 (ciment N)", "0.000")
         F.ligne("xa" + s, f"{nom} : axe neutre, non fissurée", "x I", fx(n_), "m", "", "0.0000")
         F.ligne("Ia" + s, f"{nom} : inertie non fissurée", "I I", fi(n_, F["xa" + s]), "cm⁴", "", "0")
         F.ligne("xb" + s, f"{nom} : axe neutre, fissurée", "x II", f"=(-{n_}*{A_}+SQRT(({n_}*{A_})^2+2*{bf}*{n_}*{A_}*{d_}))/{bf}", "m", "à vérifier : x II ≤ hf", "0.0000")
@@ -521,8 +524,11 @@ def dalle_poutres(wb):
         else:
             F.ligne("Mq" + s, "Dalle : moment quasi permanent", "M", f"={F['g']}*{F['L']}^2/8+{F['Pf']}*{F['af']}", "kN·m/m", "", "0.0")
             coef, port = f"(5/384*{F['g']}*{F['L']}^4+{F['Pf']}*{F['af']}*(3*{F['L']}^2-4*{F['af']}^2)/24)", F["L"]
+        for e_, num, etat in (("a", "I", "non fissurée"), ("b", "II", "fissurée")):
+            F.ligne("k" + e_ + s, f"{nom} : courbure de retrait, {etat}", f"1/r {num}", f"={F['cs' + s]}/1000*{n_}*{A_}*({d_}-{F['x' + e_ + s]})/({F['I' + e_ + s]}*1E-8)", "1/m", "7.4.3 (6)", "0.00000")
         F.ligne("ze" + s, f"{nom} : part fissurée", "ζ", f"=IF({F['Mq' + s]}>{F['mc' + s]},1-0.5*({F['mc' + s]}/{F['Mq' + s]})^2,0)", "", f("eq-db-zeta"), "0.00")
-        F.ligne("wf" + s, f"{nom} : flèche totale", "w", f"={coef}*({F['ze' + s]}/{F['Ib' + s]}+(1-{F['ze' + s]})/{F['Ia' + s]})*1E8/(200000/{n_}*1000)*1000", "mm", "", "0.0", resultat=True)
+        F.ligne("wf" + s, f"{nom} : flèche totale", "w", f"={coef}*({F['ze' + s]}/{F['Ib' + s]}+(1-{F['ze' + s]})/{F['Ia' + s]})*1E8/(200000/{n_}*1000)*1000"
+                f"+({F['ze' + s]}*{F['kb' + s]}+(1-{F['ze' + s]})*{F['ka' + s]})*{port}^2/8*1000", "mm", "", "0.0", resultat=True)
         F.ligne("tw" + s, f"{nom} : taux de flèche (L/250)", "taux", f"={F['wf' + s]}/({port}*4)", "", "7.4.1 (4), à garder ≤ 1", "0.00", resultat=True)
     return F, Bd
 
@@ -824,7 +830,7 @@ def etais(wb):
             k0 = c_K[k]
             kc, g_, dr = (get_column_letter(k0 + j) for j in range(3))
             z_ = f"IF({cq}{l}>{Mc},1-0.5*({Mc}/{cq}{l})^2,0)"
-            case(G, l, k0, f"={cq}{l}*(({z_})/{Ib}+(1-({z_}))/{Ia})*1E8/(200000/{nl}*1000)", "0.00000")
+            case(G, l, k0, f"={cq}{l}*(({z_})/{Ib}+(1-({z_}))/{Ia})*1E8/(200000/{nl}*1000)+({z_})*{d('kbp')}+(1-({z_}))*{d('kap')}", "0.00000")
             case(G, l, k0 + 1, 0 if i == 0 else f"={g_}{l - 1}+{kc}{l}*$A{l}*{dx}", "0.00000")
             case(G, l, k0 + 2, 0 if i == N_X else f"={dr}{l + 1}+{kc}{l + 1}*({L}-$A{l + 1})*{dx}", "0.00000")
             case(G, l, k0 + 3, f"=(({L}-$A{l})/{L}*{g_}{l}+$A{l}/{L}*{dr}{l})*1000", "0.00")
@@ -1364,7 +1370,7 @@ def charges(wb):
          taux="Sous la charge qui reste en place (machine entière, stockage à 80 %), la traction dépasse la limite de longue durée de l'avis technique (Mfi,qp).")
     rang("tt", "Table de compression : poinçonnement par un pied", "taux", "Le pied ne traverse pas la table.", lambda g: f"{nQ}*{g('Q')}/{g('VRt')}",
          taux="Le pied traverse la table mince entre deux poutrelles. Poser une platine large ou un profilé, jamais le pied directement.", garde=pied)
-    rang("wn", "Une poutrelle : flèche ajoutée, longue durée", "mm", "inertie non fissurée ; machine permanente, stockage compté à 80 %",
+    rang("wn", "Une poutrelle : flèche ajoutée, longue durée", "mm", "inertie non fissurée ; machine permanente, stockage compté à 80 % ; sans le retrait à venir, faible sur un plancher ancien",
          lambda g: f"({g('Q')}*IF({g('a')}>0,({N}-{g('a')})/2*(3*{N}^2-({N}-{g('a')})^2)/24,{N}^3/48)+0.8*{g('q')}*{chi}*MIN({g('lx')},{N})*(8*{N}^3-4*{N}*MIN({g('lx')},{N})^2+MIN({g('lx')},{N})^3)/384)"
                    f"/(22000*(({dN('fck')}+8)/10)^0.3*1000*{dN('I')}*1E-8)*(1+(1+(1-0.5)/(0.1*MAX(100,2000*{dN('hf')})^(1/3)))*16.8/SQRT({dN('fck')}+8)/(0.1+(25*365)^0.2))*1000", fmt="0.0")
     assert l[0] <= debut, l[0]

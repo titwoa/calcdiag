@@ -98,7 +98,7 @@
   box(stroke: 0.5pt + luma(195), radius: 3pt, inset: marge, box(width: l, corps))
 })
 #let croquis(nom, legende, largeur: 100%) = figure(cadre-croquis(largeur, image("../images/croquis/" + nom + ".svg", width: 100%)), caption: legende, kind: image, supplement: [Fig.])
-// Vue de la maquette FreeCAD (travail/outils/atelier_3d.py)
+// Vue de la maquette Rhino (travail/outils/atelier_3d.py)
 #let vue3d(nom, legende, largeur: 100%) = figure(image("../images/vues3d/" + nom + ".png", width: largeur), caption: legende, kind: image, supplement: [Fig.])
 // Photo d'ouvrage (Wikimedia Commons…) : version compressée images/<nom>_c.<ext>, repères optionnels
 // notes : ((x, y, texte), …) en fractions de la largeur et de la hauteur de l'image ; credit : auteur, licence
@@ -216,7 +216,7 @@
 // (guide, étiquette de la partie, nom court, planchers concernés). La numérotation est continue sur les deux volumes.
 #let PARTIES = (
   ("1", <t-avant>, [Avant de partir], "ABC"), ("1", <t-visite>, [La visite], "ABC"), ("1", <t-dallage>, [Dallage], "A"), ("1", <t-dalle>, [Dalle sur poutres], "B"), ("1", <t-poutrelles>, [Poutrelles], "C"), ("1", <t-note>, [La note], "ABC"),
-  ("2", <p-avant>, [Les bases], "ABC"), ("2", <p-comparaison>, [Comparaison], "ABC"), ("2", <p-investigations>, [Investigations], "ABC"), ("2", <p-dallage>, [Dallage], "A"), ("2", <p-dalle>, [Dalle sur poutres], "B"), ("2", <p-poutrelles>, [Poutrelles], "C"), ("2", <p-logiciels>, [Logiciels], "ABC"), ("2", <p-annexes>, [Annexes], "ABC"),
+  ("2", <p-avant>, [Les bases], "ABC"), ("2", <p-comparaison>, [Comparaison], "ABC"), ("2", <p-investigations>, [Investigations], "ABC"), ("2", <p-dallage>, [Dallage], "A"), ("2", <p-dalle>, [Dalle sur poutres], "B"), ("2", <p-poutrelles>, [Poutrelles], "C"), ("2", <p-bois>, [Bois], ""), ("2", <p-logiciels>, [Logiciels], "ABC"), ("2", <p-annexes>, [Annexes], "ABC"),
 )
 // coupe de l'atelier : A dallage, B mezzanine, C bureaux ; les planchers de la partie sont en couleur
 #let coupe-atelier(actifs, l: 170pt) = box(width: l, height: l * 0.46, {

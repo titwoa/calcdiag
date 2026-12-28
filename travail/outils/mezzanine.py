@@ -57,6 +57,11 @@ def section(As, d, beff, bw, hf, h, n) -> dict:
     return dict(n=n, x1=x1, I1=I1, x2=x2, I2=I2, z=d - x2 / 3)
 
 
+def avec_retrait(s, As, d, eps) -> dict:
+    """Courbures de retrait de la section, non fissurée (k1) et fissurée (k2) : ε_cs α_e S / I (7.4.3 (6), expression 7.21)."""
+    return dict(s, k1=eps * s["n"] * As * (d - s["x1"]) / s["I1"], k2=eps * s["n"] * As * (d - s["x2"]) / s["I2"])
+
+
 def moment(x, portee, unif=0.0, ponct=(), rep=()) -> float:
     """Moment en x d'une poutre isostatique."""
     m = unif * x * (portee - x) / 2
@@ -101,9 +106,10 @@ def service(Mk, Mqp_diag, Mcr, portee, s_inst, s_diff, As, d, h, hf, bw, phi_b, 
     out.update(sigma_s_qp=ss, c=c, hef=hef, rho=rho, sr=sr, eps=eps, wk=sr * eps if Mq > Mcr else 0.0)
     E = Ec_eff * 1000
     zeta = [max(0.0, 1 - 0.5 * (Mcr / m) ** 2) if m > Mcr else 0.0 for m in Mqp_diag]
-    kap = [z * m / (E * s_diff["I2"]) + (1 - z) * m / (E * s_diff["I1"]) for z, m in zip(zeta, Mqp_diag)]
-    w1 = fleche_mi(portee, [m / (E * s_diff["I1"]) for m in Mqp_diag])
-    w2 = fleche_mi(portee, [m / (E * s_diff["I2"]) for m in Mqp_diag])
+    kap1 = [m / (E * s_diff["I1"]) + s_diff["k1"] for m in Mqp_diag]
+    kap2 = [m / (E * s_diff["I2"]) + s_diff["k2"] for m in Mqp_diag]
+    kap = [z * k2 + (1 - z) * k1 for z, k1, k2 in zip(zeta, kap1, kap2)]
+    w1, w2 = fleche_mi(portee, kap1), fleche_mi(portee, kap2)
     zm = max(0.0, 1 - 0.5 * (Mcr / Mq) ** 2) if Mq > Mcr else 0.0
     w = fleche_mi(portee, kap)
     out.update(zeta=zm, wI=w1 * 1000, wII=w2 * 1000, w=w * 1000, w_interp=(zm * w2 + (1 - zm) * w1) * 1000, rapport=portee / w)
@@ -118,11 +124,12 @@ uu = e + (e - b["bw"]) + 2 * (b["hp"] - b["h"])
 h0p, h0d = 2 * Ac / uu * 1000, b["h"] * 1000
 phi_p, phi_d = C.fluage_final(fck, h0p, RH, T0), C.fluage_final(fck, h0d, RH, T0)
 Eef_p, Eef_d = Ecm / (1 + phi_p), Ecm / (1 + phi_d)
+EPS_P, EPS_D = C.retrait_final(fck, h0p, RH), C.retrait_final(fck, h0d, RH)
 beff = R["poutre"]["beff"]["beff"]
 sp_i = section(b["As_poutre"], b["d_poutre"], beff, b["bw"], b["h"], b["hp"], ES / Ecm)
-sp_d = section(b["As_poutre"], b["d_poutre"], beff, b["bw"], b["h"], b["hp"], ES / Eef_p)
+sp_d = avec_retrait(section(b["As_poutre"], b["d_poutre"], beff, b["bw"], b["h"], b["hp"], ES / Eef_p), b["As_poutre"], b["d_poutre"], EPS_P)
 sd_i = section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / Ecm)
-sd_d = section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / Eef_d)
+sd_d = avec_retrait(section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / Eef_d), b["As_dalle"], b["d_dalle"], EPS_D)
 Mcr_p = fctm * 1000 * sp_i["I1"] / (b["hp"] - sp_i["x1"])
 Mcr_d = fctm * 1000 * sd_i["I1"] / (b["h"] - sd_i["x1"])
 MRp, VRp, MRd = R["poutre"]["flex"]["MRd"], R["poutre"]["vt"]["VRd"], R["dalle"]["flex"]["MRd"]
@@ -387,7 +394,7 @@ INC_D = dict(central=variante(), lignes=INC, cumul=variante(d=-0.01, fck_=20.0, 
 # flèche de la dalle sous la presse, si le béton (25 ans) flue peu : borne basse de la flèche de longue durée
 Ea = Ecm / (1 + C.fluage_final(fck, h0d, RH, 25 * 365.0))
 W_ANCIEN = service(0.0, diagramme(L, dict(unif=gd, ponct=[(md["P_file"] / GQ, md["a1"]), (md["P_file"] / GQ, md["a2"])])), Mcr_d, L, sd_i,
-                   section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / Ea), b["As_dalle"], b["d_dalle"], b["h"], b["h"],
+                   dict(section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / Ea), k1=sd_d["k1"], k2=sd_d["k2"]), b["As_dalle"], b["d_dalle"], b["h"], b["h"],
                    1.0, PHI_DALLE, fctm, Ecm, Ea)["w"]
 
 # ---- Flexion, tranchant et flèche : les trois critères, dalle et poutre ------------------------------------------
@@ -402,10 +409,11 @@ def courbures(quoi, diag_, phi) -> list:
         s_, Mc = section(b["As_poutre"], b["d_poutre"], beff, b["bw"], b["h"], b["hp"], ES / E_), Mcr_p
     else:
         s_, Mc = section(b["As_dalle"], b["d_dalle"], 1.0, 1.0, b["h"], b["h"], ES / E_), Mcr_d
+    k1, k2 = (sp_d if quoi == "poutre" else sd_d)["k1"], (sp_d if quoi == "poutre" else sd_d)["k2"]      # retrait déjà pris : le même, quel que soit φ
     out = []
     for m in diag_:
         z = 1 - 0.5 * (Mc / m) ** 2 if m > Mc else 0.0
-        out.append((z * m / s_["I2"] + (1 - z) * m / s_["I1"]) / (E_ * 1000))
+        out.append((z * m / s_["I2"] + (1 - z) * m / s_["I1"]) / (E_ * 1000) + z * k2 + (1 - z) * k1)
     return out
 
 
@@ -538,8 +546,8 @@ fen = [dict(R0=r, bas=etai(r / Q_MAX_VERIN, 1.0)["taux"], mou=etai(r / Q_MAX_VER
 
 def main():
     res = dict(q_present=Q_PRESENT, psi2=PSI2_STOCK, Es=ES, Ecm=Ecm, fctm=fctm,
-               poutre=dict(POUTRE, h0=h0p, phi=phi_p, Eceff=Eef_p, inst=sp_i, diff=sp_d, Mcr=Mcr_p, MRd=MRp, VRd=VRp),
-               dalle=dict(DALLE, h0=h0d, phi=phi_d, Eceff=Eef_d, inst=sd_i, diff=sd_d, Mcr=Mcr_d, MRd=MRd),
+               poutre=dict(POUTRE, h0=h0p, phi=phi_p, retrait=EPS_P, Eceff=Eef_p, inst=sp_i, diff=sp_d, Mcr=Mcr_p, MRd=MRp, VRd=VRp),
+               dalle=dict(DALLE, h0=h0d, phi=phi_d, retrait=EPS_D, Eceff=Eef_d, inst=sd_i, diff=sd_d, Mcr=Mcr_d, MRd=MRd),
                phi_ancien=C.fluage_final(fck, h0p, RH, 25 * 365.0),
                q_autour=q_limite("presse"), presse_1=poutre("presse", 1.0), w_ancien=W_ANCIEN, etai=etai_d, voisine=voisine, criteres=CRIT,
                R_adm=(GG * gp + GQ * R["q_adm"] * e) * Lp / 2, Rk_adm=(gp + R["q_adm"] * e) * Lp / 2,

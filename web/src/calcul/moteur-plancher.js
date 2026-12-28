@@ -1,5 +1,5 @@
 // moteur-plancher.js — dalle en béton armé sur poutres en té, sous charge répartie, machine, pied ou îlot.
-import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantSans, tranchantCadres, reprise, poinconnement, fluage, section, appuis, diagM, maxi, deformee, fleches, cherche } from "./moteur.js";
+import { qualifier, FCK_MIN, lisses, asMin, cadresFaibles, GC, GS, GG, GQ, ES, N, flexionTe, tranchantSans, tranchantCadres, reprise, poinconnement, fluage, retrait, courber, section, appuis, diagM, maxi, deformee, fleches, cherche } from "./moteur.js";
 import { plaque, deuxSens } from "./moteur-plaque.js";
 import { resume, ROUE, CARRE } from "./moteur-usage.js";
 
@@ -19,12 +19,12 @@ export function resistances(I) {
   const d = flexionTe(I.As, I.d, 1, 1, I.h, fcd, fyd), t = flexionTe(I.Asr, I.dr, 1, 1, I.h, fcd, fyd), v = tranchantSans(I.As * (I.anc ?? 1), 1, I.d, I.fck);   // anc : part des porteurs prolongés et ancrés sur l'appui (6.2.2, Asl)
   const vy = tranchantSans(I.Asr, 1, I.dr, I.fck), p = flexionTe(I.Asp, I.dp, I.bw, beff, I.h, fcd, fyd), pv = tranchantCadres(I.Asw, I.s, I.bw, I.dp, I.fck, fcd, fyd);
   const uu = I.e + ln + 2 * (I.hp - I.h), h0p = 2 * (I.e * I.h + I.bw * (I.hp - I.h)) / uu * 1000;
-  const phiD = fluage(I.fck, I.h * 1000), phiP = fluage(I.fck, h0p), Ed = Ecm / (1 + phiD), Ep = Ecm / (1 + phiP);
+  const phiD = fluage(I.fck, I.h * 1000), phiP = fluage(I.fck, h0p), Ed = Ecm / (1 + phiD), Ep = Ecm / (1 + phiP), retD = retrait(I.fck, I.h * 1000), retP = retrait(I.fck, h0p);
   const s0 = section(I.As, I.d, 1, 1, I.h, I.h, ES / Ecm), p0 = section(I.Asp, I.dp, beff, I.bw, I.h, I.hp, ES / Ecm);
   // Chapeaux : Ah, dh sur les poutres (dalle, continue des deux côtés) ; Ahp, dhp sur les poteaux, appuis continus de la poutre : cont = 0, 1 ou 2. Comptés si x/d ≤ 0,25 (5.6.2)
   const haut = (A, dd, bb, hh) => { if (!(A > 0)) return null; const H = flexionTe(A, dd, bb, bb, hh, fcd, fyd); return { ...H, souple: H.xd <= .25 }; }, Hd = haut(I.Ah, I.dh, 1, I.h), Hp = I.cont ? haut(I.Ahp, I.dhp, I.bw, I.hp) : null;
-  return { Hd, Hp, fcd, fyd, fctm, Ecm, ln, ai, L, dec, g, gp, bi, bei, beff, d, t, v, vy, p, pv, phiD, phiP, Ed, Ep,
-    sd: section(I.As, I.d, 1, 1, I.h, I.h, ES / Ed), sp: section(I.Asp, I.dp, beff, I.bw, I.h, I.hp, ES / Ep),
+  return { Hd, Hp, fcd, fyd, fctm, Ecm, ln, ai, L, dec, g, gp, bi, bei, beff, d, t, v, vy, p, pv, phiD, phiP, Ed, Ep, retD, retP,
+    sd: courber(section(I.As, I.d, 1, 1, I.h, I.h, ES / Ed), I.As, I.d, retD.cs, Ed), sp: courber(section(I.Asp, I.dp, beff, I.bw, I.h, I.hp, ES / Ep), I.Asp, I.dp, retP.cs, Ep),
     McrD: fctm * 1000 * s0.I1 / (I.h - s0.x1), McrP: fctm * 1000 * p0.I1 / (I.hp - p0.x1) };
 }
 
@@ -146,11 +146,14 @@ export function verifier(I, k = 1, o = {}) {
   return { R, V, D, DV, P, PV, po, am, travees, poutres, files, rangs, q, Q, qs };
 }
 
-// Flèche d'un panneau sur quatre côtés : celle de la bande, réduite dans le rapport des flèches élastiques (plaque / bande), dalle non fissurée. Approximation.
+// Flèche au centre d'une plaque sur quatre côtés courbée par le retrait, rapportée à celle de la bande de portée L : même équation que la torsion d'un barreau rectangulaire (Poisson nul)
+export const plaqueRetrait = (L, Ly) => 1 - 32 / Math.PI ** 3 * [1, 3, 5, 7, 9].reduce((s, n, i) => s + (i % 2 ? -1 : 1) / (n ** 3 * Math.cosh(n * Math.PI * Ly / L / 2)), 0);
+// Flèche d'un panneau sur quatre côtés : celle de la bande, réduite dans le rapport des flèches élastiques (plaque / bande), dalle non fissurée. Le retrait a son propre rapport. Approximation.
 function reduite(f, T, R, I) {
   const { C, us, cs } = T.plaque, EI = I.h ** 3 / 12, wp = maxi(C.xs.flatMap((_, i) => C.ys.map((_, j) => us * C.F0.w[i][j] + (C.F1 ? cs * C.F1.w[i][j] : 0))));
   const wb = maxi(deformee(R.L, diagM(R.L, T.casQ), { I1: EI, I2: EI }, Infinity, 1)) * EI, r = Math.min(1, wp / wb);
-  return { ...f, w: f.w.map(w => w * r), max: f.max * r, vide: f.vide * r, ajout: f.ajout * r, rapport: r };
+  const nu = fleches(R.L, T.casQ, R.g, { ...R.sd, k1: 0, k2: 0 }, R.McrD, R.Ed), rr = plaqueRetrait(R.L, I.Lp), part = (a, b) => a.map((x, i) => b[i] * r + (x - b[i]) * rr), w = part(f.w, nu.w), w0 = part(f.w0, nu.w0);
+  return { ...f, w, w0, max: maxi(w), vide: maxi(w0), ajout: maxi(w.map((x, i) => x - w0[i])), rapport: r };
 }
 
 // Plus grande valeur de la charge étudiée : résistance seule, puis résistance et flèches

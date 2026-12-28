@@ -49,7 +49,7 @@ for (let i = 0; i < 4000; i++) {                                         // sect
 {
   const A = d => Math.PI * d * d / 4, base = { n: 4, L: 7.2, b: .25, h: 55, hf: 0, beff: 0, d: 50.2, fck: 25, fyk: 500, g: 12, q: 6 };
   const I = E => ({ ...E, h: E.h / 100, d: E.d / 100, As: 4 * A(.02), Asw: 2 * A(.008), s: .2, Q: 0, x: 0, psi2: .8, mode: "repartie", na: 4, phi: .02, la: .4, crosse: 0, cg: 0, cd: 0, Asp: 0 });
-  const f = fourchette(E => poutre.verifier(I(E)).V, base, { d: [49.2, 51.2], h: [54.5, 55.5], fck: [20, 27], fyk: [400, 500], g: [10.8, 13.2] }), M = f.detail.M;
+  const f = fourchette(E => poutre.verifier(I(E), 1, { sansFleche: true }).V, base, { d: [49.2, 51.2], h: [54.5, 55.5], fck: [20, 27], fyk: [400, 500], g: [10.8, 13.2] }), M = f.detail.M;
   noter("Doutes", "poutre q = 6, flexion probable", M.haut, .99, .006); noter("Doutes", "poutre q = 6, flexion au pire", M.pire, 1.10, .006);
   vrai("Doutes", "poutre q = 6, réponse", f.verdict === "probable", `${f.verdict} au lieu de probable`);
   for (let i = 0; i < 2000; i++) {
@@ -62,9 +62,9 @@ for (let i = 0; i < 4000; i++) {                                         // sect
 // ---- 4. Les états : jamais « OK » si une vérification de résistance sort du domaine ou n'est pas faite (A3, A5)
 {
   const cas = JSON.parse(readFileSync(new URL("cas.json", import.meta.url), "utf8")).find(c => c.id === "poutre-exemple").entrees, etat = (quoi, plus, voulu) => { const r = m.issue(poutre.verifier({ ...cas, q: 1, la: .6, ...plus }).V); n++; vrai("États", quoi, r === voulu, `${r} au lieu de ${voulu}`); };
-  etat("poutre courante", {}, "ok"); etat("béton de 11 MPa", { fck: 11 }, "hors"); etat("trop d'acier", { As: .0045 }, "hors"); etat("presque pas d'acier", { As: 1e-4, L: 1 }, "hors"); etat("cadres trop espacés", { s: .4 }, "hors"); etat("trop peu de cadres", { Asw: 1e-5, L: 1 }, "hors");
+  etat("poutre courante", {}, "ok"); etat("béton de 11 MPa", { fck: 11, L: 4 }, "hors"); etat("trop d'acier", { As: .0045 }, "hors"); etat("presque pas d'acier", { As: 1e-4, L: 1 }, "hors"); etat("cadres trop espacés", { s: .4 }, "hors"); etat("trop peu de cadres", { Asw: 1e-5, L: 1 }, "hors");
   etat("barres lisses", { barre: "lisse" }, "nonv"); etat("barres inconnues, acier de 500 MPa", { barre: "inconnue" }, "nonv"); etat("barres à reliefs, acier de 235 MPa", { fyk: 235, L: 4 }, "ok"); etat("lisses et trop chargée", { barre: "lisse", q: 90 }, "nok");
-  const f = fourchette(E => poutre.verifier({ ...cas, q: 1, la: .6, ...E }).V, { fck: 14 }, { fck: [10, 16] }); vrai("États", "doute qui sort du domaine", f.verdict === "sans", f.verdict);
+  const f = fourchette(E => poutre.verifier({ ...cas, q: 1, la: .6, L: 4, ...E }).V, { fck: 14 }, { fck: [10, 16] }); vrai("États", "doute qui sort du domaine", f.verdict === "sans", f.verdict);
 }
 
 // ---- 5. Charge concentrée sur un mur : la même longueur dans la descente de charges et dans la semelle filante (A4)
@@ -90,6 +90,21 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
   if (process.argv.includes("--figer")) { writeFileSync(f, JSON.stringify(T, null, 1) + "\n"); console.log(`Témoins écrits : ${Object.keys(T).length} cas.`); }
   const A = JSON.parse(readFileSync(f, "utf8")); temoins = Object.values(A).reduce((s, x) => s + Object.keys(x).length, 0);
   for (const c of new Set([...Object.keys(A), ...Object.keys(T)])) for (const v of new Set([...Object.keys(A[c] || {}), ...Object.keys(T[c] || {})])) { const a = A[c]?.[v], b = T[c]?.[v]; vrai("Témoin", `${c}, ${v}`, a && b && a[1] === b[1] && Math.abs(a[0] - b[0]) <= 1e-6 * Math.max(1, Math.abs(a[0])), `${b} au lieu de ${a}`); }
+}
+
+// ---- 6 bis. Retrait (EN 1992-1-1, 3.1.4 et 7.4.3 (6)) : tableau 3.2, puis courbure refaite par équilibre de tranches de béton qui se raccourcissent, acier compris, sans aucun effort extérieur
+{
+  for (const [fck, RH, ref] of [[20, 60, .49], [20, 40, .58], [20, 80, .30], [40, 60, .38], [40, 80, .24]]) noter("Retrait", `séchage, C${fck}, humidité ${RH} % (‰), tableau 3.2`, m.retrait(fck, 100, RH).cd0 * 1000, ref, .025);
+  noter("Retrait", "endogène, C25 (‰)", m.retrait(25, 100).ca * 1000, .0375, 1e-9); for (const [h0, kh] of [[80, 1], [150, .925], [200, .85], [400, .725], [800, .7]]) noter("Retrait", `k_h, h0 = ${h0} mm`, m.retrait(25, h0).kh, kh, 1e-9);
+  for (let i = 0; i < 300; i++) {
+    const h = al(.12, .9), b = al(.15, .5), te = i % 2, beff = te ? b + al(.2, 2) : b, hf = te ? al(.08, .11) : 0, d = h - al(.025, .06), As = al(.003, .02) * b * d, E = al(8000, 14000), cs = al(2e-4, 6e-4), s = m.courber(m.section(As, d, beff, b, hf, h, m.ES / E), As, d, cs, E);
+    for (const [quoi, ht, k] of [["non fissurée", h, s.k1], ["fissurée", s.x2, s.k2]]) {                       // déformation e0 + c z ; béton : E (e0 + c z + cs), acier : Es (e0 + c d) ; N = 0 et M = 0
+      const plein = quoi === "fissurée" ? 0 : -E * As; let S0 = m.ES * As + plein, S1 = S0 * d, S2 = S1 * d, T0 = plein * cs, T1 = T0 * d;   // plein : le béton n'est pas là où passe l'acier
+      const nb = 1500, dz = ht / nb; for (let j = 0; j < nb; j++) { const z = (j + .5) * dz, a = E * (z < hf ? beff : b) * dz; S0 += a; S1 += a * z; S2 += a * z * z; T0 += a * cs; T1 += a * z * cs; }
+      const c = Math.abs((S0 * T1 - S1 * T0) / (S0 * S2 - S1 * S1)); n++; vrai("Retrait", `courbure, section ${quoi}`, Math.abs(c / k - 1) < .01, `${c} contre ${k} ; h ${h}, b ${b}, beff ${beff}`);
+    }
+  }
+  const { plaqueRetrait } = await import("../src/calcul/moteur-plancher.js"); noter("Retrait", "plaque carrée / bande (équation de Poisson : 0,0737 / 0,125)", plaqueRetrait(1, 1), .5894, .001); noter("Retrait", "plaque très longue / bande", plaqueRetrait(1, 12), 1, 1e-6);
 }
 
 // ---- 7. Charges mobiles (EN 1991-1-1, 6.3.2.3 et 6.2.1), poids favorable et ψ0. Références : calcul Python du guide, travail/outils/complements.py ; puis comparaison à un balayage fin des places

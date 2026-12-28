@@ -1033,39 +1033,39 @@
    "objet": "machine",
    "nom": "dalle",
    "critere": "flèche L/250",
-   "t": 1.19015423633095,
-   "bas": 0.9700553660823834,
-   "haut": 1.464107552137867,
-   "mieux": 0.846318406684206,
-   "pire": 1.7228480234552,
-   "verdict": "doute",
+   "t": 1.52477113360022,
+   "bas": 1.2775346552823168,
+   "haut": 1.8360554356847876,
+   "mieux": 1.13127843581952,
+   "pire": 2.12860063700855,
+   "verdict": "refus",
    "effets": [
     {
      "cle": "B.d",
      "nom": "hauteur utile des aciers",
-     "bas": 1.01336539911933,
-     "haut": 1.41788110138048,
+     "bas": 1.32494459160932,
+     "haut": 1.77962130853758,
      "mesure": "une découverte de plus à mi-portée"
     },
     {
      "cle": "Q",
      "nom": "charge d'un pied",
-     "bas": 1.07209900176502,
-     "haut": 1.30625962216367,
+     "bas": 1.39587470328619,
+     "haut": 1.64953885619293,
      "mesure": "peser la machine pied par pied, ou obtenir du constructeur la charge de chaque pied"
     },
     {
      "cle": "B.fck",
      "nom": "béton",
-     "bas": 1.15681097577199,
-     "haut": 1.27727910288733,
+     "bas": 1.47952993541618,
+     "haut": 1.64269062430845,
      "mesure": "d'autres carottes de la dalle"
     },
     {
      "cle": "B.g_rev",
      "nom": "chape et revêtements",
-     "bas": 1.143889689549,
-     "haut": 1.23616652823079,
+     "bas": 1.47443055785688,
+     "haut": 1.57451362277773,
      "mesure": "peser un morceau de chape et mesurer son épaisseur en trois points"
     }
    ],
@@ -1073,8 +1073,8 @@
    "decisif": {
     "cle": "B.d",
     "nom": "hauteur utile des aciers",
-    "bas": 1.01336539911933,
-    "haut": 1.41788110138048,
+    "bas": 1.32494459160932,
+    "haut": 1.77962130853758,
     "mesure": "une découverte de plus à mi-portée"
    }
   },
@@ -1846,7 +1846,7 @@
   },
   "B": {
    "present": "doute",
-   "machine": "doute",
+   "machine": "refus",
    "stockage": "doute"
   },
   "C": {

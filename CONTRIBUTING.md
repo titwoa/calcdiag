@@ -12,7 +12,7 @@ Tous les textes sont dans `web/textes/`, un fichier par page. Lisez d'abord `web
 
 ## Une relecture
 
-Un ingénieur structure peut relire une page seule. La fiche à copier est sur la page Méthode du site. Une relecture porte sur une révision et n'est inscrite, avec un nom, qu'avec un accord écrit.
+Un ingénieur structure peut relire une page seule. La fiche à copier est sur la page Méthode du site. Pour Poutre, Plancher et Dallage, `just relecture` prépare un dossier PDF : hypothèses, règles, trois cas à refaire, résultats du site à la fin. Une relecture porte sur une révision et n'est inscrite, avec un nom, qu'avec un accord écrit.
 
 ## Un calcul à modifier
 
@@ -27,7 +27,7 @@ Les calculs sont comparés à un second programme, en Python, dans `travail/outi
 
 ## Les guides en PDF
 
-Leurs textes sont dans `travail/guide/textes/`. Une règle de calcul changée dans le site doit l'être aussi dans les guides : la table des règles est commune, et `just web` s'arrête si les guides publiés sont en retard sur elle.
+Leurs textes sont dans `travail/guide/textes/`. Une règle de calcul changée dans le site doit l'être aussi dans les guides, et l'inverse : `just web` compare les deux et s'arrête au premier désaccord. Marche à suivre : README, « Garder le site et les guides d'accord ».
 
 ## Règles
 

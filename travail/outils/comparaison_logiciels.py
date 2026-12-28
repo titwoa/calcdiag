@@ -7,6 +7,7 @@ Unités : kN, m, kPa.
 """
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -23,7 +24,8 @@ import validation_pynite as V
 A, H, SL = V.A, V.H, V.A["beton"]["sigma_lim"]
 PIRE = next(f for f in A["forages"] if f["nom"] == A["pire"])
 COUCHES = [(c["ep"], c["Es"]) for c in PIRE["couches"]]
-CCX = shutil.which("ccx") or "C:/Program Files/FreeCAD 26.3/bin/ccx.exe"
+CCX = shutil.which("ccx") or next((str(e) for d in (os.environ.get("ProgramFiles"), os.path.expandvars("%LOCALAPPDATA%/Programs")) if d
+                                  for e in sorted(Path(d).glob("FreeCAD*/bin/ccx.exe"), reverse=True)), "ccx")
 q = json.loads((V.DONNEES / "fil_rouge.json").read_text(encoding="utf-8"))["stockage"]["q"]
 
 
@@ -203,10 +205,17 @@ def poutre_ba(b, mz, P):
     M = q * xs * (L - xs) / 2 + P * np.minimum(np.minimum(xs, L - xs), a)
     zeta = np.where(M > Mcr, 1 - 0.5 * (Mcr / np.maximum(M, Mcr)) ** 2, 0)
     integre = lambda k: np.trapezoid(k * np.minimum(xs, L - xs) / 2, xs) * 1000                                          # noqa: E731
-    w1, w2 = integre(M / E1[0]), integre(M / E2[0])
+
+    def libre(epaisseur):                                      # courbure du retrait seul : béton actif sur « epaisseur », acier, N = M = 0
+        zc, dc = z[z < epaisseur], da[z < epaisseur]
+        k = np.array([[Eef * dc.sum() + Es * As, Eef * (dc * zc).sum() + Es * As * d],
+                      [Eef * (dc * zc).sum() + Es * As * d, Eef * (dc * zc ** 2).sum() + Es * As * d ** 2]])
+        return abs(np.linalg.solve(k, -p["retrait"] * Eef * np.array([dc.sum(), (dc * zc).sum()]))[1])
+    c1, c2 = libre(h), libre(E2[3])
+    w1, w2 = integre(M / E1[0] + c1), integre(M / E2[0] + c2)
     zm = zeta.max()
     # règle du classeur Thonier n° 153 : flèches fissurée et non fissurée interpolées, au lieu des courbures
-    r.update(Mcr=Mcr, w=integre(zeta * M / E2[0] + (1 - zeta) * M / E1[0]), w_thonier=zm * w2 + (1 - zm) * w1, Mk=M.max())
+    r.update(Mcr=Mcr, w=integre(zeta * (M / E2[0] + c2) + (1 - zeta) * (M / E1[0] + c1)), w_thonier=zm * w2 + (1 - zm) * w1, Mk=M.max())
     e = p["presse"]["els"]
     r["guide"] = dict(MRd=p["MRd"], sigma_s=e["sigma_s"], sigma_c=e["sigma_c"], Mcr=e["Mcr"], w=e["w"])
     return {k: (float(v) if not isinstance(v, dict) else v) for k, v in r.items()}

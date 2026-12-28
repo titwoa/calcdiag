@@ -343,9 +343,11 @@ calcul:
   c_vrd: "Tranchant résistant, avec les bandes"
   c_tranchant: "Effort tranchant, avec les bandes"
   c_sans: "Poutre seule, sans coefficients"
-  t4: "4. Flèches, fluage compris (7.4.3)"
+  t4: "4. Flèches, fluage et retrait compris (7.4.3)"
   module: "Module du béton de longue durée"
   fissuration: "Moment de fissuration"
+  retrait: "Retrait final du béton (3.1.4)"
+  courbure: "Courbure due au retrait (7.4.3 (6))"
   totale: "Flèche totale"
   ajoutee: "Flèche ajoutée par la charge"
   t5: "5. Armatures nécessaires pour cette charge"
@@ -466,11 +468,17 @@ Le béton fissure au-delà d'un certain moment. Une partie fissurée plie davant
 
 [formule] Moment de fissuration | M<sub>cr</sub> = f<sub>ctm</sub> I<sub>1</sub> / (h − x<sub>1</sub>), avec I<sub>1</sub> et x<sub>1</sub> l'inertie et l'axe de la section non fissurée
 
-La page calcule la courbure en chaque point, entre l'état fissuré et l'état non fissuré, puis les additionne le long de la poutre.
+Le béton se raccourcit aussi en séchant, même sans charge : c'est le retrait, ε<sub>cs</sub>. Les aciers du bas le retiennent, pas le haut : la pièce se courbe vers le bas.
+
+[formule] Courbure due au retrait (7.4.3 (6)) | 1 / r<sub>cs</sub> = ε<sub>cs</sub> (E<sub>s</sub> / E<sub>c,eff</sub>) A<sub>s</sub> (d − x) / I
+
+La page calcule la courbure en chaque point, entre l'état fissuré et l'état non fissuré, retrait compris, puis les additionne le long de la poutre.
 
 [formule] Flèche totale | au plus L / 250
 
 [formule] Flèche ajoutée par la charge | au plus L / 500
+
+Le retrait compte surtout dans la flèche totale : il est déjà pris, ou presque, quand la charge arrive.
 
 [exemple] φ = {exemple:po_phi} ; E<sub>c,eff</sub> = {exemple:po_E} GPa ; M<sub>cr</sub> = {exemple:po_Mcr} kN·m. Flèche totale **{exemple:po_f} mm** pour {exemple:po_f250} ; flèche ajoutée **{exemple:po_a} mm** pour {exemple:po_a500}.
 
@@ -586,7 +594,7 @@ Les renforts sont détaillés dans le {renvoi:ch-db-renforts}.
 - Les appuis, les poteaux et le sol : voir les onglets Poteau, Semelle et Descente de charges.
 - Le calcul de l'ouverture des fissures, le feu, le séisme et les chocs.
 
-Hypothèses : coefficients 1,35 et 1,5 ; béton 1,5 ; acier 1,15 ; bielles à 22° (cot θ = 2,5) ; humidité 50 %, chargement à 28 jours. Avec un fck supérieur à 27 MPa, le fluage est un peu surestimé, donc les flèches aussi.
+Hypothèses : coefficients 1,35 et 1,5 ; béton 1,5 ; acier 1,15 ; bielles à 22° (cot θ = 2,5) ; humidité 50 %, chargement à 28 jours. Avec un fck supérieur à 27 MPa, le fluage est un peu surestimé, donc les flèches aussi. Retrait final de l'Eurocode 2 (3.1.4, annexe B, ciment de classe N) : une poutre jeune n'en a pris qu'une partie.
 
 ## Comment ce calcul est contrôlé
 

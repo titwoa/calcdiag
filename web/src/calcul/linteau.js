@@ -89,6 +89,8 @@ export default ({ $, t, C }) => {
     h3(c("t6"));
     li("module", "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", `${fr(r.Ecm, 0)} / (1 + ${f2(r.fluage)})`, `${fr(r.E, 0)} MPa`);
     li("fissuration", "M<sub>cr</sub> = f<sub>ctm</sub> I<sub>1</sub> / (h − x<sub>1</sub>)", "", `${f1(r.Mcr)} kN·m`);
+    li("retrait", "ε<sub>cs</sub> = k<sub>h</sub> ε<sub>cd,0</sub> + ε<sub>ca</sub>", `${f2(r.ret.kh)} × ${f3(r.ret.cd0 * 1000)} ‰ + ${f3(r.ret.ca * 1000)} ‰`, `${f2(r.ret.cs * 1000)} ‰`);
+    li("courbure", "1 / r<sub>cs</sub> = ε<sub>cs</sub> (E<sub>s</sub> / E<sub>c,eff</sub>) A<sub>s</sub> (d − x) / I", c("courbure_etats"), `${f2(r.s.k1 * 1000)} et ${f2(r.s.k2 * 1000)} ‰/m`);
     li("totale", "w ≤ L / 250", `${f2(r.w.max)} / ${f2(r.w.l250)}`, tx("F")); li("ajoutee", "w<sub>q</sub> ≤ L / 500", `${f2(r.w.ajout)} / ${f2(r.w.l500)}`, tx("A"));
     const K = carbonatation(E.dc, E.age, E.c); if (K) { h3(c("t7")); li("carbonatation", "d<sub>c</sub> = K √t", `${f1(E.dc)} / √${fr(E.age, 0)}`, `K = ${f2(K.K)} mm/√an`); }
     $("calcul").innerHTML = html();

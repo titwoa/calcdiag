@@ -14,7 +14,7 @@ import numpy as np
 from moteur_web import node
 
 U = json.loads((Path(__file__).resolve().parents[2] / "web/src/profils-u.json").read_text(encoding="utf-8"))
-BOIS = dict(C18=(18, 3.4, 2.2, 9000, 320, 380, False), C24=(24, 4.0, 2.5, 11000, 350, 420, False), D24=(24, 4.0, 7.8, 10000, 485, 580, True))
+BOIS = dict(C18=(18, 3.4, 2.2, 9000, 320, 380, False), C24=(24, 4.0, 2.5, 11000, 350, 420, False), D24=(24, 3.7, 4.9, 10000, 485, 580, True))
 KM = dict(permanent=(.6, .6, .5), long=(.7, .7, .55), moyen=(.8, .8, .65), court=(.9, .9, .7))
 FY = dict(S235=235, S275=275, S355=355)
 FU = dict(S235=360, S275=430, S355=490)

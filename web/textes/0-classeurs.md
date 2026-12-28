@@ -31,6 +31,7 @@ classeurs:
     corrections:
       - "Quand la carbonatation atteignait les barres principales, le classeur ne parlait que des cadres. Il cite maintenant les deux."
       - "Quand les barres du haut étaient très tendues, la résistance en flexion était surestimée, de 5 à 8 % dans nos essais. C'est corrigé."
+      - "La flèche ne comptait pas le retrait du béton, et le disait. Elle le compte maintenant (feuille Calculs, partie 12)."
       - "Portée, largeur d'appui, longueur de la zone d'appui et poids du béton ne se changent plus que dans la colonne « théorique » : dans l'autre, ils étaient ignorés sans avertissement."
     limites:
       - "Une seule travée, sur deux appuis, et une section rectangulaire : ni poutre continue, ni table de compression."

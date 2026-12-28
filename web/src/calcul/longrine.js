@@ -63,7 +63,8 @@ export default ({ $, t, C, recalculer }) => {
     li("moment", "M<sub>Ed</sub> / M<sub>Rd,u</sub>, avec 1,35 g et 1,5 R", `${P(r.elu)} : ${f1(r.MEd)} / ${f2(I.MRdu)} kN·m`, tx("M"));
     li("tranchant", "V<sub>Ed</sub> / min(V<sub>wu</sub> ; V<sub>cu</sub> ; V<sub>pu</sub>)", `${f1(r.VEd)} / ${f2(r.VRd)} kN`, tx("V"));
     li("entiere", "M<sub>ser</sub> / M<sub>fi,c</sub>", `${f1(r.Mser)} / ${f2(I.Mfic)} kN·m`, tx("S")); li("longue", "M<sub>qp</sub> / M<sub>fi,qp</sub>, machine comptée entière", `${f1(r.Mqp)} / ${f2(I.Mfiqp)} kN·m`, tx("P"));
-    li("fleche", "sous R et ψ<sub>2</sub> q, module E<sub>cm</sub> / (1 + φ) ; limite L / 500", `φ = ${f2(r.phi)} ; ${f1(r.wmax)} / ${f1(r.lim)} mm`, tx("F"));
+    li("retrait", "ε<sub>reste</sub> χ h<sub>f</sub> e / I, puis L² / 8", `${fr(r.ret.eps * 1000, 3)} ‰ ; e = ${f1(r.ret.e * 100)} cm`, `${fr(r.ret.w, 2)} mm`);
+    li("fleche", "sous R, ψ<sub>2</sub> q et le retrait à venir, module E<sub>cm</sub> / (1 + φ) ; limite L / 500", `φ = ${f2(r.phi)} ; ${f1(r.wmax)} / ${f1(r.lim)} mm`, tx("F"));
     if (seul != null) li("sans", "un pied entier par poutrelle", "", pct(seul));
     h3(c("t4"));
     li("flexion", "1,5 M / (χ<sub>LT</sub> W f<sub>y</sub> / γ<sub>M0</sub>)", `classe ${r.C.classe} ; χ<sub>LT</sub> = ${f2(r.red.chi)} ; ${f1(r.ML)} / ${f1(r.red.chi * r.Mc)} kN·m`, tx("H"));

@@ -172,9 +172,11 @@ La rupture n'est pas le seul critère : un plancher peut tenir et devenir inutil
 
 #formule($1 / r$, $zeta M / (E_"c,eff" I_"II") + (1 - zeta) M / (E_"c,eff" I_"I")$, donne: $"courbure en chaque section (expression 7.18)"$, avec: $"flèche = double intégration le long de la travée"$, lab: "eq-db-courbure", ou: (($I_"I"$, [inertie non fissurée], [m⁴]), ($I_"II"$, [inertie fissurée], [m⁴]), ($E_"c,eff"$, [module effectif, expression 7.20], [kPa]),))
 
+#formule($1 / r_"cs"$, $epsilon_"cs" E_s / E_"c,eff" (A_s (d - x)) / I$, donne: $"courbure due au retrait (expression 7.21), à ajouter dans chaque état"$, avec: $x "et" I "ceux de l'état considéré"$, lab: "eq-db-retrait", ou: (($epsilon_"cs"$, [retrait final du béton, 3.1.4 et annexe B : #n(MZ.poutre.retrait * 1000)~‰ pour la poutre du fil rouge], none),))
+
 #formule($w_k$, $s_"r,max" (epsilon_"sm" - epsilon_"cm")$, donne: $"ouverture de fissure (expression 7.8)"$, avec: $s_"r,max" = 3,4 c + 0,17 phi.alt / rho_"p,eff"$, lab: "eq-db-wk", ou: (($c$, [enrobage des aciers longitudinaux], [mm]), ($phi.alt$, [diamètre des barres], [mm]), ($rho_"p,eff"$, [section d'acier rapportée au béton tendu qui l'entoure], none),))
 
-#en-clair[Le béton flue : sous une charge qui reste, il continue à se raccourcir pendant des années. Le module effectif traduit cela en divisant la raideur du béton par $1 + phi$. Une poutre déjà fissurée y perd peu, car ce sont les aciers qui la raidissent (#n((MZ.Ecm * MZ.poutre.inst.I2 / (MZ.poutre.Eceff * MZ.poutre.diff.I2) - 1) * 100, d: 0)~% de flèche en plus pour celle du fil rouge) ; une dalle peu fissurée y perd beaucoup.]
+#en-clair[Le béton flue : sous une charge qui reste, il continue à se raccourcir pendant des années. Le module effectif traduit cela en divisant la raideur du béton par $1 + phi$. Une poutre déjà fissurée y perd peu, car ce sont les aciers qui la raidissent (#n((MZ.Ecm * MZ.poutre.inst.I2 / (MZ.poutre.Eceff * MZ.poutre.diff.I2) - 1) * 100, d: 0)~% de flèche en plus pour celle du fil rouge) ; une dalle peu fissurée y perd beaucoup. Le béton se raccourcit aussi en séchant, même sans charge : c'est le retrait. Les aciers du bas le freinent, le haut est libre, et la pièce se courbe vers le bas.]
 
 #fiche[Ancrage et arrêt des barres] <f-db-ancrage>
 
@@ -334,7 +336,7 @@ La flèche de longue durée calculée est de #u(ep.w, "mm", d: 0) ($L slash$#n(e
 
 #verdict([état présent, flèche totale de la dalle (limite $L slash 250$)], Kd.present.f.taux)
 
-#specialiste[Module effectif #u(Z.Eceff, "MPa", d: 0) ($phi(infinity, 28)$ = #n(Z.phi), $h_0$ = #u(Z.h0, "mm", d: 0), RH = 50~%). $M_"cr"$ = #u(Z.Mcr, "kN·m", d: 0), dépassé sous les seules charges permanentes : la poutre est fissurée depuis le décoffrage ($zeta$ = #n(ep.zeta, d: 2)). Pour une charge appliquée à 25 ans, $phi$ tombe à #n(MZ.phi_ancien, d: 2) : les flèches ajoutées sont donc surestimées ici. Le retrait (7.4.3 (6)) n'est pas compté. L'EN 1991-1-1 recommande 7,5 kN/m² au moins pour un local de stockage (tableau 6.4, catégorie E1) : ce plancher ne les porte pas, et l'usage actuel n'est admissible qu'avec une charge affichée et contrôlée.]
+#specialiste[Module effectif #u(Z.Eceff, "MPa", d: 0) ($phi(infinity, 28)$ = #n(Z.phi), $h_0$ = #u(Z.h0, "mm", d: 0), RH = 50~%). $M_"cr"$ = #u(Z.Mcr, "kN·m", d: 0), dépassé sous les seules charges permanentes : la poutre est fissurée depuis le décoffrage ($zeta$ = #n(ep.zeta, d: 2)). Pour une charge appliquée à 25 ans, $phi$ tombe à #n(MZ.phi_ancien, d: 2) : les flèches ajoutées sont donc surestimées ici. Le retrait (#formule-de(<eq-db-retrait>)) est compris ; il est déjà pris presque en entier. L'EN 1991-1-1 recommande 7,5 kN/m² au moins pour un local de stockage (tableau 6.4, catégorie E1) : ce plancher ne les porte pas, et l'usage actuel n'est admissible qu'avec une charge affichée et contrôlée.]
 
 == État projeté : la presse, puis l'îlot <ch-db-projete>
 
@@ -450,7 +452,7 @@ L'îlot (#n(D.stockage.ilot.at(0)) m dans le sens de la portée de la dalle, #n(
   ..(("Présent", Z.present), ("Presse et stockage actuel", Z.presse_autour), ("Îlot et stockage actuel", Z.ilot_autour)).map(((nom, c)) => ([#nom], [#n(c.els.sigma_s, d: 0)], [#n(c.els.wk)])).flatten(),
 )
 
-#specialiste[Les flèches de la dalle sont prudentes : travée isostatique (continuité négligée) et fluage complet d'un béton jeune. Avec le fluage d'un béton de 25 ans, la flèche totale sous la presse tombe à #u(MZ.w_ancien, "mm", d: 1), juste sous $L slash 250$, mais la flèche ajoutée reste de #u(Kd.presse.f.ajout_vieux, "mm", d: 1) (taux #n(Kd.presse.f.taux500_vieux)) : la conclusion ne change pas pour un usage sensible. L'essentiel arrive le jour de la pose et se rattrape en recalant les pieds ; il reste ensuite environ #u(Kd.presse.f.apres_calage + Kp.presse_1.apres_calage, "mm", d: 1) de fluage, dalle et poutres, plus les mouvements dus au stockage voisin. Le recalage protège la machine, pas les cloisons ni les revêtements. Le retrait n'est pas compté.]
+#specialiste[Les flèches de la dalle sont prudentes : travée isostatique (continuité négligée) et fluage complet d'un béton jeune. Avec le fluage d'un béton de 25 ans, la flèche totale sous la presse tombe à #u(MZ.w_ancien, "mm", d: 1), encore au-dessus de $L slash 250$ (#u(Kd.presse.f.lim250, "mm", d: 1)), et la flèche ajoutée reste de #u(Kd.presse.f.ajout_vieux, "mm", d: 1) (taux #n(Kd.presse.f.taux500_vieux)) : la conclusion ne change pas. L'essentiel arrive le jour de la pose et se rattrape en recalant les pieds ; il reste ensuite environ #u(Kd.presse.f.apres_calage + Kp.presse_1.apres_calage, "mm", d: 1) de fluage, dalle et poutres, plus les mouvements dus au stockage voisin. Le recalage protège la machine, pas les cloisons ni les revêtements. Le retrait est compris : déjà pris, il compte peu dans la flèche ajoutée d'une poutre fissurée, mais davantage quand la charge fissure une dalle intacte.]
 
 === Jusqu'où descend la charge
 

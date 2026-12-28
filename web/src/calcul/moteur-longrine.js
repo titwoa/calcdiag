@@ -3,6 +3,7 @@
 // Une poutrelle qui se décollerait est retirée. Même modèle que fil_rouge.py (renfort R4), étendu à une machine qui n'est pas au milieu de la portée.
 import { GG, GQ, appuis, diagM, maxi, deformee, fluage, cherche } from "./moteur.js";
 import { E, proprietes, classer, critique, reduction, ame, flexion, pointe } from "./moteur-acier.js";
+import { retraitDalle } from "./moteur-poutrelles.js";
 
 const influence = (EI, L, a, x) => { if (x > a) [a, x] = [L - a, L - x]; const b = L - a; return b * x * (L * L - b * b - x * x) / (6 * EI * L); };       // flèche en x pour 1 kN en a
 function resoudre(K, F) {                                               // élimination sur une matrice symétrique définie positive ; null si l'ensemble peut basculer
@@ -27,7 +28,7 @@ export function grille({ files, pieds, nervures, Lr, L, EIl, EIp, p }) {
   const V = Math.max(...R.map(l => maxi(s.map(x => { const v = plus => -p * x + nervures.reduce((t, y, j) => t + (y < x || plus && y === x ? l[j] : 0), 0) - pieds.reduce((t, [Q, y]) => t + (y < x || plus && y === x ? Q : 0), 0); return Math.max(Math.abs(v(0)), Math.abs(v(1))); }))));
   return { s, R, M, V, Mmax: Math.max(...M.flat().map(Math.abs)) };
 }
-// I : poutrelles (L, chi, hf, Pm, grev, fck, age, MRdu, Mfic, Mfiqp, I, Vwu, Vcu, Vpu : voir moteur-poutrelles.js), profilé (P, pe, fy), Lr, mode, Q, plat, a (écart des longrines), c (écart des pieds sur une longrine), y, q, psi2
+// I : poutrelles (L, chi, ht, hf, Pm, grev, fck, age, MRdu, Mfic, Mfiqp, I, Vwu, Vcu, Vpu : voir moteur-poutrelles.js), profilé (P, pe, fy), Lr, mode, Q, plat, a (écart des longrines), c (écart des pieds sur une longrine), y, q, psi2
 export function verifier(I, k = 1, o = {}) {
   const { L, chi, Lr } = I, Q = I.Q * k, S = proprietes(I.P, I.pe || 0), C = classer(S, I.fy), files = I.mode === "machine" ? [I.y - I.a / 2, I.y + I.a / 2] : [I.y], pieds = I.mode === "pied" ? [[Q, Lr / 2]] : [[Q, Lr / 2 - I.c / 2], [Q, Lr / 2 + I.c / 2]];
   const Ecm = 22000 * ((I.fck + 8) / 10) ** .3, g = I.Pm + I.grev, VRd = Math.min(I.Vwu, I.Vcu, I.Vpu), n = o.pas || 240; let pire = null;
@@ -44,7 +45,7 @@ export function verifier(I, k = 1, o = {}) {
   const V = pire.V, ML = GQ * pire.G.Mmax, VL = GQ * pire.G.V, Vpl = S.Av * I.fy * 1000 / Math.sqrt(3), Mc = flexion(S, I.fy, C.classe, VL, Vpl), Mcr = critique(Lr, S, new Array(121).fill(1), [], 0, 0), red = reduction(Math.sqrt(Mc / Mcr), S), W = ame(S, I.fy, I.plat, Lr, Lr / 2 - (I.mode === "pied" ? 0 : I.c / 2) < S.hw);
   V.push(...[{ id: "H", taux: ML / (red.chi * Mc), a: ML, b: red.chi * Mc, u: "kN·m" }, { id: "C", taux: VL / Vpl, a: VL, b: Vpl, u: "kN" }, { id: "W", taux: GQ * Q / W.FRd, a: GQ * Q, b: W.FRd, u: "kN" }].map(v => ({ ...v, r: 1, ou: "longrine" })));
   const r = { ...pire, V, S, C, files, pieds, Q, g, VRd, Ecm, ML, VL, Vpl, Mc, Mcr, red, W, contact: pire.G.R.reduce((t, l) => Math.max(t, l.filter(x => x > 1e-6).length), 0) };
-  if (!o.sansFleche) { const phi = fluage(I.fck, Math.max(2 * I.hf * 1000, 100), 50, I.age * 365), w = deformee(L, diagM(L, pire.vide), { I1: I.I, I2: I.I }, Infinity, Ecm / (1 + phi)), wmax = maxi(w), lim = 2 * L; Object.assign(r, { phi, w, wmax, lim }); V.splice(4, 0, { id: "F", taux: wmax / lim, a: wmax, b: lim, u: "mm", r: 0, ou: "poutrelle" }); }
+  if (!o.sansFleche) { const phi = fluage(I.fck, Math.max(2 * I.hf * 1000, 100), 50, I.age * 365), ret = retraitDalle(I), w = deformee(L, diagM(L, pire.vide), { I1: I.I, I2: I.I, k1: ret.c }, Infinity, Ecm / (1 + phi)), wmax = maxi(w), lim = 2 * L; Object.assign(r, { phi, ret, w, wmax, lim }); V.splice(4, 0, { id: "F", taux: wmax / lim, a: wmax, b: lim, u: "mm", r: 0, ou: "poutrelle" }); }
   return r;
 }
 export function admissible(I) { const J = { ...I, Q: 1 }, max = sans => cherche(k => verifier(J, k, { sansFleche: sans, pas: 120 }).V, 18); return { resistance: max(true), tout: max(false) }; }

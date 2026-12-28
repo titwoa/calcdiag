@@ -55,6 +55,16 @@
    "numero": "12.5",
    "page": 107
   },
+  "f-bois-fleche": {
+   "guide": "2",
+   "numero": "13.3.4",
+   "page": 117
+  },
+  "f-bois-resistance": {
+   "guide": "2",
+   "numero": "13.3.1",
+   "page": 117
+  },
   "f-calage": {
    "guide": "2",
    "numero": "10.2.2",
@@ -130,10 +140,20 @@
    "numero": "9.3.2",
    "page": 25
   },
+  "f-pp-fleche": {
+   "guide": "2",
+   "numero": "12.2.5",
+   "page": 104
+  },
   "f-valeurs": {
    "guide": "2",
    "numero": "12.2.3",
    "page": 103
+  },
+  "p-bois": {
+   "guide": "2",
+   "numero": "13",
+   "page": 115
   },
   "t-carottes": {
    "guide": "1",
@@ -153,16 +173,16 @@
  },
  "controles": {
   "plancher": [
-   555,
-   "1,25"
+   554,
+   "1,16"
   ],
   "poutrelles": [
-   308,
-   "0,09"
+   369,
+   "0,06"
   ],
   "poutre": [
    655,
-   "0,09"
+   "0,27"
   ],
   "poteau": [
    557,

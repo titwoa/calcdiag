@@ -19,7 +19,8 @@
 
 #tableau(colonnes: (1.2fr, 2fr), entete: ([Hors du domaine], [Pourquoi, et que faire]),
   [Dalles alvéolaires, prédalles, planchers collaborants (bac acier)], [autres modes de rupture ; documents du fabricant et Eurocodes 2 ou 4],
-  [Planchers en bois, voûtains, planchers métalliques], [Eurocodes 5, 6 ou 3, et un diagnostic du matériau],
+  [Planchers en bois], [une poutre ou une solive seulement : partie #numero-de(<p-bois>)],
+  [Voûtains, planchers métalliques], [Eurocodes 6 ou 3, et un diagnostic du matériau],
   [Dallages armés ou de fibres, sols gonflants], [le DTU 13.3 les traite autrement, ou renvoie à des essais],
   [Séisme, machines à chocs ou tournantes, fatigue], [étude particulière],
 )
@@ -103,7 +104,7 @@ Unités : forces en kN, longueurs en m, pressions en kPa (= kN/m²) ; modules et
   [*2* · EN 1992], [béton], [dalle, poutre, poteau, module du dallage @ec2 : parties #numero-de(<p-dallage>) et #numero-de(<p-dalle>)],
   [*3* · EN 1993], [acier], [profilés et étais @ec3, leur tenue au feu @ec3-feu],
   [*4* · EN 1994], [acier et béton ensemble], [une seule règle, empruntée : la largeur de dalle sous une charge concentrée @ec4],
-  [*5* · EN 1995], [bois], [rien : hors du domaine],
+  [*5* · EN 1995], [bois], [une poutre ou une solive @ec5 : partie #numero-de(<p-bois>)],
   [*6* · EN 1996], [maçonnerie], [murs sous les profilés @ec6 : section #numero-de(<ch-pp-murs>)],
   [*7* · EN 1997], [sols et fondations], [portance, par sa norme française d'application NF P94-261 @cerema-fondations : section #numero-de(<ch-dal-portance>)],
   [*8* · EN 1998], [séisme], [rien : signalé en réserve],
@@ -112,7 +113,7 @@ Unités : forces en kN, longueurs en m, pressions en kPa (= kN/m²) ; modules et
 
 #texte("ch-eurocodes-2")
 
-#specialiste[Ce guide n'a pas lu l'EN 1990-2 et ne l'applique pas : il garde les coefficients du neuf. Le catalogue AFNOR consulté affiche encore la XP CEN/TS 17440 comme en vigueur, alors qu'un autre catalogue la donne retirée au 18 mars 2026. Vérifier l'état des deux textes avant un usage contractuel.]
+#specialiste[Ce guide n'a pas lu l'EN 1990-2 et ne l'applique pas : il garde les coefficients du neuf. Le catalogue AFNOR consulté affiche encore la XP CEN/TS 17440 comme en vigueur, alors qu'un autre catalogue la donne retirée au 18 mars 2026. Vérifier l'état des deux textes avant un usage contractuel. L'annexe nationale de la XP CEN/TS 17440 (octobre 2023, 6.3 (2)) permet, sous conditions, de se référer aux règles de l'époque de construction : voir la section #numero-de(<ch-bois-methode>).]
 
 == Pourquoi une fourchette, et comment <ch-fourchettes>
 

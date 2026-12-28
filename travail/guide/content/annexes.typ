@@ -105,6 +105,7 @@ Moments tangentiel $M_t$ et radial $M_r$ à la distance $x$ d'une charge concent
   [DTU 13.3, $delta_i$ (C.4.2.3)], [vérifié en partie], [Le comparateur est perdu dans le texte de 2005 : « si 1,64 $(d_i slash D_"eq")^(1 slash 2)$ [?] 1, prendre $delta_i$ = 1 » ; dans la copie de 2021 consultée, la formule est une image absente. Le classeur n° 107 d'Henry Thonier @egf-thonier prend la même valeur que ce guide, et zéro au-delà],
   [DTU 13.3, 5.6.6 : joints], [vérifié], [Édition de 2021 : 5 m ± 10~% aux intempéries, 6 m ± 10~% sous abri. Le guide garde 5 et 6 m, sans la tolérance],
   [$E_"bv"$ selon l'Eurocode 2], [vérifié en partie], [$E_"cm"$ (tableau 3.1) contrôlé sur l'exemple du guide Sétra ; $E_"c,eff"$ (7.4.3(5)) et $phi$ (annexe B, forme de base) lus dans le même guide @setra-ec2 ; RH = 50~% et $t_0$ = 28 jours sont des hypothèses du guide],
+  [Retrait $epsilon_"cs"$ (3.1.4, annexe B.2)], [vérifié en partie], [Formules citées de mémoire (ciment de classe N), retrouvées sur cinq valeurs du tableau 3.2 à 2~% près ; courbure (expression 7.21) contrôlée par équilibre de tranches de béton],
   [Articles de l'Eurocode 2 cités], [vérifié en partie], [3.1.7(3), 5.3.2.1, 5.3.2.2, 6.2.2 (expressions 6.2a et 6.2b), 6.2.3, 6.4, 6.4.4(1) et EC0 expression 6.10 retrouvés dans le guide Sétra @setra-ec2 ; expression 5.8, contour à $2 d$ et hauteur utile moyenne (6.4.2, expression 6.32) lus dans l'EN 1992-1-1:2004 en anglais. Annexes nationales et amendements à relire],
   [$v_"min"$], [vérifié], [Annexe nationale : $0,053 slash gamma_c k^(3 slash 2) f_"ck"^(1 slash 2)$ pour les poutres et dalles sans redistribution transversale @setra-ec2[p. 76] ; amendements de l'annexe nationale postérieurs à 2008 non consultés],
   [Largeur de diffusion d'une charge concentrée], [vérifié en partie], [Expressions 9.1 à 9.4 lues dans l'EN 1994-1-1:2004 en anglais. Vérification des aciers transversaux ajoutée (9.4.3 (6), méthode du SCI @sci-ad450 @sci-ad477). Reste une analogie : l'article vise les dalles mixtes, pas les dalles pleines],
@@ -121,7 +122,8 @@ Moments tangentiel $M_t$ et radial $M_r$ à la distance $x$ d'une charge concent
   [Tassement différentiel de 1/500], [à vérifier], [NF EN 1997-1, annexe H, cité de mémoire],
   [Chariots élévateurs], [vérifié], [EN 1991-1-1:2002, 6.3.2.3, tableaux 6.5 et 6.6, lus en anglais ; DTU 13.3, 6.2.1 et 6.2.2, lus dans l'édition de 2005. Annexe nationale non consultée],
   [Ancrage des barres], [vérifié en partie], [EN 1992-1-1:2004, 8.4.2 à 8.4.4, 9.2.1.3 et 9.2.1.4, lus en anglais ; $eta_1 = eta_2 = 1$ et la crosse à 0,7 sont cités de mémoire. Annexe nationale non consultée],
-  [Bâtiments existants], [à vérifier], [EN 1990-2:2026 et CEN/TS 17440 : existence et dates lues dans deux catalogues @en1990-2 @xp-17440, textes non lus ; statut en France à confirmer],
+  [Bâtiments existants], [à vérifier], [EN 1990-2:2026 et CEN/TS 17440 : existence et dates lues dans deux catalogues @en1990-2 @xp-17440, textes non lus ; statut en France à confirmer. Annexe nationale d'octobre 2023 : article 6.3 (2) lu dans le guide du Codifab @codifab-diagnostic[p. 20]],
+  [Planchers en bois], [vérifié en partie], [EN 1995-1-1 lue en anglais @ec5 : 2.2.3, 2.4.1, 3.2, 6.1.5 à 6.1.7, 7.2. Annexe nationale non consultée. Classes de l'EN 338 lues dans des documents qui la citent],
   [Autres articles des Eurocodes 1 et 3], [à vérifier], [Cités de mémoire],
   [Calage $E_s = alpha q_d$], [méthode], [Méthode de travail, non normalisée ; un seul point de calage par couche dans le fil rouge. Relation linéaire, avec un $alpha$ par sol, retrouvée en fosse d'essai sur un sable et un limon @aluz-panda ; une seule étude],
   [NF EN 13791/CN (carottes)], [vérifié en partie], [Lue à travers la fiche D1-7 @cerema-d17 ; ni la norme ni la NF EN 12504-1 (prélèvement) n'ont été consultées],
@@ -142,10 +144,12 @@ Moments tangentiel $M_t$ et radial $M_r$ à la distance $x$ d'une charge concent
 #texte("an-site")
 
 #let regles-site = yaml("../donnees/regles_site.yml")
+#let correspondance = yaml("../donnees/correspondance.yml").regles   // contrôlée par travail/outils/correspondance.py
+#let ici(cle) = { let g = correspondance.at(cle).guide; if g.len() == 0 [—] else { g.map(e => if e.starts-with("eq-") { formule-de(label(e)) } else { numero-de(label(e)) }).join([, ]) } }
 
-#tableau(colonnes: (1.1fr, 1.5fr, 0.62fr),
-  entete: ([Règle], [Texte et article ; remarque], [Lecture]),
-  ..regles-site.regles.map(r => ([#r.nom], [#r.texte#if "note" in r [. _#r.note.trim(".", at: end)._]#if "ecart" in r [. *Écart :* #r.ecart]], [#regles-site.etats.at(r.etat)])).flatten())
+#tableau(colonnes: (1.1fr, 1.5fr, 0.62fr, 0.5fr),
+  entete: ([Règle], [Texte et article ; remarque], [Lecture], [Ici]),
+  ..regles-site.regles.map(r => ([#r.nom], [#r.texte#if "note" in r [. _#r.note.trim(".", at: end)._]#if "ecart" in r [. *Écart :* #r.ecart]], [#regles-site.etats.at(r.etat)], ici(r.id))).flatten())
 
 == Relire ce guide <an-relire>
 
@@ -171,7 +175,7 @@ Moments tangentiel $M_t$ et radial $M_r$ à la distance $x$ d'une charge concent
     [Calculs], [*Python* 3.13.17 : programmes écrits pour ce guide, résultats en JSON lus par Typst. Tous les scripts sont dans `travail/outils/`],
     [Croquis et plans (SVG et DXF)], [*ezdxf* 1.4.5, commandé par les scripts `croquis.py`, `croquis_investigations.py` et `croquis_atelier.py` : dessins de Claude],
     [Courbes et cartes (SVG)], [*matplotlib* 3.11.2],
-    [Maquette 3D (FCStd et STEP)], [*FreeCAD* 26.3, commandé directement par le script `atelier_3d.py` : maquette dessinée par Claude, sans intervention à la souris],
+    [Maquette 3D (3DM et STEP)], [*Rhino* 9, commandé directement par le script `atelier_3d.py` : maquette dessinée par Claude, sans intervention à la souris],
     [Vérification des calculs initiaux (démarche du guide et classeur Excel)], [*Pynite* 3.3.0 et *CalculiX* 2.23, éléments finis : dallage, dalle, poutre, étais, poutrelles et profilés (partie #numero-de(<p-logiciels>)), scripts `validation_pynite.py`, `cartes_dallage.py`, `comparaison_logiciels.py` et `comparaison_planchers.py`. *Classeurs d'Henry Thonier* (EGF) : formules des n° 107 et 153 lues et recopiées, macros non lancées. *RDM 7.04* (IUT du Mans) : au besoin, non installé],
     [Classeurs Excel (calcul et relevés)], [*openpyxl* 3.1.5 (écriture) ; *LibreOffice* 26.8.3 (recalcul et contrôle)],
     [Carte des joints (HTML)], [Python],
@@ -200,4 +204,5 @@ Moments tangentiel $M_t$ et radial $M_r$ à la distance $x$ d'une charge concent
   [B3], [24 décembre 2026], [*Poutrelles, traction de longue durée* ($M_"fi,qp"$ du DTA) ajoutée aux calculs, au classeur, à la note et aux exercices : charge isolée admissible #u(D.C.Q_adm, "kN", d: 1) au lieu de #n(D.C.Q_adm_poutrelle, d: 1) ; répartiteur de #D.C.renfort.n_min nervures au lieu de 18 ; verdicts inchangés],
   [B4], [27 décembre 2026], [*Revue du site de calcul* : contrainte de l'acier limitée par l'écrasement du béton dans les sections très armées (chiffres du fil rouge inchangés) ; « passe, sauf si tout est défavorable » quand seul le cas extrême dépasse la limite ; mur sous les profilés : pas d'étalement compté sous la mi-hauteur, sol sous le mur plus chargé (taux de #n(json("../donnees/portance.json").murs.renforce.retenu.taux) au lieu de 1,11, déjà dépassé)],
   [B5], [27 décembre 2026], [*Mise à jour sur le site CalcDiag* : essieu de chariot dans le sens des poutrelles (deux roues sur la même) ; charge ponctuelle $Q_k$ et poids favorable compté à 1,0 ; renfort par deux U ; table des règles du site, reprise de son propre fichier],
+  [B6], [28 décembre 2026], [*Retrait du béton* compté dans les flèches de la dalle et des poutres, au classeur aussi : flèche présente de la poutre de #n(MZ.poutre.present.els.w, d: 0) mm au lieu de 17 ; flèche de la dalle sous la presse : « ne passe pas » au lieu de « refusé, à moins de mieux mesurer », autres verdicts inchangés ; vues 3D refaites avec Rhino ; retrait à venir compté dans la flèche ajoutée des poutrelles ; nouvelle partie *Les planchers en bois* ; la table des règles du site renvoie aux sections de ce guide, et un programme arrête la publication quand le site et les guides se contredisent],
 )

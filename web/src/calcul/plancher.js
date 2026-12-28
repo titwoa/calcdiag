@@ -188,6 +188,7 @@ export default ({ $, t, C, recalculer }) => {
     li("tranchant", "V<sub>Ed</sub> / V<sub>Rd</sub>", `${f1(r.PV.VEd)} / ${f1(R.pv.VRd)}`, pct(r.PV.tV));
     h3(t("calcul.les_fleches_fluage_compris"));
     li("module_du_beton_de_longue", "E<sub>c,eff</sub> = E<sub>cm</sub> / (1 + φ)", `dalle : φ = ${f2(R.phiD)} ; poutre : φ = ${f2(R.phiP)}`, `${fr(R.Ed / 1000, 1)} et ${fr(R.Ep / 1000, 1)} GPa`);
+    for (const [n, x, s] of [["dalle", R.retD, R.sd], ["poutre", R.retP, R.sp]]) { li(["retrait", { ou: t("parties." + n) }], "ε<sub>cs</sub> = k<sub>h</sub> ε<sub>cd,0</sub> + ε<sub>ca</sub>", `${f2(x.kh)} × ${fr(x.cd0 * 1000, 3)} ‰ + ${fr(x.ca * 1000, 3)} ‰`, `${f2(x.cs * 1000)} ‰`); li(["courbure", { ou: t("parties." + n) }], "1 / r<sub>cs</sub> = ε<sub>cs</sub> (E<sub>s</sub> / E<sub>c,eff</sub>) A<sub>s</sub> (d − x) / I", t("calcul.courbure_etats"), `${f2(s.k1 * 1000)} et ${f2(s.k2 * 1000)} ‰/m`); }
     for (const [n, f] of [["dalle", D.f], ["poutre", P.f]]) { li(["fleche_totale", { ou: t("parties." + n) }], "limite L / 250", `${f1(f.max)} mm pour ${f1(f.l250)} mm`, pct(f.max / f.l250)); li(["fleche_ajoutee", { ou: t("parties." + n) }], "limite L / 500", `${f1(f.ajout)} mm pour ${f1(f.l500)} mm`, pct(f.ajout / f.l500)); }
     h3(t("calcul.t6"));
     for (const [n, S] of [["porteurs", Z.X], ["repartition", Z.Y]]) {

@@ -14,6 +14,8 @@ from __future__ import annotations
 import math
 from bisect import bisect_left
 
+import numpy as np
+
 # --------------------------------------------------------------------------------------------------------------
 # Matériaux
 # --------------------------------------------------------------------------------------------------------------
@@ -88,6 +90,46 @@ def fluage_final(fck: float, h0_mm: float, RH: float, t0: float) -> float:
         raise ValueError("fcm > 35 MPa : l'annexe B ajoute les coefficients α1, α2, non programmés ici")
     phi_rh = 1 + (1 - RH / 100) / (0.1 * h0_mm ** (1 / 3))
     return phi_rh * 16.8 / fcm ** 0.5 / (0.1 + t0 ** 0.20)
+
+
+def retrait_final(fck: float, h0_mm: float, RH: float) -> float:
+    """Retrait final du béton ε_cs = kh ε_cd,0 + ε_ca, NF EN 1992-1-1, 3.1.4 (tableau 3.3, expressions 3.12) et annexe B.2,
+    ciment de classe N (α_ds1 = 4, α_ds2 = 0,12)"""
+    kh = float(np.interp(h0_mm, [100, 200, 300, 500], [1.0, 0.85, 0.75, 0.70]))
+    cd0 = 0.85 * (220 + 110 * 4) * math.exp(-0.12 * (fck + 8) / 10) * 1.55 * (1 - (RH / 100) ** 3)
+    return (kh * cd0 + 2.5 * max(0.0, fck - 10)) * 1e-6
+
+
+def retrait_a_venir(fck: float, h0_mm: float, RH: float, age_j: float) -> float:
+    """Part de ε_cs qui reste à prendre à l'âge donné : NF EN 1992-1-1, 3.1.4 (6), β_ds (3.10) et β_as (3.13)"""
+    beta_ds = age_j / (age_j + 0.04 * math.sqrt(h0_mm ** 3))
+    beta_as = 1 - math.exp(-0.2 * math.sqrt(age_j))
+    endogene = 2.5 * max(0.0, fck - 10) * 1e-6
+    sechage = retrait_final(fck, h0_mm, RH) - endogene
+    return sechage * (1 - beta_ds) + endogene * (1 - beta_as)
+
+
+def fleche_retrait_dalle(L: float, chi: float, H: float, hf: float, I: float, eps: float) -> float:
+    """Flèche (mm) d'une nervure quand sa dalle de compression se raccourcit de eps et que la poutrelle ne le fait pas.
+    Équilibre écrit sur deux couches, dalle et âme, solidaires et de même module : e0 + c z partout, N = 0 et M = 0.
+    Largeur de l'âme : celle qui rend à la section en T l'inertie I du fabricant."""
+    def aires(b):
+        return (chi * hf, hf / 2, chi * hf ** 3 / 12), (b * (H - hf), (H + hf) / 2, b * (H - hf) ** 3 / 12)
+
+    def inertie(b):
+        couches = aires(b)
+        S = sum(a for a, _, _ in couches)
+        zg = sum(a * z for a, z, _ in couches) / S
+        return sum(i + a * (z - zg) ** 2 for a, z, i in couches)
+    essais = np.linspace(0.0, chi, 20001)
+    b = float(np.interp(I, [inertie(x) for x in essais], essais))
+    couches = aires(b)
+    A = sum(a for a, _, _ in couches)
+    S1 = sum(a * z for a, z, _ in couches)
+    S2 = sum(i + a * z * z for a, z, i in couches)
+    a1, z1, _ = couches[0]
+    _, c = np.linalg.solve([[A, S1], [S1, S2]], [-a1 * eps, -a1 * z1 * eps])
+    return c * L ** 2 / 8 * 1000
 
 
 def beton_dallage(fck: float, H: float, RH: float = 50.0, t0: float = 28.0) -> dict:

@@ -1,5 +1,5 @@
 // moteur-linteau.js — linteau en béton armé existant, sous un mur en maçonnerie : charge du mur, flexion, effort tranchant, ancrage, appui, flèche, perte d'acier. Unités : kN, m ; contraintes en MPa.
-import { ES, FCK_MIN, GC, GG, GQ, GS, N, ancrage, appuis, asMin, cadresFaibles, cherche, deformee, diagM, diagV, flexionTe, fluage, lisses, maxi, pire, qualifier, section, tranchantCadres, tranchantSans } from "./moteur.js";
+import { ES, FCK_MIN, GC, GG, GQ, GS, N, ancrage, appuis, asMin, cadresFaibles, cherche, courber, deformee, diagM, diagV, flexionTe, fluage, lisses, maxi, pire, qualifier, retrait, section, tranchantCadres, tranchantSans } from "./moteur.js";
 import { appui, resistance } from "./moteur-mur.js";
 
 export const PETIT = 2, SCEL = 50, LISSE = 235, HAUT = 3, ANGLE = Math.PI / 3, BANDES = 60;      // portée sous laquelle les cadres minimaux peuvent manquer (EN 1992-1-1, 6.2.1 (4)) ; ancrage d'un rond lisse, en diamètres, et sa nuance (BAEL 91, A.6.1,221) ; portée / hauteur sous laquelle la pièce est une poutre-cloison (5.3.1 (3)) ; triangle de décharge ; tranches du triangle
@@ -23,7 +23,7 @@ export function verifier(I, k = 1, o = {}) {
   const V = [{ id: "M", taux: MEd / R.MRd, a: MEd, b: R.MRd, u: "kN·m", r: 1 }, { id: "V", taux: VEd / VRd, a: VEd, b: VRd, u: "kN", r: 1 }, { id: "K", taux: K.taux, a: lbd * 100, b: I.la * 100, u: "cm", r: 1 }, { id: "C", taux: VEd / A.NRd, a: VEd, b: A.NRd, u: "kN", r: 1 }];
   const r = { V, C, L, As, Asw, phi, phic, fcd, fyd, fctm, Ecm, R, T, VRc, VRd, faible, seul, K, f, A, elu, M, MEd, VEd, q, x };
   if (!o.sansFleche) {
-    const E = Ecm / (1 + (r.fluage = fluage(I.fck, 2 * I.b * I.h / (2 * I.h + I.b) * 1000))), s0 = section(As, I.d, I.b, I.b, 0, I.h, ES / Ecm), s = section(As, I.d, I.b, I.b, 0, I.h, ES / E), long = cas(1, I.psi2), vide = cas(1, 0);
+    const h0 = 2 * I.b * I.h / (2 * I.h + I.b) * 1000, E = Ecm / (1 + (r.fluage = fluage(I.fck, h0))), s0 = section(As, I.d, I.b, I.b, 0, I.h, ES / Ecm), s = courber(section(As, I.d, I.b, I.b, 0, I.h, ES / E), As, I.d, (r.ret = retrait(I.fck, h0)).cs, E), long = cas(1, I.psi2), vide = cas(1, 0);
     r.E = E; r.s = s; r.Mcr = fctm * 1000 * s0.I1 / (I.h - s0.x1); const w = deformee(L, diagM(L, long), s, r.Mcr, E), w0 = deformee(L, diagM(L, vide), s, r.Mcr, E); r.w = { w, max: maxi(w), ajout: Math.max(0, maxi(w.map((y, i) => y - w0[i]))), l250: L * 4, l500: L * 2 };
     V.push({ id: "F", taux: r.w.max / r.w.l250, a: r.w.max, b: r.w.l250, u: "mm", r: 0 }, { id: "A", taux: r.w.ajout / r.w.l500, a: r.w.ajout, b: r.w.l500, u: "mm", r: 0 });
   }

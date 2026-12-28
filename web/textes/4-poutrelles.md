@@ -122,8 +122,9 @@ calcul:
   contour_qui_resiste: "Contour qui résiste (6.4)"
   poinconnement_de_la_dalle: "Poinçonnement de la dalle"
   rigidite_de_longue_duree: "Rigidité de longue durée"
+  retrait: "Retrait à venir de la dalle"
   fleche_ajoutee: "Flèche ajoutée"
-  titre_fleche: "{n}. Flèche ajoutée, fluage compris"
+  titre_fleche: "{n}. Flèche ajoutée, fluage et retrait compris"
 guide:
   - "{renvoi:ch-pp-methode} : la méthode complète"
   - "{renvoi:f-identifier} : reconnaître la poutrelle"
@@ -198,6 +199,12 @@ Les fils tendus gardent la poutrelle comprimée. Sous les charges réelles, le m
 
 [formule] Flèche ajoutée | au plus L / 500 ; sous charge répartie : 5 ψ<sub>2</sub> q χ L⁴ / (384 × rigidité)
 
+La dalle coulée sur place sèche et se raccourcit. La poutrelle, plus ancienne, l'en empêche : le plancher se courbe vers le bas. Seul le retrait encore à venir compte ici. Il dépend de l'âge du béton : presque rien après quelques années.
+
+[formule] Retrait à venir de la dalle | courbure ε<sub>reste</sub> χ h<sub>f</sub> e / I, puis flèche = courbure × L² / 8 ; e va du milieu de la dalle au centre de la section
+
+[exemple] À 25 ans, le retrait ajoute {exemple:pr_ret} mm. S'il s'agissait d'un plancher de six mois : {exemple:pr_ret6} mm.
+
 [exemple] **{exemple:pr_f} mm** pour {exemple:pp_f500}.
 
 ### 6. Le verdict
@@ -258,7 +265,7 @@ Les renforts sont calculés dans le {renvoi:ch-pp-renforts}. Un renfort de mur �
 - L'appui des poutrelles sur le mur, les murs, les fondations.
 - Trémies, poutrelles jumelées, bords, feu, séisme, chocs, vibrations, corrosion et dégâts existants.
 
-Hypothèses : charges × 1,35 et 1,5 ; humidité 50 % ; fluage selon l'âge saisi ; charge d'une machine considérée comme permanente ; v<sub>min</sub> à sa valeur recommandée. Mfi,qp est défini par le document KP1 (p. 13), qui s'en sert pour fixer ses portées limites.
+Hypothèses : charges × 1,35 et 1,5 ; humidité 50 % ; fluage et retrait selon l'âge saisi ; pour le retrait, section en T de même inertie que celle du fabricant ; charge d'une machine considérée comme permanente ; v<sub>min</sub> à sa valeur recommandée. Mfi,qp est défini par le document KP1 (p. 13), qui s'en sert pour fixer ses portées limites.
 
 ## Comment ce calcul est contrôlé
 

@@ -6,7 +6,7 @@ Les résultats sont calculés par `travail/outils/exercices.py`, avec les foncti
 
 Le site CalcDiag, https://regrain.fr/calcdiag/, refait les calculs de ce guide pour vos propres dimensions. Il va plus loin : bois, acier, murs en pierre ou en brique, linteaux, semelles, renforts en carbone ou par profilés. Ses programmes, ceux de ce guide et les textes des deux sont publics : https://github.com/titwoa/calcdiag.
 
-Le tableau ci-dessous est lu dans le fichier même du site. Il dit quelle règle suit chaque calcul, et ce qui a vraiment été lu. Aucun texte n'a été lu dans son édition française avec son annexe nationale.
+Le tableau ci-dessous est lu dans le fichier même du site. Il dit quelle règle suit chaque calcul, et ce qui a vraiment été lu ; la dernière colonne renvoie à la section ou à la formule de ce guide, un tiret quand le guide n'en parle pas. Un programme compare les deux à chaque publication : règles, constantes, exemples et limites déclarées. Aucun texte n'a été lu dans son édition française avec son annexe nationale.
 
 ## an-verifier
 

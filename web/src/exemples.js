@@ -13,7 +13,7 @@ import { admissibleIci as admDallage, ensemble as verDallage } from "./calcul/mo
 import { admissible as admPoutre, armatures as armPoutre, verifier as verPoutre } from "./calcul/moteur-poutre.js";
 import { admissible as admPoteau, pliReel, recoupe, verifier as verPoteau } from "./calcul/moteur-poteau.js";
 import { admissible as admSemelle, armatures as armSemelle, dimensions, verifier as verSemelle } from "./calcul/moteur-semelle.js";
-import { admissible as admPoutrelles, verifier as verPoutrelles } from "./calcul/moteur-poutrelles.js";
+import { admissible as admPoutrelles, retraitDalle, verifier as verPoutrelles } from "./calcul/moteur-poutrelles.js";
 import { surPoteau } from "./calcul/moteur-ouvrage.js";
 import { admissible as admDalle, verifier as verDalle } from "./calcul/moteur-plancher.js";
 import { champs as cPortance } from "./calcul/portance.js";
@@ -63,7 +63,7 @@ export const exemples = {
   po_x: f1(ro.R.x * 100), po_VRs: f1(ro.T.VRds), po_VRm: f1(ro.T.VRdmax), po_fbd: f2(ro.K.fbd), po_phi: f2(ro.phi), po_E: f1(ro.E / 1000), po_Mcr: f1(ro.Mcr),
   dr_g: f2(br.R.g), dr_gp: f2(br.R.gp), dr_L: f2(br.R.L), dr_p: f2(br.D.u), dr_M: f1(br.D.MEd), dr_V: f1(br.DV.VEd), dr_As: f2(D.As * 1e4), dr_z: fr(br.R.d.z, 3), dr_tM: f2(br.D.tM), dr_VR: f1(br.R.v.VRd), dr_tV: f2(br.DV.tV), dr_pM: f1(br.P.MEd), dr_pR: f1(br.R.p.MRd), dr_ptM: f2(br.P.tM), dr_pV: f1(br.PV.VEd), dr_pVR: f1(br.R.pv.VRd), dr_ptV: f2(br.PV.tV),
   dr_f: f1(br.D.f.max), dr_f250: f1(br.D.f.l250), dr_a: f1(br.D.f.ajout), dr_a500: f1(br.D.f.l500), dr_pf: f1(br.P.f.max), dr_pf250: f1(br.P.f.l250), dr_pa: f1(br.P.f.ajout), dr_pa500: f1(br.P.f.l500), dr_t: f2(max(br)), dr_adm: bas(admDalle(Dr).tout.val),
-  pr_q: f2(2.5 * P.chi), pr_M: f1(bp.MEd), pr_V: f1(bp.VEd), pr_tM: f2(de(bp, "M").taux), pr_tV: f2(de(bp, "V").taux), pr_Ms: f1(bp.Mser), pr_tS: f2(de(bp, "S").taux), pr_Mq: f1(bp.Mqp), pr_tP: f2(de(bp, "P").taux), pr_f: f1(bp.wmax), pr_t: f2(max(bp)),
+  pr_q: f2(2.5 * P.chi), pr_M: f1(bp.MEd), pr_V: f1(bp.VEd), pr_tM: f2(de(bp, "M").taux), pr_tV: f2(de(bp, "V").taux), pr_Ms: f1(bp.Mser), pr_tS: f2(de(bp, "S").taux), pr_Mq: f1(bp.Mqp), pr_tP: f2(de(bp, "P").taux), pr_f: f1(bp.wmax), pr_ret: f2(bp.ret.w), pr_ret6: f1(retraitDalle({ ...P, age: .5 }).w), pr_t: f2(max(bp)),
   dl_phi: f2(rl.phi), dl_Eb: fr(rl.Eb, 0), dl_K: fr(rl.K, 0), dl_M8: f2(rl.Q / 8), dl_M: f2(rl.C.M), se_tX: f2(de(rs, "X").taux), se_x: f1(rs.P.x * 100), se_vE: f2(rs.P.vEd), se_vR: f2(rs.P.vRd), fi_tX: f2(de(rf, "X").taux),
   de_S: f2(de0.S), de_pl: f1(de0.planchers), de_po: f1(de0.poutres), de_G: f1(de0.NG), de_Q: f1(de0.NQ),
   po_g: fr(ro.g), po_pu: f1(ro.elu.u), po_MEd: f1(ro.MEd), po_VEd: f1(ro.VEd), po_As: fr(O.As * 1e4), po_z: fr(ro.R.z, 3), po_MRd: f1(ro.R.MRd), po_tM: f2(de(ro, "M").taux), po_VRd: f1(ro.T.VRd), po_V45: f1(ro.T.VRds / ro.T.cot), po_tV: f2(de(ro, "V").taux),
