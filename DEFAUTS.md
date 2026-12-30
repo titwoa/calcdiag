@@ -8,11 +8,14 @@ Ce qui a donné, ou peut encore donner, un résultat trompeur. Une note en PDF p
 - **Diffusion dans les murs.** Les pentes viennent d'un résumé du DTU 23.1 (béton) et d'une fiche de lecture de l'EN 1996-1-1 (maçonnerie), pas des textes officiels français.
 - **Second programme de contrôle.** Il est écrit à part, mais par le même auteur et souvent avec les mêmes hypothèses : il ne voit pas une hypothèse fausse. La flexion est aussi contrôlée par une autre méthode, l'équilibre par tranches de béton. Des valeurs publiées par la validation de code_aster (EDF R&D) complètent ce contrôle, de l'extérieur : flexion, tranchant, section de poteau, dalle posée sur quatre côtés. Elles ne couvrent ni les appuis, ni les fondations, ni l'acier, ni le bois.
 - **Section de poteau : béton en diagramme rectangulaire.** L'Eurocode 2 permet cette simplification. Elle admet 1 à 2,5 % d'effort de plus que le diagramme parabole-rectangle dans les deux cas publiés comparés.
-- **Aucune relecture par un ingénieur.** Trois dossiers de relecture sont prêts : Poutre, Plancher, Dallage (`just relecture`).
+- **Aucune relecture par un ingénieur.** Huit dossiers de relecture sont prêts : Poutre, Plancher, Dallage, et les cinq pages du 30 décembre 2026 (`just relecture`).
 - **Un seul cas réel, partiel.** Un rapport géotechnique, rendu anonyme, donne pour une semelle filante sur marnes une pression limite nette de 1 150 kPa, puis 420 kPa à l'ELS et 680 kPa à l'ELU. La page Portance trouve 417 et 685 : mêmes coefficients de sécurité. Le rapport ne donne pas l'essai de sol : la pression limite elle-même n'est pas contrôlée. Aucun cas réel de plancher ni de poutre.
 
-- **Charges non comptées.** Chaque page en donne la liste (« Charges comptées et non comptées ») : freinage des chariots, vent, séisme, incendie, chocs, fatigue, poussées, travées chargées une sur deux.
+- **Charges non comptées.** Chaque page en donne la liste (« Charges comptées et non comptées ») : freinage des chariots, vent, séisme, incendie, chocs, fatigue, poussées ; et, sauf pour la poutre en acier continue, travées chargées une sur deux.
 - **Chariots sur dallage.** Les majorations de trafic (1,2 ou 1,4) et de roulage (1,15) viennent du DTU 13.3 de 2005. L'édition de 2021, lue en partie sur une copie non officielle, garde 1,15 ; son tableau des majorations de trafic n'a pas pu être lu. L'essieu est vérifié seul, sans stockage voisin.
+
+- **Cinq pages récentes** (30 décembre 2026) : Plancher complet, Tenue au feu, Poutre continue, Assemblages, Arc et voûte. Elles sont comparées au second programme et à quelques valeurs faites à la main, mais à aucun logiciel ni cas réel. Les guides PDF ne les expliquent pas encore.
+- **Assemblages : coefficient 1,27** sur le plat coupé d'un bout de poutre. Il est écrit de mémoire, faute du texte d'origine.
 
 ## Corrigés le 28 décembre 2026
 

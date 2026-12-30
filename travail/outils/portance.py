@@ -1,6 +1,6 @@
 """portance.py — portance du sol sous les semelles, les massifs, les murs et le dallage (méthode pressiométrique de la
-NF P94-261, lue dans le guide Cerema de décembre 2015). Écrit travail/guide/donnees/portance.json.
-À lancer après « just mezzanine », « just poteaux » et « just etats-ac ».
+NF P94-261, lue dans le guide Cerema de décembre 2015). Écrit travail/guide_calcul_plancher/donnees/portance.json.
+Lancement : just calculs, qui respecte l'ordre (mezzanine, poteaux et etats_ac d'abord).
 
     python travail/outils/portance.py
 """
@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-DON = Path(__file__).resolve().parents[1] / "guide" / "donnees"
+DON = Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees"
 lire = lambda n: json.loads((DON / n).read_text(encoding="utf-8"))
 J, MZ, PT, AC = lire("fil_rouge.json"), lire("mezzanine.json"), lire("poteaux.json"), lire("etats_ac.json")
 A, MA, ST, ET, MU = J["A"], J["machine"], J["stockage"], MZ["etai"], AC["C"]["mur"]

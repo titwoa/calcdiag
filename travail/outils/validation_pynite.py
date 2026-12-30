@@ -16,7 +16,7 @@ from pathlib import Path
 
 from Pynite import FEModel3D
 
-DONNEES = Path(__file__).resolve().parents[1] / "guide" / "donnees"
+DONNEES = Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees"
 A = json.loads((DONNEES / "fil_rouge.json").read_text(encoding="utf-8"))["A"]
 MACHINE = json.loads((DONNEES / "fil_rouge.json").read_text(encoding="utf-8"))["machine"]
 H, K, PANNEAU = A["H"], A["KDeq"], A["panneau"]

@@ -77,13 +77,13 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
 // ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
 {
   const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
-  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur", "linteau"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
+  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur", "linteau", "plancherbois", "feu", "continue", "assemblage", "arc"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
   for (const [id, faire] of Object.entries(pages)) {
     const { o, C } = sansPage(x => faire({ ...x, autres: pages }));
     for (const mode of o.modes || [""]) {
       const S = etatDe(vide(), id, o); S.mode = mode; o.surMode?.(S.E, mode); Object.assign(C, S.choix); const V = o.evaluer(S.E, mode); T[`${id}${mode && ", " + mode}`] = Object.fromEntries(V.map(v => [v.id, [+v.taux.toPrecision(8), v.etat || ""]]));
       const M = await import(`../src/calcul/moteur-${{ profile: "acier", solive: "bois", descente: "ouvrage" }[id] || id}.js`); if (!M.admissible || !o.entrees || ["solive", "profile", "dallage", "longrine"].includes(id)) continue;
-      const I = o.entrees(S.E, mode), adm = M.admissible(I), val = (adm.tout || adm).val, cle = { linteau: { repartie: "q", ponctuelle: "PQ" }, poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
+      const I = o.entrees(S.E, mode), adm = M.admissible(I); if (!adm) continue; const val = (adm.tout || adm).val, cle = { plancherbois: { "": "q" }, continue: { "": "q" }, feu: { bois: "q" }, arc: { repartie: "q" }, linteau: { repartie: "q", ponctuelle: "PQ" }, poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
       if (val > 0) { const t = k => Math.max(...M.verifier(I.P?.Q >= 0 ? { ...I, P: { ...I.P, Q: val * k } } : { ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
     }
   }

@@ -24,7 +24,7 @@ Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/
 
 ## Les guides en PDF
 
-`just publier` copie les deux guides dans `public/guides/` à la fin de la publication ; `just web` refait la copie. Leur liste est dans `textes/0-site.md` (`documents:`). Tout lien vers un guide porte la classe `pdf`, qui affiche l'icône.
+`just publier` et `just note-diagnostic` copient les deux guides et la note dans `public/guides/` ; `just web` refait la copie. Leur liste est dans `textes/0-site.md` (`documents:`). Tout lien vers un guide porte la classe `pdf`, qui affiche l'icône. La page Livrables les décrit, avec les classeurs : `textes/0-livrables.md`.
 
 ## Valeurs communes, doutes et relevé
 
@@ -86,4 +86,4 @@ GitHub place les dépôts d'un compte sous le domaine de son site principal, cel
 
 `.github/workflows/verifier.yml` construit aussi le site pour chaque Pull Request, sans le publier. Le dépôt affiché sur le site se règle sous « avis », dans `textes/0-site.md`.
 
-Le dépôt Git est le dossier `guide-planchers/` entier : tout ce qu'il contient, sauf ce que cite `.gitignore`, sera public une fois envoyé. Il contient aussi les images de tiers des guides et `travail/diagnostic/DE/`. Avant d'ajouter un fichier, vérifier qu'il ne contient pas de donnée de client.
+Le dépôt Git est le dossier `calcdiag/` entier : tout ce qu'il contient, sauf ce que cite `.gitignore`, sera public une fois envoyé. Il contient aussi les images de tiers des guides et `travail/note_theme_diagnostic/DE/`. Avant d'ajouter un fichier, vérifier qu'il ne contient pas de donnée de client.

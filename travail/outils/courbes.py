@@ -1,12 +1,12 @@
 """courbes.py — courbes de sensibilité du guide, tracées avec matplotlib (SVG) à partir du programme de calcul.
 
 Chaque courbe refait le calcul du guide (calculs.py) en faisant varier un seul paramètre autour du cas fil rouge
-(données : travail/guide/donnees/fil_rouge.json) ; aucune valeur n'est saisie à la main.
+(données : travail/guide_calcul_plancher/donnees/fil_rouge.json) ; aucune valeur n'est saisie à la main.
 Mise en forme (méthode « dataviz ») : trois séries au plus par graphique (bleu, orange, aqua, palette validée),
 traits de 1,5 pt, étiquettes directes en bout de courbe et légende, grille horizontale discrète, texte en
 Atkinson Hyperlegible comme le corps du guide.
 
-    python travail/outils/courbes.py   → travail/guide/images/courbes/<nom>.svg
+    python travail/outils/courbes.py   → travail/guide_calcul_plancher/images/courbes/<nom>.svg
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ import calculs as C  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-DOSSIER = RACINE / "guide" / "images" / "courbes"
-D = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+DOSSIER = RACINE / "guide_calcul_plancher" / "images" / "courbes"
+D = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
 
 SERIES = ["#257de0", "#f47230", "#00b894"]          # emplacements 1 à 3 de la palette validée
 TEXTE, TEXTE2, GRILLE, LIMITE = "#191919", "#666666", "#e4e4e4", "#8a8a8a"
@@ -39,7 +39,7 @@ plt.rcParams.update({
     "xtick.color": TEXTE2, "ytick.color": TEXTE2, "xtick.major.size": 0, "ytick.major.size": 0,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRILLE, "grid.linewidth": 0.6,
-    "legend.frameon": False, "svg.fonttype": "path", "axes.formatter.use_locale": False,
+    "legend.frameon": False, "svg.fonttype": "path", "svg.hashsalt": "calcdiag", "axes.formatter.use_locale": False,
 })
 
 
@@ -58,7 +58,7 @@ def nb(x, d=1):
 
 def enregistrer(fig, nom):
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    fig.savefig(DOSSIER / f"{nom}.svg", bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(DOSSIER / f"{nom}.svg", bbox_inches="tight", pad_inches=0.05, metadata={"Date": None})
     plt.close(fig)
     print(f"  {nom}.svg")
 
@@ -173,7 +173,7 @@ def repartiteur():
 
 
 # ---- Mezzanine : moments de la poutre dans les trois états, fenêtre du vérin, incertitudes ------------------------
-MZ = json.loads((RACINE / "guide" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
+MZ = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
 
 
 def mezz_moments():

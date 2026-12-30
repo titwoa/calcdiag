@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où poser une charge sur le dallage — carte des joints</title>
+<style>
+  :root { --texte:#1d1d1d; --discret:#666; --trait:#c9c9c9; --accent:#2e7d5b; --rouge:#b52a2a; --zone:#f6b2b2; --fond:#fafaf8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; color: var(--texte); background: var(--fond); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-family: Jost, "Segoe UI", sans-serif; font-weight: 600; font-size: 1.55rem; margin: 0 0 4px; }
+  .sous { color: var(--discret); margin: 0 0 18px; font-size: .95rem; }
+  .commandes { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; padding: 12px 16px; background: #fff;
+               border: 1px solid var(--trait); border-radius: 6px; margin-bottom: 14px; }
+  .commandes label { font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+  input[type=range] { width: 220px; accent-color: var(--accent); }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+  .q { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.2em; display: inline-block; }
+  .carte { background: #fff; border: 1px solid var(--trait); border-radius: 6px; padding: 10px; }
+  #plan { width: 100%; height: auto; display: block; cursor: crosshair; }
+  .legende svg { flex: none; }
+  .etat { margin-top: 12px; padding: 10px 14px; border-radius: 6px; background: #fff; border: 1px solid var(--trait); min-height: 3.2em; font-size: .95rem; }
+  .etat b.ok { color: var(--accent); } .etat b.non { color: var(--rouge); }
+  .legende { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: .88rem; color: var(--discret); }
+  .legende span { display: inline-flex; align-items: center; gap: 7px; }
+  .tableau { margin-top: 18px; border-collapse: collapse; font-size: .9rem; background: #fff; }
+  .tableau th, .tableau td { border-bottom: 1px solid #e6e6e6; padding: 5px 12px; text-align: right; font-variant-numeric: tabular-nums; }
+  .tableau th:first-child, .tableau td:first-child { text-align: left; }
+  .tableau thead th { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--discret); }
+  .note { color: var(--discret); font-size: .85rem; margin-top: 16px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Où poser une charge sur le dallage</h1>
+  <p class="sous">Dallage de <span id="dim"></span>, joints selon le DTU 13.3 (2005), article 5.6. Fil rouge du guide : forage <span id="forage"></span>, H = <span id="H"></span> m, D<sub>eq</sub> = <span id="Deq"></span> m.</p>
+
+  <div class="commandes">
+    <label for="q">Charge d'un pied <input id="q" type="range" min="5" max="60" step="1" value="30"> <span class="q" id="qv"></span></label>
+    <label><input id="ca" type="checkbox"> Arrêts de coulage conjugués (goujons, clavetage)</label>
+    <label><input id="cr" type="checkbox" checked> Joints sciés conjugués (treillis continu)</label>
+  </div>
+
+  <div class="carte"><svg id="plan" role="img" aria-label="Plan du dallage avec les zones où l'axe d'un pied est interdit"></svg></div>
+  <div class="etat" id="etat" aria-live="polite">Survolez le plan : la page indique si l'axe d'un pied peut se trouver à cet endroit.</div>
+
+  <div class="legende">
+    <span><svg width="26" height="12"><rect width="26" height="12" fill="var(--zone)"/></svg>axe du pied interdit</span>
+    <span><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#1d1d1d" stroke-width="3"/></svg>arrêt de coulage</span>
+    <span><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#555" stroke-width="1.2" stroke-dasharray="5 3"/></svg>joint de retrait scié</span>
+    <span><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#1d1d1d" stroke-width="1.5"/></svg>bord, joint d'isolement (non conjugué)</span>
+  </div>
+
+  <table class="tableau" aria-label="Distances interdites pour la charge choisie">
+    <thead><tr><th>Position</th><th style="text-transform:none">ω</th><th>Distance interdite</th></tr></thead>
+    <tbody id="tab"></tbody>
+  </table>
+
+  <p class="note">Distances calculées par le programme du guide (DTU 13.3, annexe C : charges d'angle et de bord, C.3.2.2 et C.3.2.3), pour une platine dont l'axe est à la distance indiquée du joint ou du sommet de l'angle, et pour une seule charge à la fois : plusieurs pieds proches se cumulent et demandent le calcul complet du guide. Un taux au centre supérieur à 1 interdit tout le dallage. Hypothèses et limites : voir le guide, partie 3.</p>
+</main>
+<script>
+const D = {"cal": {"X": 35.0, "Y": 15.0, "lmax": 6.0, "nx": 6, "ny": 3, "px": 5.833333, "py": 5.0, "rapport": 1.166667}, "tx": ["P", "R", "A", "R", "A", "R", "P"], "ty": ["P", "A", "A", "P"], "Lsa": 0.886225, "Lsb": 0.886225, "H": 0.158, "Deq": 2.778425, "slim": 1.795475, "forage": "F2", "table": [{"Q": 5, "centre": 0.08366382795000961, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 6, "centre": 0.10039659354001153, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 7, "centre": 0.11712935913001345, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 8, "centre": 0.13386212472001538, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 9, "centre": 0.1505948903100173, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 10, "centre": 0.16732765590001922, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 11, "centre": 0.18406042149002114, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 12, "centre": 0.20079318708002306, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 13, "centre": 0.217525952670025, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 14, "centre": 0.2342587182600269, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 15, "centre": 0.25099148385002884, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.0035008270460555532}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 16, "centre": 0.26772424944003076, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.058671087855677054}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 17, "centre": 0.2844570150300327, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0, "aucun": 0.10735072974651959}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 18, "centre": 0.3011897806200346, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.020809144162799442, "aucun": 0.15062152253837954}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 19, "centre": 0.31792254621003657, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.0663573471015994, "aucun": 0.18933749503635966}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 20, "centre": 0.33465531180003844, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.1073507297465195, "aucun": 0.2241818702845416}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 21, "centre": 0.35138807739004035, "angles": {"3 angles": 0.0, "2 angles": 0.0, "1 angle": 0.14443998071097094, "aucun": 0.2557077336043253}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 22, "centre": 0.3681208429800423, "angles": {"3 angles": 0.0, "2 angles": 0.02642872764226182, "1 angle": 0.17815748158774497, "aucun": 0.2843676093495833}, "bords": {"conjugué": 0.0, "non conjugué": 0.0}}, {"Q": 23, "centre": 0.38485360857004425, "angles": {"3 angles": 0.0, "2 angles": 0.06381117426651128, "1 angle": 0.20894302586653865, "aucun": 0.31053532198655803}, "bords": {"conjugué": 0.0, "non conjugué": 0.0026260355430797284}}, {"Q": 24, "centre": 0.4015863741600461, "angles": {"3 angles": 0.0, "2 angles": 0.09807841700540658, "1 angle": 0.23716310812209948, "aucun": 0.33452239190378474}, "bords": {"conjugué": 0.0, "non conjugué": 0.039442659062118066}}, {"Q": 25, "centre": 0.4183191397500481, "angles": {"3 angles": 0.0, "2 angles": 0.1296042803251904, "1 angle": 0.2631255837972156, "aucun": 0.35659049622763334}, "bords": {"conjugué": 0.0, "non conjugué": 0.07331395269963331}}, {"Q": 26, "centre": 0.43505190534005, "angles": {"3 angles": 0.0, "2 angles": 0.1587050772357599, "1 angle": 0.28709094595886103, "aucun": 0.376961054065032}, "bords": {"conjugué": 0.0, "non conjugué": 0.10457976221118591}}, {"Q": 27, "centre": 0.4517846709300519, "angles": {"3 angles": 0.0, "2 angles": 0.18565025956036146, "1 angle": 0.3092810961085329, "aucun": 0.39582268169225304}, "bords": {"conjugué": 0.0, "non conjugué": 0.13352958583299387}}, {"Q": 28, "centre": 0.4685174365200538, "angles": {"3 angles": 0.0, "2 angles": 0.21067078600463426, "1 angle": 0.32988623553322816, "aucun": 0.413337050203244}, "bords": {"conjugué": 0.0, "non conjugué": 0.1604115649103869}}, {"Q": 29, "centre": 0.4852502021100557, "angles": {"3 angles": 0.0, "2 angles": 0.2339657589010261, "1 angle": 0.3490703308596686, "aucun": 0.4296435312307183}, "bords": {"conjugué": 0.0, "non conjugué": 0.18543961439623563}}, {"Q": 30, "centre": 0.5019829677000577, "angles": {"3 angles": 0.0035008270460555532, "2 angles": 0.2557077336043253, "1 angle": 0.36697548649767964, "aucun": 0.4448629135230278}, "bords": {"conjugué": 0.0, "non conjugué": 0.20879912724969446}}, {"Q": 31, "centre": 0.5187157332900596, "angles": {"3 angles": 0.03197580036715052, "2 angles": 0.27604700026225026, "1 angle": 0.38372547080420605, "aucun": 0.4591004001835753}, "bords": {"conjugué": 0.0, "non conjugué": 0.23065157475776882}}, {"Q": 32, "centre": 0.5354484988800615, "angles": {"3 angles": 0.058671087855677054, "2 angles": 0.2951150627540549, "1 angle": 0.39942858109157464, "aucun": 0.47244804392783857}, "bords": {"conjugué": 0.0, "non conjugué": 0.2511382442965885}}, {"Q": 33, "centre": 0.5521812644700634, "angles": {"3 angles": 0.08374847913277776, "2 angles": 0.31302748509484113, "1 angle": 0.41417998772516323, "aucun": 0.4849867395663889}, "bords": {"conjugué": 0.0, "non conjugué": 0.27038329749972223}}, {"Q": 34, "centre": 0.5689140300600654, "angles": {"3 angles": 0.10735072974651959, "2 angles": 0.32988623553322816, "1 angle": 0.42806366455677614, "aucun": 0.49678786487325977}, "bords": {"conjugué": 0.0, "non conjugué": 0.2884962887497304}}, {"Q": 35, "centre": 0.5856467956500673, "angles": {"3 angles": 0.1296042803251904, "2 angles": 0.3457816288037074, "1 angle": 0.4411539884265825, "aucun": 0.5079146401625952}, "bords": {"conjugué": 0.0, "non conjugué": 0.3055742519283095}}, {"Q": 36, "centre": 0.6023795612400692, "angles": {"3 angles": 0.15062152253837954, "2 angles": 0.3607939446702711, "1 angle": 0.4535170720813997, "aucun": 0.5184232612691897}, "bords": {"conjugué": 0.0, "non conjugué": 0.3217034393747453}}, {"Q": 37, "centre": 0.6191123268300711, "angles": {"3 angles": 0.17050269760490988, "2 angles": 0.37499478400350705, "1 angle": 0.4652118809440646, "aucun": 0.5283638488024549}, "bords": {"conjugué": 0.0, "non conjugué": 0.3369607788511036}}, {"Q": 38, "centre": 0.6358450924200731, "angles": {"3 angles": 0.18933749503635966, "2 angles": 0.3884482107402568, "1 angle": 0.4762911735507997, "aucun": 0.5377812475181798}, "bords": {"conjugué": 0.0, "non conjugué": 0.35141510046028507}}, {"Q": 39, "centre": 0.652577858010075, "angles": {"3 angles": 0.20720640542004273, "2 angles": 0.4012117181571733, "1 angle": 0.48680229730590735, "aucun": 0.5467157027100213}, "bords": {"conjugué": 0.0, "non conjugué": 0.36512817480745724}}, {"Q": 40, "centre": 0.6693106236000769, "angles": {"3 angles": 0.2241818702845416, "2 angles": 0.413337050203244, "1 angle": 0.49678786487325977, "aucun": 0.5552034351422708}, "bords": {"conjugué": 0.0, "non conjugué": 0.37815559543727084}}, {"Q": 41, "centre": 0.6860433891900788, "angles": {"3 angles": 0.2403292636922358, "2 angles": 0.42487090263731125, "1 angle": 0.506286331583668, "aucun": 0.5632771318461179}, "bords": {"conjugué": 0.0, "non conjugué": 0.39054753213392274}}, {"Q": 42, "centre": 0.7027761547800807, "angles": {"3 angles": 0.2557077336043253, "2 angles": 0.4358555240030895, "1 angle": 0.5153324903554855, "aucun": 0.5709663668021626}, "bords": {"conjugué": 0.0, "non conjugué": 0.4023493766069246}}, {"Q": 43, "centre": 0.7195089203700826, "angles": {"3 angles": 0.27037092584608524, "2 angles": 0.44632923274720365, "1 angle": 0.5239578975565207, "aucun": 0.5782979629230426}, "bords": {"conjugué": 0.0, "non conjugué": 0.41360229808118215}}, {"Q": 44, "centre": 0.7362416859600845, "angles": {"3 angles": 0.2843676093495833, "2 angles": 0.4563268638211309, "1 angle": 0.5321912407938725, "aucun": 0.5852963046747917}, "bords": {"conjugué": 0.0, "non conjugué": 0.4243437231247916}}, {"Q": 45, "centre": 0.7529744515500866, "angles": {"3 angles": 0.29774221803070366, "2 angles": 0.4658801557362169, "1 angle": 0.5400586576651197, "aucun": 0.5919836090153517}, "bords": {"conjugué": 0.0, "non conjugué": 0.43460775149979636}}, {"Q": 46, "centre": 0.7697072171400885, "angles": {"3 angles": 0.31053532198655803, "2 angles": 0.47501808713325566, "1 angle": 0.5475840129332693, "aucun": 0.598380160993279}, "bords": {"conjugué": 0.0026260355430797284, "non conjugué": 0.4444255177715398}}, {"Q": 47, "centre": 0.7864399827300903, "angles": {"3 angles": 0.3227840385400354, "2 angles": 0.4837671703857395, "1 angle": 0.5547891403176678, "aucun": 0.6045045192700177}, "bords": {"conjugué": 0.021426013510248226, "non conjugué": 0.4538255067551241}}, {"Q": 48, "centre": 0.8031727483200922, "angles": {"3 angles": 0.33452239190378474, "2 angles": 0.4921517085027033, "1 angle": 0.5616940540610497, "aucun": 0.6103736959518924}, "bords": {"conjugué": 0.039442659062118066, "non conjugué": 0.462833829531059}}, {"Q": 49, "centre": 0.8199055139100943, "angles": {"3 angles": 0.34578162880370744, "2 angles": 0.5001940205740767, "1 angle": 0.5683171345904161, "aucun": 0.6160033144018537}, "bords": {"conjugué": 0.05672393132615645, "non conjugué": 0.4714744656630782}}, {"Q": 50, "centre": 0.8366382795000962, "angles": {"3 angles": 0.35659049622763334, "2 angles": 0.5079146401625952, "1 angle": 0.5746752918986078, "aucun": 0.6214077481138166}, "bords": {"conjugué": 0.07331395269963331, "non conjugué": 0.47976947634981665}}, {"Q": 51, "centre": 0.8533710450900981, "angles": {"3 angles": 0.36697548649767975, "2 angles": 0.5153324903554855, "1 angle": 0.5807841097045174, "aucun": 0.6266002432488399}, "bords": {"conjugué": 0.0892533849996405, "non conjugué": 0.48773919249982023}}, {"Q": 52, "centre": 0.8701038106801, "angles": {"3 angles": 0.376961054065032, "2 angles": 0.52246503861788, "1 angle": 0.5866579729794305, "aucun": 0.631593027032516}, "bords": {"conjugué": 0.10457976221118591, "non conjugué": 0.495402381105593}}, {"Q": 53, "centre": 0.8868365762701019, "angles": {"3 angles": 0.3865698077619181, "2 angles": 0.5293284341156558, "1 angle": 0.5923101810364224, "aucun": 0.636397403880959}, "bords": {"conjugué": 0.11932778556569182, "non conjugué": 0.5027763927828459}}, {"Q": 54, "centre": 0.9035693418601038, "angles": {"3 angles": 0.39582268169225304, "2 angles": 0.5359376297801807, "1 angle": 0.5977530480542664, "aucun": 0.6410238408461265}, "bords": {"conjugué": 0.13352958583299387, "non conjugué": 0.509877292916497}}, {"Q": 55, "centre": 0.9203021074501058, "angles": {"3 angles": 0.4047390874796666, "2 angles": 0.5423064910569046, "1 angle": 0.6029979926350979, "aucun": 0.6454820437398333}, "bords": {"conjugué": 0.14721495699966664, "non conjugué": 0.5167199784998333}}, {"Q": 56, "centre": 0.9370348730401076, "angles": {"3 angles": 0.413337050203244, "2 angles": 0.5484478930023171, "1 angle": 0.6080556177666141, "aucun": 0.649781025101622}, "bords": {"conjugué": 0.1604115649103869, "non conjugué": 0.5233182824551934}}, {"Q": 57, "centre": 0.9537676386301095, "angles": {"3 angles": 0.42163333002423975, "2 angles": 0.5543738071601712, "1 angle": 0.6129357823671998, "aucun": 0.6539291650121198}, "bords": {"conjugué": 0.17314513394704675, "non conjugué": 0.5296850669735234}}, {"Q": 58, "centre": 0.9705004042201114, "angles": {"3 angles": 0.4296435312307183, "2 angles": 0.560095379450513, "1 angle": 0.6176476654298343, "aucun": 0.6579342656153592}, "bords": {"conjugué": 0.18543961439623563, "non conjugué": 0.5358323071981178}}, {"Q": 59, "centre": 0.9872331698101133, "angles": {"3 angles": 0.4373822001929096, "2 angles": 0.5656230001377925, "1 angle": 0.622199823642888, "aucun": 0.6618036000964548}, "bords": {"conjugué": 0.19731733279629945, "non conjugué": 0.5417711663981497}}, {"Q": 60, "centre": 1.0039659354001154, "angles": {"3 angles": 0.4448629135230278, "2 angles": 0.5709663668021626, "1 angle": 0.6266002432488398, "aucun": 0.6655439567615139}, "bords": {"conjugué": 0.20879912724969446, "non conjugué": 0.5475120636248472}}]};
+const $ = id => document.getElementById(id);
+const fr = (v, d = 2) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+$("dim").textContent = `${fr(D.cal.X, 0)} m × ${fr(D.cal.Y, 0)} m`;
+$("forage").textContent = D.forage; $("H").textContent = fr(D.H, 3); $("Deq").textContent = fr(D.Deq, 2);
+
+const PX = 30, M = 24;                      // pixels par mètre, marge
+const W = D.cal.X * PX + 2 * M, Hh = D.cal.Y * PX + 2 * M;
+const svg = $("plan");
+svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+const xs = [...Array(D.cal.nx + 1).keys()].map(i => i * D.cal.px);
+const ys = [...Array(D.cal.ny + 1).keys()].map(j => j * D.cal.py);
+const X = x => M + x * PX, Y = y => M + (D.cal.Y - y) * PX;
+
+function distances(q) {                     // interpolation linéaire dans la table du programme
+  const t = D.table, i = Math.max(0, Math.min(t.length - 2, Math.floor(q - t[0].Q)));
+  const a = t[i], b = t[i + 1], u = (q - a.Q) / (b.Q - a.Q);
+  const mix = (o1, o2) => Object.fromEntries(Object.keys(o1).map(k => [k, o1[k] + u * (o2[k] - o1[k])]));
+  return { centre: a.centre + u * (b.centre - a.centre), angles: mix(a.angles, b.angles), bords: mix(a.bords, b.bords) };
+}
+function conj(type) { return type === "R" ? $("cr").checked : type === "A" ? $("ca").checked : false; }
+function cleAngle(v, h) { const n = (+v) + (+h) + (+(v && h)); return { 3: "3 angles", 2: "2 angles", 1: "1 angle", 0: "aucun" }[n]; }
+const OMEGA = { "3 angles": "0,5", "2 angles": "0,3", "1 angle": "0,15", "aucun": "0" };
+
+function el(nom, att) { const e = document.createElementNS("http://www.w3.org/2000/svg", nom); for (const k in att) e.setAttribute(k, att[k]); return e; }
+
+function dessiner() {
+  const q = +$("q").value; $("qv").textContent = `${q} kN`;
+  const d = distances(q);
+  svg.replaceChildren();
+  svg.append(el("rect", { x: X(0), y: Y(D.cal.Y), width: D.cal.X * PX, height: D.cal.Y * PX, fill: d.centre > 1 ? "var(--zone)" : "#fff" }));
+  const g = el("g", { fill: "var(--zone)" }); svg.append(g);
+  if (d.centre <= 1) {
+    for (let i = 0; i < D.cal.nx; i++) for (let j = 0; j < D.cal.ny; j++) {
+      const xa = xs[i], xb = xs[i + 1], ya = ys[j], yb = ys[j + 1];
+      const bandes = [[D.tx[i], (w) => [xa, ya, w, yb - ya]], [D.tx[i + 1], (w) => [xb - w, ya, w, yb - ya]],
+                      [D.ty[j], (w) => [xa, ya, xb - xa, w]], [D.ty[j + 1], (w) => [xa, yb - w, xb - xa, w]]];
+      for (const [t, f] of bandes) {
+        const w = d.bords[conj(t) ? "conjugué" : "non conjugué"];
+        if (w > 1e-4) { const [x, y, l, h] = f(w); g.append(el("rect", { x: X(x), y: Y(y + h), width: l * PX, height: h * PX })); }
+      }
+      for (const [cx, cy, sx, sy, kv, kh] of [[xa, ya, 1, 1, i, j], [xb, ya, -1, 1, i + 1, j], [xa, yb, 1, -1, i, j + 1], [xb, yb, -1, -1, i + 1, j + 1]]) {
+        const r = d.angles[cleAngle(conj(D.tx[kv]), conj(D.ty[kh]))];
+        if (r > 1e-4) {
+          const p0 = [X(cx), Y(cy)], p1 = [X(cx + sx * r), Y(cy)], p2 = [X(cx), Y(cy + sy * r)];
+          const balayage = (sx * sy > 0) ? 0 : 1;
+          g.append(el("path", { d: `M${p0} L${p1} A${r * PX},${r * PX} 0 0 ${balayage} ${p2} Z` }));
+        }
+      }
+    }
+  }
+  const traits = el("g", {}); svg.append(traits);
+  const style = t => t === "A" ? { stroke: "#1d1d1d", "stroke-width": 3 } : t === "R" ? { stroke: "#555", "stroke-width": 1.2, "stroke-dasharray": "5 3" } : { stroke: "#1d1d1d", "stroke-width": 1.5 };
+  xs.forEach((x, i) => traits.append(el("line", { x1: X(x), y1: Y(0), x2: X(x), y2: Y(D.cal.Y), ...style(D.tx[i]) })));
+  ys.forEach((y, j) => traits.append(el("line", { x1: X(0), y1: Y(y), x2: X(D.cal.X), y2: Y(y), ...style(D.ty[j]) })));
+  const cotes = el("g", { "font-size": 11, fill: "#666", "text-anchor": "middle" }); svg.append(cotes);
+  const t1 = el("text", { x: X(D.cal.X / 2), y: Hh - 6 }); t1.textContent = `X = ${fr(D.cal.X, 0)} m ; panneaux de ${fr(D.cal.px)} × ${fr(D.cal.py)} m`; cotes.append(t1);
+  const t2 = el("text", { x: 12, y: Y(D.cal.Y / 2), transform: `rotate(-90 12 ${Y(D.cal.Y / 2)})` }); t2.textContent = `Y = ${fr(D.cal.Y, 0)} m`; cotes.append(t2);
+  const curseur = el("circle", { id: "curseur", r: 4, fill: "none", stroke: "#1d1d1d", "stroke-width": 1.5, visibility: "hidden" }); svg.append(curseur);
+
+  const lignes = [["Centre d'un panneau (taux)", "", fr(d.centre, 2)]];
+  for (const k of ["3 angles", "2 angles", "1 angle", "aucun"]) lignes.push([`Angle, ${k === "aucun" ? "aucun angle conjugué" : k + " conjugué" + (k === "1 angle" ? "" : "s")}`, OMEGA[k], d.angles[k] > 1e-4 ? `${fr(d.angles[k] * 100, 0)} cm` : "—"]);
+  lignes.push(["Bord d'un joint conjugué", "0,5", d.bords["conjugué"] > 1e-4 ? `${fr(d.bords["conjugué"] * 100, 0)} cm` : "—"]);
+  lignes.push(["Bord non conjugué (arrêt lisse, mur)", "0", d.bords["non conjugué"] > 1e-4 ? `${fr(d.bords["non conjugué"] * 100, 0)} cm` : "—"]);
+  $("tab").replaceChildren(...lignes.map(l => { const tr = document.createElement("tr"); l.forEach(c => { const td = document.createElement("td"); td.textContent = c; tr.append(td); }); return tr; }));
+  return d;
+}
+
+let dCourant = dessiner();
+for (const id of ["q", "ca", "cr"]) $(id).addEventListener("input", () => { dCourant = dessiner(); });
+
+svg.addEventListener("mousemove", ev => {
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const x = (p.x - M) / PX, y = D.cal.Y - (p.y - M) / PX;
+  const c = $("curseur");
+  if (x < 0 || y < 0 || x > D.cal.X || y > D.cal.Y) { c.setAttribute("visibility", "hidden"); return; }
+  c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("visibility", "visible");
+  const d = dCourant;
+  const i = Math.min(D.cal.nx - 1, Math.floor(x / D.cal.px)), j = Math.min(D.cal.ny - 1, Math.floor(y / D.cal.py));
+  const dx = [x - xs[i], xs[i + 1] - x], dy = [y - ys[j], ys[j + 1] - y];
+  const tvx = [D.tx[i], D.tx[i + 1]], thy = [D.ty[j], D.ty[j + 1]];
+  let raison = null;
+  if (d.centre > 1) raison = `taux ${fr(d.centre)} même au centre d'un panneau`;
+  for (let a = 0; a < 2 && !raison; a++) for (let b = 0; b < 2 && !raison; b++) {
+    const k = cleAngle(conj(tvx[a]), conj(thy[b])), r = d.angles[k];
+    if (Math.hypot(dx[a], dy[b]) < r) raison = `angle (${k === "aucun" ? "aucun angle conjugué" : k + " conjugué" + (k === "1 angle" ? "" : "s")}) : ${fr(Math.hypot(dx[a], dy[b]) * 100, 0)} cm du sommet, ${fr(r * 100, 0)} cm exigés`;
+  }
+  const bords = [[dx[0], tvx[0]], [dx[1], tvx[1]], [dy[0], thy[0]], [dy[1], thy[1]]];
+  for (const [dist, t] of bords) {
+    if (raison) break;
+    const w = d.bords[conj(t) ? "conjugué" : "non conjugué"];
+    if (dist < w) raison = `bord ${t === "A" ? "d'un arrêt de coulage" : t === "R" ? "d'un joint scié" : "du dallage"}${conj(t) ? " conjugué" : " non conjugué"} : ${fr(dist * 100, 0)} cm, ${fr(w * 100, 0)} cm exigés`;
+  }
+  $("etat").innerHTML = `x = ${fr(x)} m, y = ${fr(y)} m : ` + (raison ? `<b class="non">interdit</b> — ${raison}.` : `<b class="ok">possible</b> pour un pied isolé de ${$("q").value} kN.`);
+});
+svg.addEventListener("mouseleave", () => $("curseur").setAttribute("visibility", "hidden"));
+</script>
+</body>
+</html>

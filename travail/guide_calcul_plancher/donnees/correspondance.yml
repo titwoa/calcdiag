@@ -1,0 +1,176 @@
+# Table de correspondance entre le site, les guides, les classeurs et les programmes.
+# Contrôlée par travail/outils/correspondance.py, à la fin de « just web ». Mode d'emploi : README, « Garder le site et les guides d'accord ».
+#
+# regles : une entrée par règle de web/textes/0-regles.md, sous le même identifiant.
+#   guide     étiquettes du guide (formule eq-…, fiche f-…, section ch-…) ; liste vide : dire pourquoi dans « sans »
+#   site      fichier:fonction, dans web/src/calcul/          python    fichier:fonction, dans travail/outils/
+#   classeurs planchers = Verification_planchers.xlsx, le classeur des guides ; les autres sont ceux du site
+
+regles:
+  poids-volumiques: { guide: [], sans: "valeur rappelée dans chaque calcul", site: [moteur-poutre.js:verifier, moteur-acier.js:verifier], python: [calculs.py:POIDS_BETON], classeurs: [planchers, poutre-beton, poteau-semelle, semelle-filante] }
+  combinaisons: { guide: [ch-els-elu, eq-db-qadm], site: [moteur.js:GG, moteur.js:GQ], python: [calculs.py:GAMMA_G, calculs.py:GAMMA_Q], classeurs: [planchers, poutre-beton, linteau-beton, mur-maconnerie, poteau-semelle, semelle-filante] }
+  chariots: { guide: [ch-comp-chariots], site: [moteur-usage.js:CHARIOT, moteur-dallage.js:chariot], python: [complements.py:centre], classeurs: [planchers] }
+  charge-ponctuelle: { guide: [f-db-cohabitation, ch-comp-chariots], site: [moteur-usage.js:resume], python: [controle_plancher.py:controler], classeurs: [] }
+  statique: { guide: [ch-comp-descente], site: [moteur.js:momentEn, moteur.js:appuis], python: [calculs.py:moment_max_poutre_isostatique], classeurs: [planchers, poutre-beton] }
+  murs-diffusion: { guide: [ch-pp-murs], site: [moteur.js:hauteurDiffusion, moteur.js:etalee], python: [etats_ac.py:etat_mur], classeurs: [planchers, semelle-filante] }
+  ec2-materiaux: { guide: [f-mrd], site: [moteur.js:GC, moteur.js:GS], python: [calculs.py:beton_ec2, calculs.py:acier_ec2], classeurs: [planchers, poutre-beton, linteau-beton, poteau-semelle] }
+  ec2-flexion: { guide: [f-mrd], site: [moteur.js:flexionTe], python: [calculs.py:flexion_te, calculs.py:acier_tendu], classeurs: [planchers, poutre-beton, linteau-beton] }
+  ec2-continuite: { guide: [], sans: "le guide calcule sur appuis simples et le déclare", site: [moteur.js:reprise], python: [controle_web.py:poutre], classeurs: [] }
+  ec2-portee: { guide: [f-beff, eq-mrd], site: [moteur-plancher.js:verifier], python: [calculs.py:largeur_participante], classeurs: [planchers] }
+  ec2-plaque: { guide: [], sans: "le guide calcule la dalle dans un seul sens", site: [moteur-plaque.js:plaque], python: [controle_plancher.py:plaque_df], classeurs: [] }
+  ec4-largeur: { guide: [f-db-conc], site: [moteur-plancher.js:verifier], python: [calculs.py:largeur_charge_concentree, calculs.py:charge_isolee_dalle], classeurs: [planchers] }
+  ec2-tranchant-sans: { guide: [eq-vrdc], site: [moteur.js:tranchantSans, moteur.js:vminEc2, moteur.js:kEc2], python: [calculs.py:effort_tranchant_sans_armatures, calculs.py:vmin_ec2, calculs.py:k_ec2], classeurs: [planchers, linteau-beton] }
+  ec2-tranchant-cadres: { guide: [f-vrd], site: [moteur.js:tranchantCadres], python: [calculs.py:effort_tranchant_cadres], classeurs: [planchers, poutre-beton, linteau-beton] }
+  ec2-ancrage: { guide: [f-db-ancrage], site: [moteur.js:ancrage], python: [complements.py:ancrage], classeurs: [planchers, poutre-beton, linteau-beton] }
+  ec2-poinconnement: { guide: [f-db-conc], site: [moteur.js:poinconnement], python: [calculs.py:poinconnement], classeurs: [planchers, poteau-semelle] }
+  ec2-fleches: { guide: [f-db-els], site: [moteur.js:fluage, moteur.js:retrait, moteur.js:courber, moteur.js:fleches], python: [calculs.py:fluage_final, calculs.py:retrait_final, mezzanine.py:service], classeurs: [planchers, poutre-beton, linteau-beton] }
+  ec2-minimum: { guide: [ch-db-poteaux], site: [moteur-poutre.js:armatures, moteur-plancher.js:armaturesDalle, moteur-poteau.js:armatures], python: [controle_web.py:poutre, controle_web.py:poteau], classeurs: [] }
+  barres-commerce: { guide: [f-treillis], site: [moteur-poutre.js:BARRES, moteur-semelle.js:nappes], python: [investigations.py:main], classeurs: [planchers] }
+  ec2-poteau-compression: { guide: [f-db-poteau], site: [moteur-poteau.js:MRd], python: [poteaux.py:MRd], classeurs: [planchers, poteau-semelle] }
+  ec2-poteau-elancement: { guide: [eq-db-pot-l], site: [moteur-poteau.js:verifier], python: [poteaux.py:poteau], classeurs: [planchers, poteau-semelle] }
+  ec2-poteau-excentricites: { guide: [eq-db-pot-m], site: [moteur-poteau.js:verifier], python: [poteaux.py:poteau], classeurs: [planchers, poteau-semelle] }
+  ec2-poteau-second-ordre: { guide: [], sans: "le poteau du guide reste sous l'élancement limite : pas de second ordre à calculer", site: [moteur-poteau.js:verifier], python: [controle_web.py:poteau], classeurs: [poteau-semelle] }
+  poteau-second-avis: { guide: [], sans: "second avis du site seulement", site: [moteur-poteau.js:verifier], python: [controle_web.py:poteau], classeurs: [] }
+  ec2-encastrement: { guide: [eq-db-pot-m], site: [moteur-ouvrage.js:surPoteau], python: [poteaux.py:poteau], classeurs: [] }
+  ec2-semelle-bielles: { guide: [], sans: "le guide ne vérifie pas les aciers des semelles et le déclare", site: [moteur-semelle.js:verifier, moteur-filante.js:verifier], python: [controle_web.py:semelle, controle_web.py:filante], classeurs: [poteau-semelle, semelle-filante] }
+  ec2-semelle-sans-acier: { guide: [], sans: "le guide ne vérifie pas la semelle elle-même et le déclare", site: [moteur-sol.js:betonSeul], python: [controle_web.py:beton_seul], classeurs: [semelle-filante] }
+  poutrelles-fabricant: { guide: [f-valeurs, f-pp-qadm], site: [moteur-poutrelles.js:verifier], python: [etats_ac.py:nervure], classeurs: [planchers] }
+  poutrelles-fleche: { guide: [f-pp-fleche], site: [moteur-poutrelles.js:retraitDalle, moteur.js:retraitRestant], python: [calculs.py:fleche_retrait_dalle, calculs.py:retrait_a_venir], classeurs: [planchers] }
+  linteau-charge: { guide: [], sans: "les linteaux sont hors du domaine des guides", site: [moteur-linteau.js:charge], python: [controle_linteau.py:linteau], classeurs: [linteau-beton] }
+  ancrage-lisses: { guide: [], sans: "les linteaux sont hors du domaine des guides", site: [moteur-linteau.js:verifier], python: [controle_linteau.py:linteau], classeurs: [linteau-beton] }
+  carbonatation: { guide: [], sans: "les linteaux sont hors du domaine des guides", site: [moteur-linteau.js:carbonatation], python: [controle_linteau.py:linteau], classeurs: [] }
+  sol-portance: { guide: [ch-dal-portance], site: [moteur-sol.js:portance, moteur-sol.js:facteur], python: [portance.py:kp, portance.py:verif], classeurs: [planchers, poteau-semelle, semelle-filante] }
+  sol-excentre: { guide: [], sans: "le guide suppose la charge centrée au pied du mur et le dit", site: [moteur-sol.js:portance, moteur-filante.js:verifier], python: [controle_web.py:filante], classeurs: [semelle-filante] }
+  sol-tassement: { guide: [], sans: "le guide calcule le tassement par couches (fiche « Tassements et désaffleur »), le site par la méthode de Ménard", site: [moteur-sol.js:tassement], python: [controle_web.py:sol], classeurs: [] }
+  dallage-modules: { guide: [f-calage], site: [moteur-dallage.js:support], python: [calculs.py:couches_depuis_panda, calculs.py:module_ecm], classeurs: [planchers, carottes] }
+  dallage-calcul: { guide: [f-deq, f-sigma-lim, f-courante, f-joints], site: [moteur-dallage.js:support, moteur-dallage.js:centre, moteur-dallage.js:bord, moteur-dallage.js:angle, moteur-dallage.js:soulevement], python: [calculs.py:deq_multicouche, calculs.py:centre_multiple, calculs.py:bord, calculs.py:angle, calculs.py:retrait_et_soulevement], classeurs: [planchers, carottes] }
+  ec3-classes: { guide: [], sans: "le guide renvoie aux catalogues de profilés", site: [moteur-acier.js:classer], python: [controle_acier.py:section], classeurs: [] }
+  ec3-flexion: { guide: [ch-pp-renforts], site: [moteur-acier.js:flexion], python: [controle_acier.py:acier], classeurs: [planchers] }
+  ec3-tranchant: { guide: [ch-pp-renforts], site: [moteur-acier.js:verifier], python: [controle_acier.py:acier], classeurs: [planchers] }
+  ec3-deversement: { guide: [], sans: "le guide demande de vérifier le déversement, sans le calculer", site: [moteur-acier.js:mcr, moteur-acier.js:reduction], python: [controle_acier.py:mcr], classeurs: [] }
+  ec3-ame: { guide: [], sans: "propre au site", site: [moteur-acier.js:ame], python: [controle_acier.py:ame], classeurs: [] }
+  ec3-fleches: { guide: [ch-pp-renforts], site: [moteur-acier.js:verifier], python: [controle_acier.py:acier], classeurs: [planchers] }
+  longrine-ressorts: { guide: [ch-pp-renforts], site: [moteur-longrine.js:grille], python: [controle_acier.py:longrine, calculs.py:poutre_sur_ressorts], classeurs: [planchers] }
+  ec6-resistance: { guide: [f-pp-mur], site: [moteur-mur.js:resistance], python: [controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
+  ec6-hauteur: { guide: [ch-pp-murs], site: [moteur-mur.js:verifier], python: [etats_ac.py:phi_milieu, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
+  mur-ecart: { guide: [ch-pp-murs], site: [moteur-mur.js:verifier], python: [etats_ac.py:etat_mur, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
+  ec6-compression: { guide: [f-pp-mur], site: [moteur-mur.js:phiTete, moteur-mur.js:phiMilieu], python: [etats_ac.py:phi_tete, etats_ac.py:phi_milieu], classeurs: [planchers, mur-maconnerie] }
+  ec6-concentree: { guide: [ch-pp-murs], site: [moteur-mur.js:appui], python: [etats_ac.py:etat_mur, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
+  moise-partage: { guide: [], sans: "le guide ne traite pas le moisage d'une poutre en béton", site: [moteur-moise.js:moise], python: [controle_web.py:poutre], classeurs: [] }
+  moise-boulons: { guide: [], sans: "le guide ne traite pas le moisage d'une poutre en béton", site: [moteur-moise.js:boulonBeton], python: [controle_web.py:poutre], classeurs: [] }
+  moise-suspentes: { guide: [], sans: "le guide ne traite pas le moisage d'une poutre en béton", site: [moteur-moise.js:moise], python: [controle_web.py:poutre], classeurs: [] }
+  carbone-flexion: { guide: [ch-db-renforts], site: [moteur-carbone.js:flexion], python: [controle_web.py:poutre], classeurs: [] }
+  carbone-tranchant: { guide: [], sans: "le guide ne calcule le carbone qu'en flexion", site: [moteur-carbone.js:tranchant], python: [controle_web.py:poutre], classeurs: [] }
+  ec5-durees: { guide: [f-bois-resistance], site: [moteur-bois.js:KMOD, moteur-bois.js:KDEF], python: [bois.py:KDEF, controle_bois.py:KM], classeurs: [] }
+  ec5-resistance: { guide: [f-bois-classe, f-bois-flexion, f-bois-appui], site: [moteur-bois.js:CLASSES, moteur-bois.js:verifier], python: [bois.py:calcul, controle_bois.py:BOIS], classeurs: [] }
+  mixte-partage: { guide: [ch-bois-renforts], site: [moteur-bois.js:verifier], python: [controle_bois.py:bois], classeurs: [] }
+  ec5-boulons: { guide: [], sans: "le guide renvoie au site pour les boulons du moisage", site: [moteur-bois.js:boulonBois], python: [controle_bois.py:johansen], classeurs: [] }
+  ec3-boulons: { guide: [], sans: "le guide renvoie au site pour l'éclisse", site: [moteur-bois.js:eclisse], python: [controle_bois.py:pression], classeurs: [] }
+  ec5-fleches: { guide: [f-bois-fleche], site: [moteur-bois.js:verifier], python: [bois.py:calcul], classeurs: [] }
+  poutre-continue: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-continue.js:appuis, moteur-continue.js:verifier], python: [controle_nouveaux.py:continue_], classeurs: [] }
+  ec3-traction: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-assemblage.js:verifier, moteur-arc.js:verifier], python: [controle_nouveaux.py:assemblage], classeurs: [] }
+  ec3-attaches: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-assemblage.js:cisaillement, moteur-assemblage.js:pression], python: [controle_nouveaux.py:assemblage], classeurs: [] }
+  attache-excentree: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-assemblage.js:verifier], python: [controle_nouveaux.py:assemblage], classeurs: [] }
+  ec3-soudures: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-assemblage.js:verifier], python: [controle_nouveaux.py:assemblage], classeurs: [] }
+  arc-rupture: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-arc.js:minimax, moteur-arc.js:poussee], python: [controle_nouveaux.py:arc], classeurs: [] }
+  ec6-glissement: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-arc.js:verifier], python: [controle_nouveaux.py:arc], classeurs: [] }
+  ec5-entaille: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-plancherbois.js:kEntaille], python: [controle_nouveaux.py:plancherbois], classeurs: [] }
+  ec5-vibrations: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-plancherbois.js:bVibration, moteur-plancherbois.js:verifier], python: [controle_nouveaux.py:plancherbois], classeurs: [] }
+  bois-fleche-1kn: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-plancherbois.js:souplesse], python: [controle_nouveaux.py:plancherbois], classeurs: [] }
+  feu-charges: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-feu.js:verifier], python: [controle_nouveaux.py:feu], classeurs: [] }
+  ec2-feu-acier: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-feu.js:critique], python: [controle_nouveaux.py:feu], classeurs: [] }
+  ec2-feu-tableaux: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-feu.js:couple, moteur-feu.js:verifier], python: [controle_nouveaux.py:feu], classeurs: [] }
+  ec5-feu: { guide: [], sans: "les guides ne traitent pas ce calcul", site: [moteur-feu.js:reduite], python: [controle_nouveaux.py:feu], classeurs: [] }
+
+# valeurs : une constante écrite des deux côtés. Motif : expression régulière, la valeur entre parenthèses ; lue à chaque contrôle.
+# « ecart » : les deux valeurs diffèrent, et voici pourquoi ; elles sont alors figées telles quelles.
+valeurs:
+  "γc, béton": { site: ["moteur.js", 'GC = ([\d.]+)'], guide: ["calculs.py", 'GAMMA_C = ([\d.]+)'] }
+  "γs, acier": { site: ["moteur.js", 'GS = ([\d.]+)'], guide: ["calculs.py", 'GAMMA_S = ([\d.]+)'] }
+  "γG, charges permanentes": { site: ["moteur.js", 'GG = ([\d.]+)'], guide: ["calculs.py", 'GAMMA_G = ([\d.]+)'] }
+  "γQ, charges d'usage": { site: ["moteur.js", 'GQ = ([\d.]+)'], guide: ["calculs.py", 'GAMMA_Q = ([\d.]+)'] }
+  "cot θ, inclinaison des bielles": { site: ["moteur.js", 'cot = ([\d.]+), VRds'], guide: ["calculs.py", 'cot: float = ([\d.]+)'] }
+  "vmin, coefficient": { site: ["moteur.js", 'vminEc2 = \(k, fck\) => ([\d.]+)'], guide: ["calculs.py", 'return ([\d.]+) \* k \*\* 1\.5'] }
+  "Contrainte limite du dallage, coefficient": { site: ["moteur-dallage.js", 'sl: ([\d.]+) \* I\.fck'], guide: ["20_dallage.typ", 'sigma_"lim"\$, \$([\d,]+) f_'] }
+  "Moment sous charge étalée, coefficient": { site: ["moteur-dallage.js", 'M = ([\d.]+) \* I\.q'], guide: ["20_dallage.typ", 'M_q\$, \$([\d,]+) q'] }
+  "νs, coefficient de Poisson du sol": { site: ["moteur-dallage.js", 'NU = ([\d.]+)'], guide: ["calculs.py", 'NU_SOL = ([\d.]+)'] }
+  "Portance, coefficient de modèle": { site: ["moteur-sol.js", 'GRDV = ([\d.]+)'], guide: ["portance.py", 'GRM, GRV = ([\d.]+)'] }
+  "Portance, sécurité en service": { site: ["moteur-sol.js", 'ELS: ([\d.]+)'], guide: ["portance.py", 'ELS=([\d.]+)'] }
+  "Portance, sécurité à la rupture": { site: ["moteur-sol.js", 'ELU: ([\d.]+)'], guide: ["portance.py", 'ELU=([\d.]+)'] }
+  "γM, bois massif": { site: ["moteur-bois.js", '\bGM = ([\d.]+)'], guide: ["42_bois.typ", 'gamma_M = ([\d,]+) "pour'] }
+  "kcr, fentes du bois": { site: ["moteur-bois.js", '\bKCR = ([\d.]+)'], guide: ["42_bois.typ", 'k_"cr" = ([\d,]+)'] }
+  "γM, maçonnerie": { site: ["mur.js", '"gM", "", ([\d.]+)'], guide: ["etats_ac.py", 'gM=([\d.]+)'], ecart: "Le site part de 3,0, la valeur conseillée la plus sévère, pour un mur inconnu. Le mur du guide est décrit : blocs du commerce, 2,7." }
+
+# exemples : valeur affichée par le site = résultat du guide, aux arrondis affichés près. « x » : facteur d'unité.
+exemples:
+  "Poutrelles, usage de bureau":
+    fichier: etats_ac
+    base: C.nervure.present
+    egal: { pr_M: MEd, pr_V: VEd, pr_tM: taux, pr_tV: taux_V, pr_Ms: Mser, pr_tS: taux_els, pr_Mq: Mqp, pr_tP: taux_qp, pr_f: w_aj }
+  "Poutrelles, presse":
+    fichier: etats_ac
+    base: C.nervure.presse
+    egal: { pp_MEd: MEd, pp_VEd: VEd, pp_tM: taux, pp_tV: taux_V, pp_Ms: Mser, pp_tS: taux_els, pp_Mq: Mqp, pp_tP: taux_qp, pp_f: w_aj, pp_f500: lim500 }
+  "Poutrelles, valeurs du fabricant":
+    fichier: fil_rouge
+    base: C
+    egal: { pp_g: g, pp_MRd: catalogue.MRdu, pp_VRd: VRd, pp_Mc: catalogue.Mfic, pp_Mqp: catalogue.Mfiqp }
+  "Retrait des poutrelles":
+    fichier: etats_ac
+    base: C.retrait
+    egal: { pr_ret: w }
+  "Dalle, résistances":
+    fichier: fil_rouge
+    base: B
+    egal: { dr_g: g_dalle, dr_gp: g_poutre, dr_L: L, dr_As: { chemin: dalle.flex.As, x: 10000 }, dr_z: dalle.flex.z, dr_VR: dalle.vt.VRdc }
+  "Dalle, îlot étalé":
+    fichier: mezzanine
+    base: dalle.present
+    egal: { dr_M: MEd, dr_tM: taux }
+  "Poutre de la mezzanine":
+    fichier: mezzanine
+    base: poutre.present
+    egal: { dr_pM: MEd, dr_ptM: taux, dr_pV: VEd, dr_pf: els.w }
+  "Dalle, presse":
+    fichier: fil_rouge
+    base: B
+    egal: { da_bem: machine_dalle.bem, da_P: machine_dalle.P_file, da_MEd: machine_dalle.MEd, da_tM: machine_dalle.taux, da_pM: machine_poutre.MEd }
+  "Dallage":
+    fichier: fil_rouge
+    base: A
+    egal: { dl_D: Deq, dl_sl: beton.sigma_lim, dl_s: m1.sigma, dl_t: m1.taux }
+  "Poteau":
+    fichier: poteaux
+    base: hyp
+    egal: { pt_As: { chemin: As, x: 10000 }, pt_lam: lam }
+  "Profilés sous la presse":
+    fichier: fil_rouge
+    base: C.renfort.heb
+    egal: { lo_EIp: EI_poutrelle, lo_tM: cas.4.taux, lo_tP: cas.4.taux_qp }
+  "Poutre en bois":
+    fichier: bois
+    base: exemple
+    egal: { so_M0: MEd, so_s0: sig, so_f: fmd, so_t0M: taux.flexion, so_w0: w, so_lF: wlim, so_t0: taux.fleche }
+
+# limites : ce qu'une page du site déclare ne pas vérifier, face aux réserves du guide.
+#   guide      étiquette de la section qui porte la réserve, et mots qu'on doit y lire
+#   site_seul  la page va au-delà du guide, ou le guide traite le point : dire lequel
+limites:
+  dallage: { guide: { ch-dal-bilan: ["Sol à long terme", "Charges roulantes", "Remblais, eau, vides", "Vibrations"], ch-objet: ["Dallages armés"] } }
+  plancher: { guide: { ch-db-bilan: ["Semelles, sol", "Ancrage des barres", "Vibrations", "Incendie", "Séisme"] } }
+  poutrelles: { guide: { ch-objet: ["Séisme, machines à chocs"], f-pp-fleche: ["contre-flèche"] } }
+  poutre: { guide: { ch-db-bilan: ["Ancrage des barres", "Incendie", "Séisme"] } }
+  poteau: { guide: { ch-db-bilan: ["Incendie", "Séisme"] } }
+  semelle: { guide: { ch-db-bilan: ["Aciers et poinçonnement des semelles non vérifiés"] } }
+  filante: { site_seul: "le guide ne vérifie que la portance sous les murs, section des murs du plancher à poutrelles" }
+  portance: { guide: { ch-dal-bilan: ["pression limite supposée"] } }
+  profile: { site_seul: "le guide ne calcule un profilé que comme renfort du plancher à poutrelles" }
+  longrine: { site_seul: "le guide traite ces profilés dans les renforts du plancher à poutrelles, sans liste de réserves" }
+  solive: { guide: { ch-bois-renforts: ["Vibrations", "Entailles et assemblages", "Déversement", "Mur sous l'appui", "Incendie"] } }
+  mur: { site_seul: "le guide ne vérifie que le mur en blocs du plancher à poutrelles" }
+  linteau: { site_seul: "les linteaux sont hors du domaine des guides" }
+  plancherbois: { site_seul: "les guides ne traitent pas ce calcul" }
+  feu: { site_seul: "les guides ne traitent pas ce calcul" }
+  continue: { site_seul: "les guides ne traitent pas ce calcul" }
+  assemblage: { site_seul: "les guides ne traitent pas ce calcul" }
+  arc: { site_seul: "les guides ne traitent pas ce calcul" }

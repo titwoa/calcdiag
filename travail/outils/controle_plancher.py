@@ -14,7 +14,7 @@ from moteur_web import node  # noqa: E402
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
-lire = lambda nom: json.loads((RACINE / "guide" / "donnees" / nom).read_text(encoding="utf-8"))
+lire = lambda nom: json.loads((RACINE / "guide_calcul_plancher" / "donnees" / nom).read_text(encoding="utf-8"))
 F, MZ = lire("fil_rouge.json"), lire("mezzanine.json")
 B, M, S = F["B"], F["machine"], F["stockage"]
 b = B["donnees"]

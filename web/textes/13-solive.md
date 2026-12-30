@@ -463,7 +463,7 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 ## Ce que cette page ne vérifie pas
 
 - La torsion due à un renfort d'un seul côté, et le déversement : le plancher et les boulons sont supposés tenir le haut de la poutre et du renfort.
-- Les entailles, les vibrations du plancher, l'incendie. L'acier apparent perd vite sa résistance au feu.
+- Les entailles et les vibrations du plancher : voir la page [{onglet:plancherbois}](lien:plancherbois). L'incendie : voir la page [{onglet:feu}](lien:feu). L'acier apparent perd vite sa résistance au feu.
 - Le mur sous les appuis, et l'âme du U à cet endroit.
 - Le glissement des boulons dans le bois et la flèche d'effort tranchant, qui ajoutent un peu de flèche.
 - La distance des boulons aux bouts de la poutre (EN 1995-1-1, tableau 8.4), et l'état des fentes existantes.

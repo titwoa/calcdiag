@@ -1,7 +1,7 @@
-"""relecture.py — dossiers de relecture pour un ingénieur extérieur : un PDF par page du site (Poutre, Plancher, Dallage).
+"""relecture.py — dossiers de relecture pour un ingénieur extérieur : un PDF par page du site.
 Chaque dossier porte le domaine, les limites, les hypothèses, les règles suivies, trois cas à refaire, puis les résultats du site et la fiche à rendre.
 
-    python travail/outils/relecture.py        → livrables/relecture/relecture_<page>.pdf
+    python travail/outils/relecture.py [page …]    → livrables/relecture/relecture_<page>.pdf ; sans page, tous les dossiers
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import html
 import json
 import re
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -19,10 +20,10 @@ SORTIE, TEXTES = PROJET / "livrables/relecture", PROJET / "web/textes"
 lire = lambda p: p.read_text(encoding="utf-8").replace("\r\n", "\n")
 entete = lambda s: yaml.safe_load(s.split("\n---")[0].removeprefix("---"))
 R, F = entete(lire(TEXTES / "0-regles.md")), entete(lire(TEXTES / "0-relectures.md"))
-CORR = yaml.safe_load(lire(PROJET / "travail/guide/donnees/correspondance.yml"))["regles"]
-RENVOIS = json.loads(lire(PROJET / "travail/guide/donnees/renvois.json"))
-VERSION = re.search(r"Version (\w+ du [^\]]+)", lire(PROJET / "travail/guide/Guide_2_reference.typ"))[1]
-FICHIERS = {"poutre": "5-poutre.md", "plancher": "3-plancher.md", "dallage": "2-dallage.md"}
+CORR = yaml.safe_load(lire(PROJET / "travail/guide_calcul_plancher/donnees/correspondance.yml"))["regles"]
+RENVOIS = json.loads(lire(PROJET / "travail/guide_calcul_plancher/donnees/renvois.json"))
+VERSION = re.search(r"Version (\w+ du [^\]]+)", lire(PROJET / "travail/guide_calcul_plancher/Guide_2_reference.typ"))[1]
+FICHIERS = {"poutre": "5-poutre.md", "plancher": "3-plancher.md", "dallage": "2-dallage.md", "plancherbois": "16-plancherbois.md", "feu": "17-feu.md", "continue": "18-continue.md", "assemblage": "19-assemblage.md", "arc": "20-arc.md"}
 CLASSEUR = {"poutre": "calcdiag_classeur-poutre-beton.xlsx", "dallage": "calcdiag_classeur-carottes.xlsx"}
 UNITES = {"nb": "", "": ""}
 
@@ -102,7 +103,7 @@ Normes annoncées : {typ(t['normes'])}.
     o.append("= Règles suivies\n\nLa colonne « Lecture » dit ce qui a vraiment été lu : c'est là que votre exemplaire des normes et de leurs annexes françaises sera le plus utile.\n\n" + table("(1.2fr, 1.3fr, 0.8fr, 1.7fr, 0.9fr)", ["Règle", "Texte", "Lecture", "Remarque", "Démonstration"], [[typ(r["nom"]), typ(r["texte"]), R["etats"][r["etat"]], remarque(r), ou(r)] for r in regles]))
     o.append("#pagebreak()\n= Trois cas à refaire\n\nSeules sont données les valeurs qui jouent sur le cas. Le reste vaut zéro : ni rouille, ni chapeaux, ni renfort. Colonne de droite : à remplir.\n")
     for i, c in enumerate(cas, 1):
-        o.append(f"== Cas {i} : {typ(c['titre'][0].lower() + c['titre'][1:])}\n\nCharge : {typ(c['mode'].lower())}.\n")
+        o.append(f"== Cas {i} : {typ(c['titre'][0].lower() + c['titre'][1:])}\n" + (f"\nMode : {typ(c['mode'].lower())}.\n" if c["mode"] else ""))
         d = [[typ(x["nom"]), f"{nombre(x['valeur'])} {typ(UNITES.get(x['unite'], x['unite']))}".strip()] for x in c["donnees"]]
         d += [["", ""]] * (-len(d) % 2)
         o.append(table("(2fr, 0.9fr, 2fr, 0.9fr)", ["Donnée", "Valeur", "Donnée", "Valeur"], [d[k] + d[k + 1] for k in range(0, len(d), 2)]))
@@ -123,10 +124,10 @@ Normes annoncées : {typ(t['normes'])}.
 
 
 if __name__ == "__main__":
-    n = subprocess.run(["node", "controles/relecture.mjs"], cwd=PROJET / "web", capture_output=True, text=True, encoding="utf-8")
+    n = subprocess.run(["node", "controles/relecture.mjs", *sys.argv[1:]], cwd=PROJET / "web", capture_output=True, text=True, encoding="utf-8")
     if n.returncode:
         raise SystemExit(n.stderr[-2000:])
     D = json.loads(n.stdout)
     SORTIE.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(3) as ex:
-        print("\n".join(ex.map(lambda p: dossier(p, D[p]["cas"]), FICHIERS)))
+        print("\n".join(ex.map(lambda p: dossier(p, D[p]["cas"]), D)))

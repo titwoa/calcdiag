@@ -20,7 +20,7 @@ with pikepdf.open(chemin, allow_overwriting_input=True) as pdf:
                 n += 1
     # Destinations nommées : une par étiquette du guide (donnees/renvois.json). Ghostscript les retire ; on les remet, pour des liens stables : guide.pdf#nameddest=ch-db-methode
     g = re.search(r"guide-planchers-(\d)", chemin)[1]
-    noms = {k: v["page"] for k, v in json.loads((Path(__file__).resolve().parents[1] / "guide/donnees/renvois.json").read_text(encoding="utf-8")).items() if v["guide"] == g}
+    noms = {k: v["page"] for k, v in json.loads((Path(__file__).resolve().parents[1] / "guide_calcul_plancher/donnees/renvois.json").read_text(encoding="utf-8")).items() if v["guide"] == g}
     l = Array()
     for k in sorted(noms, key=lambda k: k.encode()):
         l.append(String(k))

@@ -35,5 +35,59 @@
     "entrees": { "mode": "repartie", "L0": 1.8, "a": 0.25, "b": 0.4, "h": 0.25, "d": 0.21, "n": 4, "phi": 0.014, "phic": 0.006, "br": 2, "s": 0.15, "la": 0.22, "crosse": 0, "fck": 20, "fyk": 500, "barre": "relief", "tm": 0.4, "hm": 3, "gm": 20, "decharge": "triangle", "g": 8, "q": 8, "PG": 0, "PQ": 0, "x": 0.9, "psi2": 0.3, "matiere": "brique", "joint": true, "fb": 12, "fm": 2, "fk": 1.5, "gM": 3, "Lt": 1.2, "Hp": 2.1 },
     "attendus": { "L": [2.05, 0.0001], "C.ht": [1.775, 0.001], "C.W": [14.56, 0.001], "MEd": [20.46, 0.001], "VEd": [36.66, 0.001], "R.MRd": [49.5, 0.002] }
   },
-  {"id": "portance-marnes", "page": "Portance", "source": "Cas réel, anonyme : rapport géotechnique d'un bâtiment ancien, semelle filante sur marnes. Le rapport donne qnet = 1150 kPa, puis 420 kPa à l'ELS quasi permanent et 680 kPa à l'ELU, arrondis. Il ne donne pas pl* : 1,4375 MPa est la valeur qui redonne qnet avec kp = 0,8. Seuls les coefficients de sécurité sont donc contrôlés (1,2 × 2,3 et 1,2 × 1,4).", "moteur": "portance", "fonction": "verifier", "entrees": {"B": 0.6, "L": 1000000, "NG": 100, "NQ": 0, "psi2": 0.3, "D": 1.5, "terrain": {"methode": "pressio", "nature": "marne", "pl": 1.4375, "encastre": false}}, "attendus": {"G.qnet": [1150, 0.001], "G.rELS": [420, 0.01], "G.rELU": [680, 0.01]}}
+  {"id": "portance-marnes", "page": "Portance", "source": "Cas réel, anonyme : rapport géotechnique d'un bâtiment ancien, semelle filante sur marnes. Le rapport donne qnet = 1150 kPa, puis 420 kPa à l'ELS quasi permanent et 680 kPa à l'ELU, arrondis. Il ne donne pas pl* : 1,4375 MPa est la valeur qui redonne qnet avec kp = 0,8. Seuls les coefficients de sécurité sont donc contrôlés (1,2 × 2,3 et 1,2 × 1,4).", "moteur": "portance", "fonction": "verifier", "entrees": {"B": 0.6, "L": 1000000, "NG": 100, "NQ": 0, "psi2": 0.3, "D": 1.5, "terrain": {"methode": "pressio", "nature": "marne", "pl": 1.4375, "encastre": false}}, "attendus": {"G.qnet": [1150, 0.001], "G.rELS": [420, 0.01], "G.rELU": [680, 0.01]}},
+  {
+    "id": "plancherbois-entaille",
+    "page": "Plancher bois",
+    "source": "Exemple de la page, solive de 200 mm gardée sur 140, bord de l'entaille à 50 mm de l'appui. EN 1995-1-1, (6.62), à la main : kv = 5 / (√200 × (√(0,7 × 0,3) + 0,8 × 0,25 × √(1/0,7 − 0,49))) = 0,542. (7.5) : f1 = π / (2 × 4²) × √(1 000 000 / 63,6) = 12,3 Hz.",
+    "moteur": "plancherbois",
+    "fonction": "verifier",
+    "entrees": {"complet":true,"Ls":4,"es":0.45,"bs":0.075,"hs":0.2,"las":0.1,"pa":0,"hent":0.14,"xent":0.05,"pose":"coupees","cotes":2,"Lp":4.5,"bp":0.22,"hp":0.32,"lap":0.2,"boisS":{"fm":18,"fv":3.4,"fc":2.2,"E":9000,"rk":320,"rm":380},"boisP":{"fm":18,"fv":3.4,"fc":2.2,"E":9000,"rk":320,"rm":380},"service":0,"duree":"moyen","g":0.5,"q":1.5,"psi2":0.3,"ep":0.022,"Ep":9000,"B":4.5,"vib":true,"aw":2,"lI":300,"lF":200,"mur":true,"fk":2,"gM":3},
+    "attendus": {"N.kv":[0.5423,0.001],"X.f1":[12.31,0.003],"s.MEd":[2.784,0.002]}
+  },
+  {
+    "id": "feu-dalle-60",
+    "page": "Feu",
+    "source": "Exemple de la page. EN 1992-1-2, tableau 5.8, REI 60, un sens : h = 80 mm, a = 20 mm ; ks = 0,7 / 1,15 = 0,609, donc θcr = 497 °C et a = 20,3 mm.",
+    "moteur": "feu",
+    "fonction": "verifier",
+    "entrees": {"genre":"dalle","t":60,"a":30,"eta":0.7,"tf":1,"h":150,"b":250,"al":40,"sens":0,"continue":false,"rei":true,"lo":2.5,"ex":20,"rho":1,"n":8,"mu":0.5,"une":false},
+    "attendus": {"hmin":[80,1e-9],"areq":[20.33,0.001]}
+  },
+  {
+    "id": "feu-bois-60",
+    "page": "Feu",
+    "source": "Exemple de la page, C24, 60 min, trois faces. EN 1995-1-2, 4.2.2 : def = 0,8 × 60 + 7 = 55 mm ; reste 90 × 245 mm ; M = 2,252 × 4² / 8 ; f = 1,25 × 24 = 30 MPa.",
+    "moteur": "feu",
+    "fonction": "verifier",
+    "entrees": {"genre":"bois","t":60,"L":4,"b":0.2,"h":0.3,"faces":3,"classe":"C24","g":1,"q":2,"psi":0.5,"gb":4.2},
+    "attendus": {"R.def":[0.055,0.000001],"R.b":[0.09,0.000001],"R.h":[0.245,0.000001],"f":[30,1e-9],"M":[4.504,0.001]}
+  },
+  {
+    "id": "continue-deux-travees",
+    "page": "Poutre continue",
+    "source": "Exemple de la page, deux travées de 5 m. À la main : p = 1,35 × 9,148 + 1,5 × 15 = 34,85 kN/m ; appui p L² / 8 = 108,9 ; réaction 1,25 p L = 217,8 ; travée chargée seule : 72,4² / (2 × 34,85) = 75,2.",
+    "moteur": "continue",
+    "fonction": "verifier",
+    "entrees": {"L":[5,5],"P":{"h":0.3,"b":0.3,"tw":0.011,"tf":0.019,"r":0.027},"pe":0,"fy":235,"haute":true,"Lb":0,"la":0.15,"li":0.2,"g":8,"q":15,"lT":250,"lA":500},
+    "attendus": {"neg.M":[108.9,0.001],"pos.M":[75.15,0.001],"inter":[217.8,0.001]}
+  },
+  {
+    "id": "assemblage-m16",
+    "page": "Assemblages",
+    "source": "Exemple de la page. EN 1993-1-8, tableau 3.4 : M16 8.8, 0,6 × 800 × 157 / 1,25 = 60,3 kN. EN 1993-1-1, 6.2.3 : 1 000 × 235 = 235 kN ; 0,9 × 820 × 360 / 1,25 = 212,5 kN.",
+    "moteur": "assemblage",
+    "fonction": "verifier",
+    "entrees": {"genre":"traction","G":30,"Q":40,"nuance":"S235","d":16,"cl":"c88","plans":1,"n1":3,"n2":1,"e1":45,"p1":70,"e2":40,"p2":60,"bl":100,"t1":10,"t2":10,"hp":230,"tp":10,"tw":7.1,"z":60,"a":5,"l":120,"nc":2},
+    "attendus": {"Fv":[60.29,0.001],"Npl":[235,0.000001],"Nu":[212.5,0.001]}
+  },
+  {
+    "id": "arc-plein-cintre",
+    "page": "Arc",
+    "source": "Plein cintre sous son seul poids, pierre infiniment résistante : l'épaisseur minimale publiée par Milankovitch, 0,1075 fois le rayon moyen, donne un taux de 1. Écart admis : arc coupé en 40 morceaux.",
+    "moteur": "arc",
+    "fonction": "verifier",
+    "entrees": {"mode":"repartie","L0":2,"f0":1,"e":0.11360634081902245,"b":1,"hr":0,"gm":20,"gr":0,"g":0,"q":0,"Q":15,"xq":0.8,"matiere":"connue","fb":12,"fm":1,"fk":1000000,"gM":3,"appui":"autre","sain":true,"B":1.6,"Hc":2,"Ns":60,"fv0":0.1,"ot":24,"nt":2,"fyt":200},
+    "attendus": {"pire.d":[0.056803170409511224,0.006]}
+  }
 ]

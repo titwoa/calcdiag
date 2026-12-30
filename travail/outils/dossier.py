@@ -7,7 +7,7 @@
   3. recalcule ce classeur avec LibreOffice : valeurs retenues, puis chaque grandeur douteuse au plus bas et au plus haut,
      puis tout du mauvais côté et tout du bon côté. Les doutes sont supposés indépendants : leurs écarts s'ajoutent en carré ;
   4. en tire un verdict à trois issues par vérification, et la mesure qui le ferait basculer
-     -> travail/guide/donnees/dossier_<nom>.json, lu par la note (travail/note/Note.typ) et par les guides.
+     -> travail/guide_calcul_plancher/donnees/dossier_<nom>.json, lu par la note (travail/note/Note.typ) et par les guides.
 
 La fourchette traduit le doute sur les mesures et sur la méthode ; les coefficients de sécurité restent dans chaque calcul.
 """
@@ -29,7 +29,7 @@ import entrees  # noqa: E402
 import releves  # noqa: E402
 
 PROJET = Path(__file__).resolve().parents[2]
-DONNEES = PROJET / "travail" / "guide" / "donnees"
+DONNEES = PROJET / "travail" / "guide_calcul_plancher" / "donnees"
 
 
 # ---- 2. Du relevé aux cases du classeur ----------------------------------------------------------------------------

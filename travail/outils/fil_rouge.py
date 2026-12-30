@@ -2,7 +2,7 @@
 
 Bâtiment imaginaire ; toutes ses données sont fictives. Elles ne sont pas écrites ici : elles viennent du classeur
 releves/Releves_Combe.xlsx (feuille Projet et feuilles de mesures), par « just releves » puis entrees.py.
-Écrit travail/guide/donnees/fil_rouge.json, lu par le guide (Typst) et, plus tard, par les classeurs Excel.
+Écrit travail/guide_calcul_plancher/donnees/fil_rouge.json, lu par le guide (Typst) et, plus tard, par les classeurs Excel.
 
     python travail/outils/fil_rouge.py
 """
@@ -19,7 +19,7 @@ import entrees  # noqa: E402
 from profils import SOURCE, profil  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide" / "donnees" / "fil_rouge.json"
+SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json"
 
 # ==============================================================================================================
 # Les charges d'exploitation projetées, communes aux trois planchers

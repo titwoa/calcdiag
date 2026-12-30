@@ -23,11 +23,12 @@
 | Matériau | Éléments |
 |---|---|
 | Sol | Portance sous une fondation |
-| Bois | Poutre ou solive, et son renfort par des profilés en U ou du Kerto |
+| Bois | Poutre ou solive, et son renfort par des profilés en U ou du Kerto ; plancher complet, appuis et vibrations compris |
 | Béton armé, maçonnerie | Linteau au-dessus d'une ouverture |
-| Pierre, brique | Mur sous un plancher, appui d'une poutre |
+| Pierre, brique | Mur sous un plancher, appui d'une poutre ; arc et voûte, avec leur poussée |
 | Béton armé | Dallage, plancher à dalle pleine, plancher à poutrelles-hourdis, poutre, poteau, semelle isolée, semelle filante |
-| Acier | Poutre en profilé, longrine de répartition |
+| Acier | Poutre en profilé, poutre continue, assemblages boulonnés et soudés, longrine de répartition |
+| Feu | Dalle, poutre et poteau en béton armé, poutre en bois |
 
 La descente de charges suit ensuite la charge du plancher jusqu'au sol, et désigne l'élément le plus faible.
 
@@ -41,7 +42,7 @@ La descente de charges suit ensuite la charge du plancher jusqu'au sol, et dési
 - **Une question, une erreur** : ouvrez une [Issue](https://github.com/titwoa/calcdiag/issues).
 - **Une correction** : proposez une Pull Request, après avoir lu [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Ce qu'il reste à faire** : la liste est dans [web/textes/0-participer.md](web/textes/0-participer.md), et sur la page Participer du site.
-- **Une relecture** : la fiche à remplir est sur la page Méthode ; `just relecture` prépare un dossier complet pour Poutre, Plancher et Dallage, dans `livrables/relecture/`.
+- **Une relecture** : la fiche à remplir est sur la page Méthode ; `just relecture` prépare un dossier par page, dans `livrables/relecture/` ; `just relecture feu arc` se limite à deux pages.
 
 ## Auditer les calculs
 
@@ -67,7 +68,9 @@ npm run dev
 
 L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le site dans `web/dist/` ; `npm run controle` vérifie les calculs.
 
-## Refaire les guides en PDF
+## Refaire les PDF
+
+Mode d'emploi pas à pas : [livrables/HOWTO.pdf](livrables/HOWTO.pdf). `just` seul donne la liste des recettes, `just outils` dit ce qui manque sur l'ordinateur.
 
 Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10. ImageMagick et Ghostscript sont cherchés dans le `PATH`, puis dans les dossiers écrits en tête du `justfile`. [Rhino](https://www.rhino3d.com/) 9 ne sert qu'à refaire la maquette et ses trois vues (`just maquette`), déjà versionnées ; [FreeCAD](https://www.freecad.org/) 26.3 ne sert qu'à `just comparer`, pour CalculiX qu'il contient.
 
@@ -75,13 +78,14 @@ Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org
 just installer     # bibliothèques Python, dans .venv
 just compiler      # les deux guides, sans compression ni protection
 just publier       # les deux guides, comme ils sont publiés
+just pdf           # tous les PDF : guides, note, mode d'emploi, dossiers
 ```
 
-Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guide/textes/` (Markdown), la mise en page et les tableaux dans `travail/guide/content/` (Typst), les nombres dans `travail/guide/donnees/`, écrits par les programmes. Les croquis et les courbes sont versionnés ; `just croquis` et `just courbes` les redessinent.
+Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guide_calcul_plancher/textes/` (Markdown), la mise en page et les tableaux dans `travail/guide_calcul_plancher/content/` (Typst), les nombres dans `travail/guide_calcul_plancher/donnees/`, écrits par les programmes. Les croquis et les courbes sont versionnés ; `just croquis` les redessine.
 
 ### Garder le site et les guides d'accord
 
-La table `travail/guide/donnees/correspondance.yml` relie chaque règle du site à la section du guide, au programme Python et au classeur. `just correspondance` la contrôle, à la fin de `just web` aussi :
+La table `travail/guide_calcul_plancher/donnees/correspondance.yml` relie chaque règle du site à la section du guide, au programme Python et au classeur. `just correspondance` la contrôle, à la fin de `just web` aussi :
 
 | Ce qui est comparé | Ce qui arrête le contrôle |
 |---|---|
@@ -96,7 +100,7 @@ Quand il s'arrête sur une règle : relire l'autre côté, le corriger s'il le f
 
 Dix-neuf photos et captures d'écran des guides appartiennent à des fabricants et à des éditeurs, et ne sont pas couvertes par la licence du projet. Liste et sources : [LICENCES-TIERS.md](LICENCES-TIERS.md).
 
-Le dossier `DE/` de la racine (normes, catalogues et avis techniques consultés) n'est pas joint : ces documents sont cités, avec leur source, dans `travail/guide/references.yml`. Une recette qui relit l'un d'eux le dit quand il manque ; les valeurs déjà lues sont versionnées.
+Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consultés ; ils ne sont pas couverts non plus par la licence du projet. Ceux qui manquent encore sont dans [DE/DOCUMENTS_A_OBTENIR.md](DE/DOCUMENTS_A_OBTENIR.md).
 
 ## Ce que contient le dépôt
 
@@ -106,10 +110,11 @@ Le dossier `DE/` de la racine (normes, catalogues et avis techniques consultés)
 | `web/src/calcul/` | Les calculs du site et leur affichage |
 | `web/controles/` | Les cas de référence, les invariants et la relecture des lignes affichées, lancés par GitHub avant toute publication |
 | `web/src/note/` | La note en PDF, composée par Typst dans le navigateur |
-| `web/public/` | Les classeurs Excel et les deux guides PDF joints au site |
+| `web/public/` | Les classeurs Excel, les deux guides et la note en PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
-| `travail/guide/` | Les sources des deux guides |
-| `travail/diagnostic/` | Le guide 3, « Normes applicables au diagnostic structurel », avec son propre `justfile` ; pas encore joint au site |
+| `travail/guide_calcul_plancher/` | Les sources des deux guides. Nom d'un dossier : type de document, approche, famille ou thème (`guide_calcul_…`, `note_theme_…`) |
+| `DE/` | Les normes, catalogues et guides consultés, et la liste de ceux qui manquent |
+| `travail/note_theme_diagnostic/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |
@@ -117,11 +122,11 @@ Le dossier `DE/` de la racine (normes, catalogues et avis techniques consultés)
 
 ## Licence
 
-Les programmes, les textes et les classeurs Excel du site, ainsi que le guide 3 (`travail/diagnostic/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site, ainsi que la note du diagnostic (`travail/note_theme_diagnostic/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 
 - les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos` ;
 - les **polices**, chacune sous sa licence : voir [LICENCES-TIERS.md](LICENCES-TIERS.md) ;
-- les **deux premiers guides** (`travail/guide/` et leurs PDF), qui portent leurs propres mentions ;
+- les **deux premiers guides** (`travail/guide_calcul_plancher/` et leurs PDF), qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

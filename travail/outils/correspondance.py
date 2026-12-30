@@ -1,4 +1,4 @@
-"""correspondance.py — le site et les guides disent-ils la même chose ? Contrôle de travail/guide/donnees/correspondance.yml.
+"""correspondance.py — le site et les guides disent-ils la même chose ? Contrôle de travail/guide_calcul_plancher/donnees/correspondance.yml.
 
     python travail/outils/correspondance.py                       contrôle, à la fin de « just web » ; code 1 au premier désaccord
     python travail/outils/correspondance.py --revue [nom …]       fige l'état relu : tout, ou les règles et pages nommées
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 PROJET = Path(__file__).resolve().parents[2]
-GUIDE, TEXTES, CALCUL, OUTILS = PROJET / "travail/guide", PROJET / "web/textes", PROJET / "web/src/calcul", PROJET / "travail/outils"
+GUIDE, TEXTES, CALCUL, OUTILS = PROJET / "travail/guide_calcul_plancher", PROJET / "web/textes", PROJET / "web/src/calcul", PROJET / "travail/outils"
 FIGE = GUIDE / "donnees/correspondance_relue.json"
 lire = cache(lambda p: p.read_text(encoding="utf-8").replace("\r\n", "\n"))
 empreinte = lambda *t: hashlib.sha256("\n".join(re.sub(r"\s+", " ", x).strip() for x in t).encode()).hexdigest()[:12]

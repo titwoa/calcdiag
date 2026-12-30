@@ -1,4 +1,4 @@
-"""Cartes du dallage du hall : où poser une charge ? (SVG dans travail/guide/images/courbes). Lancement : just valider
+"""Cartes du dallage du hall : où poser une charge ? (SVG dans travail/guide_calcul_plancher/images/courbes). Lancement : just valider
 
 Tout le dallage est modélisé en plaques à plat sur le sol, avec ses joints (plan : atelier.json) :
   joint scié conjugué : les deux bords descendent ensemble (effort tranchant transmis), mais tournent librement ;

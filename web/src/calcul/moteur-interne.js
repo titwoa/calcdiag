@@ -7,7 +7,7 @@ export function section(R, As, d, b, beff, hf, fcd) {
 }
 // evaluer(E) : les vérifications pour d'autres valeurs ; charges : clés des champs de charge à augmenter ensemble
 export function interne(V, E, evaluer, charges, propres = []) {
-  const pire = l => l.reduce((m, v) => Math.max(m, v.taux), 0), l = [];
+  const pire = l => l.reduce((m, v) => v.vide ? m : Math.max(m, v.taux), 0), l = [];      // vide : jugé plancher vide, un poids ajouté peut le faire baisser
   l.push({ id: "nombres", ok: V.length > 0 && V.every(v => v.taux >= 0) });
   for (const [id, a, b, u, sens] of propres) l.push({ id, a, b, u, ok: sens === "<" ? a < b : Math.abs(a - b) <= TOL * Math.max(1, Math.abs(a), Math.abs(b)) });
   const cles = charges.filter(k => E[k]); if (cles.length) { const W = evaluer({ ...E, ...Object.fromEntries(cles.map(k => [k, E[k] * 1.1])) }), V0 = evaluer(E); if (W && V0) l.push({ id: "croissance", a: pire(V0), b: pire(W), u: "", ok: pire(W) >= pire(V0) * (1 - 1e-3) }); }

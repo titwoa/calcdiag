@@ -6,10 +6,10 @@ sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, aci
 familles:
   - { id: ouvrage, nom: "Relevé", elements: [ouvrage, descente] }
   - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
-  - { id: pierre, nom: "Pierre, brique", elements: [mur], voir: [linteau, filante, descente] }
-  - { id: bois, nom: "Bois", elements: [solive], voir: [profile] }
-  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante, linteau], voir: [portance, longrine] }
-  - { id: acier, nom: "Acier", elements: [profile, longrine], voir: [poutrelles, solive] }
+  - { id: pierre, nom: "Pierre, brique", elements: [mur, arc], voir: [linteau, filante, descente] }
+  - { id: bois, nom: "Bois", elements: [solive, plancherbois], voir: [profile, feu] }
+  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante, linteau, feu], voir: [portance, longrine] }
+  - { id: acier, nom: "Acier", elements: [profile, continue, assemblage, longrine], voir: [poutrelles, solive] }
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
 menu_avenir: "À venir"
@@ -72,16 +72,17 @@ pages:
   mesurer: { nom: "Mesurer" }
   aide: { nom: "Aide" }
   methode: { nom: "Méthode" }
-  classeurs: { nom: "Classeurs" }
+  livrables: { nom: "Livrables" }
   participer: { nom: "Participer" }
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
-documents_texte: "Les deux guides expliquent les méthodes et leurs sources. Les renvois marqués PDF ouvrent le guide à la bonne page."
-# fichier : nom du PDF, copié par « just publier » dans web/public/guides
+documents_texte: "Les guides 1 et 2 expliquent les méthodes et leurs sources ; la note présente les normes du diagnostic. Les renvois marqués PDF ouvrent le guide à la bonne page."
+# fichier : nom du PDF, copié par « just guides-site » dans web/public/guides
 documents:
   - { guide: "1", fichier: "guide-planchers-1-terrain.pdf", titre: "Guide 1, sur le terrain", texte: "Que mesurer, avec quoi, et quand s'arrêter." }
   - { guide: "2", fichier: "guide-planchers-2-reference.pdf", titre: "Guide 2, de référence", texte: "Les méthodes de calcul, les essais, les renforts et les exemples complets." }
+  - { guide: "diagnostic", fichier: "note-theme-diagnostic.pdf", titre: "Note, les normes du diagnostic", texte: "Quels textes suivre pour un bâtiment existant, et un exemple jusqu'aux travaux." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: true
@@ -286,28 +287,28 @@ commun:
     chapeau: "Une charge non comptée n'est pas une charge nulle : si elle existe chez vous, le résultat de cette page ne suffit pas."
     colonnes: ["Charge", "Cette page", "Précision"]
     etats: { C: "Calculée", S: "À ajouter vous-même", N: "Non comptée", "-": "Sans objet" }
-    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur linteau"
+    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur linteau plancherbois feu continue assemblage arc"
     lignes:
-      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCCC", ""]
-      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSSS", ""]
-      - ["Cloisons mobiles", "SSSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
-      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCSC", ""]
-      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-SS", "dallage : cas « Un pied »"]
-      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCSC", ""]
-      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNSS", "classes FL 1 à FL 6, effet dynamique compris"]
-      - ["Freinage du chariot", "NNNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
-      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCSS", ""]
-      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCNN", "sans réduction, tout est ajouté en entier : c'est prudent"]
-      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NCN", "poteau avec un moment, semelle filante décalée"]
-      - ["Travées chargées une sur deux", "-NNNS---NNNSNN", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
-      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNNN", ""]
-      - ["Poussée des terres et de l'eau", "N---NNNN---NNN", ""]
-      - ["Température et retrait empêchés", "NNNNNNNNNNNNNN", ""]
-      - ["Chocs et vibrations", "NNNNNNNNNNNNNN", ""]
-      - ["Fatigue", "NNNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
-      - ["Incendie", "NNNNNNNNNNNNNN", ""]
-      - ["Séisme", "NNNNNNNNNNNNNN", ""]
-      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNNN", "génie civil : hors du site"]
+      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCCCCCC-C", ""]
+      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSSSSSSSS", ""]
+      - ["Cloisons mobiles", "SSSSSSSSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
+      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCSCCCCSC", ""]
+      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-SSNNNSC", "dallage : cas « Un pied »"]
+      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCSCNNNSC", ""]
+      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNSSNNNSN", "classes FL 1 à FL 6, effet dynamique compris"]
+      - ["Freinage du chariot", "NNNNNNNNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
+      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCSSSSSSS", ""]
+      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCNNNNNNN", "sans réduction, tout est ajouté en entier : c'est prudent"]
+      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NCN--CNC", "poteau avec un moment, semelle filante décalée"]
+      - ["Travées chargées une sur deux", "-NNNS---NNNSNNNNCN-", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
+      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNNNNNNNN", ""]
+      - ["Poussée des terres et de l'eau", "N---NNNN---NNN----N", ""]
+      - ["Température et retrait empêchés", "NNNNNNNNNNNNNNNNNNN", ""]
+      - ["Chocs et vibrations", "NNNNNNNNNNNNNNCNNNN", "plancher en bois : vibrations sous les pas seulement"]
+      - ["Fatigue", "NNNNNNNNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
+      - ["Incendie", "NNNNNNNNNNNNNNNCNNN", "feu normalisé, sur une dalle, une poutre ou un poteau en béton armé, ou une poutre en bois"]
+      - ["Séisme", "NNNNNNNNNNNNNNNNNNN", ""]
+      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNNNNNNNN", "génie civil : hors du site"]
   # Contrôles faits par la page à chaque calcul (src/calcul/moteur-interne.js)
   interne:
     oui: "Contrôles internes : {n} faits, aucun en échec."
@@ -326,6 +327,8 @@ commun:
     cause_hors: "Hors du domaine du calcul"
     cause_nonv: "Non vérifié"
     motifs:
+      soulevement: "Un appui se soulève : le calcul suppose que la poutre y est attachée vers le bas. À vérifier, ou à faire."
+      arc_abime: "Arc déformé, fissuré ou d'état inconnu : le calcul suppose un arc régulier et des joints pleins. En chercher la cause d'abord."
       mur_abime: "Mur fissuré, bombé, creux, ou d'état inconnu : le calcul suppose un mur sain. En chercher la cause d'abord."
       linteau_haut: "Linteau trop haut pour sa portée : sous trois fois la hauteur, l'Eurocode 2 (5.3.1 (3)) ne parle plus de poutre, et ces formules ne sont plus sûres."
       linteau_cadres: "Cadres absents, trop rares ou trop espacés (9.2.2). L'Eurocode 2 ne l'admet que pour un linteau secondaire de 2 m au plus, dont le béton suffit seul (6.2.1 (4))."

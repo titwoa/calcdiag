@@ -1,7 +1,7 @@
 """complements.py — ce que le contre-calcul oublie souvent : le chariot, les pieds inégalement chargés, l'effet dynamique, l'ancrage et
 l'arrêt des barres de la poutre, le remblai mou sous le dallage. Écrit donnees/complements.json et deux figures.
 
-    python travail/outils/complements.py        (just complements ; après calculs, mezzanine et comparer)
+    python travail/outils/complements.py        (just calculs complements)
 
 Sources : EN 1991-1-1, 6.3.2.3, tableaux 6.5 et 6.6 (chariots) ; DTU 13.3 (2005), 6.2.1 et 6.2.2 (charges roulantes) ;
 EN 1992-1-1, 8.4.2 à 8.4.4, 9.2.1.3 et 9.2.1.4 (ancrage et arrêt des barres).
@@ -15,7 +15,7 @@ import calculs as C
 import courbes as G
 import fil_rouge as FR
 
-DON = FR.Path(__file__).resolve().parents[1] / "guide" / "donnees"
+DON = FR.Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees"
 lire = lambda n: json.loads((DON / f"{n}.json").read_text(encoding="utf-8"))
 D, LOG, MZ = lire("fil_rouge"), lire("comparaison_logiciels"), lire("mezzanine")
 A, B, Z, M = D["A"], D["B"], D["C"], D["machine"]

@@ -8,13 +8,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide" / "donnees" / "renvois.json"
+SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "renvois.json"
 PROJET = RACINE.parent
 GUIDES = {"1": "Guide_1_terrain.typ", "2": "Guide_2_reference.typ"}
 
 
 def etiquettes(g):
-    r = subprocess.run(["typst", "eval", "--root", str(RACINE), "--font-path", str(RACINE / "assets" / "fonts"), "query(<renvois>).first().value", "--in", str(RACINE / "guide" / GUIDES[g])],
+    r = subprocess.run(["typst", "eval", "--root", str(RACINE), "--font-path", str(RACINE / "assets" / "fonts"), "query(<renvois>).first().value", "--in", str(RACINE / "guide_calcul_plancher" / GUIDES[g])],
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise SystemExit(r.stderr[-3000:])
@@ -22,7 +22,7 @@ def etiquettes(g):
 
 
 # Table des règles du site, lue par l'annexe du guide 2 : une seule source, web/textes/0-regles.md
-(RACINE / "guide/donnees/regles_site.yml").write_text((PROJET / "web/textes/0-regles.md").read_text(encoding="utf-8").split("\n---")[0].removeprefix("---").lstrip() + "\n", encoding="utf-8", newline="\n")
+(RACINE / "guide_calcul_plancher/donnees/regles_site.yml").write_text((PROJET / "web/textes/0-regles.md").read_text(encoding="utf-8").split("\n---")[0].removeprefix("---").lstrip() + "\n", encoding="utf-8", newline="\n")
 
 for tour in range(1, 6):
     with ThreadPoolExecutor(2) as ex:

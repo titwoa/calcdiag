@@ -17,7 +17,7 @@ Une seule suffit. Elle dit aussi ce que le calcul doit montrer.
 | **La charge ou l'usage change** | Une machine sur un dallage ; un atelier qui reçoit du public ; un plancher remis en service | L'ouvrage porte la nouvelle charge |
 | **Un désordre vient d'un effort** | Une fissure en biais près de l'appui d'une poutre ; une poutre qui fléchit à vue d'œil | Quel effort dépasse la limite, et de combien |
 | **De la matière a disparu** | Une poutre rouillée qui se feuillette ; un bout de solive pourri dans le mur | Ce qui reste suffit, ou non |
-| **Un texte l'impose** | Une tenue au feu exigée pour recevoir du public | La règle est respectée. Ce site ne calcule pas le feu |
+| **Un texte l'impose** | Une tenue au feu exigée pour recevoir du public | La règle est respectée. La page [Tenue au feu](lien:feu) traite le béton armé et les poutres en bois |
 
 ## Quand le calcul n'apprend rien
 

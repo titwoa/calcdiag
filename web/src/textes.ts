@@ -14,7 +14,7 @@ const insecables = (s: string) => s.replace(/ ([:;!?%»])/g, `${N}$1`).replaceAl
   .replace(/(\d|\}) (cm|mm|m|kN|kPa|MPa|kN\/m²|kN·m)(?![\p{L}\d])/gu, `$1${N}$2`).replace(/(\p{L})'/gu, '$1’');
 
 // Les deux guides : dans guides/ sur le site ; à côté du fichier hors ligne, dans livrables/
-export const lienGuide = (g: string) => (process.env.SEUL ? '' : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guides/`) + `guide-planchers-${g === '1' ? '1-terrain' : '2-reference'}.pdf`;
+export const lienGuide = (g: string) => (process.env.SEUL ? '' : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guides/`) + ({ 1: 'guide-planchers-1-terrain', 2: 'guide-planchers-2-reference', diagnostic: 'note-theme-diagnostic' } as Record<string, string>)[g] + '.pdf';
 //   [formule] Nom | formule ; [exemple] texte ; [voir] texte : blocs du calcul pas à pas. Le nom d'une formule, et les « noms » cités par [voir], doivent être affichés plus haut dans l'onglet : sinon, la page n'est pas produite.
 const mots = (x: any): string[] => typeof x === 'string' ? [x.split('|')[0].trim()] : x && typeof x === 'object' ? Object.values(x).flatMap(mots) : [];
 let communs: any;
@@ -30,7 +30,7 @@ function blocs(texte: string, meta: any, nom: string) {
   });
 }
 //   {onglet:nom} : nom court d'une page ; (lien:nom) : adresse d'une page du site
-const onglet = (p: string) => { const n = noms.find((x) => x.replace(/^\d+-/, '') === p); if (!n) throw new Error(`Page inconnue : « ${p} »`); return lire(n).meta.onglet as string; };
+const onglet = (p: string) => { const n = noms.find((x) => x.replace(/^\d+-/, '') === p); if (!n) throw new Error(`Page inconnue : « ${p} »`); const m = bruts[`../textes/${n}.md`].match(/^onglet: "([^"]+)"/m); if (!m) throw new Error(`textes/${n}.md : « onglet » absent`); return m[1]; };      // lu dans le texte brut : deux pages peuvent se citer l'une l'autre
 export const renvoi = (cle: string) => { const r = (donnees.renvois as any)[cle]; if (!r) throw new Error(`Renvoi inconnu : « ${cle} »`); return `<a class='pdf' target='_blank' rel='noopener' href='${lienGuide(r.guide)}#page=${r.page}'>guide${N}${r.guide}, partie${N}${r.numero}, page${N}${r.page}</a>`; };
 export function lire(nom: string) {
   const brut = bruts[`../textes/${nom}.md`];

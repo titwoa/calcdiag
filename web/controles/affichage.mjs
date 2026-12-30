@@ -10,7 +10,7 @@ if (!seule) {
   console.log("\n| Page | Contrôles internes | Lignes affichées | Refaites | Jamais refaites (pas de calcul complet écrit) |\n|---|---|---|---|---|"); for (const { s } of sorties) process.stdout.write(s);
   const rates = sorties.filter(x => x.code); if (rates.length) { console.error(rates.map(x => x.e || `${x.p} : arrêt`).join("\n")); process.exit(1); } console.log("\nLignes affichées : contrôle réussi."); process.exit(0);
 }
-let g = 20261227; const al = (a, b) => { g = (g * 16807) % 2147483647; return a + (b - a) * g / 2147483647; }, fautes = [], cles = new Set(), faites = new Set(), ENTIERS = new Set(["n", "na", "nh", "nr", "br"]);
+let g = 20261227; const al = (a, b) => { g = (g * 16807) % 2147483647; return a + (b - a) * g / 2147483647; }, fautes = [], cles = new Set(), faites = new Set(), ENTIERS = new Set(["n", "na", "nh", "nr", "br", "n1", "n2", "nc"]);
 const { o } = await jouer(seule), champs = Object.values(o.champs).flat(), modes = o.modes?.length || 1; let total = 0, refait = 0, internes = 0;
 for (let i = 0; i < CAS; i++) {
   const mode = o.modes?.[i % modes], choix = {}, E = {};

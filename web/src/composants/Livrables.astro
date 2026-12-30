@@ -1,0 +1,16 @@
+---
+// Les guides PDF et les classeurs Excel à télécharger : fichiers de public/guides et public/classeurs, textes dans textes/0-livrables.md. Pour le fichier unique, les PDF sont posés à côté, les classeurs dans un dossier « classeurs ».
+import { existsSync, statSync } from 'node:fs';
+import { documents, seul } from '../elements';
+import { lire } from '../textes';
+const m = lire('0-livrables').meta, base = seul ? '' : import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const liste = m.classeurs.map((c: any) => { const f = `public/classeurs/${c.fichier}`; if (!existsSync(f)) throw new Error(`Classeur absent : web/${f}. Lancer « just classeurs-site ».`); return { ...c, version: m.version.replace('{poids}', `${Math.round(statSync(f).size / 1000)}\u00a0ko`) }; });
+---
+<h2>{m.guides_titre}</h2><p>{m.guides_texte}</p>
+<div class="classeurs guides">{documents.map((d) => { const g = m.guides[d.guide]; return <section class="classeur"><h3 class="nom">{d.titre}</h3><p>{d.texte}</p>
+  <p class="appels"><a class="appel pdf" href={d.lien} target="_blank" rel="noopener">{m.ouvrir}</a></p><p class="mot">{m.guides_version.replace('{poids}', d.poids)}</p>
+  {[['guides_pour_titre', g.pour], ['guides_limites_titre', g.limites]].map(([t, l]) => <><h4>{m[t]}</h4><ul>{l.map((x: string) => <li>{x}</li>)}</ul></>)}</section>; })}</div>
+<h2>{m.classeurs_titre}</h2><p>{m.classeurs_texte}</p>
+<div class="classeurs">{liste.map((c: any) => <section class="classeur"><h3 class="nom">{c.titre}</h3><p>{c.texte}</p>
+  <p class="appels"><a class="appel" href={`${base}classeurs/${c.fichier}`} download>{m.telecharger}</a></p><p class="mot">{c.version}</p>
+  {[['pour_titre', c.pour], ['limites_titre', c.limites], ['corrections_titre', c.corrections]].map(([t, l]) => <><h4>{m[t]}</h4><ul>{l.map((x: string) => <li>{x}</li>)}</ul></>)}</section>)}</div>

@@ -1,7 +1,7 @@
 """profils_web.py — profilés IPE et HE (A, B, M) du site, lus dans le programme de vente ArcelorMittal V2026-3 (DE/catalogues/arcelormittal, p. 56 à 69).
 
 Écrit web/src/profils.json : les cotes seulement (h, b, tw, tf, r en mm). Le site en déduit aire, inerties et modules par les formules
-des pages 176 et 177 du catalogue ; controle_acier.py compare ces résultats aux valeurs imprimées, rangées dans travail/guide/donnees/profils_catalogue.json.
+des pages 176 et 177 du catalogue ; controle_acier.py compare ces résultats aux valeurs imprimées, rangées dans travail/guide_calcul_plancher/donnees/profils_catalogue.json.
 
     python travail/outils/profils_web.py      (just profils-site, seulement si le catalogue change)
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 PDF = RACINE.parent / "DE" / "catalogues" / "arcelormittal" / "ArcelorMittal_Programme_de_vente_2026-3.pdf"
-CATALOGUE = RACINE / "guide" / "donnees" / "profils_catalogue.json"
+CATALOGUE = RACINE / "guide_calcul_plancher" / "donnees" / "profils_catalogue.json"
 SITE = RACINE.parent / "web" / "src" / "profils.json"
 
 

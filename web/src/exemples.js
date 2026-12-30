@@ -30,6 +30,19 @@ import { champs as cSolive, entrees as eSolive } from "./calcul/solive.js";
 import { mesure as mesureBois, regler, verifier as verBois } from "./calcul/moteur-bois.js";
 import { admissible as admLongrine, verifier as verLongrine } from "./calcul/moteur-longrine.js";
 
+import { etatDe, sansPage } from "./calcul/onglet.js";
+import { vide } from "./calcul/releve.js";
+import pagePlancherbois from "./calcul/plancherbois.js";
+import pageFeu from "./calcul/feu.js";
+import pageContinue from "./calcul/continue.js";
+import pageAssemblage from "./calcul/assemblage.js";
+import pageArc from "./calcul/arc.js";
+import { verifier as verPb } from "./calcul/moteur-plancherbois.js";
+import { tenue, verifier as verFeu } from "./calcul/moteur-feu.js";
+import { verifier as verContinue } from "./calcul/moteur-continue.js";
+import { verifier as verAssemblage } from "./calcul/moteur-assemblage.js";
+import { verifier as verArc } from "./calcul/moteur-arc.js";
+
 const val = c => Object.fromEntries(Object.values(c).flat().map(x => [x[0], x[2]])), bas = v => fr(Math.floor(v * 10 + 1e-9) / 10, 1);
 const p = val(cPoutrelles), P = { ...p, chi: p.chi / 100, ht: p.ht / 100, hf: p.hf / 100, I: p.I * 1e-8, As: aire(p.oL) * 100 / p.eL, As2: aire(p.oT) * 100 / p.eT, dt: p.dt / 100, plat: p.plat / 100 };
 const d = val(cDalle), D = { ...d, h: d.h / 100, chape: d.chape / 100, bw: d.bw / 100, hp: d.hp / 100, As: aire(d.o1) * 100 / d.e1, d: d.d / 100, anc: 1, Asr: aire(d.o2) * 100 / d.e2, dr: d.dr / 100, Asp: d.np * aire(d.op), dp: d.dp / 100, Asw: 2 * aire(d.oc), s: d.ec / 100, plat: d.plat / 100, mode: "repartie", q: 1 };
@@ -54,6 +67,8 @@ const lg = val(cLongrine), Lo = { ...P, ...lg, mode: "machine", chi: P.chi, ht: 
 const so = regler(eSolive(val(cSolive), "repartie").I), so0 = verBois({ ...so, R: null }), so1 = verBois(so), soE = X => verBois({ ...so, R: { ...so.R, X: { ...so.R.X, ...X } } }).V.filter(v => v.ou === "eclisse").reduce((a, v) => Math.max(a, v.taux), 0), soM = mesureBois(so, 0, 0);
 const mr = val(cMur), Mu = { t: mr.t / 100, h: mr.h, Lw: mr.Lw, w: 0, matiere: "brique", joint: true, fb: mr.fb, fm: mr.fm, gM: mr.gM, gm: mr.gm, plancher: "bois", sain: true, NGs: mr.NGs, NQs: mr.NQs, NGf: mr.NGf, NQf: mr.NQf, a: mr.a / 100, lb: mr.lb / 100, pb: mr.pb / 100, a1: mr.a1, s: mr.s, P: null }, rm = verMur(Mu), rmP = verMur({ ...Mu, P: { G: mr.PG, Q: mr.PQ } });
 const lt = val(cLinteau), Li = { ...lt, mode: "repartie", a: lt.a / 100, b: lt.b / 100, h: lt.h / 100, d: lt.d / 100, phi: lt.o / 1000, phic: lt.oc / 1000, s: lt.ec / 100, la: lt.la / 100, crosse: 0, barre: "relief", tm: lt.tm / 100, decharge: "triangle", matiere: "brique", joint: true }, rli = verLinteau(Li), rli2 = verLinteau({ ...Li, decharge: "hauteur" });
+const ouverte = (id, faire, mode = "", plus = {}) => { const { o, C } = sansPage(faire), S = etatDe(vide(), id, o); if (mode) { S.mode = mode; o.surMode?.(S.E, mode); } Object.assign(C, S.choix); return o.entrees({ ...S.E, ...plus }, mode); };      // données de l'exemple affiché, dans les unités du moteur
+const pb = verPb(ouverte("plancherbois", pagePlancherbois)), pbe = verPb(ouverte("plancherbois", pagePlancherbois, "", { hent: 14 })), [fd, fc, fw] = ["dalle", "poteau", "bois"].map(m => ouverte("feu", pageFeu, m)), [rfd, rfc, rfw] = [fd, fc, fw].map(I => verFeu(I)), co = verContinue(ouverte("continue", pageContinue)), [as1, as2, as3] = ["traction", "about", "soudure"].map(m => verAssemblage(ouverte("assemblage", pageAssemblage, m))), ar = verArc(ouverte("arc", pageArc, "repartie"));
 const defauts = Object.fromEntries(Object.entries({ poutre: cPoutre, plancher: cDalle, poutrelles: cPoutrelles, semelle: cSemelle }).flatMap(([n, c]) => Object.entries(val(c)).map(([k, v]) => [`c_${n}_${k}`, fr(v, String(v).split(".")[1]?.length ?? 0)])));      // {exemple:c_poutre_L} : valeur affichée à l'ouverture
 const controles = Object.fromEntries(Object.entries(donnees.controles).flatMap(([k, [n, e]]) => [[`n_${k}`, fr(n, 0)], [`e_${k}`, e]]));
 export const exemples = {
@@ -87,6 +102,11 @@ export const exemples = {
   so_lr: f2(so1.D.lr), so_P: fr(so1.D.P, 0), so_p: fr(so1.D.poids, 0), so_nf: so1.X.nf, so_nw: so1.X.nw, so_xM: f1(so1.X.M), so_xN: f1(so1.X.N), so_x6: f2(soE({})), so_x4: f2(soE({ nuP: "S235" })), so_xa: f2(soE({ plats: "deux" })), so_w: f1(so1.fin), so_t: f2(max(so1)),
   mu_fk: f2(rm.f.fk), mu_fd: f2(rm.f.fd), mu_ef: f1(rm.ef * 100), mu_el: f1(rm.el), mu_phiT: f2(rm.T.phi), mu_phiM: f2(rm.M.phi), mu_tT: f2(de(rm, "T").taux), mu_tM: f2(de(rm, "M").taux), mu_tB: f2(de(rm, "B").taux), mu_beta: f2(rmP.C.beta), mu_tC: f2(de(rmP, "C").taux),
   li_L: f2(rli.L), li_ht: f2(rli.C.ht), li_W: f1(rli.C.W), li_W2: f1(rli2.C.W), li_M: f1(rli.MEd), li_MR: f1(rli.R.MRd), li_tM: f2(de(rli, "M").taux), li_V: f1(rli.VEd), li_Vc: f1(rli.VRc), li_tV: f2(de(rli, "V").taux), li_lb: f1(rli.K.lbd * 100), li_tK: f2(de(rli, "K").taux), li_tC: f2(de(rli, "C").taux), li_p: f1(perteLimite(Li).p * 1000),
+  pb_M: f2(pb.s.MEd), pb_sM: f2(de(pb, "sM").taux), pb_sF: f2(de(pb, "sF").taux), pb_kv: f2(pbe.N.kv), pb_sV: f2(de(pb, "sV").taux), pb_sN: f2(de(pbe, "sN").taux), pb_B: fr(pb.bande), pb_pM: f2(de(pb, "pM").taux), pb_pF: f2(de(pb, "pF").taux), pb_mA: f2(de(pb, "mA").taux), pb_f1: f1(pb.X.f1), pb_w: f2(pb.X.w),
+  fe_da: f1(de(rfd, "dA").a), fe_dt: f2(de(rfd, "dA").taux), fe_ca: f1(de(rfc, "cA").a), fe_ct: f2(de(rfc, "cA").taux), fe_bd: f1(rfw.R.def * 1000), fe_bt: f2(de(rfw, "bF").taux), fe_bm: fr(Math.floor(tenue(fw)), 0),
+  co_pos: f1(co.pos.M), co_neg: f1(Math.abs(co.neg.M)), co_tM: f2(de(co, "M").taux), co_tB: f2(de(co, "B").taux), co_tW: f2(de(co, "W").taux), co_w: f1(de(co, "F").a), co_tF: f2(de(co, "F").taux),
+  as_tF: f2(de(as1, "F").taux), as_tP: f2(de(as1, "P").taux), as_tN: f2(de(as1, "N").taux), as_F: f1(as2.F), as_F0: f1(as2.N / as2.n), as_fw: f1(as3.fw),
+  ar_e: f1(200 * ar.pire.d), ar_tL: f2(de(ar, "L").taux), ar_H: f1(ar.Hmax), ar_tC: f2(de(ar, "C").taux), ar_tS: f2(de(ar, "S").taux),
   dalle_seule: bas(lo), dalle_poutre: bas(admDalle(D).tout.val),
   poutrelles_bureaux: bas(admPoutrelles({ ...P, mode: "repartie", psi2: .3 }).tout.val), poutrelles_pied: bas(admPoutrelles({ ...P, mode: "pied", q: 0 }).resistance.val),
   dta_mini: fr(Math.min(...m164)), dta_maxi: fr(Math.max(...m164)),

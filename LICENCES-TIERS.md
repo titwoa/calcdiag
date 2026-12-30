@@ -4,7 +4,7 @@
 
 Ces photos et captures figurent dans les guides publiés, avec leur source. Elles restent la propriété de leurs auteurs : aucune licence de rediffusion n'a été trouvée, et la licence du projet ne les couvre pas. Si un fichier manque, `just compiler` met à sa place une image grise de même taille.
 
-| Fichier, dans `travail/guide/images/` | Auteur | Source |
+| Fichier, dans `travail/guide_calcul_plancher/images/` | Auteur | Source |
 |---|---|---|
 | `photo_ferroscan_c.jpg` | Hilti | <https://www.hilti.co.uk/c/CLS_MEA_TOOL_INSERT_7127/CLS_CONCRETE_SCANNERS_SENSORS_7127/r9374764> |
 | `photo_carotteuse_c.jpg` | Hilti | <https://www.hilti.co.uk/c/CLS_POWER_TOOLS_7125/CLS_DIAMOND_CORING_7125/r9021697> |
@@ -28,7 +28,7 @@ Ces photos et captures figurent dans les guides publiés, avec leur source. Elle
 
 ## Images libres, présentes dans le dépôt
 
-| Fichier, dans `travail/guide/images/` | Auteur | Licence | Source |
+| Fichier, dans `travail/guide_calcul_plancher/images/` | Auteur | Licence | Source |
 |---|---|---|---|
 | `photo_carottage_c.jpg` | USAID Vietnam, photo CDM Smith | domaine public | <https://commons.wikimedia.org/wiki/File:Collecting_a_concrete_core_sample_of_the_containment_structure_to_analyze_the_insulating_value_after_Phase_1_treatment._(26783265476).jpg> |
 | `photo_carotte_c.jpg` | Lorevdoreb | CC0 | <https://commons.wikimedia.org/wiki/File:Carotte_de_b%C3%A9ton_%22ultra_bas_carbone%22_-_SOLIDEO.jpg> |
@@ -49,4 +49,4 @@ Elles ont été réduites. Les photos du site ont leur auteur et leur licence da
 
 ## Valeurs de catalogues
 
-Les cotes de profilés viennent du programme de vente ArcelorMittal V2026-3, et les résistances de la poutrelle d'exemple d'un document technique d'application. Seules les valeurs utiles aux calculs sont reprises, avec leur page ; les documents ne sont pas joints.
+Les cotes de profilés viennent du programme de vente ArcelorMittal V2026-3, et les résistances de la poutrelle d'exemple d'un document technique d'application. Seules les valeurs utiles aux calculs sont reprises, avec leur page. Les documents sont dans `DE/`, avec les normes et guides consultés : ils restent la propriété de leurs auteurs, et la licence du projet ne les couvre pas.

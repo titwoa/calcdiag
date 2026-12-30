@@ -4,7 +4,7 @@ Feuilles de calcul : dallage, dalle sur poutres, étais, poteaux, poutrelles, mu
 axes, interaction), tableaux et notice. Les données d'entrée sont celles du fil rouge (fil_rouge.py) ; chaque formule renvoie au numéro de la formule
 du guide, lu dans le PDF compilé (typst eval '<numeros-formules>'), jamais saisi à la main.
 Après écriture : recalcul par LibreOffice (script recalc.py de la compétence xlsx), puis contrôle des résultats
-contre travail/guide/donnees/fil_rouge.json.
+contre travail/guide_calcul_plancher/donnees/fil_rouge.json.
 
     python travail/outils/classeur.py
 """
@@ -41,7 +41,7 @@ TRAIT = Side(style="thin", color="BFBFBF")
 def numeros_formules() -> dict:
     """Numéro de chaque formule étiquetée du guide, lu dans le document Typst."""
     r = subprocess.run(["typst", "eval", "--root", str(RACINE), "--font-path", str(RACINE / "assets" / "fonts"),
-                        "query(<numeros-formules>).first().value", "--in", str(RACINE / "guide" / "Guide_2_reference.typ")],
+                        "query(<numeros-formules>).first().value", "--in", str(RACINE / "guide_calcul_plancher" / "Guide_2_reference.typ")],
                        capture_output=True, text=True, encoding="utf-8", cwd=PROJET)
     if r.returncode != 0:
         raise RuntimeError(r.stderr)
@@ -270,7 +270,7 @@ def tableaux(wb):
 
 # ==============================================================================================================
 def dallage(wb):
-    A = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["A"]
+    A = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["A"]
     f2 = next(x for x in FR.FORAGES if x["nom"] == A["pire"])
     F = Feuille(wb, "Dallage", f"Dallage sur terre-plein non armé — DTU 13.3 (2005) et Eurocode 2 — couches au point le plus défavorable")
     F.section("Données du dallage")
@@ -389,7 +389,7 @@ def dallage(wb):
 
 # ==============================================================================================================
 def dalle_poutres(wb):
-    Bd = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["B"]
+    Bd = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["B"]
     B = FR.B
     F = Feuille(wb, "Dalle_poutres", "Dalle en béton armé sur poutres en té — Eurocode 2")
     F.section("Données")
@@ -459,7 +459,7 @@ def dalle_poutres(wb):
     F.ligne("qMp", "Charge admissible, flexion", "q", f"=(8*{F['MRd_p']}/{F['Lp']}^2-{F['gG']}*{F['gp']})/({F['gQ']}*{F['e']})", "kN/m²", f("eq-db-qadm"), "0.00")
     F.ligne("qVp", "Charge admissible, effort tranchant", "q", f"=(2*{F['VRdp']}/{F['Lp']}-{F['gG']}*{F['gp']})/({F['gQ']}*{F['e']})", "kN/m²", f("eq-db-qadm"), "0.00")
     F.section("État présent : charge actuelle, résistance et service")
-    MZ = json.loads((RACINE / "guide" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
+    MZ = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
     F.ligne("qp", "Charge d'exploitation actuelle, sur toute la surface", "q", MZ["q_present"], "kN/m²", "pesée sur place", "0.00", saisie=True)
     F.ligne("MEp", "Moment de la poutre à l'ELU", "MEd", f"=({F['gG']}*{F['gp']}+{F['gQ']}*{F['qp']}*{F['e']})*{F['Lp']}^2/8", "kN·m", f("eq-db-present"), "0.0")
     F.ligne("tp", "Taux de travail de la poutre", "taux", f"={F['MEp']}/{F['MRd_p']}", "", "à garder ≤ 1", "0.00", resultat=True)
@@ -535,7 +535,7 @@ def dalle_poutres(wb):
 
 # ==============================================================================================================
 def poutrelles(wb):
-    Cd = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["C"]
+    Cd = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["C"]
     K, P = FR.CATALOGUE, FR.P
     F = Feuille(wb, "Poutrelles", f"Plancher à poutrelles et entrevous — valeurs d'utilisation du DTA — {K['poutrelle']}, montage {K['montage']}")
     src = f"{K['fabricant']}, {K['document']}, {K['tableau']}"
@@ -603,7 +603,7 @@ def poutrelles(wb):
 # Étais, murs, poteaux : descente de charges (mezzanine.py, etais.py, etats_ac.py, poteaux.py)
 # ==============================================================================================================
 def lire(nom):
-    return json.loads((RACINE / "guide" / "donnees" / nom).read_text(encoding="utf-8"))
+    return json.loads((RACINE / "guide_calcul_plancher" / "donnees" / nom).read_text(encoding="utf-8"))
 
 
 def X(feuille, cle):
@@ -1511,7 +1511,7 @@ def exporter_comparaison(copie):
         if cel:
             x = wb[cel[0]][REFS[cel[0]][cel[1]].replace("$", "")].value
         out.append(dict(groupe=g, nom=nom, unite=u, guide=v, classeur=x, pynite=p, calculix=c, cause=cause))
-    (RACINE / "guide" / "donnees" / "comparaison.json").write_text(json.dumps(dict(lignes=out, causes=CAUSES), ensure_ascii=False, indent=1), encoding="utf-8")
+    (RACINE / "guide_calcul_plancher" / "donnees" / "comparaison.json").write_text(json.dumps(dict(lignes=out, causes=CAUSES), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 # ==============================================================================================================
@@ -1519,7 +1519,7 @@ def controle(chemin):
     """Valeurs recalculées par LibreOffice comparées à celles du programme du guide (écart relatif ≤ 0,1 %)."""
     from openpyxl import load_workbook
     wb = load_workbook(chemin, data_only=True)
-    J = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+    J = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
     A, B, Cc = J["A"], J["B"], J["C"]
     attendus = [
         ("Dallage", "Ebv", A["beton"]["Ebv"]), ("Dallage", "Deq", A["Deq"]), ("Dallage", "K", A["KDeq"]),
@@ -1531,10 +1531,10 @@ def controle(chemin):
         ("Dalle_poutres", "Qadm", B["conc"]["Q_adm_flex"]),
         ("Poutrelles", "qadm", Cc["q_adm"]), ("Poutrelles", "Qadm", Cc["Q_adm"]),
     ]
-    Zp = json.loads((RACINE / "guide" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["poutre"]
+    Zp = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["poutre"]
     attendus += [("Dalle_poutres", "tp", Zp["present"]["taux"]), ("Dalle_poutres", "I2", Zp["inst"]["I2"] * 1e8),
                  ("Dalle_poutres", "ss", Zp["present"]["els"]["sigma_s"])]
-    Zq = json.loads((RACINE / "guide" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["dalle"]
+    Zq = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["dalle"]
     attendus += [("Dalle_poutres", "wfp", Zp["present"]["els"]["w_interp"]), ("Dalle_poutres", "wfd", Zq["presse"]["els"]["w_interp"])]
     rep = Cc["renfort"]["repartiteur"][Cc["renfort"]["n_min"] - 1]
     attendus += [("Poutrelles", "tM", rep["taux"]), ("Poutrelles", "tV", rep["taux_V"]), ("Poutrelles", "tS", rep["taux_els"]), ("Poutrelles", "tP", rep["taux_qp"])]

@@ -1,4 +1,4 @@
-"""bois.py — poutre en bois sur deux appuis, partie « Planchers en bois » du guide 2. Écrit travail/guide/donnees/bois.json.
+"""bois.py — poutre en bois sur deux appuis, partie « Planchers en bois » du guide 2. Écrit travail/guide_calcul_plancher/donnees/bois.json.
 L'exemple est celui de la page Bois du site : correspondance.py compare les deux.
 
     python travail/outils/bois.py
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from controle_bois import BOIS, KM, poutre
 
-SORTIE = Path(__file__).resolve().parents[1] / "guide" / "donnees" / "bois.json"
+SORTIE = Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees" / "bois.json"
 GG, GQ, GM, KCR = 1.35, 1.5, 1.3, 0.67          # EN 1990, tableau A1.2(B) ; EN 1995-1-1, tableau 2.3 et 6.1.7
 KDEF, PSI2 = (0.6, 0.8, 2.0), 0.3               # EN 1995-1-1, tableau 3.2 ; EN 1990, tableau A1.1, logement
 EXEMPLE = dict(classe="C24", L=5.0, e=2.5, b=0.20, h=0.22, la=0.12, g=1.5, q=1.5, service=0, duree="moyen", lF=250)

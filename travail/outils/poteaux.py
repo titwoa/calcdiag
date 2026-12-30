@@ -1,5 +1,5 @@
 """poteaux.py — descente de charges de la mezzanine : les dix poteaux, leurs semelles, le sol ; et l'exemple des panneaux
-solaires (toiture, murs, fondations). Écrit travail/guide/donnees/poteaux.json. À lancer après « just mezzanine ».
+solaires (toiture, murs, fondations). Écrit travail/guide_calcul_plancher/donnees/poteaux.json. Lancement : just calculs, après mezzanine.
 
     python travail/outils/poteaux.py
 """
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mezzanine as Z  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide" / "donnees" / "poteaux.json"
+SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "poteaux.json"
 e, Lp, mi, gd, gp, GG, GQ, C, M = Z.e, Z.Lp, Z.mi, Z.gd, Z.gp, Z.GG, Z.GQ, Z.C, Z.M
 
 # ---- Hypothèses (fictives) -----------------------------------------------------------------------------------------

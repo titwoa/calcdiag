@@ -3,7 +3,7 @@
 Complète fil_rouge.py (résistances, ELU des charges projetées seules) par : l'état présent, la cohabitation des charges,
 l'état limite de service (contraintes, fissures, flèches), la descente de charges, le renfort par deux étais (appuis élastiques
 sur le sol, mise en charge au vérin), les incertitudes et des contre-vérifications.
-Écrit travail/guide/donnees/mezzanine.json. À lancer après « just calculs ».
+Écrit travail/guide_calcul_plancher/donnees/mezzanine.json. À lancer après « just calculs ».
 
     python travail/outils/mezzanine.py
 """
@@ -21,8 +21,8 @@ import etais as ET  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide" / "donnees" / "mezzanine.json"
-J = json.loads((RACINE / "guide" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json"
+J = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
 A, R, b = J["A"], J["B"], J["B"]["donnees"]
 M, S = J["machine"], J["stockage"]
 L, Lp, e = R["L"], b["Lp"], b["entraxe"]

@@ -255,8 +255,8 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 
 ## Ce que cette page ne vérifie pas
 
-- Une poutre continue ou encastrée, un porte-à-faux, un effort normal, la torsion.
-- Les assemblages, les soudures et les trous de boulons.
+- Une poutre continue : voir la page [{onglet:continue}](lien:continue). Une poutre encastrée, un porte-à-faux, un effort normal, la torsion.
+- Les assemblages, les soudures et les trous de boulons : voir la page [{onglet:assemblage}](lien:assemblage).
 - Le mur sous l'appui.
 - La fatigue, les vibrations, l'incendie.
 
