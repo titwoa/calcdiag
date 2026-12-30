@@ -1,27 +1,16 @@
-# Le dépôt contient tout ce qui sert à contrôler les calculs et à refaire le site et les guides. Restent sur le poste de l'auteur :
-# - les documents d'autrui (normes, catalogues, avis techniques, classeurs) ;
-/DE/
-# - ce qui se reconstruit ;
-/livrables/*
-!/livrables/LISEZMOI.md
+# Le dépôt contient tout le dossier de travail, pour le retrouver à l'identique sur plusieurs ordinateurs. Restent sur chaque poste :
+# - ce qui se réinstalle ou se met en cache (just installer, npm ci) ; web/.gitignore complète ;
+/.venv/
 __pycache__/
-/travail/donnees/
-/travail/fiche-analyse.html
-/travail/suivi.yml
-/travail/guide/images/vues3d/journal.txt
-*_analyse.html
 # - la police Satoshi, gratuite mais que sa licence interdit de redistribuer (voir README.md) ;
 /travail/assets/fonts/Satoshi-*
-# - les photos et captures d'écran qui appartiennent à d'autres (liste : travail/guide/images/absentes.json) ;
-/travail/guide/images/photo_*
-/travail/guide/images/log_*
-/travail/guide/images/img-orig/
-!/travail/guide/images/photo_carotte_c.jpg
-!/travail/guide/images/photo_carottage_c.jpg
-!/travail/guide/images/photo_dcp_c.jpg
-!/travail/guide/images/photo_poutrelles_c.png
-!/travail/guide/images/log_freecad_c.png
-# - les réglages propres au poste, et les secrets.
-/.vscode/
+# - les secrets : le dépôt est public.
 .env*
-/.venv/
+*secret*
+*credential*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*

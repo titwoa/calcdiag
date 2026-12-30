@@ -199,6 +199,12 @@ croquis:
     & '{{python}}' travail/outils/croquis_investigations.py
     & '{{python}}' travail/outils/croquis_atelier.py
 
+# Redessine le logo, pour fonds clairs et noirs (SVG et PNG transparents dans travail/assets/logo), et le copie dans le bandeau du site
+logo:
+    & '{{python}}' travail/outils/logo.py
+    foreach ($n in 'logo_calcdiag', 'logo_calcdiag_blanc') { magick -background none -density 400 "travail/assets/logo/$n.svg" -resize 2000x "travail/assets/logo/$n.png" }
+    Copy-Item travail/assets/logo/logo_calcdiag.svg web/src/images/logo.svg
+
 # Retrace les courbes de sensibilité matplotlib (SVG dans travail/guide/images/courbes)
 courbes:
     & '{{python}}' travail/outils/courbes.py

@@ -1,0 +1,21 @@
+{
+  "trame": 5.0,
+  "niveaux": 2,
+  "materiaux": { "fck": 30, "fyk": 500 },
+  "dalle": { "h": 0.18, "revetement": 2.0, "treillis": "ST 60", "As": 6.36, "d": 0.15, "Asr": 2.54, "dr": 0.141 },
+  "poutre": { "b": 0.30, "h": 0.50, "n": 4, "o": 20, "d": 0.45, "cadre": 8, "pas": 0.20 },
+  "usages": [
+    { "nom": "Logement", "categorie": "A", "q": 1.5, "psi2": 0.3 },
+    { "nom": "Bureau", "categorie": "B", "q": 2.5, "psi2": 0.3 },
+    { "nom": "Stockage", "categorie": "E1", "q": 7.5, "psi2": 0.8 }
+  ],
+  "machine": { "roue": 50, "phi": 1.3 },
+  "renfort": { "nom": "IPE 360", "Wpl": 1019, "I": 16270, "Av": 35.1, "poids": 0.56, "autour": 3, "h": 360, "b": 170, "tw": 8, "tf": 12.7, "cale": 20,
+    "poteau": { "nom": "HEA 140", "A": 31.4, "iz": 3.52, "h": 133, "b": 140, "tw": 5.5, "tf": 8.5 } },
+  "poteau": { "cote": 0.30, "H": 3.0, "n": 4, "o": 16, "c": 0.045 },
+  "semelle": { "cote": 1.50, "h": 0.40, "d": 0.34, "As": 7.54, "terre": 0.30, "sol": 250, "moment": 14 },
+  "filante": { "B": 0.80, "t": 0.20, "h": 0.30, "d": 0.24, "As": 3.93, "G": 120, "Q": 40, "ex": 0.03 },
+  "poinconnement": { "h": 0.22, "d": 0.19, "c": 0.30, "V": 450, "rho": 0.005, "beta": 1.15, "platine": { "ep": 0.04, "joint": 0.01, "fy": 235 }, "goujons": { "o": 8, "premier": 0.09, "pas": 0.125 } },
+  "dallage": { "H": 0.15, "fck": 30, "panneau": 5.0, "roue": 30, "couches": [{ "ep": 0.30, "Es": 50 }, { "ep": 3.0, "Es": 15 }, { "Es": 60 }] },
+  "fleche_mesuree": 12
+}

@@ -1,0 +1,104 @@
+ref_afnor_en_1990_2:
+  type: Web
+  title: "NF EN 1990-2 — Eurocode — Bases de calcul structuraux et géotechniques — Partie 2 : Évaluation des structures existantes"
+  author: "AFNOR"
+  date: 2026-04-11
+  url: "https://norminfo.afnor.org/norme/nf-en-1990-2/eurocode-bases-de-calcul-structuraux-et-geotechniques-partie-2-evaluation-des-structures-existantes/204613"
+ref_afnor_xp_cen_ts_17440:
+  type: Web
+  title: "XP CEN/TS 17440 — Assessment and retrofitting of existing structures"
+  author: "AFNOR"
+  date: 2020-09-01
+  url: "https://www.boutique.afnor.org/en-gb/standard/xp-cen-ts-17440/assessment-and-retrofitting-of-existing-structures/fa200870/238309"
+ref_afnor_xp_cen_ts_17440_na:
+  type: Web
+  title: "XP CEN/TS 17440/NA — Évaluation et rénovation des structures existantes"
+  author: "AFNOR"
+  date: 2023-10-24
+  url: "https://norminfo.afnor.org/norme/xp-cents-17440na/evaluation-et-renovation-des-structures-existantes-annexe-nationale-a-la-xp-cents-174402020/201461"
+ref_cen_en_1990_2:
+  type: Web
+  title: "EN 1990-2:2026 — Eurocode — Basis of structural and geotechnical design — Part 2: Assessment of existing structures"
+  author: "CEN"
+  date: 2025-10-16
+  url: "https://standards.iteh.ai/catalog/standards/cen/7e6834b2-a6f0-4053-866c-7d2117f86bf8/en-1990-2-2026"
+ref_legifrance_decret_2025_814:
+  type: Web
+  title: "Décret n° 2025-814 du 12 août 2025 relatif au diagnostic structurel des bâtiments d’habitation collectifs"
+  author: "République française"
+  date: 2025-08-12
+  url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052097247"
+ref_codifab_guide_bois:
+  type: Web
+  title: "Guide diagnostic solidité des structures bois des bâtiments existants"
+  author: "CODIFAB / IBC"
+  date: 2025-12-19
+  url: "https://www.codifab.fr/uploads/media/696e6a80b361a/guide-diag-ibc-2025-12-19.pdf"
+ref_istructe_assessment:
+  type: Article
+  title: "Eurocodes evolution: assessment of existing structures"
+  author: "Mungo Stacy and Jon Shave"
+  date: 2026-06-01
+  journal: "The Structural Engineer"
+  volume: 104
+  issue: 6
+  pages: "12–15"
+  url: "https://www.istructe.org/sitefiles/handlers/downloadfile.ashx?productid=10933"
+ref_jrc_timeline:
+  type: Web
+  title: "Timeline for the Eurocodes second generation"
+  author: "European Commission, Joint Research Centre"
+  url: "https://eurocodes.jrc.ec.europa.eu/2nd-generation-evolution/timeline-eurocodes-second-generation"
+ref_cerema_risques_rocheux:
+  type: Web
+  title: "Prise en compte des risques rocheux par les maîtres d’ouvrage gestionnaires d’infrastructures"
+  author: "Cerema / C2ROP"
+  date: 2021-07-21
+  url: "https://www.cerema.fr/fr/actualites/prise-compte-risques-rocheux-maitres-ouvrage-gestionnaires"
+ref_legifrance_code_environnement:
+  type: Web
+  title: "Code de l’environnement — articles R. 214-115 à R. 214-117 — études de dangers"
+  author: "République française"
+  url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000017663485/"
+ref_afnor_faq_normes:
+  type: Web
+  title: "FAQ sur les normes volontaires et leur caractère obligatoire"
+  author: "AFNOR"
+  url: "https://www.afnor.org/normes/faq/"
+ref_en_1991_1_1_loads:
+  type: Web
+  title: "EN 1991-1-1 — Eurocode 1 : Actions sur les structures — Poids volumiques, poids propres et charges d'exploitation des bâtiments"
+  author: "CEN"
+  date: 2002-05-01
+ref_en_1991_3_cranes:
+  type: Web
+  title: "EN 1991-3 — Eurocode 1 : Actions sur les structures — Actions induites par les appareils de levage et les machines"
+  author: "CEN"
+  date: 2006-04-01
+  url: "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/2006_05_EN1991-3.pdf"
+ref_nf_p06_111_2_na:
+  type: Web
+  title: "NF P 06-111-2 — Annexe nationale à la NF EN 1991-1-1"
+  author: "AFNOR"
+  date: 2004-06-01
+ref_nf_en_1992_1_1:
+  type: Web
+  title: "NF EN 1992-1-1 — Eurocode 2 : Calcul des structures en béton — Règles générales et règles pour les bâtiments"
+  author: "CEN"
+  date: 2004-12-01
+ref_concrete_centre_punching:
+  type: Web
+  title: "Punching shear — Guidance based on the first generation Eurocodes"
+  author: "The Concrete Centre"
+  url: "https://www.concretecentre.com/Codes/Eurocode-2/Punching-Shear.aspx"
+ref_nf_dtu_13_3_2021:
+  type: Web
+  title: "NF DTU 13.3 — Travaux de dallages — Édition décembre 2021"
+  author: "AFNOR"
+  date: 2021-12-01
+ref_adets_fiche_technique:
+  type: Web
+  title: "Le treillis soudé — Fiche technique ADETS n° 23"
+  author: "ADETS"
+  date: 2021-02-01
+  url: "https://adets.fr/images/pdf/ADETS_Fiche_Technique_23.pdf"

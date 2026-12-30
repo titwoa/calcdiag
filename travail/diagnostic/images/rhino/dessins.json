@@ -1,0 +1,350 @@
+{
+ "dessins": {
+  "plan": {
+   "larg": 135,
+   "haut": 135,
+   "echelle": 100
+  },
+  "plan_travaux": {
+   "larg": 135,
+   "haut": 135,
+   "echelle": 100
+  },
+  "coupe_AA": {
+   "larg": 176,
+   "haut": 114,
+   "echelle": 75
+  },
+  "coupe_BB": {
+   "larg": 176,
+   "haut": 114,
+   "echelle": 75
+  },
+  "elevation": {
+   "larg": 135,
+   "haut": 82,
+   "echelle": 100
+  },
+  "section_poutre": {
+   "larg": 176,
+   "haut": 82,
+   "echelle": 10
+  },
+  "section_renfort": {
+   "larg": 84,
+   "haut": 86,
+   "echelle": 10
+  },
+  "semelle_coupe": {
+   "larg": 87,
+   "haut": 80,
+   "echelle": 25
+  },
+  "semelle_plan": {
+   "larg": 87,
+   "haut": 80,
+   "echelle": 25
+  },
+  "filante_coupe": {
+   "larg": 87,
+   "haut": 66,
+   "echelle": 20
+  },
+  "goujons_plan": {
+   "larg": 87,
+   "haut": 87,
+   "echelle": 20
+  },
+  "goujons_coupe": {
+   "larg": 135,
+   "haut": 58,
+   "echelle": 10
+  },
+  "platine_coupe": {
+   "larg": 87,
+   "haut": 60,
+   "echelle": 20
+  },
+  "dallage_coupe": {
+   "larg": 135,
+   "haut": 92,
+   "echelle": 10
+  }
+ },
+ "vues": {
+  "bat_existant": {
+   "rapport": 0.6012506012506013,
+   "reperes": [
+    {
+     "texte": "dalle 18 cm",
+     "x": 0.6512,
+     "y": 0.2215,
+     "tx": 0.8,
+     "ty": 0.1,
+     "cote": "d"
+    },
+    {
+     "texte": "poutre 30 × 50",
+     "x": 0.5786,
+     "y": 0.3019,
+     "tx": 0.58,
+     "ty": 0.06,
+     "cote": "d"
+    },
+    {
+     "texte": "poteau 30 × 30",
+     "x": 0.4032,
+     "y": 0.7415,
+     "tx": 0.17,
+     "ty": 0.62,
+     "cote": "g"
+    },
+    {
+     "texte": "semelle 1,50 × 1,50 m",
+     "x": 0.7794,
+     "y": 0.7104,
+     "tx": 0.82,
+     "ty": 0.78,
+     "cote": "d"
+    },
+    {
+     "texte": "dallage 15 cm",
+     "x": 0.6863,
+     "y": 0.6471,
+     "tx": 0.87,
+     "ty": 0.58,
+     "cote": "d"
+    }
+   ]
+  },
+  "bat_projet": {
+   "rapport": 0.6012506012506013,
+   "reperes": [
+    {
+     "texte": "machine, 65 kN sur un pied",
+     "x": 0.4429,
+     "y": 0.402,
+     "tx": 0.24,
+     "ty": 0.1,
+     "cote": "g"
+    },
+    {
+     "texte": "stockage 7,5 kN/m²",
+     "x": 0.694,
+     "y": 0.3896,
+     "tx": 0.84,
+     "ty": 0.4,
+     "cote": "d"
+    },
+    {
+     "texte": "chariot, roue 30 kN",
+     "x": 0.6655,
+     "y": 0.6276,
+     "tx": 0.84,
+     "ty": 0.62,
+     "cote": "d"
+    }
+   ]
+  },
+  "bat_travaux": {
+   "rapport": 0.6012506012506013,
+   "reperes": [
+    {
+     "texte": "machine",
+     "x": 0.4429,
+     "y": 0.402,
+     "tx": 0.17,
+     "ty": 0.26,
+     "cote": "g"
+    },
+    {
+     "texte": "IPE 360 ajouté",
+     "x": 0.499,
+     "y": 0.5781,
+     "tx": 0.17,
+     "ty": 0.47,
+     "cote": "g"
+    },
+    {
+     "texte": "poteau neuf HEA 140",
+     "x": 0.5087,
+     "y": 0.6924,
+     "tx": 0.17,
+     "ty": 0.62,
+     "cote": "g"
+    },
+    {
+     "texte": "semelle neuve",
+     "x": 0.5075,
+     "y": 0.8379,
+     "tx": 0.17,
+     "ty": 0.84,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_poutre": {
+   "rapport": 0.5050505050505051,
+   "reperes": [
+    {
+     "texte": "treillis ST 60",
+     "x": 0.3627,
+     "y": 0.5914,
+     "tx": 0.15,
+     "ty": 0.62,
+     "cote": "g"
+    },
+    {
+     "texte": "cadres HA 8 tous les 20 cm",
+     "x": 0.5724,
+     "y": 0.6612,
+     "tx": 0.25,
+     "ty": 0.84,
+     "cote": "g"
+    },
+    {
+     "texte": "4 HA 20",
+     "x": 0.5885,
+     "y": 0.7527,
+     "tx": 0.72,
+     "ty": 0.92,
+     "cote": "d"
+    },
+    {
+     "texte": "dalle",
+     "x": 0.5565,
+     "y": 0.253,
+     "tx": 0.88,
+     "ty": 0.2,
+     "cote": "d"
+    }
+   ]
+  },
+  "vue_renfort": {
+   "rapport": 1.0,
+   "reperes": [
+    {
+     "texte": "IPE 360",
+     "x": 0.4475,
+     "y": 0.3822,
+     "tx": 0.34,
+     "ty": 0.1,
+     "cote": "g"
+    },
+    {
+     "texte": "HEA 140",
+     "x": 0.3764,
+     "y": 0.5586,
+     "tx": 0.34,
+     "ty": 0.6,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_semelle": {
+   "rapport": 0.919260700389105,
+   "reperes": [
+    {
+     "texte": "HA 12 / 15 cm, deux sens",
+     "x": 0.5215,
+     "y": 0.8931,
+     "tx": 0.62,
+     "ty": 0.95,
+     "cote": "d"
+    },
+    {
+     "texte": "attentes",
+     "x": 0.4954,
+     "y": 0.6032,
+     "tx": 0.2,
+     "ty": 0.3,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_filante": {
+   "rapport": 0.7587548638132295,
+   "reperes": [
+    {
+     "texte": "aciers en travers",
+     "x": 0.6521,
+     "y": 0.85,
+     "tx": 0.6,
+     "ty": 0.97,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_goujons": {
+   "rapport": 1.0,
+   "reperes": [
+    {
+     "texte": "goujons, 3 contours",
+     "x": 0.4737,
+     "y": 0.5251,
+     "tx": 0.34,
+     "ty": 0.84,
+     "cote": "g"
+    },
+    {
+     "texte": "aciers du haut",
+     "x": 0.4321,
+     "y": 0.5907,
+     "tx": 0.34,
+     "ty": 0.7,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_platine": {
+   "rapport": 0.6896887159533074,
+   "reperes": [
+    {
+     "texte": "platine 60 × 60 cm",
+     "x": 0.4924,
+     "y": 0.3585,
+     "tx": 0.36,
+     "ty": 0.88,
+     "cote": "g"
+    }
+   ]
+  },
+  "vue_dallage": {
+   "rapport": 0.5924764890282131,
+   "reperes": [
+    {
+     "texte": "roue dans l'angle : cas le plus sévère",
+     "x": 0.5745,
+     "y": 0.4228,
+     "tx": 0.58,
+     "ty": 0.05,
+     "cote": "d"
+    },
+    {
+     "texte": "goujons entre panneaux",
+     "x": 0.4586,
+     "y": 0.4271,
+     "tx": 0.32,
+     "ty": 0.1,
+     "cote": "g"
+    },
+    {
+     "texte": "couche de forme 30 cm",
+     "x": 0.8605,
+     "y": 0.4908,
+     "tx": 0.95,
+     "ty": 0.95,
+     "cote": "g"
+    },
+    {
+     "texte": "dallage 15 cm",
+     "x": 0.9005,
+     "y": 0.411,
+     "tx": 0.82,
+     "ty": 0.16,
+     "cote": "d"
+    }
+   ]
+  }
+ }
+}

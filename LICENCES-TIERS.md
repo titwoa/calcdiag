@@ -1,8 +1,8 @@
 # Contenus de tiers
 
-## Images non diffusées
+## Images de tiers, hors licence du projet
 
-Ces photos et captures figurent dans les guides publiés, avec leur source, mais leurs fichiers ne sont pas dans le dépôt : aucune licence de rediffusion n'a été trouvée. `just compiler` met à leur place une image grise de même taille.
+Ces photos et captures figurent dans les guides publiés, avec leur source. Elles restent la propriété de leurs auteurs : aucune licence de rediffusion n'a été trouvée, et la licence du projet ne les couvre pas. Si un fichier manque, `just compiler` met à sa place une image grise de même taille.
 
 | Fichier, dans `travail/guide/images/` | Auteur | Source |
 |---|---|---|

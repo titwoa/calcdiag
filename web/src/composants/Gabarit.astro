@@ -2,6 +2,7 @@
 // Le cadre commun à toutes les pages : titre, menu, textes utiles au calcul.
 import '../style.css';
 import icone from '../images/favicon.svg?inline';
+import logo from '../images/logo.svg?inline';
 import Documents from './Documents.astro';
 import { icone as picto } from '../icones.js';
 import { familleDe, familles, glossaire, infos, lien, seul, site, textesDe } from '../elements';
@@ -23,7 +24,7 @@ const V = __VERSION__, dire = s.commun.version, version = V.commit ? dire.texte.
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="beton-coupe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f3f5f7"/><path d="M0 0V9" stroke="#aab4be" stroke-width="1"/></pattern></defs></svg>
   <header class="bandeau-site">
-    {titre ? <p class="marque"><a class="logo" href={lien()} title={s.accueil_lien}>{s.titre}</a></p> : <h1 class="marque"><a class="logo" href={lien()} title={s.accueil_lien}>{s.titre}</a></h1>}
+    {titre ? <p class="marque"><a class="logo" href={lien()} title={s.accueil_lien}><img src={logo} alt={s.titre} width="205" height="36"></a></p> : <h1 class="marque"><a class="logo" href={lien()} title={s.accueil_lien}><img src={logo} alt={s.titre} width="205" height="36"></a></h1>}
     <nav class="familles" aria-label={s.menu_familles} data-seul={seul ? '' : undefined}>
       {familles.map((f) => f.elements.length
         ? <a href={lien(f.elements[0].id)} data-mat={f.id} data-famille={f.elements.map((e) => e.id).join(' ')} aria-current={actif && familleDe(actif) === f ? 'true' : undefined}><Fragment set:html={picto('f_' + f.id)} />{f.nom}</a>

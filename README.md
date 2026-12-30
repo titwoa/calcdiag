@@ -92,12 +92,11 @@ La table `travail/guide/donnees/correspondance.yml` relie chaque règle du site 
 
 Quand il s'arrête sur une règle : relire l'autre côté, le corriger s'il le faut, puis figer, par exemple `just correspondance-revue ec2-fleches`.
 
-**Deux choses manquent, faute de droit de les diffuser :**
+**Une chose manque, faute de droit de la diffuser : la police Satoshi**, gratuite, mais que sa licence interdit de redistribuer. La télécharger sur [Fontshare](https://www.fontshare.com/fonts/satoshi) et copier ses fichiers `.otf` dans `travail/assets/fonts/`. Sans elle, Typst prend une autre police et la mise en page change.
 
-- **La police Satoshi**, gratuite, mais que sa licence interdit de redistribuer. La télécharger sur [Fontshare](https://www.fontshare.com/fonts/satoshi) et copier ses fichiers `.otf` dans `travail/assets/fonts/`. Sans elle, Typst prend une autre police et la mise en page change.
-- **Dix-neuf photos et captures d'écran** de fabricants et d'éditeurs. Une image grise de même taille prend leur place, et la pagination reste la même. Liste et sources : [LICENCES-TIERS.md](LICENCES-TIERS.md).
+Dix-neuf photos et captures d'écran des guides appartiennent à des fabricants et à des éditeurs, et ne sont pas couvertes par la licence du projet. Liste et sources : [LICENCES-TIERS.md](LICENCES-TIERS.md).
 
-Les normes, catalogues et avis techniques consultés ne sont pas joints non plus : ils sont cités, avec leur source, dans `travail/guide/references.yml`. Une recette qui relit un de ces documents le dit quand il manque ; les valeurs déjà lues sont versionnées.
+Le dossier `DE/` de la racine (normes, catalogues et avis techniques consultés) n'est pas joint : ces documents sont cités, avec leur source, dans `travail/guide/references.yml`. Une recette qui relit l'un d'eux le dit quand il manque ; les valeurs déjà lues sont versionnées.
 
 ## Ce que contient le dépôt
 
@@ -110,6 +109,7 @@ Les normes, catalogues et avis techniques consultés ne sont pas joints non plus
 | `web/public/` | Les classeurs Excel et les deux guides PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
 | `travail/guide/` | Les sources des deux guides |
+| `travail/diagnostic/` | Le guide 3, « Normes applicables au diagnostic structurel », avec son propre `justfile` ; pas encore joint au site |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |
@@ -117,11 +117,11 @@ Les normes, catalogues et avis techniques consultés ne sont pas joints non plus
 
 ## Licence
 
-Les programmes, les textes et les classeurs Excel du site sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site, ainsi que le guide 3 (`travail/diagnostic/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 
 - les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos` ;
 - les **polices**, chacune sous sa licence : voir [LICENCES-TIERS.md](LICENCES-TIERS.md) ;
-- les **deux guides** (`travail/guide/` et leurs PDF), qui portent leurs propres mentions ;
+- les **deux premiers guides** (`travail/guide/` et leurs PDF), qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

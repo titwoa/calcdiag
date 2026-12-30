@@ -86,4 +86,4 @@ GitHub place les dépôts d'un compte sous le domaine de son site principal, cel
 
 `.github/workflows/verifier.yml` construit aussi le site pour chaque Pull Request, sans le publier. Le dépôt affiché sur le site se règle sous « avis », dans `textes/0-site.md`.
 
-Le dépôt Git est le dossier `guide-planchers/` entier : tout ce qu'il contient, sauf ce que cite `.gitignore`, sera public une fois envoyé. Normes, catalogues et images de tiers restent sur le poste. Avant d'ajouter un fichier, vérifier qu'il ne contient ni donnée de client, ni document d'autrui.
+Le dépôt Git est le dossier `guide-planchers/` entier : tout ce qu'il contient, sauf ce que cite `.gitignore`, sera public une fois envoyé. Il contient aussi les images de tiers des guides et `travail/diagnostic/DE/`. Avant d'ajouter un fichier, vérifier qu'il ne contient pas de donnée de client.
