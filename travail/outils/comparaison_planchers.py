@@ -2,7 +2,7 @@
 
 Pynite : barres et plaques. CalculiX : volumes à 20 nœuds (C3D20R) ; le moment y est lu en intégrant les contraintes de la
 section. Béton élastique, non fissuré ; la raideur est choisie égale à celle du guide, pour ne comparer que la méthode.
-Unités : kN, m, kPa. Écrit travail/guide_calcul_plancher/donnees/comparaison_planchers.json.
+Unités : kN, m, kPa. Écrit travail/guides_calcul/donnees/comparaison_planchers.json.
 """
 import json
 import re

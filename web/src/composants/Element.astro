@@ -28,7 +28,8 @@ const cote = ({ poteau: ['coupe', 'ordre', 'grandeurs', 'pratique'], poutre: ['c
       </div>
       <div class="croquis defile" data-id="defile">
       <div data-vue="croquis" class="croquis vues">
-        <div class="bloc resume" data-id="resume"></div>
+        <section class="bloc demi v-3d"><h3>{mots.vue3d.titre}</h3><div class={`vue3d vue-${id}`} role="img" aria-label={mots.vue3d.pages[id]}></div><p>{mots.vue3d.texte}</p></section>
+        <div class="bloc demi resume" data-id="resume"></div>
         {Object.entries(m.vues as Record<string, any>).map(([k, v]) => (
           <section class:list={['bloc', `v-${k}`, { demi: cote.includes(k) }]}>
             <h3>{v.titre}</h3>

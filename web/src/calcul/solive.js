@@ -5,6 +5,7 @@ import { comparer, COMMERCE } from "./usages-bois.js";
 import { BOULONS, CLASSES, KMOD, admissible, courbes, enK, enU, essayer, mesure, placer, proposer, regler, renfortsK, renfortsU, verifier } from "./moteur-bois.js";
 import { fr, pct, classe, T, LG, RC, SVG, RG, fleche, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, derouleUsage } from "./commun.js";
 import { premier } from "./recherche.js";
+import { TEINTE, ouvrage, piece } from "./coupes.js";
 import { contourU, dessinsEclisse, ECROU, nomC } from "./eclisse.js";
 import profils from "../profils-u.json";
 
@@ -35,6 +36,10 @@ export default ({ $, t, C, recalculer }) => {
   const groupe = (g, cache) => { const z = $("saisie")?.querySelector?.(`[data-groupe="${g}"]`); if (z) z.hidden = cache; }, nomS = S => S.genre === "U" ? S.nom : `Kerto-S ${fr(S.t * 1000, 0)} × ${fr(S.h * 1000, 0)}`, coul = S => S.genre === "U" ? ACIER : "#cfa96b";
   const erreurs = I => [...(2 * E.pa / 10 >= Math.min(E.b, E.h) - 1 ? ["cotes"] : []), ...(I.R && I.R.S.h > I.h + 1e-9 ? ["haut"] : []), ...(I.R?.S.genre === "U" && C.coupe !== "non" && C.serrage === "precontraint" && !BOULONS[C.cle][2] ? ["classe_precontrainte"] : [])].map(k => t("alertes." + k));
   const fige = I => { if (I.R?.S.genre !== "U") return I; if (!fixe) { const { nf, nw } = regler(I).R.X; fixe = { nf, nw }; } return { ...I, R: { ...I.R, X: { ...I.R.X, ...fixe } } }; };
+  function situer(I) {
+    const S = I.R?.S, haut = !S || I.R.calage === "contact" ? 0 : (I.h - S.h) / 2, une = (X, Y, k) => piece(I.b, I.h, TEINTE.poutre)(X, Y, k) + (S ? (I.R.n > 1 ? [-1, 1] : [1]) : []).map(c => S.genre === "U" ? `<path d="${contourU(S, X(c * I.b / 2), Y(haut), k, c)}" fill="${ACIER}" ${BORD}/>` : RC(c > 0 ? X(I.b / 2) : X(-I.b / 2 - S.t), Y(haut), S.t * k, S.h * k, `fill="${coul(S)}" ${BORD}`)).join(""), l = Math.max(I.b, Math.min(1.2 * I.e, I.e + .35));
+    $("ouvrage").innerHTML = ouvrage(t, { portees: [I.L], la: I.la, h: I.h, fond: TEINTE.poutre, dessus: null, ep: .05, note: t("vues.ouvrage.note") }, { g: l, d: l, murs: [false, false], la: 0, etage: false, ep: .05, h: I.h, pieces: [-I.e, 0, I.e].map(x => [x, x && l - Math.abs(x) < I.b / 2 ? () => "" : une]), fond: [-l, l], cotes: [[-I.e, 0, `${fr(I.e)} m`], [0, I.e, `${fr(I.e)} m`]] });
+  }
   function elevation(I, r) {
     const W = 776, x0 = 96, k = 580 / I.L, h = Math.min(100, Math.max(30, I.h * k)), kv = h / I.h, y0 = 84, X = x => x0 + x * k, b = Math.min(I.la * k, 60), H = y0 + h + 104, S = I.R?.S, xs = r.D?.x || [], y1 = y0 + h; ech = k;
     let s = RC(X(0) - b, y0, I.L * k + 2 * b, h, `fill="${BOIS}" ${BORD} stroke-width="1.5"`);
@@ -138,7 +143,7 @@ export default ({ $, t, C, recalculer }) => {
     },
     calculer(E_, mode_) {
       E = E_; mode = mode_; groupe("liaison", C.nature === "aucun"); groupe("eclisse", C.nature !== "U"); const { I: Is, R } = entrees(E, mode, C), l = erreurs(Is), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
-      fixe = null; const I = fige(Is), r = verifier(I), nu = verifier({ ...I, R: null }), regle = elevation(I, r); coupe(I, r); usages(I); partage(r); const z = fleches(I, r); dessinEclisse(I, r); percage(I, r); places(I, r); choix(I, R, r); deroule(I, r, z);
+      fixe = null; const I = fige(Is), r = verifier(I), nu = verifier({ ...I, R: null }), regle = elevation(I, r); situer(I); coupe(I, r); usages(I); partage(r); const z = fleches(I, r); dessinEclisse(I, r); percage(I, r); places(I, r); choix(I, R, r); deroule(I, r, z);
       // Trois graphiques à la même échelle : la poutre d'origine sans renfort, puis la part du bois et celle d'un renfort dans la poutre renforcée
       const I0 = { ...I, R: null }, K = courbes(I, r), K0 = courbes(I0, nu), haut = l => Math.max(...l.flat().map(Math.abs)), ech = { M: haut([K0.Mw, K.Mw]), V: haut([K0.Vw, K.Vw]), w: haut([nu.wf, r.wf]) }, u = k => t("vues.efforts." + k, { n: r.n > 1 ? t("vues.efforts.deux") : t("vues.efforts.un"), s: r.S ? nomS(r.S) : "" });
       const graphe = (id, M, V, x, MR, VR, titre, fond, croquis) => { $(id).innerHTML = trace(I.L, M, V, x.wf, MR, VR, x.limF, "kN·m", "kN", 0, { titre, fond, ech }); lire($(id), I.L, M, V, x.wf, "kN·m", "kN", croquis, ech); };

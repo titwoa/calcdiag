@@ -17,7 +17,7 @@ from croquis_investigations import ORANGE, VERT, Plan  # noqa: E402
 
 A, B, C, EQ, PA = AT.A, AT.B, AT.C, AT.EQUIP, AT.PARCELLE
 t = A["t"]
-CSV = AT.RACINE / "guide_calcul_plancher" / "donnees" / "releves" / "implantation.csv"
+CSV = AT.RACINE / "guides_calcul" / "donnees" / "releves" / "implantation.csv"
 # étiquettes déplacées (mm papier) quand la position par défaut, à droite du repère, tombe sur un trait
 DECAL = {"A-J1": (2.6, 2.4), "A-J2": (2.6, -2.2), "A-J3": (-3.5, 3.4), "B-D2": (2.4, -1.4), "B-D3": (2.2, -2.0), "B-D4": (2.4, -1.6), "B-N2": (2.4, 0), "C-C3": (-7.5, 0), "B-S5": (1.4, 1.0), "B-R2": (1.4, -14), "C-D3": (1.4, 2.6),
          "C-D2": (2.0, 2.2), "C-N1": (2.0, 2.2), "C-N2": (2.0, 2.2), "C-N3": (2.0, 2.2)}

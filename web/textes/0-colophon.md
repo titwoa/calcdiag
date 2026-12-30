@@ -11,7 +11,7 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 ### Le travail de Claude
 
 - Les programmes de calcul, les schémas, la note en PDF et la mise en page.
-- Les textes d'explication, le glossaire et les deux guides.
+- Les textes d'explication, le glossaire et les guides.
 - Les contrôles : les calculs de chaque onglet sont comparés à des programmes Python écrits pour les guides. Le site n'est pas produit si l'écart dépasse la limite fixée.
 
 ### Les demandes et corrections de Regrain
@@ -46,6 +46,6 @@ Ce site a été écrit par Claude, l'intelligence artificielle d'Anthropic (mod�
 
 Les versions ont été relevées le 24 décembre 2026. Polices, toutes sous licence libre OFL : IBM Plex Sans pour le site ; Jost, Atkinson Hyperlegible et Noto Sans pour les notes.
 
-Le programme et les textes du site sont sous licence libre EUPL 1.2 (licence publique de l'Union européenne). Les photos, les polices et les deux guides PDF ont leurs propres droits.
+Le programme et les textes du site sont sous licence libre EUPL 1.2 (licence publique de l'Union européenne). Les photos, les polices et les guides PDF ont leurs propres droits.
 
 Tout est public dans [le dépôt CalcDiag](https://github.com/titwoa/calcdiag) : les calculs du site, le second programme en Python qui les contrôle, et les sources des guides, pour les vérifier ou les refaire.

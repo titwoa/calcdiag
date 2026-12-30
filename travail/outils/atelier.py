@@ -3,7 +3,7 @@ par les plans (croquis_atelier.py). Longueurs en m. Repère : origine à l'angle
 y vers le nord, z = 0 sur le dallage fini. Portées, entraxes, sections, panneaux, presse et îlot viennent du fil rouge ;
 le reste (murs, hauteurs, baies, toitures, parcelle) est une hypothèse de dessin, sans effet sur les calculs.
 
-    python travail/outils/atelier.py        → travail/guide_calcul_plancher/donnees/atelier.json
+    python travail/outils/atelier.py        → travail/guides_calcul/donnees/atelier.json
 """
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-D = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
-SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "atelier.json"
+D = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+SORTIE = RACINE / "guides_calcul" / "donnees" / "atelier.json"
 
 P = D["A"]["panneau"]
 b, Cz, M = D["B"]["donnees"], D["C"], D["machine"]

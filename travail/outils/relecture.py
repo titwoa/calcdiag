@@ -20,10 +20,11 @@ SORTIE, TEXTES = PROJET / "livrables/relecture", PROJET / "web/textes"
 lire = lambda p: p.read_text(encoding="utf-8").replace("\r\n", "\n")
 entete = lambda s: yaml.safe_load(s.split("\n---")[0].removeprefix("---"))
 R, F = entete(lire(TEXTES / "0-regles.md")), entete(lire(TEXTES / "0-relectures.md"))
-CORR = yaml.safe_load(lire(PROJET / "travail/guide_calcul_plancher/donnees/correspondance.yml"))["regles"]
-RENVOIS = json.loads(lire(PROJET / "travail/guide_calcul_plancher/donnees/renvois.json"))
-VERSION = re.search(r"Version (\w+ du [^\]]+)", lire(PROJET / "travail/guide_calcul_plancher/Guide_2_reference.typ"))[1]
-FICHIERS = {"poutre": "5-poutre.md", "plancher": "3-plancher.md", "dallage": "2-dallage.md", "plancherbois": "16-plancherbois.md", "feu": "17-feu.md", "continue": "18-continue.md", "assemblage": "19-assemblage.md", "arc": "20-arc.md"}
+CORR = yaml.safe_load(lire(PROJET / "travail/guides_calcul/donnees/correspondance.yml"))["regles"]
+RENVOIS = json.loads(lire(PROJET / "travail/guides_calcul/donnees/renvois.json"))
+COLL = json.loads(lire(PROJET / "travail/guides_calcul/donnees/guides.json"))
+VERSION, COURT = f"{COLL['version']} du {COLL['date_texte']}", {k: g["court"] for k, g in COLL["guides"].items()}
+FICHIERS = {"poutre": "5-poutre.md", "plancher": "3-plancher.md", "dallage": "2-dallage.md", "plancherbois": "16-plancherbois.md", "feu": "17-feu.md", "continue": "18-continue.md", "assemblage": "19-assemblage.md", "arc": "20-arc.md", "soutenement": "21-soutenement.md"}
 CLASSEUR = {"poutre": "calcdiag_classeur-poutre-beton.xlsx", "dallage": "calcdiag_classeur-carottes.xlsx"}
 UNITES = {"nb": "", "": ""}
 
@@ -35,7 +36,7 @@ def nombre(v):
 
 def typ(s):
     """HTML ou Markdown des textes du site → balisage Typst."""
-    s = re.sub(r"\{renvoi:([\w-]+)\}", lambda m: f"guide {RENVOIS[m[1]]['guide']}, {RENVOIS[m[1]]['numero']}", s)
+    s = re.sub(r"\{renvoi:([\w-]+)\}", lambda m: f"guide {COURT[RENVOIS[m[1]]['guide']]}, {RENVOIS[m[1]]['numero']}", s)
     s = re.sub(r"\[([^\]]+)\]\((?:lien:)?[^)]*\)", r"\1", s)
     morceaux = re.split(r"(</?(?:sub|sup|b|i|em|strong)>|\*\*)", s)
     sortie, gras = "", False
@@ -71,7 +72,7 @@ def dossier(page, cas):
     hyp = re.search(r"(?m)^Hypothèses : (.+)$", fin)[1]
     sources = re.search(r"(?m)^Sources : (.+)$", fin)
     regles = [r for r in R["regles"] if page in r["lignes"]]
-    ou = lambda r: ", ".join(f"guide {RENVOIS[g]['guide']}, {RENVOIS[g]['numero']}" for g in CORR[r["id"]]["guide"]) or "—"
+    ou = lambda r: ", ".join(f"guide {COURT[RENVOIS[g]['guide']]}, {RENVOIS[g]['numero']}" for g in CORR[r["id"]]["guide"]) or "—"
     remarque = lambda r: typ(" ".join(filter(None, [r.get("note"), "Écart voulu : " + r["ecart"] if r.get("ecart") else ""]))) or "—"
     o = [f'''#set document(title: "Relecture de la page {t['onglet']}")
 #set page(paper: "a4", margin: (x: 1.9cm, y: 1.8cm), numbering: "1 / 1", footer: context [#set text(8pt, fill: luma(100)); CalcDiag, dossier de relecture, page {t['onglet']} #h(1fr) #counter(page).display("1 / 1", both: true)])

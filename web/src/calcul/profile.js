@@ -3,7 +3,8 @@ import { diagM, diagV } from "./moteur.js";
 import { elancement } from "./reperes.js";
 import { verifier, admissible, proposer, limite, E as MODULE } from "./moteur-acier.js";
 import { fr, pct, classe, T, LG, RC, SVG, RG, fleches, nappe, chaine, coteH, coteV, trace, lire, tableau, borne, pas5, liste, avisEtat, derouleUsage } from "./commun.js";
-import { catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil, parSerie, cotesDe } from "./acier.js";
+import { contour, catalogue, champsProfil, NUANCE, listeProfils, brancherProfils, suivreProfil, nomProfil, profilDe, fauxProfil, dessinProfil, parSerie, cotesDe } from "./acier.js";
+import { TEINTE, ouvrage, piece } from "./coupes.js";
 import { premier } from "./recherche.js";
 import { chariotDe, cachesUsage, CHARIOT, PNEUS } from "./moteur-usage.js";
 
@@ -20,6 +21,10 @@ export default ({ $, t, C, recalculer }) => {
   // E.x : premier pied, depuis l'appui gauche ; le moteur attend le milieu des pieds
   const donnees = () => ({ chariot: chariotDe(E, C), Qk: E.Qk, mode, L: E.L, ...profilDe(E, C), tenue: C.tenue, Lc: E.Lc, la: E.la / 100, plat: E.plat / 100, g: E.g, q: E.q, Q: E.Q, x: E.x + (mode === "machine" ? E.c / 2 : 0), c: E.c, lT: E.lT, lA: E.lA }), demi = I => mode === "machine" ? I.c / 2 : 0;
   const erreurs = I => [...(fauxProfil(E) ? ["cotes"] : []), ...(mode === "machine" && I.c >= I.L ? ["ecart"] : [])].map(k => t("alertes." + k));
+  function situer(I, r) {
+    const S = r.S, l = 1.3;
+    $("ouvrage").innerHTML = ouvrage(t, { portees: [I.L], la: I.la, li: 0, h: S.h, ailes: S.tf, fond: TEINTE.acier, dessus: null, ep: .15, note: t("vues.ouvrage.note") }, { g: l, d: l, murs: [false, false], la: 0, etage: false, ep: .15, h: S.h, pieces: [[0, (X, Y, k) => `<path d="${contour(S, X, Y, k)}" fill="${TEINTE.acier}" stroke="#16202a" stroke-width="1.6"/>`]], fond: [-Math.max(.2, S.b * .75), Math.max(.2, S.b * .75)], cotes: [[-S.b / 2, S.b / 2, `${fr(S.b * 100, 1)} cm`]] });
+  }
   function elevation(I, r) {
     const W = 776, x0 = 96, k = 580 / I.L, h = Math.min(90, Math.max(22, r.S.h * k)), y0 = 84, X = x => x0 + x * k, b = .1 * Math.min(1, I.L / 4), H = y0 + h + (mode === "repartie" ? 82 : 102), tf = Math.max(3, r.S.tf / r.S.h * h); ech = k;
     let s = RC(X(-b), y0, (I.L + 2 * b) * k, h, 'fill="#d3e0ec" stroke="#16202a" stroke-width="1.5"') + RC(X(-b), y0, (I.L + 2 * b) * k, tf, 'fill="#a9c3db" stroke="#16202a"') + RC(X(-b), y0 + h - tf, (I.L + 2 * b) * k, tf, 'fill="#a9c3db" stroke="#16202a"');
@@ -94,7 +99,7 @@ export default ({ $, t, C, recalculer }) => {
       if (mode !== "repartie") { const x = borne(I.x, demi(I), I.L - demi(I)); si(Math.abs(x - I.x) > 1e-6, "ramenee"); I.x = x; }
       const r = verifier(I); if (r.C.classe > 3) return { bloque: [t("alertes.classe4")] };
       const ame = r.V.some(v => /^[RWI]$/.test(v.id) && v.taux > 1); si(r.C.classe === 3, "classe3"); si(C.tenue === "libre" && r.D.chi < .8, "deverse", { p: fr((1 - r.D.chi) * 100, 0) }); si(C.tenue === "continue", "tenue"); si(E.pe > 0, "rouille", { p: fr(E.pe, 1) }); si(ame, "raidisseur"); avis.push(...avisEtat(t, E, [], r.max));
-      const regle = elevation(I, r); coupe(I, r); grandeurs(I, r); choix(I); deroule(I, r);
+      const regle = elevation(I, r); situer(I, r); coupe(I, r); grandeurs(I, r); choix(I); deroule(I, r);
       const M = diagM(I.L, r.elu), V = diagV(I.L, r.elu); $("tgP").textContent = t("vues.efforts.poutre", { L: fr(I.L) }); $("gP").innerHTML = trace(I.L, M, V, r.w, Math.min(r.MRd, r.MbRd), r.Vpl, r.limT, "kN·m", "kN"); lire($("gP"), I.L, M, V, r.w, "kN·m", "kN", regle);
       const resume = [["profil", `${nomProfil(t, E)}, ${fr(I.fy, 0)} MPa`], elancement(t, E.L, E.h / 1000, nomProfil(t, E).startsWith("HE") ? "he" : "ipe"), ["moment", `${fr(r.MEd, 1)} / ${fr(r.MbRd, 1)} kN·m`, r.MEd > r.MbRd ? "non" : ""], ["tranchant", `${fr(r.VEd, 1)} / ${fr(r.Vpl, 1)} kN`, r.VEd > r.Vpl ? "non" : ""], ["fleche", `${fr(r.max, 1)} / ${fr(r.limT, 1)} mm`, r.max > r.limT ? "non" : ""]];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "repartie" ? 1 : 0, lieu: mode !== "repartie", depart: { x: I.x - demi(I) }, glisser: (E, d, dx) => { E.x = borne(pas5(d.x + dx / ech), 0, E.L - 2 * demi(I)); } };

@@ -19,7 +19,7 @@ SORTIE = RACINE.parent / "livrables" / "Carte_joints.html"
 
 
 def donnees():
-    A = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["A"]
+    A = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))["A"]
     K = A["carte"]
     table = []
     for q in range(5, 61):

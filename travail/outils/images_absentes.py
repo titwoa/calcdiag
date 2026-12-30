@@ -1,14 +1,14 @@
 """images_absentes.py — remplace par une image grise, de mêmes dimensions, chaque photo ou capture d'un tiers que le dépôt public ne contient pas.
 
-La pagination des guides ne change donc pas. Une image déjà présente n'est jamais touchée. Liste : travail/guide_calcul_plancher/images/absentes.json.
-Pour retrouver l'original : la clé « source » renvoie à travail/guide_calcul_plancher/references.yml.
+La pagination des guides ne change donc pas. Une image déjà présente n'est jamais touchée. Liste : travail/guides_calcul/images/absentes.json.
+Pour retrouver l'original : la clé « source » renvoie à travail/guides_calcul/references.yml.
 """
 import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-IMAGES = Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "images"
+IMAGES = Path(__file__).resolve().parents[1] / "guides_calcul" / "images"
 faites = []
 for i in json.loads((IMAGES / "absentes.json").read_text(encoding="utf-8")):
     f = IMAGES / i["nom"]

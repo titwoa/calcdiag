@@ -588,7 +588,7 @@
 }
 
 #let manuel(titre: [], sous-titre: [], entete: "", surtitre: "", credit: "", version: none, parties: false,
-  nom-niveau1: none, progression: none, jauges: (), illustration: none, photo-couverture: none, credit-photo: none, verso-couverture: none, recto: chapitre-recto, entete-pair: "partie", body) = {
+  nom-niveau1: none, progression: none, jauges: (), illustration: none, photo-couverture: none, credit-photo: none, verso-couverture: none, couverture: none, recto: chapitre-recto, entete-pair: "partie", body) = {
   recto-etat.update(recto)
   let nom-niveau1 = if nom-niveau1 != none { nom-niveau1 } else if parties { "Partie" } else { "Chapitre" }
   set document(title: entete)
@@ -724,8 +724,8 @@
   // volets Comprendre et Référence en gris
   show outline.entry.where(level: 2): it => if it.element.supplement == supplement-projet { text(fill: fil-rouge, it) } else if it.element.supplement == [Atelier] { text(fill: theme.accent, it) } else if it.element.supplement == [Volet] { text(fill: theme.discret, it) } else if it.element.supplement == [Fiche] and it.element.numbering == none { it.indented(numero-fiche(it.element), it.inner()) } else { it }
 
-  // couverture
-  page(header: none, footer: none, {
+  // couverture ; paramètre couverture : page entière dessinée par le document, posée sans marges
+  if couverture != none { page(header: none, footer: none, margin: 0pt, couverture) } else { page(header: none, footer: none, {
     // photo-couverture : image pleine largeur en haut de page, fondue vers le bas (canal alpha préparé par ImageMagick),
     // sous le titre ; credit-photo : mention de l'auteur et de la licence, en bas de la couverture (ajout risques_rocheux, 29/11/2026)
     if photo-couverture != none {
@@ -756,7 +756,7 @@
     if version != none { text(9pt, fill: theme.discret, version); v(0.5em) }
     text(8pt, fill: theme.discret, credit)
     if credit-photo != none { v(0.3em); text(7pt, fill: theme.discret, credit-photo) }
-  })
+  }) }
   if verso-couverture != none { page(header: none, footer: none, margin: 0pt, verso-couverture) }
 
   pagebreak(weak: true, to: if recto { "odd" })

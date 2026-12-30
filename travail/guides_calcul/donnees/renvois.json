@@ -1,0 +1,1222 @@
+{
+"t-avant": {
+"guide": "investigations",
+"numero": "1",
+"page": 4
+},
+"t-deux": {
+"guide": "investigations",
+"numero": "1.1",
+"page": 4
+},
+"t-temps": {
+"guide": "investigations",
+"numero": "1.2",
+"page": 5
+},
+"t-arbre": {
+"guide": "investigations",
+"numero": "1.3",
+"page": 5
+},
+"t-oublis": {
+"guide": "investigations",
+"numero": "1.4",
+"page": 6
+},
+"t-verdict": {
+"guide": "investigations",
+"numero": "1.5",
+"page": 6
+},
+"t-exemple": {
+"guide": "investigations",
+"numero": "1.6",
+"page": 7
+},
+"t-visite": {
+"guide": "investigations",
+"numero": "2",
+"page": 9
+},
+"f-visite": {
+"guide": "investigations",
+"numero": "2.1",
+"page": 9
+},
+"t-ordre": {
+"guide": "investigations",
+"numero": "2.2",
+"page": 10
+},
+"t-priorites": {
+"guide": "investigations",
+"numero": "2.3",
+"page": 11
+},
+"t-carottes": {
+"guide": "investigations",
+"numero": "2.4",
+"page": 11
+},
+"f-fiche-releve": {
+"guide": "investigations",
+"numero": "2.5",
+"page": 12
+},
+"t-note": {
+"guide": "investigations",
+"numero": "3",
+"page": 13
+},
+"t-chaine": {
+"guide": "investigations",
+"numero": "3.1",
+"page": 13
+},
+"t-autre": {
+"guide": "investigations",
+"numero": "3.2",
+"page": 13
+},
+"t-doutes": {
+"guide": "investigations",
+"numero": "3.3",
+"page": 14
+},
+"t-la-note": {
+"guide": "investigations",
+"numero": "3.4",
+"page": 15
+},
+"t-suite": {
+"guide": "investigations",
+"numero": "3.5",
+"page": 16
+},
+"p-avant": {
+"guide": "investigations",
+"numero": "4",
+"page": 17
+},
+"ch-objet": {
+"guide": "investigations",
+"numero": "4.1",
+"page": 17
+},
+"ch-lire": {
+"guide": "investigations",
+"numero": "4.2",
+"page": 18
+},
+"ch-conventions": {
+"guide": "investigations",
+"numero": "4.3",
+"page": 19
+},
+"ch-els-elu": {
+"guide": "investigations",
+"numero": "4.4",
+"page": 19
+},
+"ch-eurocodes": {
+"guide": "investigations",
+"numero": "4.5",
+"page": 21
+},
+"ch-fourchettes": {
+"guide": "investigations",
+"numero": "4.6",
+"page": 22
+},
+"ch-avertissements": {
+"guide": "investigations",
+"numero": "4.7",
+"page": 23
+},
+"ch-fil-rouge": {
+"guide": "investigations",
+"numero": "4.8",
+"page": 23
+},
+"p-comparaison": {
+"guide": "investigations",
+"numero": "5",
+"page": 27
+},
+"ch-comp-fonctionnement": {
+"guide": "investigations",
+"numero": "5.1",
+"page": 27
+},
+"ch-comp-chiffres": {
+"guide": "investigations",
+"numero": "5.2",
+"page": 28
+},
+"ch-comp-avantages": {
+"guide": "investigations",
+"numero": "5.3",
+"page": 29
+},
+"ch-comp-renforts": {
+"guide": "investigations",
+"numero": "5.4",
+"page": 30
+},
+"ch-comp-descente": {
+"guide": "investigations",
+"numero": "5.5",
+"page": 31
+},
+"ch-comp-chariots": {
+"guide": "investigations",
+"numero": "5.6",
+"page": 32
+},
+"ch-comp-pieds": {
+"guide": "investigations",
+"numero": "5.7",
+"page": 33
+},
+"p-investigations": {
+"guide": "investigations",
+"numero": "6",
+"page": 34
+},
+"ch-inv-ordre": {
+"guide": "investigations",
+"numero": "6.1",
+"page": 34
+},
+"ch-inv-armatures": {
+"guide": "investigations",
+"numero": "6.2",
+"page": 35
+},
+"f-detecter": {
+"guide": "investigations",
+"numero": "6.2.1",
+"page": 35
+},
+"f-appareils": {
+"guide": "investigations",
+"numero": "6.2.2",
+"page": 36
+},
+"f-etalonner": {
+"guide": "investigations",
+"numero": "6.2.3",
+"page": 36
+},
+"ch-inv-aciers": {
+"guide": "investigations",
+"numero": "6.3",
+"page": 38
+},
+"f-diametres": {
+"guide": "investigations",
+"numero": "6.3.1",
+"page": 38
+},
+"f-nuances": {
+"guide": "investigations",
+"numero": "6.3.2",
+"page": 38
+},
+"f-treillis": {
+"guide": "investigations",
+"numero": "6.3.3",
+"page": 39
+},
+"ch-inv-carottes": {
+"guide": "investigations",
+"numero": "6.4",
+"page": 40
+},
+"f-implanter": {
+"guide": "investigations",
+"numero": "6.4.1",
+"page": 40
+},
+"f-carottes-nombre": {
+"guide": "investigations",
+"numero": "6.4.2",
+"page": 41
+},
+"f-carottes-exploiter": {
+"guide": "investigations",
+"numero": "6.4.3",
+"page": 42
+},
+"f-carottes-penalite": {
+"guide": "investigations",
+"numero": "6.4.4",
+"page": 43
+},
+"ch-inv-autres": {
+"guide": "investigations",
+"numero": "6.5",
+"page": 44
+},
+"ch-inv-releves": {
+"guide": "investigations",
+"numero": "6.6",
+"page": 45
+},
+"f-releves": {
+"guide": "investigations",
+"numero": "6.6.1",
+"page": 45
+},
+"ch-inv-materiel": {
+"guide": "investigations",
+"numero": "6.7",
+"page": 51
+},
+"f-mat-ferroscan": {
+"guide": "investigations",
+"numero": "6.7.1",
+"page": 51
+},
+"f-mat-radar": {
+"guide": "investigations",
+"numero": "6.7.2",
+"page": 52
+},
+"f-mat-carotteuse": {
+"guide": "investigations",
+"numero": "6.7.3",
+"page": 53
+},
+"f-mat-panda": {
+"guide": "investigations",
+"numero": "6.7.4",
+"page": 54
+},
+"f-mat-plaque": {
+"guide": "investigations",
+"numero": "6.7.5",
+"page": 55
+},
+"f-mat-dpl": {
+"guide": "investigations",
+"numero": "6.7.6",
+"page": 56
+},
+"f-mat-sondage": {
+"guide": "investigations",
+"numero": "6.7.7",
+"page": 57
+},
+"f-mat-pressiometre": {
+"guide": "investigations",
+"numero": "6.7.8",
+"page": 58
+},
+"f-mat-sol-labo": {
+"guide": "investigations",
+"numero": "6.7.9",
+"page": 59
+},
+"f-mat-report": {
+"guide": "investigations",
+"numero": "6.7.10",
+"page": 60
+},
+"p-logiciels": {
+"guide": "investigations",
+"numero": "7",
+"page": 61
+},
+"ch-log-choisir": {
+"guide": "investigations",
+"numero": "7.1",
+"page": 61
+},
+"f-log-pynite": {
+"guide": "investigations",
+"numero": "7.1.1",
+"page": 63
+},
+"f-log-calculix": {
+"guide": "investigations",
+"numero": "7.1.2",
+"page": 65
+},
+"f-log-thonier": {
+"guide": "investigations",
+"numero": "7.1.3",
+"page": 66
+},
+"f-log-rdm": {
+"guide": "investigations",
+"numero": "7.1.4",
+"page": 67
+},
+"f-log-arche": {
+"guide": "investigations",
+"numero": "7.1.5",
+"page": 68
+},
+"f-log-aster": {
+"guide": "investigations",
+"numero": "7.1.6",
+"page": 69
+},
+"f-log-alize": {
+"guide": "investigations",
+"numero": "7.1.7",
+"page": 70
+},
+"ch-log-comparaison": {
+"guide": "investigations",
+"numero": "7.2",
+"page": 71
+},
+"ch-log-cartes": {
+"guide": "investigations",
+"numero": "7.3",
+"page": 76
+},
+"p-annexes": {
+"guide": "investigations",
+"numero": "8",
+"page": 79
+},
+"an-c1": {
+"guide": "investigations",
+"numero": "8.1",
+"page": 79
+},
+"an-moments": {
+"guide": "investigations",
+"numero": "8.2",
+"page": 80
+},
+"an-notations": {
+"guide": "investigations",
+"numero": "8.3",
+"page": 80
+},
+"an-corriges": {
+"guide": "investigations",
+"numero": "8.4",
+"page": 81
+},
+"an-verifier": {
+"guide": "investigations",
+"numero": "8.5",
+"page": 82
+},
+"an-site": {
+"guide": "investigations",
+"numero": "8.6",
+"page": 84
+},
+"an-relire": {
+"guide": "investigations",
+"numero": "8.7",
+"page": 90
+},
+"an-biblio": {
+"guide": "investigations",
+"numero": "8.8",
+"page": 90
+},
+"an-colophon": {
+"guide": "investigations",
+"numero": "8.9",
+"page": 97
+},
+"eq-q-stock": {
+"guide": "investigations",
+"numero": "(1)",
+"page": 26
+},
+"eq-permittivite": {
+"guide": "investigations",
+"numero": "(2)",
+"page": 37
+},
+"eq-carotte": {
+"guide": "investigations",
+"numero": "(3)",
+"page": 42
+},
+"eq-fckis": {
+"guide": "investigations",
+"numero": "(4)",
+"page": 42
+},
+"eq-kn": {
+"guide": "investigations",
+"numero": "(5)",
+"page": 43
+},
+"eq-dpl": {
+"guide": "investigations",
+"numero": "(6)",
+"page": 60
+},
+"t-dallage": {
+"guide": "sol",
+"numero": "1",
+"page": 4
+},
+"t-dal-regarder": {
+"guide": "sol",
+"numero": "1.1",
+"page": 4
+},
+"t-dal-mesurer": {
+"guide": "sol",
+"numero": "1.2",
+"page": 5
+},
+"t-dal-calculer": {
+"guide": "sol",
+"numero": "1.3",
+"page": 6
+},
+"t-dal-decider": {
+"guide": "sol",
+"numero": "1.4",
+"page": 7
+},
+"t-dal-renforcer": {
+"guide": "sol",
+"numero": "1.5",
+"page": 8
+},
+"t-dal-fiche": {
+"guide": "sol",
+"numero": "1.6",
+"page": 8
+},
+"p-dallage": {
+"guide": "sol",
+"numero": "2",
+"page": 9
+},
+"ch-dal-comprendre": {
+"guide": "sol",
+"numero": "2.1",
+"page": 9
+},
+"ch-dal-donnees": {
+"guide": "sol",
+"numero": "2.2",
+"page": 11
+},
+"f-carottes": {
+"guide": "sol",
+"numero": "2.2.1",
+"page": 11
+},
+"f-calage": {
+"guide": "sol",
+"numero": "2.2.2",
+"page": 12
+},
+"f-penetrometre": {
+"guide": "sol",
+"numero": "2.2.3",
+"page": 13
+},
+"f-dal-remblais": {
+"guide": "sol",
+"numero": "2.2.4",
+"page": 13
+},
+"ch-dal-methode": {
+"guide": "sol",
+"numero": "2.3",
+"page": 14
+},
+"f-deq": {
+"guide": "sol",
+"numero": "2.3.1",
+"page": 14
+},
+"f-sigma-lim": {
+"guide": "sol",
+"numero": "2.3.2",
+"page": 15
+},
+"f-courante": {
+"guide": "sol",
+"numero": "2.3.3",
+"page": 15
+},
+"f-joints": {
+"guide": "sol",
+"numero": "2.3.4",
+"page": 16
+},
+"f-dal-tassement": {
+"guide": "sol",
+"numero": "2.3.5",
+"page": 17
+},
+"f-admissibles": {
+"guide": "sol",
+"numero": "2.3.6",
+"page": 17
+},
+"ch-dal-fil-rouge": {
+"guide": "sol",
+"numero": "2.4",
+"page": 18
+},
+"ch-dal-projete": {
+"guide": "sol",
+"numero": "2.5",
+"page": 20
+},
+"ch-dal-carte": {
+"guide": "sol",
+"numero": "2.6",
+"page": 25
+},
+"f-joints-dtu": {
+"guide": "sol",
+"numero": "2.6.1",
+"page": 25
+},
+"ch-dal-renforts": {
+"guide": "sol",
+"numero": "2.7",
+"page": 30
+},
+"ch-dal-portance": {
+"guide": "sol",
+"numero": "2.8",
+"page": 31
+},
+"ch-dal-bilan": {
+"guide": "sol",
+"numero": "2.9",
+"page": 32
+},
+"s-portance": {
+"guide": "sol",
+"numero": "3",
+"page": 34
+},
+"s-semelle": {
+"guide": "sol",
+"numero": "4",
+"page": 40
+},
+"s-filante": {
+"guide": "sol",
+"numero": "5",
+"page": 49
+},
+"s-descente": {
+"guide": "sol",
+"numero": "6",
+"page": 58
+},
+"s-soutenement": {
+"guide": "sol",
+"numero": "7",
+"page": 64
+},
+"eq-alpha": {
+"guide": "sol",
+"numero": "(1)",
+"page": 12
+},
+"eq-deq-homogene": {
+"guide": "sol",
+"numero": "(2)",
+"page": 14
+},
+"eq-kdeq": {
+"guide": "sol",
+"numero": "(3)",
+"page": 14
+},
+"eq-deq": {
+"guide": "sol",
+"numero": "(4)",
+"page": 14
+},
+"eq-ebv": {
+"guide": "sol",
+"numero": "(5)",
+"page": 15
+},
+"eq-sigma-lim": {
+"guide": "sol",
+"numero": "(6)",
+"page": 15
+},
+"eq-m-centre": {
+"guide": "sol",
+"numero": "(7)",
+"page": 15
+},
+"eq-m-bande": {
+"guide": "sol",
+"numero": "(8)",
+"page": 15
+},
+"eq-lsb": {
+"guide": "sol",
+"numero": "(9)",
+"page": 16
+},
+"eq-qe-angle": {
+"guide": "sol",
+"numero": "(10)",
+"page": 16
+},
+"eq-dal-tass": {
+"guide": "sol",
+"numero": "(11)",
+"page": 17
+},
+"eq-dal-qadm": {
+"guide": "sol",
+"numero": "(12)",
+"page": 19
+},
+"eq-dal-Qadm": {
+"guide": "sol",
+"numero": "(13)",
+"page": 19
+},
+"eq-qnet": {
+"guide": "sol",
+"numero": "(14)",
+"page": 31
+},
+"eq-portance": {
+"guide": "sol",
+"numero": "(15)",
+"page": 31
+},
+"eq-beta": {
+"guide": "sol",
+"numero": "(16)",
+"page": 31
+},
+"t-dalle": {
+"guide": "beton",
+"numero": "1",
+"page": 4
+},
+"t-db-regarder": {
+"guide": "beton",
+"numero": "1.1",
+"page": 4
+},
+"t-db-mesurer": {
+"guide": "beton",
+"numero": "1.2",
+"page": 5
+},
+"t-db-calculer": {
+"guide": "beton",
+"numero": "1.3",
+"page": 6
+},
+"t-db-decider": {
+"guide": "beton",
+"numero": "1.4",
+"page": 6
+},
+"t-db-renforcer": {
+"guide": "beton",
+"numero": "1.5",
+"page": 8
+},
+"t-db-fiche": {
+"guide": "beton",
+"numero": "1.6",
+"page": 9
+},
+"p-dalle": {
+"guide": "beton",
+"numero": "2",
+"page": 10
+},
+"ch-db-comprendre": {
+"guide": "beton",
+"numero": "2.1",
+"page": 10
+},
+"ch-db-methode": {
+"guide": "beton",
+"numero": "2.2",
+"page": 12
+},
+"f-releve": {
+"guide": "beton",
+"numero": "2.2.1",
+"page": 12
+},
+"f-mrd": {
+"guide": "beton",
+"numero": "2.2.2",
+"page": 12
+},
+"f-table-te": {
+"guide": "beton",
+"numero": "2.2.3",
+"page": 12
+},
+"f-vrd": {
+"guide": "beton",
+"numero": "2.2.4",
+"page": 13
+},
+"f-beff": {
+"guide": "beton",
+"numero": "2.2.5",
+"page": 14
+},
+"f-db-qadm": {
+"guide": "beton",
+"numero": "2.2.6",
+"page": 14
+},
+"f-db-conc": {
+"guide": "beton",
+"numero": "2.2.7",
+"page": 14
+},
+"f-db-cohabitation": {
+"guide": "beton",
+"numero": "2.2.8",
+"page": 15
+},
+"f-db-els": {
+"guide": "beton",
+"numero": "2.2.9",
+"page": 15
+},
+"f-db-ancrage": {
+"guide": "beton",
+"numero": "2.2.10",
+"page": 16
+},
+"f-db-etai": {
+"guide": "beton",
+"numero": "2.2.11",
+"page": 17
+},
+"f-db-poteau": {
+"guide": "beton",
+"numero": "2.2.12",
+"page": 18
+},
+"ch-db-fil-rouge": {
+"guide": "beton",
+"numero": "2.3",
+"page": 18
+},
+"ch-db-projete": {
+"guide": "beton",
+"numero": "2.4",
+"page": 21
+},
+"ch-db-renforts": {
+"guide": "beton",
+"numero": "2.5",
+"page": 24
+},
+"ch-db-poteaux": {
+"guide": "beton",
+"numero": "2.6",
+"page": 31
+},
+"ch-db-bilan": {
+"guide": "beton",
+"numero": "2.7",
+"page": 34
+},
+"t-poutrelles": {
+"guide": "beton",
+"numero": "3",
+"page": 37
+},
+"t-pp-regarder": {
+"guide": "beton",
+"numero": "3.1",
+"page": 37
+},
+"t-pp-mesurer": {
+"guide": "beton",
+"numero": "3.2",
+"page": 38
+},
+"t-pp-calculer": {
+"guide": "beton",
+"numero": "3.3",
+"page": 39
+},
+"t-pp-decider": {
+"guide": "beton",
+"numero": "3.4",
+"page": 39
+},
+"t-pp-renforcer": {
+"guide": "beton",
+"numero": "3.5",
+"page": 40
+},
+"t-pp-fiche": {
+"guide": "beton",
+"numero": "3.6",
+"page": 40
+},
+"p-poutrelles": {
+"guide": "beton",
+"numero": "4",
+"page": 41
+},
+"ch-pp-comprendre": {
+"guide": "beton",
+"numero": "4.1",
+"page": 41
+},
+"ch-pp-methode": {
+"guide": "beton",
+"numero": "4.2",
+"page": 43
+},
+"f-identifier": {
+"guide": "beton",
+"numero": "4.2.1",
+"page": 43
+},
+"f-inconnue": {
+"guide": "beton",
+"numero": "4.2.2",
+"page": 43
+},
+"f-valeurs": {
+"guide": "beton",
+"numero": "4.2.3",
+"page": 44
+},
+"f-pp-qadm": {
+"guide": "beton",
+"numero": "4.2.4",
+"page": 44
+},
+"f-pp-fleche": {
+"guide": "beton",
+"numero": "4.2.5",
+"page": 45
+},
+"f-pp-mur": {
+"guide": "beton",
+"numero": "4.2.6",
+"page": 45
+},
+"ch-pp-fil-rouge": {
+"guide": "beton",
+"numero": "4.3",
+"page": 46
+},
+"ch-pp-projete": {
+"guide": "beton",
+"numero": "4.4",
+"page": 47
+},
+"ch-pp-renforts": {
+"guide": "beton",
+"numero": "4.5",
+"page": 48
+},
+"ch-pp-murs": {
+"guide": "beton",
+"numero": "4.6",
+"page": 52
+},
+"ch-pp-bilan": {
+"guide": "beton",
+"numero": "4.7",
+"page": 54
+},
+"s-poteau": {
+"guide": "beton",
+"numero": "5",
+"page": 56
+},
+"s-feu": {
+"guide": "beton",
+"numero": "6",
+"page": 66
+},
+"eq-mrd": {
+"guide": "beton",
+"numero": "(1)",
+"page": 12
+},
+"eq-couture": {
+"guide": "beton",
+"numero": "(2)",
+"page": 13
+},
+"eq-vrdc": {
+"guide": "beton",
+"numero": "(3)",
+"page": 13
+},
+"eq-db-qadm": {
+"guide": "beton",
+"numero": "(4)",
+"page": 14
+},
+"eq-bem": {
+"guide": "beton",
+"numero": "(5)",
+"page": 14
+},
+"eq-db-met": {
+"guide": "beton",
+"numero": "(6)",
+"page": 15
+},
+"eq-db-ajout": {
+"guide": "beton",
+"numero": "(7)",
+"page": 15
+},
+"eq-db-zeta": {
+"guide": "beton",
+"numero": "(8)",
+"page": 15
+},
+"eq-db-courbure": {
+"guide": "beton",
+"numero": "(9)",
+"page": 16
+},
+"eq-db-retrait": {
+"guide": "beton",
+"numero": "(10)",
+"page": 16
+},
+"eq-db-wk": {
+"guide": "beton",
+"numero": "(11)",
+"page": 16
+},
+"eq-db-fe": {
+"guide": "beton",
+"numero": "(12)",
+"page": 16
+},
+"eq-db-lbd": {
+"guide": "beton",
+"numero": "(13)",
+"page": 16
+},
+"eq-db-etai": {
+"guide": "beton",
+"numero": "(14)",
+"page": 17
+},
+"eq-db-massif": {
+"guide": "beton",
+"numero": "(15)",
+"page": 17
+},
+"eq-db-pot-m": {
+"guide": "beton",
+"numero": "(16)",
+"page": 18
+},
+"eq-db-pot-l": {
+"guide": "beton",
+"numero": "(17)",
+"page": 18
+},
+"eq-db-qadm-fr": {
+"guide": "beton",
+"numero": "(18)",
+"page": 19
+},
+"eq-db-Qadm": {
+"guide": "beton",
+"numero": "(19)",
+"page": 20
+},
+"eq-db-present": {
+"guide": "beton",
+"numero": "(20)",
+"page": 20
+},
+"eq-db-chassis": {
+"guide": "beton",
+"numero": "(21)",
+"page": 24
+},
+"eq-pp-qadm": {
+"guide": "beton",
+"numero": "(22)",
+"page": 44
+},
+"eq-pp-qp": {
+"guide": "beton",
+"numero": "(23)",
+"page": 44
+},
+"eq-pp-fleche": {
+"guide": "beton",
+"numero": "(24)",
+"page": 45
+},
+"eq-pp-retrait": {
+"guide": "beton",
+"numero": "(25)",
+"page": 45
+},
+"eq-pp-mur": {
+"guide": "beton",
+"numero": "(26)",
+"page": 45
+},
+"eq-pp-Qadm": {
+"guide": "beton",
+"numero": "(27)",
+"page": 46
+},
+"eq-pp-Qqp": {
+"guide": "beton",
+"numero": "(28)",
+"page": 46
+},
+"s-mur": {
+"guide": "maconnerie",
+"numero": "1",
+"page": 3
+},
+"s-linteau": {
+"guide": "maconnerie",
+"numero": "2",
+"page": 12
+},
+"s-arc": {
+"guide": "maconnerie",
+"numero": "3",
+"page": 23
+},
+"p-bois": {
+"guide": "bois",
+"numero": "1",
+"page": 3
+},
+"ch-bois-comprendre": {
+"guide": "bois",
+"numero": "1.1",
+"page": 3
+},
+"ch-bois-relever": {
+"guide": "bois",
+"numero": "1.2",
+"page": 4
+},
+"f-bois-classe": {
+"guide": "bois",
+"numero": "1.2.1",
+"page": 4
+},
+"ch-bois-methode": {
+"guide": "bois",
+"numero": "1.3",
+"page": 5
+},
+"f-bois-resistance": {
+"guide": "bois",
+"numero": "1.3.1",
+"page": 5
+},
+"f-bois-flexion": {
+"guide": "bois",
+"numero": "1.3.2",
+"page": 5
+},
+"f-bois-appui": {
+"guide": "bois",
+"numero": "1.3.3",
+"page": 5
+},
+"f-bois-fleche": {
+"guide": "bois",
+"numero": "1.3.4",
+"page": 5
+},
+"ch-bois-exemple": {
+"guide": "bois",
+"numero": "1.4",
+"page": 6
+},
+"ch-bois-renforts": {
+"guide": "bois",
+"numero": "1.5",
+"page": 7
+},
+"s-solive": {
+"guide": "bois",
+"numero": "2",
+"page": 8
+},
+"s-plancherbois": {
+"guide": "bois",
+"numero": "3",
+"page": 21
+},
+"eq-bois-fd": {
+"guide": "bois",
+"numero": "(1)",
+"page": 5
+},
+"eq-bois-m": {
+"guide": "bois",
+"numero": "(2)",
+"page": 5
+},
+"eq-bois-v": {
+"guide": "bois",
+"numero": "(3)",
+"page": 5
+},
+"eq-bois-c": {
+"guide": "bois",
+"numero": "(4)",
+"page": 5
+},
+"eq-bois-w": {
+"guide": "bois",
+"numero": "(5)",
+"page": 5
+},
+"s-profile": {
+"guide": "metal",
+"numero": "1",
+"page": 3
+},
+"s-continue": {
+"guide": "metal",
+"numero": "2",
+"page": 15
+},
+"s-assemblage": {
+"guide": "metal",
+"numero": "3",
+"page": 22
+},
+"s-longrine": {
+"guide": "metal",
+"numero": "4",
+"page": 31
+}
+}

@@ -16,7 +16,7 @@ from ezdxf.enums import TextEntityAlignment as TA  # noqa: E402
 import croquis as K  # noqa: E402
 from croquis import BLEU, DONNEES, GRIS, ROUGE, Croquis, entrevous, nb, poutrelle  # noqa: E402
 
-INV = json.loads((K.RACINE / "guide_calcul_plancher" / "donnees" / "investigations.json").read_text(encoding="utf-8"))
+INV = json.loads((K.RACINE / "guides_calcul" / "donnees" / "investigations.json").read_text(encoding="utf-8"))
 M = DONNEES["machine"]
 ORANGE = 30
 VERT = 94        # vert foncé, lisible sur papier

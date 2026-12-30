@@ -5,7 +5,7 @@ numéro : B-S3), sa position dans l'onglet Implantation et ses résultats dans l
 
     python travail/outils/releves.py creer       crée le classeur s'il n'existe pas (ne remplace jamais un classeur existant)
     python travail/outils/releves.py exporter    recalcule une copie (LibreOffice), contrôle les codes, écrit
-                                                 travail/guide_calcul_plancher/donnees/releves/<onglet>.csv
+                                                 travail/guides_calcul/donnees/releves/<onglet>.csv
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import investigations as I  # noqa: E402
 RACINE = Path(__file__).resolve().parents[1]
 PROJET = RACINE.parent
 CLASSEUR = PROJET / "releves" / "Releves_Combe.xlsx"
-DOSSIER = RACINE / "guide_calcul_plancher" / "donnees" / "releves"
+DOSSIER = RACINE / "guides_calcul" / "donnees" / "releves"
 D = I.D
 TYPES = {"F": "carotte Ø 80 puis pénétromètre", "C": "carotte de résistance Ø 80", "J": "carotte à cheval sur un joint", "S": "scanner d'armatures (zone)",
          "R": "radar (zone)", "D": "découverte", "P": "pressiomètre, dehors", "E": "perçage", "N": "nivellement, flèche"}

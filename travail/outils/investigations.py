@@ -6,7 +6,7 @@
   - étalonnage du radar et du scanner d'armatures sur une découverte ;
   - sensibilité de MRd aux erreurs de relevé ;
   - emplacements admissibles de la presse sur la mezzanine et sur le plancher à poutrelles.
-Écrit travail/guide_calcul_plancher/donnees/investigations.json, lu par le guide et par croquis.py. Lancer après fil_rouge.py.
+Écrit travail/guides_calcul/donnees/investigations.json, lu par le guide et par croquis.py. Lancer après fil_rouge.py.
 
     python travail/outils/investigations.py
 """
@@ -23,8 +23,8 @@ import calculs as C  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-D = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
-SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "investigations.json"
+D = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+SORTIE = RACINE / "guides_calcul" / "donnees" / "investigations.json"
 
 # --- Carottes ---------------------------------------------------------------------------------------------------
 KN_NORME = {8: 2.00, 10: 1.92, 12: 1.87, 16: 1.81, 20: 1.76, 30: 1.73}      # fiche D1-7, p. 3

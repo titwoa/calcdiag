@@ -5,9 +5,9 @@ Conventions de dessin (demandées pour le guide) :
   - cotes : extrémités en barres obliques (bloc OBLIQUE), lignes de rappel décalées de 5 mm de l'objet (DIMEXO) ;
   - chaque croquis est dessiné en millimètres papier, à l'échelle indiquée : la cote affiche la valeur réelle par
     le facteur DIMLFAC, en mètres ou en centimètres, virgule décimale.
-Les cotes et l'échelle des croquis du fil rouge viennent de travail/guide_calcul_plancher/donnees/fil_rouge.json.
+Les cotes et l'échelle des croquis du fil rouge viennent de travail/guides_calcul/donnees/fil_rouge.json.
 
-    python travail/outils/croquis.py        → travail/guide_calcul_plancher/images/croquis/<nom>.dxf et <nom>.svg
+    python travail/outils/croquis.py        → travail/guides_calcul/images/croquis/<nom>.dxf et <nom>.svg
 Si ISOCPEUR n'est pas installée, ezdxf la remplace à l'affichage (Arial) ; le DXF garde la bonne référence.
 """
 from __future__ import annotations
@@ -22,8 +22,8 @@ from ezdxf.enums import TextEntityAlignment
 from ezdxf.fonts import fonts
 
 RACINE = Path(__file__).resolve().parents[1]
-DOSSIER = RACINE / "guide_calcul_plancher" / "images" / "croquis"
-DONNEES = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+DOSSIER = RACINE / "guides_calcul" / "images" / "croquis"
+DONNEES = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
 
 HT = 2.5        # hauteur de texte (mm papier)
 DIMEXO = 5.0    # décalage des lignes de rappel (mm papier)
@@ -762,7 +762,7 @@ def c_mecanisme():
 
 def b_etai():
     """Renfort de la mezzanine : deux étais sous la poutre, îlot à cheval, massifs sur le limon."""
-    MZ = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["etai"]
+    MZ = json.loads((RACINE / "guides_calcul" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))["etai"]
     B, A = DONNEES["B"]["donnees"], DONNEES["A"]
     ly, Lp, h, hp = DONNEES["stockage"]["ilot"][1], B["Lp"], B["h"], B["hp"]
     zs = MZ["hea"]["L"]                                    # sous-face de la poutre ; dallage fini à 0
@@ -815,7 +815,7 @@ def b_etai():
 
 def c_descente():
     """Coupe du mur porteur dans son plan : deux profilés, sommiers, diffusion à 60°, semelle filante."""
-    Mu = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "etats_ac.json").read_text(encoding="utf-8"))["C"]["mur"]
+    Mu = json.loads((RACINE / "guides_calcul" / "donnees" / "etats_ac.json").read_text(encoding="utf-8"))["C"]["mur"]
     h, e = Mu["hyp"]["h"], DONNEES["machine"]["entraxe_long"]
     c = Croquis("c_descente", 60)
     x0, x1 = -2.4, e + 2.4
@@ -849,7 +849,7 @@ def c_descente():
 
 def b_poteaux():
     """Plan des dix poteaux de la mezzanine : charge en pied (service) aujourd'hui et dans l'état renforcé."""
-    PT = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "poteaux.json").read_text(encoding="utf-8"))
+    PT = json.loads((RACINE / "guides_calcul" / "donnees" / "poteaux.json").read_text(encoding="utf-8"))
     B, M, S = DONNEES["B"]["donnees"], DONNEES["machine"], DONNEES["stockage"]
     e, Lp, bw = B["entraxe"], B["Lp"], B["bw"]
     c = Croquis("b_poteaux", 100)
@@ -892,7 +892,7 @@ def b_poteaux():
 
 def d_bois():
     """Poutre en bois sur deux murs : portée, appuis, charge de la bande, et sa coupe (bois.json)."""
-    b = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "bois.json").read_text(encoding="utf-8"))["donnees"]
+    b = json.loads((RACINE / "guides_calcul" / "donnees" / "bois.json").read_text(encoding="utf-8"))["donnees"]
     c = Croquis("d_bois", 50)
     L, h, la, bw = b["L"], b["h"], b["la"], b["b"]
     c.rect(-la, 0, L + 2 * la, h)

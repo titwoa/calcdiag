@@ -66,6 +66,10 @@ listes:
   nuanceP: { titre: "Nuance des plats", v_S235: "S235", v_S275: "S275", v_S355: "S355" }
   serrage: { titre: "Trous et serrage", v_ajuste: "Trous percés ensemble, sans jeu", v_precontraint: "Boulons précontraints, contact brossé", v_jeu: "Trous courants, avec jeu" }
 vues:
+  ouvrage:
+    titre: "L'ouvrage étudié"
+    texte: "Vérifiez que ces coupes ressemblent à ce que vous avez relevé."
+    note: "L'épaisseur du plancher est dessinée à 5 cm."
   elev:
     titre: "Élévation"
     texte: "Charge q non pondérée, hors poids du plancher. Faites glisser la flèche d'une charge concentrée. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche."

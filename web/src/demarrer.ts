@@ -2,7 +2,7 @@
 import './glossaire.js';
 import { monter } from './calcul/commun.js';
 import { monter as monterOuvrage } from './calcul/ouvrage.js';
-const fichiers = import.meta.glob(['./calcul/*.js', '!./calcul/moteur*.js', '!./calcul/{commun,releve,onglet,recherche,appareil,doutes,sol,acier,ouvrage,reperes,usages-bois,eclisse}.js'], { eager: true, import: 'default' }) as Record<string, any>;
+const fichiers = import.meta.glob(['./calcul/*.js', '!./calcul/moteur*.js', '!./calcul/{commun,releve,onglet,recherche,appareil,doutes,sol,acier,ouvrage,reperes,usages-bois,eclisse,coupes}.js'], { eager: true, import: 'default' }) as Record<string, any>;
 const modules = Object.fromEntries(Object.entries(fichiers).map(([k, v]) => [k.split('/').pop()!.replace('.js', ''), v]));
 const textes = JSON.parse(document.getElementById('textes')!.textContent!), sections = [...document.querySelectorAll<HTMLElement>('[data-element]')], seul = !!document.querySelector('nav[data-seul]'), familles = [...document.querySelectorAll<HTMLAnchorElement>('nav[data-seul] [data-famille]')], prets = new Map<HTMLElement, any>();
 function preparer(s: HTMLElement) { const id = s.dataset.element!; if (!textes[id]) return;                       // l'accueil, l'aide et la méthode n'ont rien à calculer

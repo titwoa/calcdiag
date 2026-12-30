@@ -9,6 +9,7 @@ const CAS = {
   continue: [["L'exemple de la page", {}, {}], ["Trois travées inégales", { L1: 4, L2: 6, L3: 3, q: 25 }, { nt: "3" }], ["Semelle du haut libre, rouille", { pe: 1, q: 20 }, { haute: "non" }]],
   assemblage: [["Des plats tendus, l'exemple de la page", {}, {}, "traction"], ["Le bout d'une poutre", {}, {}, "about"], ["Des cordons de soudure, acier S355", { a: 4, l: 150 }, { nuance: "S355" }, "soudure"]],
   arc: [["L'exemple de la page", {}, {}, "repartie"], ["Charge concentrée au quart de l'ouverture", { xq: .75, Q: 15 }, {}, "ponctuelle"], ["Voûte plate retenue par des tirants", { L0: 4, f0: .5, e: 22 }, { appui: "tirant" }, "repartie"]],
+  soutenement: [["Un mur poids en pierre, l'exemple de la page", {}, {}, "poids"], ["Mur poids incliné vers les terres, avec de l'eau", { hw: .6, q: 0, B: 1.6 }, { fruit: "amont" }, "poids"], ["Mur en béton armé avec talon, terrain en pente", { H: 3, beta: 10 }, {}, "console"]],
 };
 const demandees = process.argv.slice(2); for (const p of demandees) if (!CAS[p]) throw new Error(`Pas de dossier de relecture pour « ${p} ». Pages : ${Object.keys(CAS).join(", ")}`);
 const sortie = {};

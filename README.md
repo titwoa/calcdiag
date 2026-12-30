@@ -27,6 +27,7 @@
 | Béton armé, maçonnerie | Linteau au-dessus d'une ouverture |
 | Pierre, brique | Mur sous un plancher, appui d'une poutre ; arc et voûte, avec leur poussée |
 | Béton armé | Dallage, plancher à dalle pleine, plancher à poutrelles-hourdis, poutre, poteau, semelle isolée, semelle filante |
+| Pierre, béton armé | Mur de soutènement : mur poids, ou mur en L avec talon |
 | Acier | Poutre en profilé, poutre continue, assemblages boulonnés et soudés, longrine de répartition |
 | Feu | Dalle, poutre et poteau en béton armé, poutre en bois |
 
@@ -72,20 +73,20 @@ L'adresse à ouvrir s'affiche dans le terminal. `npm run build` construit le sit
 
 Mode d'emploi pas à pas : [livrables/HOWTO.pdf](livrables/HOWTO.pdf). `just` seul donne la liste des recettes, `just outils` dit ce qui manque sur l'ordinateur.
 
-Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10. ImageMagick et Ghostscript sont cherchés dans le `PATH`, puis dans les dossiers écrits en tête du `justfile`. [Rhino](https://www.rhino3d.com/) 9 ne sert qu'à refaire la maquette et ses trois vues (`just maquette`), déjà versionnées ; [FreeCAD](https://www.freecad.org/) 26.3 ne sert qu'à `just comparer`, pour CalculiX qu'il contient.
+Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org/) 3.13, [Typst](https://typst.app/) 0.15.1, [just](https://just.systems/), PowerShell 7, ImageMagick 7 et Ghostscript 10. ImageMagick et Ghostscript sont cherchés dans le `PATH`, puis dans les dossiers écrits en tête du `justfile`. [Rhino](https://www.rhino3d.com/) 9 ne sert qu'à refaire la maquette et ses trois vues (`just maquette`), et les perspectives des ouvrages (`just ouvrages`), déjà versionnées ; [FreeCAD](https://www.freecad.org/) 26.3 ne sert qu'à `just comparer`, pour CalculiX qu'il contient.
 
 ```sh
 just installer     # bibliothèques Python, dans .venv
-just compiler      # les deux guides, sans compression ni protection
-just publier       # les deux guides, comme ils sont publiés
+just compiler      # les six guides, sans compression ni protection ; un seul : just compiler bois
+just publier       # les six guides, comme ils sont publiés
 just pdf           # tous les PDF : guides, note, mode d'emploi, dossiers
 ```
 
-Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guide_calcul_plancher/textes/` (Markdown), la mise en page et les tableaux dans `travail/guide_calcul_plancher/content/` (Typst), les nombres dans `travail/guide_calcul_plancher/donnees/`, écrits par les programmes. Les croquis et les courbes sont versionnés ; `just croquis` les redessine.
+Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guides_calcul/textes/` (Markdown), la mise en page et les tableaux dans `travail/guides_calcul/content/` (Typst), les nombres dans `travail/guides_calcul/donnees/`, écrits par les programmes. Les chapitres de `content/site/` sont écrits par `travail/outils/chapitres_site.mjs`, d'après les pages du site. Les croquis et les courbes sont versionnés ; `just croquis` les redessine.
 
 ### Garder le site et les guides d'accord
 
-La table `travail/guide_calcul_plancher/donnees/correspondance.yml` relie chaque règle du site à la section du guide, au programme Python et au classeur. `just correspondance` la contrôle, à la fin de `just web` aussi :
+La table `travail/guides_calcul/donnees/correspondance.yml` relie chaque règle du site à la section du guide, au programme Python et au classeur. `just correspondance` la contrôle, à la fin de `just web` aussi :
 
 | Ce qui est comparé | Ce qui arrête le contrôle |
 |---|---|
@@ -110,11 +111,11 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 | `web/src/calcul/` | Les calculs du site et leur affichage |
 | `web/controles/` | Les cas de référence, les invariants et la relecture des lignes affichées, lancés par GitHub avant toute publication |
 | `web/src/note/` | La note en PDF, composée par Typst dans le navigateur |
-| `web/public/` | Les classeurs Excel, les deux guides et la note en PDF joints au site |
+| `web/public/` | Les classeurs Excel, les six guides et la note en PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
-| `travail/guide_calcul_plancher/` | Les sources des deux guides. Nom d'un dossier : type de document, approche, famille ou thème (`guide_calcul_…`, `note_theme_…`) |
+| `travail/guides_calcul/` | Les sources des six guides : un par famille de calcul, et un pour les investigations. Nom d'un document : `guide_calcul_<famille>` ou `note_<sujet>_<précision>` |
 | `DE/` | Les normes, catalogues et guides consultés, et la liste de ceux qui manquent |
-| `travail/note_theme_diagnostic/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
+| `travail/note_normes_diagnostic-structure/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |
@@ -122,11 +123,11 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 
 ## Licence
 
-Les programmes, les textes et les classeurs Excel du site, ainsi que la note du diagnostic (`travail/note_theme_diagnostic/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site, ainsi que la note du diagnostic (`travail/note_normes_diagnostic-structure/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 
 - les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos` ;
 - les **polices**, chacune sous sa licence : voir [LICENCES-TIERS.md](LICENCES-TIERS.md) ;
-- les **deux premiers guides** (`travail/guide_calcul_plancher/` et leurs PDF), qui portent leurs propres mentions ;
+- les **six guides** (`travail/guides_calcul/` et leurs PDF), qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

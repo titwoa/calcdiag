@@ -560,7 +560,7 @@ def main():
     dta = PO.tableau_dta()
     taches = dict(plancher=(D.controler,), poutrelles=(PO.controler, dta), poutre=(poutre,), poteau=(poteau,), semelle=(semelle,), filante=(filante,), ouvrage=(ouvrage,), portance=(portance,),
                   dallage=(DA.controler, Controle("dallage")), acier=(AI.acier, Controle("acier")), longrine=(AI.longrine, Controle("longrine")), bois=(BO.bois, Controle("bois")), mur=(MU.mur, Controle("mur")), linteau=(LI.linteau, Controle("linteau")),
-                  plancherbois=(NO.plancherbois, Controle("plancherbois")), feu=(NO.feu, Controle("feu")), assemblage=(NO.assemblage, Controle("assemblage")), arc=(NO.arc, Controle("arc")), **{"continue": (NO.continue_, Controle("continue"))})
+                  plancherbois=(NO.plancherbois, Controle("plancherbois")), feu=(NO.feu, Controle("feu")), assemblage=(NO.assemblage, Controle("assemblage")), arc=(NO.arc, Controle("arc")), soutenement=(NO.soutenement, Controle("soutenement")), **{"continue": (NO.continue_, Controle("continue"))})
     with ProcessPoolExecutor(4) as pool:                       # éléments indépendants : quatre à la fois ; un écart arrête tout, comme avant
         attendus = {k: pool.submit(*v) for k, v in taches.items()}
         res = {k: f.result() for k, f in attendus.items()}

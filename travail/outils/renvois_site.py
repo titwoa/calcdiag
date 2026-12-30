@@ -9,9 +9,10 @@ from pathlib import Path
 import pymupdf
 
 PROJET = Path(__file__).resolve().parents[2]
-R = json.loads((PROJET / "travail/guide_calcul_plancher/donnees/renvois.json").read_text(encoding="utf-8"))
+R = json.loads((PROJET / "travail/guides_calcul/donnees/renvois.json").read_text(encoding="utf-8"))
 cites = json.loads((PROJET / "web/src/donnees.json").read_text(encoding="utf-8"))["renvois"]
-G = {g: pymupdf.open(PROJET / f"web/public/guides/guide-planchers-{n}.pdf") for g, n in (("1", "1-terrain"), ("2", "2-reference"))}
+C = json.loads((PROJET / "travail/guides_calcul/donnees/guides.json").read_text(encoding="utf-8"))
+G = {k: pymupdf.open(PROJET / f"web/public/guides/{g['fichier']}.pdf") for k, g in C["guides"].items()}
 fautes = []
 for k in cites:
     v = R[k]
@@ -25,10 +26,10 @@ for k in cites:
         fautes.append(f"{k} : destination nommée absente du guide {v['guide']}")
 # Les guides suivent le site : leur table des règles doit être celle du site, et la version publiée celle des sources
 regles = (PROJET / "web/textes/0-regles.md").read_text(encoding="utf-8").split("\n---")[0].removeprefix("---").strip()
-if (PROJET / "travail/guide_calcul_plancher/donnees/regles_site.yml").read_text(encoding="utf-8").strip() != regles:
+if (PROJET / "travail/guides_calcul/donnees/regles_site.yml").read_text(encoding="utf-8").strip() != regles:
     fautes.append("les règles du site ont changé depuis les guides : lancer « just publier », puis « just web »")
-for g, n in (("1", "Guide_1_terrain.typ"), ("2", "Guide_2_reference.typ")):
-    v = re.search(r"Version (\w+) du [^\]]+", (PROJET / "travail/guide_calcul_plancher" / n).read_text(encoding="utf-8"))[0]
+v = f"Version {C['version']} du {C['date_texte']}"
+for g in G:
     if not any(v in p.get_text().replace("\xa0", " ") for p in list(G[g])[:3]):
         fautes.append(f"guide {g} : « {v} » absent du PDF publié, lancer « just publier »")
 if fautes:

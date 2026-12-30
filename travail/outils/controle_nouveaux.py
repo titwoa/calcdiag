@@ -1,4 +1,4 @@
-"""controle_nouveaux.py — contrôle des moteurs « plancherbois », « feu », « continue », « assemblage » et « arc » du site. Lancé par controle_web.py.
+"""controle_nouveaux.py — contrôle des moteurs « plancherbois », « feu », « continue », « assemblage », « arc » et « soutenement » du site. Lancé par controle_web.py.
 
 Second programme, écrit d'après les normes et non d'après le JavaScript : tableaux relus et interpolés par numpy, poutre continue par la méthode des déplacements,
 ligne de poussée par la programmation linéaire de scipy. Références publiées : moments sur appuis des poutres continues à travées égales, épaisseur minimale d'un plein cintre (Milankovitch, 0,1075 R).
@@ -10,7 +10,7 @@ import math
 import random
 
 import numpy as np
-from scipy.optimize import linprog, minimize_scalar
+from scipy.optimize import brentq, linprog, minimize_scalar
 
 import controle_acier as AI
 from controle_bois import BOIS, pression
@@ -242,8 +242,10 @@ def assemblage(c):
             I |= dict(n1=al.randint(1, 6), n2=al.randint(1, 2), t1=al.uniform(5, 20), t2=al.uniform(5, 20), plans=al.choice([1, 2]))
             I["bl"] = 2 * I["e2"] + (I["n2"] - 1) * I["p2"]
         elif I["genre"] == "about":
-            I |= dict(n1=al.randint(2, 5), n2=al.randint(1, 2), z=al.uniform(40, 120), tp=al.uniform(6, 15), tw=al.uniform(5, 12), a=al.uniform(3, 7))
+            I |= dict(n1=al.randint(2, 5), n2=al.randint(1, 2), z=al.uniform(40, 120), tp=al.uniform(6, 15), tw=al.uniform(5, 12), a=al.uniform(3, 7), jeu=al.uniform(0, 12))
             I["hp"] = 2 * I["e1"] + (I["n1"] - 1) * I["p1"]
+            I["z"] += (I["n2"] - 1) * I["p2"] / 2 + (al.uniform(20, 80) if i % 5 == 0 else 0)
+            I["hb"] = I["hp"] * al.uniform(1, 1.7)
         else:
             I |= dict(l=al.uniform(50, 400), a=al.uniform(3, 8), nc=al.choice([1, 2, 4]))
         cas.append(I)
@@ -281,11 +283,22 @@ def assemblage(c):
             fx, fz = M * P[:, 1] / Ip, N / len(P) + M * P[:, 0] / Ip
             c.egal("boulon le plus chargé", r["F"], float(np.hypot(fx, fz).max()) / Fv)
             tm = min(I["tp"], I["tw"])
-            Bz, Bx = (1000 * pression(*q, d, d0, tm, fu, fub) for q in ((I["e1"], p1, I["e2"], p2), (I["e2"], p2, I["e1"], p1)))
-            c.egal("pression", r["P"], max(float(fx.max()) / Bx, float(fz.max()) / Bz))
+            zp = I["z"] - (P[:, 0].max() - P[:, 0].min()) / 2
+            trous = []
+            for ep, bord in ((I["tp"], I["e2"]), (I["tw"], zp - I["jeu"])):
+                Bz, Bx = (1000 * pression(*q, d, d0, ep, fu, fub) for q in ((I["e1"], p1, bord, p2), (bord, p2, I["e1"], p1)))
+                trous.append(float(np.hypot(fx / Bx, fz / Bz).max()) if min(Bx, Bz) > 0 else 99)
+            c.egal("pression", r["P"], max(trous))
+            Avb = .9 * I["hb"] * I["tw"]
+            c.egal("âme de la poutre", r["Vb"], N * math.sqrt(3) / min(Avb * fy, (Avb - n1 * d0 * I["tw"]) * fu / 1.25))
+            kd = 1
+            if .15 * zp > I["tp"]:
+                lam = 2.8 * math.sqrt(zp * I["hp"] / 1.5) / I["tp"] / (math.pi * math.sqrt(210000 / fy))
+                ph = (1 + .76 * (lam - .2) + lam ** 2) / 2
+                kd = min(1, min(1, 1 / (ph + math.sqrt(ph ** 2 - lam ** 2))) / .6)
             c.egal("plat, section brute", r["Vg"], N * 1.27 * math.sqrt(3) / (I["hp"] * I["tp"] * fy))
             c.egal("plat, section nette", r["Vn"], N * 1.25 * math.sqrt(3) / ((I["hp"] - n1 * d0) * I["tp"] * fu))
-            c.egal("plat, flexion", r["Mp"], M / (I["tp"] * I["hp"] ** 2 / 6) / fy)
+            c.egal("plat, flexion", r["Mp"], M / (I["tp"] * I["hp"] ** 2 / 6) / fy / kd)
             Rb = tm * (.5 * fu * ((n2 - 1) * I["p2"] + I["e2"] - (n2 - .5) * d0) / 1.25 + fy / math.sqrt(3) * (I["e1"] + (n1 - 1) * I["p1"] - (n1 - .5) * d0))
             c.egal("bloc", r["K"], N / Rb)
             lw = I["hp"] - 2 * I["a"]
@@ -355,4 +368,167 @@ def arc(c):
                     ts = max(ts, H * I["gM"] / (.4 * N + I["fv0"] * 1000 * lc * b))
             c.egal("culée, base", r["t"]["C"], tc)
             c.egal("culée, glissement", r["t"]["S"], ts)
+    return c.fin()
+
+
+# ---- Mur de soutènement : poussée, poids et réaction découpés en tranches, sans les formules du site
+def soutenement(c):
+    al, cas = random.Random(21), []
+    for i in range(300):
+        H, phi = al.uniform(1, 5), math.radians(al.uniform(22, 40))
+        com = dict(H=H, phi=phi, beta=al.choice([0, 0, phi * al.uniform(.1, .9)]), gt=al.uniform(16, 21), gsat=al.uniform(19, 22), q=al.choice([0, al.uniform(1, 15)]), psi2=al.uniform(0, .8), hw=al.choice([0, 0, H * al.uniform(.1, 1)]), D=al.uniform(0, 1),
+                   phf=math.radians(al.uniform(20, 38)), sain=True, terrain=dict(methode="pressio", nature=al.choice(["argile", "sable", "craie", "marne"]), pl=al.uniform(.3, 2), encastre=al.random() < .5))
+        if i % 2:
+            et = al.uniform(.3, 1)
+            cas.append(dict(com, type="poids", et=et, B=et + al.uniform(0, .5) * H, fruit=al.choice(["aval", "amont"]), gm=al.uniform(18, 26), matiere="connue", fk=al.uniform(1, 5), gM=al.uniform(1.5, 3), fv0=al.uniform(0, .2)))
+        else:
+            hs, ev, lp, lt = H * al.uniform(.08, .15) + .1, al.uniform(.15, .5), al.choice([0, al.uniform(.2, 1.2)]), al.uniform(.4, .8) * H
+            cas.append(dict(com, type="console", hs=hs, ev=ev, lp=lp, lt=lt, B=lp + ev + lt, fck=al.uniform(20, 35), fyk=500, barre="relief", c=.05, As=dict(v=al.uniform(4e-4, 2e-3), t=al.uniform(4e-4, 2e-3), p=al.uniform(4e-4, 2e-3))))
+    prog = "import * as m from './moteur-soutenement.js'; const calc = I => Object.fromEntries(m.verifier(I).V.map(v => [v.id, v.taux]));"
+    KP = dict(argile=(.2, .02, 1.3, .8), sable=(.3, .05, 2, 1), craie=(.28, .22, 2.8, .8), marne=(.2, .2, 3, .8))
+    nt = 4000
+
+    def pente(h, w, I):                                    # pression horizontale et verticale sur un plan de hauteur h, tranche par tranche ; z depuis le pied
+        z = (np.arange(nt) + .5) * h / nt
+        # cercle de Mohr : le plus petit rapport des contraintes conjuguées
+        cb, cp = math.cos(I["beta"]), math.cos(I["phi"])
+        r = math.sqrt(max(0, 1 - (cp / cb) ** 2))
+        K = cb * (1 - r) / (1 + r)
+        g = np.where(z < w, I["gsat"] - 9.81, I["gt"])
+        sv = (np.cumsum(g[::-1])[::-1] - g / 2) * h / nt
+        return z, h / nt, K * sv, K * np.ones(nt), np.maximum(0, 9.81 * (w - z))
+
+    def etude(I, forme, h, w, l, large, base):
+        """forme : [(poids, x)] ; rend une fonction (gW, gE, gQ, s) -> N, H, xR"""
+        z, dz, pt, pq, pu = pente(h, w, I)
+        cb, sb = math.cos(I["beta"]), math.sin(I["beta"])
+        W, MW = sum(p for p, _ in forme), sum(p * x for p, x in forme)
+        x = (np.arange(nt) + .5) * l / nt
+        us = 9.81 * w * x / l                               # sous-pression, nulle devant
+
+        def f(gW, gE, gQ, s):
+            q = gQ * I["q"] if s else 0
+            t = gE * pt + q * pq
+            H = float(np.sum(t * cb + gE * pu) * dz)
+            sur = q * large if s == 2 else 0
+            v = float(np.sum(t) * dz) * sb
+            N = gW * W + sur + v - gE * float(np.sum(us)) * l / nt
+            M = gW * MW + sur * (l - large / 2) + v * l - gE * float(np.sum(us * x)) * l / nt - float(np.sum((t * cb + gE * pu) * z) * dz)
+            return N, H, (M / N if N > 0 else -l)
+        return f
+
+    def bloc(I, t):                                        # mur poids au-dessus de la profondeur t, tranche par tranche
+        y = (np.arange(nt) + .5) * t / nt
+        lt, l = I["et"] + (I["B"] - I["et"]) * y / I["H"], I["et"] + (I["B"] - I["et"]) * t / I["H"]
+        dy, am = t / nt, I["fruit"] == "amont"
+        w = max(0, I["hw"] - (I["H"] - t))
+        P = [(float(np.sum(lt) * dy * I["gm"]), float(np.sum(lt * (lt / 2 if am else l - lt / 2)) / np.sum(lt)))]
+        d = l - I["et"]
+        if am and d > 1e-9:
+            g = np.where(t - y < w, I["gsat"], I["gt"])
+            b = l - lt
+            P.append((float(np.sum(g * b) * dy), float(np.sum(g * b * (l - b / 2)) / np.sum(g * b))))
+            x = I["et"] + (np.arange(nt) + .5) * d / nt
+            c_ = I["gt"] * (x - I["et"]) * math.tan(I["beta"])
+            if I["beta"]:
+                P.append((float(np.sum(c_) * d / nt), float(np.sum(c_ * x) / np.sum(c_))))
+        h = t + (d * math.tan(I["beta"]) if am else 0)
+        return etude(I, P, h, w, l, d if am else 0, None), l
+
+    def reaction(N, xR, B, x):
+        e = B / 2 - xR
+        if abs(e) <= B / 6:
+            return N / B + N * e * (B / 2 - x) / (B ** 3 / 12)
+        u, dist = (x, xR) if e > 0 else (B - x, B - xR)
+        return np.maximum(0, 2 * N / (3 * dist) * (1 - u / (3 * dist)))
+
+    for I, r in zip(cas, node(prog, cas)):
+        poids, B, H, Kb = I["type"] == "poids", I["B"], I["H"], math.tan(I["beta"])
+        if poids:
+            f, _ = bloc(I, H)
+            large = B - I["et"] if I["fruit"] == "amont" else 0
+        else:
+            hv, x0 = H - I["hs"], I["lp"] + I["ev"]
+            h = H + I["lt"] * Kb
+            w = min(I["hw"], h)
+            xx = x0 + (np.arange(nt) + .5) * I["lt"] / nt
+            noye = min(hv, max(0, w - I["hs"]))
+            col = I["gt"] * (hv + (xx - x0) * Kb) + (I["gsat"] - I["gt"]) * noye
+            f = etude(I, [(25 * B * I["hs"], B / 2), (25 * I["ev"] * hv, I["lp"] + I["ev"] / 2), (float(np.sum(col) * I["lt"] / nt), float(np.sum(col * xx) / np.sum(col)))], h, w, B, I["lt"], None)
+            large = I["lt"]
+        ss = (0, 1, 2) if I["q"] and large > 0 else (0, 1) if I["q"] else (0,)
+        elu = [(gW, 1.35, 1.5, s) for gW in (1, 1.35) for s in ss]
+        E = [f(*g) for g in elu]
+        if any(N <= 0 for N, _, _ in E):
+            continue
+        els, qp = [f(1, 1, 1, s) for s in ss], [f(1, 1, I["psi2"], s) for s in ss]
+        c.egal("glissement", r["G"], max(Hd / (N * math.tan(I["phf"]) / 1.1 / .9) for N, Hd, _ in E), .004)
+        for k, L, lim in (("RU", E, 1 / 15), ("RC", els, 1 / 2), ("RQ", qp, 1 / 2)):
+            c.egal("excentrement", r[k], max(abs(1 - 2 * x / B) for _, _, x in L) / (1 - lim), .004)
+        T = I["terrain"]
+        De = I["D"] if T["encastre"] else 0
+        a, b, cc, k0 = KP[T["nature"]]
+        rap = min(2, De / B)
+        qn = (k0 + (a + b * rap) * (1 - math.exp(-cc * rap))) * T["pl"] * 1000
+
+        def sol(L, sec):
+            m = 0
+            for N, Hd, x in L:
+                y = 2 / math.pi * math.atan2(Hd, N)
+                k = math.exp(-De / B)
+                idel = (1 - y) ** 2 - y * (2 - 3 * y) * k if y < .5 else (1 - y) ** 2 * (1 - k)
+                m = max(m, (N / B - 18 * I["D"]) / (max(.01, 1 - 2 * abs(B / 2 - x) / B) * max(.01, idel) * qn / sec))
+            return m
+        c.egal("portance, ELS", r["S"], sol(els, 2.3), .01)
+        c.egal("portance, ELU", r["U"], sol(E, 1.4), .02)
+        if poids:
+            tm = tj = 0
+            fd = I["fk"] / I["gM"] * 1000
+            for i in range(1, 11):
+                g, l = bloc(I, H * i / 10)
+                for gW in (1, 1.35):
+                    for s in ((0, 1, 2) if I["q"] and large > 0 else (0, 1) if I["q"] else (0,)):
+                        N, Hd, x = g(gW, 1.35, 1.5, s)
+                        if N <= 0:
+                            tm = tj = math.inf
+                            continue
+                        e = abs(l / 2 - x)
+                        tm = max(tm, (e + N / 2 / fd) / (l / 2))
+                        tj = max(tj, Hd * I["gM"] / (.4 * N + I["fv0"] * 1000 * max(0, min(l, 3 * (l / 2 - e)))))
+            if tm < math.inf:
+                c.egal("joint, écrasement", r["M"], tm, .004)
+                c.egal("joint, glissement", r["J"], tj, .004)
+        else:
+            z, dz, pt, pq, pu = pente(hv, max(0, min(I["hw"] - I["hs"], hv)), I)
+            cb, sb = math.cos(I["beta"]), math.sin(I["beta"])
+            t = (1.35 * pt + 1.5 * I["q"] * pq) * cb + 1.35 * pu
+            Mv, Vv = float(np.sum(t * z) * dz), float(np.sum(t) * dz)
+            Mt = Vt = Mp = Vp = 0
+            for (gW, gE, gQ, s), (N, Hd, x) in zip(elu, E):
+                if x <= 0:
+                    continue
+                u = gE * 9.81 * w / B
+                net = gW * (25 * I["hs"] + col) + (gQ * I["q"] if s == 2 else 0) - reaction(N, x, B, xx) - u * xx
+                zz, dzz, qt, qq, _ = pente(h, w, I)
+                vb = float(np.sum(gE * qt + (gQ * I["q"] if s else 0) * qq) * dzz) * sb
+                Mt = max(Mt, float(np.sum(net * (xx - x0))) * I["lt"] / nt + vb * I["lt"])
+                Vt = max(Vt, abs(float(np.sum(net)) * I["lt"] / nt + vb))
+                if I["lp"]:
+                    xp = (np.arange(nt) + .5) * I["lp"] / nt
+                    n2 = reaction(N, x, B, xp) + u * xp - gW * 25 * I["hs"]
+                    Mp = max(Mp, float(np.sum(n2 * (I["lp"] - xp))) * I["lp"] / nt)
+                    Vp = max(Vp, abs(float(np.sum(n2)) * I["lp"] / nt))
+            for k, ep, M, V in (("v", I["ev"], Mv, Vv), ("t", I["hs"], Mt, Vt), ("p", I["hs"], Mp, Vp)):
+                if k == "p" and not I["lp"]:
+                    continue
+                d, As = ep - .05, I["As"][k]
+                fcd = I["fck"] / 1.5
+                x = brentq(lambda x: .8 * x * fcd - As * min(500 / 1.15, 700 * (d - x) / x), 1e-6, d)
+                MR = .8 * x * fcd * (d - .4 * x) * 1000
+                kk = min(2, 1 + (.2 / d) ** .5)
+                VR = max(.12 * kk * (100 * min(.02, As / d) * I["fck"]) ** (1 / 3), .035 * kk ** 1.5 * I["fck"] ** .5) * d * 1000
+                if M > .02 * MR:                           # sous 2 %, l'écart relatif d'une différence de grands nombres n'a pas de sens
+                    c.egal("béton, flexion", r[k + "M"], M / MR, .01)
+                if V > .02 * VR:
+                    c.egal("béton, tranchant", r[k + "V"], V / VR, .01)
     return c.fin()

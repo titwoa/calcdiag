@@ -33,6 +33,10 @@ listes:
   nt: { titre: "Nombre de travées", v_2: "Deux", v_3: "Trois", v_4: "Quatre" }
   haute: { titre: "Semelle du haut tenue sur le côté", v_oui: "Oui, par le plancher, partout", v_non: "Non, aux appuis seulement" }
 vues:
+  ouvrage:
+    titre: "L'ouvrage étudié"
+    texte: "Vérifiez que ces coupes ressemblent à ce que vous avez relevé."
+    note: "Le plancher porté est dessiné sans préciser son type : dalle, voûtains, bois ou bac acier."
   elev:
     titre: "La poutre et ses appuis"
     texte: "Le cas de charge qui décide de la flexion."

@@ -22,6 +22,7 @@ const F = 'fill="var(--mat-vif)"', N = 'fill="none"', D = {
   mur: `<path d="M9 3h14v26H9z" fill="#fff"/><path d="M9 7.500h14M9 12h14M9 16.500h14M9 21h14M9 25.500h14M16 3v4.500M13 7.500V12M19 7.500V12M16 12v4.500M13 16.500V21M19 16.500V21M16 21v4.500" ${N} stroke-width="1.300"/><path d="M23 9.500h7v5h-7z" ${F}/>`,
   filante: `<path d="M4 5h24v13H4z" fill="#fff"/><path d="M4 9.300h24M4 13.600h24M12 5v4.300M20 5v4.300M8 9.300v4.300M16 9.300v4.300M24 9.300v4.300M12 13.600V18M20 13.600V18" ${N} stroke-width="1.300"/><path d="M2.500 18h27v8h-27z" ${F}/>`,
   arc: `<path d="M3 27V19a13 13 0 0 1 26 0v8h-6v-8a7 7 0 0 0-14 0v8z" ${F}/><path d="M3.500 17l6 1M8 9l4 4M16 6v6M24 9l-4 4M28.500 17l-6 1" ${N}/>`,
+  soutenement: `<path d="M14 5h15v22H14z" fill="#fff"/><path d="M17 10h2M23 9h2M20 15h2M25 17h2M19 21h2" ${N}/><path d="M10 5h4v17h11v5H4v-5h6z" ${F}/>`,
   plancherbois: `<path d="M3 6h26v4H3z" fill="#fff"/><path d="M5 10h4v6H5zM14 10h4v6h-4zM23 10h4v6h-4z" ${F}/><path d="M3 16h26v7H3z" ${F}/><path d="M4 23h5v6H4zM23 23h5v6h-5z" fill="#fff"/>`,
   feu: `<path d="M16 3c1 5 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-9c1 2 2 3 3 3c1-3 0-6 2-10z" ${F}/><path d="M16 27a4 4 0 0 1-4-4c0-3 3-4 4-7c1 3 4 4 4 7a4 4 0 0 1-4 4z" fill="#fff"/>`,
   continue: `<path d="M3 11h26v6H3z" ${F}/><path d="M6 17l-3 6h6zM16 17l-3 6h6zM26 17l-3 6h6z" fill="#fff"/><path d="M3 13h26M3 15h26" ${N} stroke-width="1"/>`,

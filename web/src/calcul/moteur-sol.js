@@ -19,10 +19,11 @@ export function tassement(q, B, rapport, EM, al, Ed = EM) {
   return { c: al / (9 * EM) * p * lc * B, d: 2 / (9 * Ed) * p * B0 * (ld * B / B0) ** al, lc, ld };
 }
 // S : { methode, nature, pl, qd, rb, qadm, D, encastre } ; B ≤ L en m (L = Infinity : filante) ; pressions p (kPa) = charge verticale sur la semelle, poids compris ; ie, ieu : réduction pour charge excentrée (tableau 15), à l'ELS et à l'ELU
-export function portance(S, B, L, pELS, pELU, ie = 1, ieu = ie) {
+// modele : γR;d;v, 1,2 sous un bâtiment, 1,0 sous un mur de soutènement (NF P94-281)
+export function portance(S, B, L, pELS, pELU, ie = 1, ieu = ie, modele = GRDV) {
   if (S.methode === "etude") return { V: [{ id: "S", taux: pELS / ie / S.qadm, a: pELS / ie, b: S.qadm, u: "kPa", r: 1 }], pELS, pELU, ie, adm: S.qadm };
   const pl = S.methode === "penetro" ? S.qd / S.rb : S.pl, q0 = GAM * S.D, DB = S.encastre ? S.D / B : 0, kp = facteur(S.nature, DB, B / L), qnet = kp * pl * 1000;
-  const r = s => qnet / GRDV / GRV[s], un = (id, s, p, i) => ({ id, taux: Math.max(0, p - q0) / (i * r(s)), a: Math.max(0, p - q0) / i, b: r(s), u: "kPa", r: 1 }), V = [un("S", "ELS", pELS, ie), un("U", "ELU", pELU, ieu)];
+  const r = s => qnet / modele / GRV[s], un = (id, s, p, i) => ({ id, taux: Math.max(0, p - q0) / (i * r(s)), a: Math.max(0, p - q0) / i, b: r(s), u: "kPa", r: 1 }), V = [un("S", "ELS", pELS, ie), un("U", "ELU", pELU, ieu)];
   const t = Math.max(V[0].taux, V[1].taux);
   return { V, pELS, pELU, ie, ieu, pl, q0, DB, kp, qnet, rELS: r("ELS"), rELU: r("ELU"), adm: q0 + ie * r("ELS"), plMin: pl * t, qdMin: S.methode === "penetro" ? S.qd * t : null, faible: pl < (S.nature === "sable" ? .3 : .2) };
 }

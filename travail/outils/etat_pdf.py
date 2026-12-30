@@ -4,7 +4,7 @@ Un PDF est à jour si ses sources n'ont pas changé depuis sa fabrication : leur
 Les dates des fichiers ne servent pas : elles changent quand on copie le dépôt sur un autre ordinateur.
 
     python travail/outils/etat_pdf.py                   affiche l'état
-    python travail/outils/etat_pdf.py --fait guide1     note que ce PDF vient d'être refait
+    python travail/outils/etat_pdf.py --fait guides     note que ces PDF viennent d'être refaits
 """
 from __future__ import annotations
 
@@ -19,13 +19,12 @@ PROJET = Path(__file__).resolve().parents[2]
 ETAT = PROJET / "livrables/etat-pdf.json"
 MODELES = ["travail/assets/templates/*.typ"]
 # Croquis suivis par leurs programmes : le départ des hachures change un peu à chaque dessin
-GUIDES = ["travail/guide_calcul_plancher/*.typ", "travail/guide_calcul_plancher/content/**/*", "travail/guide_calcul_plancher/textes/**/*", "travail/guide_calcul_plancher/donnees/*.json", "travail/guide_calcul_plancher/images/**/*_c.*", "travail/guide_calcul_plancher/images/courbes/*.svg", "travail/outils/croquis*.py", *MODELES]
-NOTE = "travail/note_theme_diagnostic/"
+GUIDES = ["travail/guides_calcul/*.typ", "travail/guides_calcul/content/**/*", "travail/guides_calcul/textes/**/*", "travail/guides_calcul/donnees/*.json", "travail/guides_calcul/images/**/*_c.*", "travail/guides_calcul/images/courbes/*.svg", "travail/ouvrages_3d/*.png", "travail/outils/croquis*.py", *MODELES]
+NOTE = "travail/note_normes_diagnostic-structure/"
 # clé : (nom, PDF, sources, recette) ; un motif de PDF en désigne plusieurs
 PDF = {
-    "guide1": ("Guide 1, sur le terrain", "livrables/guide-planchers-1-terrain.pdf", GUIDES, "publier"),
-    "guide2": ("Guide 2, de référence", "livrables/guide-planchers-2-reference.pdf", GUIDES, "publier"),
-    "note_diagnostic": ("Note, normes du diagnostic", "livrables/note-theme-diagnostic.pdf", [NOTE + "note_theme*.typ", NOTE + "annexe*.typ", NOTE + "report-theme.typ", NOTE + "references.yml", NOTE + "donnees/*", NOTE + "images/**/*.svg", NOTE + "images/**/*.png", *MODELES], "note-diagnostic"),
+    "guides": ("Guides", "livrables/guide_*.pdf", GUIDES, "publier"),
+    "note_diagnostic": ("Note, normes du diagnostic", "livrables/note_normes_diagnostic-structure.pdf", [NOTE + "note_normes*.typ", NOTE + "annexe*.typ", NOTE + "report-theme.typ", NOTE + "references.yml", NOTE + "donnees/*", NOTE + "images/**/*.svg", NOTE + "images/**/*.png", *MODELES], "note-diagnostic"),
     "howto_diagnostic": ("Mode d'emploi de la note du diagnostic", "livrables/HOWTO_note-diagnostic.pdf", [NOTE + "HOWTO.typ", *MODELES], "note-diagnostic"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),

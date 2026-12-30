@@ -24,7 +24,7 @@ export async function jouer(id, champs = {}, choix = {}, mode) {
   const textes = textesDe(id), boites = {}, $ = k => boites[k] ??= faux(), t = (cle, v = {}) => { const x = cle.split(".").reduce((o, k) => o?.[k], textes); if (x == null) throw new Error(`Texte absent : ${cle}`); return String(x).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }; t.regles = reglesDe(id);
   if (id === "descente") for (const p of PAGES) modules[p] ??= (await import(`../src/calcul/${p}.js`)).default;
   const faire = (await import(`../src/calcul/${id}.js`)).default, C = {}, o = faire({ $, t, C, textes, autres: modules, recalculer() {} }), S = etatDe(vide(), id, o); Object.assign(C, S.choix, choix); if (mode) { S.mode = mode; o.surMode?.(S.E, mode); }
-  const E = { ...S.E, ...champs }, r = o.calculer(E, S.mode); return { r, o, S, E, html: r.bloque ? "" : $("calcul").innerHTML };
+  const E = { ...S.E, ...champs }, r = o.calculer(E, S.mode); return { r, o, S, E, html: r.bloque ? "" : $("calcul").innerHTML, vues: () => Object.fromEntries(Object.keys(boites).map(k => [k, $(k).innerHTML])) };
 }
 export const lignesDe = html => [...html.matchAll(/<tr data-cle="([^"]+)"(?: data-regle="([^"]*)")?><td>([\s\S]*?)<\/td><td>([\s\S]*?)<div class="num">([\s\S]*?)<\/div><\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(([, cle, regle, nom, f, num, res]) => ({ cle, regle, nom, f, num, res }));
 

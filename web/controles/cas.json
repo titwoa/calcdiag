@@ -89,5 +89,23 @@
     "fonction": "verifier",
     "entrees": {"mode":"repartie","L0":2,"f0":1,"e":0.11360634081902245,"b":1,"hr":0,"gm":20,"gr":0,"g":0,"q":0,"Q":15,"xq":0.8,"matiere":"connue","fb":12,"fm":1,"fk":1000000,"gM":3,"appui":"autre","sain":true,"B":1.6,"Hc":2,"Ns":60,"fv0":0.1,"ot":24,"nt":2,"fyt":200},
     "attendus": {"pire.d":[0.056803170409511224,0.006]}
+  },
+  {
+    "id": "mur-poids-rectangulaire",
+    "page": "Mur de soutènement",
+    "source": "À la main : mur rectangulaire de 2 m sur 1 m, 25 kN/m³, terres de 18 kN/m³ à 30° (Ka = 1/3), sans charge ni eau. Poussée : 18 × 2² / 6 = 12 kN/m, au tiers de la hauteur, soit 8 kN·m. Poids : 50 kN/m. Écart de la charge : 8 / 50 = 16 cm, donc 0,16 / 0,25 = 0,64. Glissement : 1,35 × 12 × 0,99 / (50 × tan 30°) = 0,556. Majoré : e = 10,8 / 50 = 21,6 cm, sur 46,7 : 0,463.",
+    "moteur": "soutenement",
+    "fonction": "verifier",
+    "entrees": { "type": "poids", "H": 2, "et": 1, "B": 1, "fruit": "aval", "beta": 0, "phi": 0.5235987756, "phf": 0.5235987756, "gt": 18, "gsat": 20, "q": 0, "psi2": 0, "hw": 0, "D": 0, "gm": 25, "matiere": "connue", "fk": 3, "gM": 2, "fv0": 0.1, "sain": true, "terrain": { "methode": "etude", "qadm": 200, "D": 0 } },
+    "attendus": { "ka": [0.33333, 0.0001], "S.F.G": [12, 0.0001], "RQ.e": [0.16, 0.0001], "G.H": [16.2, 0.0001], "RU.e": [0.216, 0.0001] }
+  },
+  {
+    "id": "mur-cerema-exemple-2",
+    "page": "Mur de soutènement",
+    "source": "Guide Cerema « Application aux murs (NF P94-281) », mai 2017, exemple 2 : mur en Té, voile de 0,5 m, patin de 1,7 m, talon de 4,1 m, terrain en pente de 18,4°, terres de 19 kN/m³ à 25°. Tableaux 51 à 53 : semelle et voile 50,0 + 21,3 + 51,3 kN, terres sur le talon 325,9 kN, hauteur poussée 5,37 m, poussée 136,7 kN à l'horizontale, donc 144,1 kN. Le guide lit Ka = 0,526 dans les tables de Kérisel et Absi ; Rankine donne 0,515 : écart admis sur la poussée, 2,5 %.",
+    "moteur": "soutenement",
+    "fonction": "verifier",
+    "entrees": { "type": "console", "H": 4, "hs": 0.5, "ev": 0.5, "lp": 1.7, "lt": 4.1, "B": 6.3, "beta": 0.3211405823669566, "phi": 0.4363323129985824, "phf": 0.6108652381980153, "gt": 19, "gsat": 20, "q": 0, "psi2": 0, "hw": 0, "D": 0, "fck": 25, "fyk": 500, "barre": "relief", "c": 0.05, "As": { "v": 0.002, "t": 0.002, "p": 0.002 }, "sain": true, "terrain": { "methode": "etude", "qadm": 200, "D": 0 } },
+    "attendus": { "ka": [0.526, 0.025], "S.h": [5.37, 0.002], "S.F.G": [144.1, 0.025], "S.P.0.0": [78.75, 0.001], "S.P.1.0": [43.75, 0.001], "S.P.2.0": [272.65, 0.001], "S.P.3.0": [53.2, 0.003] }
   }
 ]

@@ -2,11 +2,11 @@
 //   just dossier Combe        ou : typst compile --root travail --input dossier=Combe travail/note/Note.typ note.pdf
 // Rien ne se tape ici : pour changer un chiffre, changer le relevé.
 #let nom = sys.inputs.at("dossier", default: "Combe")
-#let J = json("../guide_calcul_plancher/donnees/dossier_" + nom + ".json")
+#let J = json("../guides_calcul/donnees/dossier_" + nom + ".json")
 #let meta = (titre: "Note de calcul : " + J.batiment, sous_titre: "Vérification des planchers sous une machine et un stockage", auteurs: ("Olivier",), editeur: "Bridget",
   mots_cles: ("note de calcul", "planchers"), langue: "fr-FR", droits: "Tous droits réservés", date: "2026-12-22", version: "B1")
 #metadata(meta) <pdfmeta>
-#import "../guide_calcul_plancher/content/communs.typ": theme, n, u, coupe-atelier, fourchettes, lire-barre, COUL
+#import "../guides_calcul/content/communs.typ": theme, n, u, coupe-atelier, fourchettes, lire-barre, COUL
 
 #set document(title: meta.titre)
 #set page(paper: "a4", margin: (x: 1.7cm, top: 1.6cm, bottom: 1.5cm), footer: context text(size: 7pt, fill: luma(110))[#J.batiment · relevé #raw("Releves_" + nom + ".xlsx") · classeur #raw("Verification_" + nom + ".xlsx") #h(1fr) #counter(page).display() / #counter(page).final().first()])

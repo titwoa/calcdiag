@@ -27,7 +27,7 @@ Les calculs sont comparés à un second programme, en Python, dans `travail/outi
 
 ## Les guides en PDF
 
-Leurs textes sont dans `travail/guide_calcul_plancher/textes/`. Une règle de calcul changée dans le site doit l'être aussi dans les guides, et l'inverse : `just web` compare les deux et s'arrête au premier désaccord. Marche à suivre : README, « Garder le site et les guides d'accord ».
+Leurs textes sont dans `travail/guides_calcul/textes/`. Une règle de calcul changée dans le site doit l'être aussi dans les guides, et l'inverse : `just web` compare les deux et s'arrête au premier désaccord. Marche à suivre : README, « Garder le site et les guides d'accord ».
 
 ## Règles
 

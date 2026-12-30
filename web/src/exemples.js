@@ -37,6 +37,8 @@ import pageFeu from "./calcul/feu.js";
 import pageContinue from "./calcul/continue.js";
 import pageAssemblage from "./calcul/assemblage.js";
 import pageArc from "./calcul/arc.js";
+import pageSoutenement from "./calcul/soutenement.js";
+import { verifier as verSoutenement } from "./calcul/moteur-soutenement.js";
 import { verifier as verPb } from "./calcul/moteur-plancherbois.js";
 import { tenue, verifier as verFeu } from "./calcul/moteur-feu.js";
 import { verifier as verContinue } from "./calcul/moteur-continue.js";
@@ -68,7 +70,7 @@ const so = regler(eSolive(val(cSolive), "repartie").I), so0 = verBois({ ...so, R
 const mr = val(cMur), Mu = { t: mr.t / 100, h: mr.h, Lw: mr.Lw, w: 0, matiere: "brique", joint: true, fb: mr.fb, fm: mr.fm, gM: mr.gM, gm: mr.gm, plancher: "bois", sain: true, NGs: mr.NGs, NQs: mr.NQs, NGf: mr.NGf, NQf: mr.NQf, a: mr.a / 100, lb: mr.lb / 100, pb: mr.pb / 100, a1: mr.a1, s: mr.s, P: null }, rm = verMur(Mu), rmP = verMur({ ...Mu, P: { G: mr.PG, Q: mr.PQ } });
 const lt = val(cLinteau), Li = { ...lt, mode: "repartie", a: lt.a / 100, b: lt.b / 100, h: lt.h / 100, d: lt.d / 100, phi: lt.o / 1000, phic: lt.oc / 1000, s: lt.ec / 100, la: lt.la / 100, crosse: 0, barre: "relief", tm: lt.tm / 100, decharge: "triangle", matiere: "brique", joint: true }, rli = verLinteau(Li), rli2 = verLinteau({ ...Li, decharge: "hauteur" });
 const ouverte = (id, faire, mode = "", plus = {}) => { const { o, C } = sansPage(faire), S = etatDe(vide(), id, o); if (mode) { S.mode = mode; o.surMode?.(S.E, mode); } Object.assign(C, S.choix); return o.entrees({ ...S.E, ...plus }, mode); };      // données de l'exemple affiché, dans les unités du moteur
-const pb = verPb(ouverte("plancherbois", pagePlancherbois)), pbe = verPb(ouverte("plancherbois", pagePlancherbois, "", { hent: 14 })), [fd, fc, fw] = ["dalle", "poteau", "bois"].map(m => ouverte("feu", pageFeu, m)), [rfd, rfc, rfw] = [fd, fc, fw].map(I => verFeu(I)), co = verContinue(ouverte("continue", pageContinue)), [as1, as2, as3] = ["traction", "about", "soudure"].map(m => verAssemblage(ouverte("assemblage", pageAssemblage, m))), ar = verArc(ouverte("arc", pageArc, "repartie"));
+const pb = verPb(ouverte("plancherbois", pagePlancherbois)), pbe = verPb(ouverte("plancherbois", pagePlancherbois, "", { hent: 14 })), [fd, fc, fw] = ["dalle", "poteau", "bois"].map(m => ouverte("feu", pageFeu, m)), [rfd, rfc, rfw] = [fd, fc, fw].map(I => verFeu(I)), co = verContinue(ouverte("continue", pageContinue)), [as1, as2, as3] = ["traction", "about", "soudure"].map(m => verAssemblage(ouverte("assemblage", pageAssemblage, m))), ar = verArc(ouverte("arc", pageArc, "repartie")), Mp = ouverte("soutenement", pageSoutenement, "poids"), mp = verSoutenement(Mp), ml = verSoutenement(ouverte("soutenement", pageSoutenement, "console"));
 const defauts = Object.fromEntries(Object.entries({ poutre: cPoutre, plancher: cDalle, poutrelles: cPoutrelles, semelle: cSemelle }).flatMap(([n, c]) => Object.entries(val(c)).map(([k, v]) => [`c_${n}_${k}`, fr(v, String(v).split(".")[1]?.length ?? 0)])));      // {exemple:c_poutre_L} : valeur affichée à l'ouverture
 const controles = Object.fromEntries(Object.entries(donnees.controles).flatMap(([k, [n, e]]) => [[`n_${k}`, fr(n, 0)], [`e_${k}`, e]]));
 export const exemples = {
@@ -105,8 +107,9 @@ export const exemples = {
   pb_M: f2(pb.s.MEd), pb_sM: f2(de(pb, "sM").taux), pb_sF: f2(de(pb, "sF").taux), pb_kv: f2(pbe.N.kv), pb_sV: f2(de(pb, "sV").taux), pb_sN: f2(de(pbe, "sN").taux), pb_B: fr(pb.bande), pb_pM: f2(de(pb, "pM").taux), pb_pF: f2(de(pb, "pF").taux), pb_mA: f2(de(pb, "mA").taux), pb_f1: f1(pb.X.f1), pb_w: f2(pb.X.w),
   fe_da: f1(de(rfd, "dA").a), fe_dt: f2(de(rfd, "dA").taux), fe_ca: f1(de(rfc, "cA").a), fe_ct: f2(de(rfc, "cA").taux), fe_bd: f1(rfw.R.def * 1000), fe_bt: f2(de(rfw, "bF").taux), fe_bm: fr(Math.floor(tenue(fw)), 0),
   co_pos: f1(co.pos.M), co_neg: f1(Math.abs(co.neg.M)), co_tM: f2(de(co, "M").taux), co_tB: f2(de(co, "B").taux), co_tW: f2(de(co, "W").taux), co_w: f1(de(co, "F").a), co_tF: f2(de(co, "F").taux),
-  as_tF: f2(de(as1, "F").taux), as_tP: f2(de(as1, "P").taux), as_tN: f2(de(as1, "N").taux), as_F: f1(as2.F), as_F0: f1(as2.N / as2.n), as_fw: f1(as3.fw),
+  as_tF: f2(de(as1, "F").taux), as_tP: f2(de(as1, "P").taux), as_tN: f2(de(as1, "N").taux), as_F: f1(as2.F), as_F0: f1(as2.N / as2.n), as_Pb: f2(de(as2, "P").taux), as_fw: f1(as3.fw),
   ar_e: f1(200 * ar.pire.d), ar_tL: f2(de(ar, "L").taux), ar_H: f1(ar.Hmax), ar_tC: f2(de(ar, "C").taux), ar_tS: f2(de(ar, "S").taux),
+  mp_H: f2(Mp.H), mp_P: f1(mp.S.F.G + mp.S.F.Q * Mp.q), ...Object.fromEntries(["G", "RC", "S", "U", "M", "J"].map(k => [`mp_${k}`, f2(de(mp, k).taux)])), ml_M: f1(ml.v.MEd), ...Object.fromEntries(["G", "vM", "tM", "pM"].map(k => [`ml_${k}`, f2(de(ml, k).taux)])),
   dalle_seule: bas(lo), dalle_poutre: bas(admDalle(D).tout.val),
   poutrelles_bureaux: bas(admPoutrelles({ ...P, mode: "repartie", psi2: .3 }).tout.val), poutrelles_pied: bas(admPoutrelles({ ...P, mode: "pied", q: 0 }).resistance.val),
   dta_mini: fr(Math.min(...m164)), dta_maxi: fr(Math.max(...m164)),

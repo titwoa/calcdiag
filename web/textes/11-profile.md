@@ -35,6 +35,10 @@ aides:
 listes:
   tenue: { titre: "Semelle comprimée tenue sur le côté", v_libre: "Aux appuis seulement", v_points: "Aux appuis et en quelques points", v_continue: "Sur toute la longueur" }
 vues:
+  ouvrage:
+    titre: "L'ouvrage étudié"
+    texte: "Vérifiez que ces coupes ressemblent à ce que vous avez relevé."
+    note: "Le plancher porté est dessiné sans préciser son type : dalle, voûtains, bois ou bac acier."
   elev:
     titre: "Élévation"
     texte: "Charges non pondérées, hors charge permanente. En charge concentrée, faites glisser la flèche. Survolez ce croquis ou les graphiques : une règle donne M, V et la flèche à cet endroit."

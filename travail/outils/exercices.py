@@ -1,7 +1,7 @@
 """exercices.py — exercices « Testez-vous » du guide, variantes du fil rouge, corrigés calculés par le programme.
 
 Chaque exercice change une ou deux données du fil rouge ; le corrigé refait le calcul avec les fonctions de calculs.py
-(les mêmes que le guide). Les énoncés et les résultats sont écrits dans travail/guide_calcul_plancher/donnees/exercices.json, que
+(les mêmes que le guide). Les énoncés et les résultats sont écrits dans travail/guides_calcul/donnees/exercices.json, que
 le guide lit : aucun chiffre de corrigé n'est saisi à la main.
 
     python travail/outils/exercices.py
@@ -18,8 +18,8 @@ import calculs as C  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-D = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
-SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "exercices.json"
+D = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+SORTIE = RACINE / "guides_calcul" / "donnees" / "exercices.json"
 
 
 def dallage():

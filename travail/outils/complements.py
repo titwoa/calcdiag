@@ -15,7 +15,7 @@ import calculs as C
 import courbes as G
 import fil_rouge as FR
 
-DON = FR.Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees"
+DON = FR.Path(__file__).resolve().parents[1] / "guides_calcul" / "donnees"
 lire = lambda n: json.loads((DON / f"{n}.json").read_text(encoding="utf-8"))
 D, LOG, MZ = lire("fil_rouge"), lire("comparaison_logiciels"), lire("mezzanine")
 A, B, Z, M = D["A"], D["B"], D["C"], D["machine"]

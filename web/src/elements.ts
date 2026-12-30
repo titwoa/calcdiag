@@ -39,7 +39,7 @@ export function colonnes(html: string) {
 // Pages autour des calculs : « pages » dans textes/0-site.md
 export const infos = Object.entries(site.meta.pages as Record<string, { nom: string }>).map(([id, p]) => { const l = lire(id === 'methode' ? '0-regles' : `0-${id}`); return { id, nom: p.nom, titre: (l.meta.titre_page ?? l.meta.titre) as string, chapeau: (l.meta.chapeau_page ?? l.meta.chapeau ?? '') as string, html: l.html }; });
 // Guides PDF : copiés dans public/guides par « just publier »
-export const documents = (site.meta.documents as { guide: string; fichier: string; titre: string; texte: string }[]).map((d) => {
+export const documents = (site.meta.documents as { guide: string; fichier: string; titre: string; texte: string; pages?: string }[]).map((d) => {
   const f = `public/guides/${d.fichier}`;
   if (!existsSync(f)) throw new Error(`Guide absent : web/${f}. Lancer « just guides-site ».`);
   return { ...d, lien: lienGuide(d.guide), poids: `${(statSync(f).size / 1e6).toFixed(1).replace('.', ',')}\u00a0Mo` };

@@ -3,6 +3,7 @@ import { deformee, diagM, diagV, maxi } from "./moteur.js";
 import { CLASSES } from "./moteur-bois.js";
 import { FMIN, admissible, verifier } from "./moteur-plancherbois.js";
 import { elancement } from "./reperes.js";
+import { TEINTE, ouvrage, piece } from "./coupes.js";
 import { fr, pct, T, LG, RC, SVG, fleche, coteH, coteV, trace, lire, tableau, liste, brisee } from "./commun.js";
 
 export const champs = {
@@ -36,6 +37,13 @@ export default ({ $, t, C }) => {
     const h2 = I.complet ? I.hp * k : 60; s += RC(X(-a / 2), y2, a * k, h2, I.complet ? POUTRE + ' stroke-width="1.6"' : MUR) + (I.complet ? "" : brisee(X(0), y2 + h2 - 14, y2 + h2 + 2)) + coteH(X(-a / 2), X(a / 2), y2 + h2 + 26, `${fr(a * 100, 1)} cm`, y2 + h2 + 5) + coteV(y0, y1, X(g) - 14, `${fr(E.hs, 1)}`, X(g) - 3) + (I.complet ? coteV(y2, y2 + h2, X(a / 2) + 40, `${fr(E.hp, 1)}`, X(a / 2) + 4) : "") + (I.hent > 0 ? coteV(y0, y2, X(a / 2) + 74 + (I.complet ? 0 : 20), fr(E.hent, 1), X(a / 2) + 4) : "");
     const R = I.complet ? r.C.v : r.s.bR.v; s += fleche(X(I.complet ? 0 : -a / 4), y0 - 3, 30) + T(X(I.complet ? 0 : -a / 4) + 12, y0 - 20, t("vues.coupe.reaction", { r: fr(R, 1) }), 'style="fill:var(--charge)" font-weight="700"');
     $("coupe").innerHTML = SVG(W, y2 + h2 + 46, s, "Coupe sur l'appui des solives") + `<div class="legende"><span>${I.hent > 0 ? t("vues.coupe.entaille", { k: fr(r.N ? r.N.kv : 1) }) : t("vues.coupe.pleine")}</span></div>`;
+  }
+  // L'ouvrage : le long de la poutre (ou de la solive), puis en travers
+  function situer(I) {
+    const cm = v => `${fr(v, 0)} cm`, ep = I.ep;
+    if (I.complet) $("ouvrage").innerHTML = ouvrage(t, { portees: [I.Lp], la: I.lap, h: I.hp, fond: TEINTE.poutre, dessus: { e: I.es, b: I.bs, h: I.hs }, ep },
+      { g: I.cotes === 1 ? I.bp / 2 : I.Ls, d: I.Ls, murs: [I.cotes === 2, true], la: I.las, etage: true, filent: { h: I.hs, coupe: I.cotes === 2 && I.pose === "coupees" }, ep, h: I.hp, pieces: [[0, piece(I.bp, I.hp, TEINTE.poutre)]], fond: [-Math.max(.15, I.bp / 2), Math.max(.15, I.bp / 2)], cotes: [...(I.cotes === 2 ? [[-I.Ls, 0, `${fr(I.Ls)} m`]] : []), [0, I.Ls, `${fr(I.Ls)} m`]] });
+    else $("ouvrage").innerHTML = ouvrage(t, { portees: [I.Ls], la: I.las, h: I.hs, fond: TEINTE.bois, dessus: null, ep }, { g: 1.5 * I.es, d: 1.5 * I.es, murs: [false, false], la: 0, etage: false, ep, h: I.hs, pieces: [-1, 0, 1].map(i => [i * I.es, piece(I.bs, I.hs, TEINTE.bois)]), fond: [-1.5 * I.es, 1.5 * I.es], cotes: [[-I.es, 0, cm(E.es)], [0, I.es, cm(E.es)]] });
   }
   function deroule(I, r) {
     const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v, 2), f3 = v => fr(v, 3), c = k => t("calcul." + k), v = id => r.V.find(x => x.id === id), tx = id => pct(v(id).taux), S = r.s;
@@ -72,7 +80,7 @@ export default ({ $, t, C }) => {
       E = E_; const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
       const r = verifier(I), n = I.complet ? I.Lp / I.es : 9, P = I.complet ? r.p : r.s, L = I.complet ? I.Lp : I.Ls, B = I.complet ? I.boisP : I.boisS;
       si(I.vib && r.X.f1 < FMIN, "lent"); si(r.file, "filante"); si(I.complet && n < 5, "rares"); si(I.complet && I.hp > 4 * I.bp, "deverse"); si(I.pa > 0, "attaque"); si(I.service === 2, "humide"); si(I.hent > 0, "entaille_note"); si(I.vib && I.B < I.Ls, "etroit");
-      dessus(I, r); coupe(I, r); deroule(I, r);
+      dessus(I, r); situer(I); coupe(I, r); deroule(I, r);
       const cu = u => ({ u, P: [], r: [] }), M = diagM(L, cu(P.C.u)), V = diagV(L, cu(P.C.u)), w0 = deformee(L, diagM(L, cu(1)), { I1: P.Iw, I2: P.Iw }, Infinity, B.E), wf = r.V.find(v => v.id === (I.complet ? "pF" : "sF")), k = wf.a / maxi(w0), w = w0.map(x => x * k), MR = P.bM.b * P.W * 1000, VR = P.bV.b * .67 * P.b * P.h / 1.5 * 1000;
       $("tgP").textContent = t(I.complet ? "vues.efforts.poutre" : "vues.efforts.solive", { L: fr(L) }); $("gP").innerHTML = trace(L, M, V, w, MR, VR, wf.b, "kN·m", "kN"); lire($("gP"), L, M, V, w, "kN·m", "kN");
       const pireDe = ou => maxi(r.V.filter(v => v.ou === ou).map(v => v.taux)), ligne = (k, ou) => [k, pct(pireDe(ou)), pireDe(ou) > 1 ? "non" : ""];

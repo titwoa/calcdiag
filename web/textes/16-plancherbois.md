@@ -49,6 +49,9 @@ listes:
   sous: { titre: "Appui de la poutre", v_mur: "Un mur en maçonnerie", v_autre: "Un poteau ou autre : non vérifié ici" }
   vib: { titre: "Vérifier les vibrations", v_oui: "Oui : logement ou bureau", v_non: "Non : grenier, réserve" }
 vues:
+  ouvrage:
+    titre: "L'ouvrage étudié"
+    texte: "Vérifiez que ces coupes ressemblent à ce que vous avez relevé."
   dessus:
     titre: "Le plancher vu de dessus"
     texte: "À l'échelle. En bleu, la bande de plancher que porte la poutre."

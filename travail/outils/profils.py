@@ -1,6 +1,6 @@
 """profils.py — profilés HE lus dans le programme de vente ArcelorMittal V2026-3 (DE/catalogues/arcelormittal, pages 66 à 69).
 
-Écrit travail/guide_calcul_plancher/donnees/profils.json : h, b, tw, tf, r (mm), A (cm²), G (kg/m), Iy, Iz (cm⁴), Wely, Wply (cm³), Avz (cm²),
+Écrit travail/guides_calcul/donnees/profils.json : h, b, tw, tf, r (mm), A (cm²), G (kg/m), Iy, Iz (cm⁴), Wely, Wply (cm³), Avz (cm²),
 facteurs de massiveté à 4 faces, contour et caisson (1/m). iz n'est imprimé qu'avec une décimale : il est recalculé, √(Iz / A).
 
     python travail/outils/profils.py      (just calculs profils, seulement si le catalogue change)
@@ -12,7 +12,7 @@ import math
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "profils.json"
+SORTIE = RACINE / "guides_calcul" / "donnees" / "profils.json"
 SOURCE = "ArcelorMittal, programme de vente V2026-3, p. 66 à 69"
 PDF = RACINE.parent / "DE" / "catalogues" / "arcelormittal" / "ArcelorMittal_Programme_de_vente_2026-3.pdf"
 

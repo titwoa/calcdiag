@@ -1,8 +1,8 @@
 ---
-// Les guides en PDF : liste détaillée (accueil) ou courte (encadrés).
+// Les guides en PDF : liste détaillée (accueil), ou courte (encadré d'une page : les guides qui traitent son calcul).
 import { documents } from '../elements';
-const { court = false } = Astro.props as { court?: boolean };
+const { court = false, page } = Astro.props as { court?: boolean; page?: string };
 ---
 {court
-  ? documents.map((d) => <p><a class="pdf" href={d.lien} target="_blank" rel="noopener">{d.titre}</a> <small>({d.poids})</small></p>)
+  ? documents.filter((d) => !page || d.pages?.split(' ').includes(page)).map((d) => <p><a class="pdf" href={d.lien} target="_blank" rel="noopener">{d.titre}</a> <small>({d.poids})</small></p>)
   : <div class="cartes">{documents.map((d) => <a class="carte-element pdf" href={d.lien} target="_blank" rel="noopener"><strong>{d.titre}</strong><span>{d.texte} {d.poids}.</span></a>)}</div>}

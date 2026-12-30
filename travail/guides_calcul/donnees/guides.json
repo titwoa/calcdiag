@@ -1,0 +1,49 @@
+{
+  "version": "C0",
+  "date": "2026-12-30",
+  "date_texte": "30 décembre 2026",
+  "guides": {
+    "investigations": {
+      "nom": "Investigations des ouvrages existants", "court": "Investigations", "genre": "Guide d’investigations", "fichier": "guide_investigations_ouvrages-existants", "couleur": "#0d756a",
+      "sous_titre": "Regarder, mesurer, calculer, décider. Ce qu'il faut relever avant tout calcul, avec quel appareil, et comment lire la réponse.",
+      "vue": "guides_calcul/images/vues3d/ecorche.png", "vignettes": ["portance", "poutrelles", "linteau", "mur"],
+      "mots_cles": ["diagnostic", "carottes", "radar", "scanner d'armatures", "pénétromètre", "relevé", "logiciels"],
+      "parties": [["t-avant", "Avant de partir", "ABC"], ["t-visite", "La visite", "ABC"], ["t-note", "La note", "ABC"], ["p-avant", "Les bases", "ABC"], ["p-comparaison", "Trois planchers comparés", "ABC"], ["p-investigations", "Mesurer", "ABC"], ["p-logiciels", "Logiciels", "ABC"], ["p-annexes", "Annexes", "ABC"]]
+    },
+    "sol": {
+      "nom": "Sol et fondations", "court": "Sol et fondations", "genre": "Guide de calcul", "fichier": "guide_calcul_sol-fondations", "couleur": "#5c5a2b",
+      "sous_titre": "Dallage, portance, semelles, descente de charges, mur de soutènement : ce que le sol peut reprendre, et comment l'y amener.",
+      "vue": "ouvrages_3d/semelle.png", "vignettes": ["dallage", "filante", "descente", "soutenement"],
+      "mots_cles": ["dallage", "DTU 13.3", "semelle", "portance", "NF P94-261", "mur de soutènement", "NF P94-281"],
+      "parties": [["t-dallage", "Dallage : sur le terrain", "A"], ["p-dallage", "Dallage : le calcul", "A"], ["s-portance", "Portance du sol", ""], ["s-semelle", "Semelle isolée", ""], ["s-filante", "Semelle filante", ""], ["s-descente", "Descente de charges", ""], ["s-soutenement", "Mur de soutènement", ""]]
+    },
+    "beton": {
+      "nom": "Béton armé", "court": "Béton armé", "genre": "Guide de calcul", "fichier": "guide_calcul_beton-arme", "couleur": "#46545f",
+      "sous_titre": "Dalle, poutre, poteau, plancher à poutrelles, tenue au feu : combien peut-on poser dessus, et comment renforcer.",
+      "vue": "ouvrages_3d/plancher.png", "vignettes": ["poutre", "poteau", "poutrelles", "feu"],
+      "mots_cles": ["Eurocode 2", "dalle", "poutre", "poteau", "poutrelles", "hourdis", "feu", "renfort"],
+      "parties": [["t-dalle", "Dalle sur poutres : sur le terrain", "B"], ["p-dalle", "Dalle sur poutres : le calcul", "B"], ["t-poutrelles", "Poutrelles : sur le terrain", "C"], ["p-poutrelles", "Poutrelles : le calcul", "C"], ["s-poteau", "Poteau", ""], ["s-feu", "Tenue au feu", ""]]
+    },
+    "maconnerie": {
+      "nom": "Maçonnerie", "court": "Maçonnerie", "genre": "Guide de calcul", "fichier": "guide_calcul_maconnerie", "couleur": "#9a4a34",
+      "sous_titre": "Mur porteur, appui de poutre, linteau, arc et voûte : ce que portent la pierre et la brique, qui ne résistent pas à la traction.",
+      "vue": "ouvrages_3d/arc.png", "vignettes": ["mur", "linteau", "soutenement"],
+      "mots_cles": ["Eurocode 6", "pierre", "brique", "mur", "linteau", "arc", "voûte"],
+      "parties": [["s-mur", "Mur et appui de poutre", ""], ["s-linteau", "Linteau", ""], ["s-arc", "Arc et voûte", ""]]
+    },
+    "bois": {
+      "nom": "Bois", "court": "Bois", "genre": "Guide de calcul", "fichier": "guide_calcul_bois", "couleur": "#a5641f",
+      "sous_titre": "Solive, poutre, plancher complet : résistance, flèche après des années, vibrations, renforts.",
+      "vue": "ouvrages_3d/plancherbois.png", "vignettes": ["solive", "feu"],
+      "mots_cles": ["Eurocode 5", "solive", "poutre", "plancher", "vibrations", "moisage"],
+      "parties": [["p-bois", "Poutre ou solive", ""], ["s-solive", "Renforcer une poutre", ""], ["s-plancherbois", "Plancher complet", ""]]
+    },
+    "metal": {
+      "nom": "Construction métallique", "court": "Métal", "genre": "Guide de calcul", "fichier": "guide_calcul_metal", "couleur": "#1f4e79",
+      "sous_titre": "Poutre, poutre continue, assemblages, profilés de répartition : flexion, déversement, âme, boulons et soudures.",
+      "vue": "ouvrages_3d/assemblage.png", "vignettes": ["profile", "continue", "longrine"],
+      "mots_cles": ["Eurocode 3", "profilé", "IPE", "HEA", "déversement", "assemblage", "boulons", "soudures"],
+      "parties": [["s-profile", "Poutre en acier", ""], ["s-continue", "Poutre continue", ""], ["s-assemblage", "Assemblages", ""], ["s-longrine", "Longrine de répartition", ""]]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 """etats_ac.py — zones C (poutrelles) et A (dallage) du fil rouge dans leurs trois états : présent, projeté, renforcé, avec la
-descente de charges jusqu'au sol. Complète fil_rouge.py, sans le refaire. Écrit travail/guide_calcul_plancher/donnees/etats_ac.json.
+descente de charges jusqu'au sol. Complète fil_rouge.py, sans le refaire. Écrit travail/guides_calcul/donnees/etats_ac.json.
 À lancer après « just calculs ».
 
     python travail/outils/etats_ac.py
@@ -16,8 +16,8 @@ import calculs as C  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-SORTIE = RACINE / "guide_calcul_plancher" / "donnees" / "etats_ac.json"
-J = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+SORTIE = RACINE / "guides_calcul" / "donnees" / "etats_ac.json"
+J = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
 A, Z, M, S = J["A"], J["C"], J["machine"], J["stockage"]
 GG, GQ = C.GAMMA_G, C.GAMMA_Q
 F2 = next(f for f in A["forages"] if f["nom"] == A["pire"])

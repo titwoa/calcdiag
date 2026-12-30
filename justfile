@@ -1,13 +1,11 @@
 set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
-# CalcDiag : site de calcul, deux guides et une note en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
-# Les noms des PDF des guides 1 et 2 servent aux liens entre eux : ne pas les changer sans changer GUIDES dans travail/guide_calcul_plancher/content/communs.typ
-guide1   := "travail/guide_calcul_plancher/Guide_1_terrain.typ"
-guide2   := "travail/guide_calcul_plancher/Guide_2_reference.typ"
-pdf1     := "livrables/guide-planchers-1-terrain.pdf"
-pdf2     := "livrables/guide-planchers-2-reference.pdf"
-pdf3     := "livrables/note-theme-diagnostic.pdf"
-images   := "travail/guide_calcul_plancher/images"
+# CalcDiag : site de calcul, six guides et une note en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
+# Guides : nom, fichier, couverture, version et parties sont dans travail/guides_calcul/donnees/guides.json. Clés : investigations, sol, beton, maconnerie, bois, metal
+sources  := "travail/guides_calcul"
+liste    := "travail/guides_calcul/donnees/guides.json"
+note     := "note_normes_diagnostic-structure.pdf"
+images   := "travail/guides_calcul/images"
 racine   := "travail"                         # --root de Typst (les guides importent travail/assets)
 polices  := "travail/assets/fonts"
 seuil_mo := "2.5"                             # au-delà, le PDF est compressé avec Ghostscript
@@ -64,22 +62,23 @@ all: installer calculs releves maquette croquis valider comparer classeur web pd
 etat-pdf:
     @& '{{python}}' travail/outils/etat_pdf.py
 
-# Guides 1 et 2 : images, renvois, Typst, compression, liens entre les deux, protection ; puis leur copie dans le site
+# Les six guides : images, chapitres tirés du site, renvois, Typst, compression, liens entre eux, protection ; puis leur copie dans le site
 [group("2. PDF")]
-publier: _images renvois (_un guide1 pdf1) (_un guide2 pdf2) && guides-site
-    & '{{python}}' travail/outils/etat_pdf.py --fait guide1 guide2
+publier: _images renvois && guides-site
+    $n = (Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.PSObject.Properties.Value.fichier; New-Item -ItemType Directory -Force livrables | Out-Null; $e = @($n | ForEach-Object -ThrottleLimit 3 -Parallel { just --quiet _un $_ | Out-Host; if ($LASTEXITCODE) { $_ } }); if ($e) { "Guides en échec : $e"; exit 1 }; exit 0
+    & '{{python}}' travail/outils/etat_pdf.py --fait guides
 
-# Note « Normes applicables au diagnostic structurel », et son mode d'emploi (ses dessins : travail/note_theme_diagnostic, just dessins)
+# Note « Normes applicables au diagnostic structurel », et son mode d'emploi (ses dessins : travail/note_normes_diagnostic-structure, just dessins)
 [group("2. PDF")]
 note-diagnostic:
-    just --justfile travail/note_theme_diagnostic/justfile --working-directory travail/note_theme_diagnostic calculs rapport howto
-    Copy-Item travail/note_theme_diagnostic/note_theme_diagnostic.pdf livrables/note-theme-diagnostic.pdf; Copy-Item travail/note_theme_diagnostic/note_theme_diagnostic.pdf web/public/guides/note-theme-diagnostic.pdf; Copy-Item travail/note_theme_diagnostic/HOWTO.pdf livrables/HOWTO_note-diagnostic.pdf
+    just --justfile travail/note_normes_diagnostic-structure/justfile --working-directory travail/note_normes_diagnostic-structure calculs rapport howto
+    Copy-Item travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.pdf livrables/note_normes_diagnostic-structure.pdf; Copy-Item travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.pdf web/public/guides/note_normes_diagnostic-structure.pdf; Copy-Item travail/note_normes_diagnostic-structure/HOWTO.pdf livrables/HOWTO_note-diagnostic.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_diagnostic howto_diagnostic
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)
 [group("2. PDF")]
 dossier nom="Combe":
-    if (-not (Test-Path '{{soffice}}')) { 'Dossier : sauté, LibreOffice est absent.'; exit 0 }; & '{{python}}' travail/outils/dossier.py {{nom}}; if ($LASTEXITCODE) { exit 1 }; typst compile --root {{racine}} --font-path {{polices}} --input dossier={{nom}} travail/note/Note.typ 'livrables/dossiers/{{nom}}/Note_{{nom}}.pdf'; if ($LASTEXITCODE) { exit 1 }; if ('{{nom}}' -eq 'Combe') { typst compile --root {{racine}} --font-path {{polices}} --ppi 110 travail/note/Note.typ 'travail/guide_calcul_plancher/images/note/note_{p}.png'; & '{{python}}' travail/outils/etat_pdf.py --fait note }; 'Note : livrables/dossiers/{{nom}}/Note_{{nom}}.pdf'
+    if (-not (Test-Path '{{soffice}}')) { 'Dossier : sauté, LibreOffice est absent.'; exit 0 }; & '{{python}}' travail/outils/dossier.py {{nom}}; if ($LASTEXITCODE) { exit 1 }; typst compile --root {{racine}} --font-path {{polices}} --input dossier={{nom}} travail/note/Note.typ 'livrables/dossiers/{{nom}}/Note_{{nom}}.pdf'; if ($LASTEXITCODE) { exit 1 }; if ('{{nom}}' -eq 'Combe') { typst compile --root {{racine}} --font-path {{polices}} --ppi 110 travail/note/Note.typ 'travail/guides_calcul/images/note/note_{p}.png'; & '{{python}}' travail/outils/etat_pdf.py --fait note }; 'Note : livrables/dossiers/{{nom}}/Note_{{nom}}.pdf'
 
 # Dossiers à remettre à un ingénieur relecteur, un par page du site -> livrables/relecture/ (ex. : just relecture plancherbois feu)
 [group("2. PDF")]
@@ -96,21 +95,20 @@ web-notes:
 howto:
     typst compile --root {{racine}} --font-path {{polices}} travail/HOWTO.typ livrables/HOWTO.pdf; if ($LASTEXITCODE) { exit 1 }; & '{{python}}' travail/outils/etat_pdf.py --fait howto
 
-# Guides 1 et 2 sans compression ni protection, pour relire vite
+# Guides sans compression ni protection, pour relire vite ; tous, ou un seul : just compiler metal
 [group("2. PDF")]
-compiler: _images-absentes renvois
-    typst compile --root {{racine}} --font-path {{polices}} {{guide1}} {{pdf1}}
-    typst compile --root {{racine}} --font-path {{polices}} {{guide2}} {{pdf2}}
+compiler guide="": _images-absentes renvois
+    $g = (Get-Content {{liste}} -Raw | ConvertFrom-Json).guides; $c = if ('{{guide}}') { '{{guide}}' } else { $g.PSObject.Properties.Name }; foreach ($k in $c) { $n = $g.$k.fichier; if (-not $n) { "Guide inconnu : $k"; exit 1 }; typst compile --root {{racine}} --font-path {{polices}} "{{sources}}/$n.typ" "livrables/$n.pdf"; if ($LASTEXITCODE) { exit 1 }; "livrables/$n.pdf" }
 
-# Compile un guide en continu pendant la rédaction ; ex. : just surveiller 2
+# Compile un guide en continu pendant la rédaction ; ex. : just surveiller beton
 [group("2. PDF")]
-surveiller n="1":
-    typst watch --root {{racine}} --font-path {{polices}} {{ if n == "1" { guide1 } else { guide2 } }} {{ if n == "1" { pdf1 } else { pdf2 } }}
+surveiller guide:
+    $n = (Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.'{{guide}}'.fichier; typst watch --root {{racine}} --font-path {{polices}} "{{sources}}/$n.typ" "livrables/$n.pdf"
 
-# Image d'une page ; ex. : just apercu 12 2 pour la page 12 du guide 2 -> livrables/apercu-2-12.png
+# Image d'une page ; ex. : just apercu beton 12 -> livrables/apercu-beton-12.png
 [group("2. PDF")]
-apercu page="1" n="1":
-    magick -density 100 "{{ if n == "1" { pdf1 } else { pdf2 } }}[$([int]{{page}} - 1)]" -background white -flatten livrables/apercu-{{n}}-{{page}}.png; "livrables/apercu-{{n}}-{{page}}.png"
+apercu guide page="1":
+    $n = (Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.'{{guide}}'.fichier; magick -density 100 "livrables/$n.pdf[$([int]{{page}} - 1)]" -background white -flatten livrables/apercu-{{guide}}-{{page}}.png; "livrables/apercu-{{guide}}-{{page}}.png"
 
 # Ouvre le site construit dans le navigateur, avec les notes en PDF (Ctrl+C pour arrêter ; après web)
 [group("3. Site")]
@@ -127,15 +125,14 @@ web-essai:
 classeurs-site:
     & '{{python}}' travail/outils/classeurs_site.py
 
-# Copie les deux guides et la note dans le site ; ses renvois ouvrent les guides 1 et 2 à la bonne page
+# Copie les guides et la note dans le site ; ses renvois ouvrent les guides à la bonne page
 [group("3. Site")]
 guides-site:
-    if (-not (Test-Path {{pdf1}}) -or -not (Test-Path {{pdf2}}) -or -not (Test-Path {{pdf3}})) { Copy-Item web/public/guides/*.pdf livrables/ }
-    New-Item -ItemType Directory -Force web/public/guides | Out-Null; Copy-Item {{pdf1}}, {{pdf2}}, {{pdf3}} web/public/guides/
+    $l = @((Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.PSObject.Properties.Value.fichier | ForEach-Object { "$_.pdf" }) + '{{note}}'; New-Item -ItemType Directory -Force web/public/guides | Out-Null; if ($l | Where-Object { -not (Test-Path "livrables/$_") }) { Copy-Item web/public/guides/*.pdf livrables/ }; foreach ($f in $l) { Copy-Item "livrables/$f" web/public/guides/ }
     & '{{python}}' travail/outils/renvois_site.py; if ($LASTEXITCODE) { exit 1 }
     & '{{python}}' travail/outils/correspondance.py; if ($LASTEXITCODE) { exit 1 }
 
-# Calculs des guides, dans l'ordre (travail/guide_calcul_plancher/donnees/*.json) ; quelques-uns seulement : just calculs mezzanine poteaux
+# Calculs des guides, dans l'ordre (travail/guides_calcul/donnees/*.json) ; quelques-uns seulement : just calculs mezzanine poteaux
 [group("4. Calculs et dessins des guides")]
 calculs *noms="profils fil_rouge mezzanine poteaux etats_ac portance bois investigations exercices atelier":
     foreach ($n in '{{noms}}' -split ' ') { "— $n"; & '{{python}}' "travail/outils/$n.py"; if ($LASTEXITCODE) { exit 1 } }
@@ -153,7 +150,12 @@ croquis:
 # Maquette 3D de l'atelier (livrables/Atelier_Combe.3dm et .step) et ses vues ; Rhino s'ouvre une demi-minute puis se ferme
 [group("4. Calculs et dessins des guides")]
 maquette:
-    if (-not (Test-Path '{{rhino}}')) { 'Maquette : sautée, Rhino 9 est absent ; les vues versionnées restent.'; exit 0 }; & '{{python}}' travail/outils/atelier.py; $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $j = 'travail/guide_calcul_plancher/images/vues3d/journal.txt'; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/atelier_3d.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }; foreach ($v in 'exterieur', 'interieur', 'ecorche') { magick "travail/guide_calcul_plancher/images/vues3d/$v.png" -background white -alpha remove -trim +repage -define png:color-type=2 "travail/guide_calcul_plancher/images/vues3d/$v.png" }
+    if (-not (Test-Path '{{rhino}}')) { 'Maquette : sautée, Rhino 9 est absent ; les vues versionnées restent.'; exit 0 }; & '{{python}}' travail/outils/atelier.py; $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $j = 'travail/guides_calcul/images/vues3d/journal.txt'; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/atelier_3d.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }; foreach ($v in 'exterieur', 'interieur', 'ecorche') { magick "travail/guides_calcul/images/vues3d/$v.png" -background white -alpha remove -trim +repage -define png:color-type=2 "travail/guides_calcul/images/vues3d/$v.png" }
+
+# Perspectives des ouvrages étudiés, une par page du site ; tout, ou « just ouvrages "mur arc" ». Rhino s'ouvre une minute puis se ferme
+[group("4. Calculs et dessins des guides")]
+ouvrages vues="":
+    if (-not (Test-Path '{{rhino}}')) { 'Perspectives : sautées, Rhino 9 est absent ; les vues versionnées restent.'; exit 0 }; $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $env:VUES = '{{vues}}'; $b = 'travail/ouvrages_3d/brut'; $j = "$b/journal.txt"; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/ouvrages_3d.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }; foreach ($f in Get-ChildItem "$b/*.png") { magick $f.FullName -trim +repage -resize '1400x1000>' -colors 256 "travail/ouvrages_3d/$($f.Name)"; magick $f.FullName -trim +repage -resize '900x640>' -quality 82 "web/src/images/vue-$($f.BaseName).webp" }; Remove-Item -Recurse $b
 
 # Classeur Excel des guides, figures des logiciels et carte interactive des joints (après compiler : il lit les numéros des formules)
 [group("4. Calculs et dessins des guides")]
@@ -177,7 +179,7 @@ profils-site:
 controle-web:
     & '{{python}}' travail/outils/controle_web.py
 
-# Le site et les guides disent-ils la même chose ? Table : travail/guide_calcul_plancher/donnees/correspondance.yml
+# Le site et les guides disent-ils la même chose ? Table : travail/guides_calcul/donnees/correspondance.yml
 [group("5. Contrôles")]
 correspondance:
     & '{{python}}' travail/outils/correspondance.py
@@ -205,9 +207,10 @@ installer:
     $s = '.venv/.installe-calcdiag'; if ((Test-Path $s) -and (Get-Item $s).LastWriteTime -ge (Get-Item requirements.txt).LastWriteTime) { 'Bibliothèques Python : à jour.' } else { & '{{python}}' -m pip install --upgrade pip -q; & '{{python}}' -m pip install -q -r requirements.txt; if ($LASTEXITCODE) { exit 1 }; New-Item $s -Force | Out-Null; 'Bibliothèques Python : installées.' }
     if (-not (Test-Path web/node_modules)) { npm --prefix web ci }
 
-# Numéros et pages de chaque étiquette, pour les renvois d'un guide à l'autre (travail/guide_calcul_plancher/donnees/renvois.json)
+# Chapitres tirés du site (travail/guides_calcul/content/site/), puis numéros et pages de chaque étiquette, pour les renvois d'un guide à l'autre (donnees/renvois.json)
 [private]
 renvois:
+    if (-not (Test-Path web/node_modules)) { npm --prefix web ci }; node travail/outils/chapitres_site.mjs
     & '{{python}}' travail/outils/renvois.py
 
 # Photos compressées (originaux dans images/img-orig, suffixe _c), et image grise à la place de celles qui manquent
@@ -219,12 +222,11 @@ _images: && _images-absentes
 _images-absentes:
     & '{{python}}' travail/outils/images_absentes.py
 
-# Un guide : Typst, compression au-delà de seuil_mo (le nom ne change pas : l'autre guide y renvoie), liens entre les deux PDF, métadonnées et protection
+# Un guide : Typst, compression au-delà de seuil_mo (le nom ne change pas : les autres guides y renvoient), liens entre les PDF, métadonnées et protection
 [private]
-_un typ pdf:
-    New-Item -ItemType Directory -Force livrables | Out-Null
-    typst compile --root {{racine}} --font-path {{polices}} {{typ}} {{pdf}}
-    & '{{scripts}}/compress-pdf.ps1' -Pdf {{pdf}} -SeuilMo {{seuil_mo}} -Preset {{preset}} 2>&1 | Select-String -NotMatch 'ColorConversion|DeviceIndependent|Managed'
-    $c = '{{pdf}}' -replace '\.pdf$', '_c.pdf'; if (Test-Path $c) { Move-Item -Force $c '{{pdf}}' }
-    & '{{python}}' travail/outils/liens.py {{pdf}}
-    & '{{python}}' '{{scripts}}/pdf_meta.py' {{typ}} {{pdf}} --root {{racine}} --font-path {{polices}} {{ if proteger == "oui" { "" } else { "--sans-protection" } }}
+_un nom:
+    typst compile --root {{racine}} --font-path {{polices}} {{sources}}/{{nom}}.typ livrables/{{nom}}.pdf
+    & '{{scripts}}/compress-pdf.ps1' -Pdf livrables/{{nom}}.pdf -SeuilMo {{seuil_mo}} -Preset {{preset}} 2>&1 | Select-String -NotMatch 'ColorConversion|DeviceIndependent|Managed'
+    if (Test-Path livrables/{{nom}}_c.pdf) { Move-Item -Force livrables/{{nom}}_c.pdf livrables/{{nom}}.pdf }
+    & '{{python}}' travail/outils/liens.py livrables/{{nom}}.pdf
+    & '{{python}}' '{{scripts}}/pdf_meta.py' {{sources}}/{{nom}}.typ livrables/{{nom}}.pdf --root {{racine}} --font-path {{polices}} {{ if proteger == "oui" { "" } else { "--sans-protection" } }}

@@ -1,6 +1,6 @@
 """figures_logiciels.py : figures de la partie « logiciels de calcul », de la poutre en té et des états limites.
 Lit les résultats de comparaison_logiciels.py, comparaison_planchers.py et classeur.py ; seules les figures marquées « schéma de
-principe » n'ont pas de chiffres. Lancement : just classeur  -> travail/guide_calcul_plancher/images/courbes/log_*.svg"""
+principe » n'ont pas de chiffres. Lancement : just classeur  -> travail/guides_calcul/images/courbes/log_*.svg"""
 import json
 from datetime import date
 
@@ -11,7 +11,7 @@ import courbes as G
 from comparaison_planchers import B, EIp_poutre, GG, M, barre
 
 plt, S, T2 = G.plt, G.SERIES, G.TEXTE2
-lire = lambda n: json.loads((G.RACINE / "guide_calcul_plancher" / "donnees" / f"{n}.json").read_text(encoding="utf-8"))          # noqa: E731
+lire = lambda n: json.loads((G.RACINE / "guides_calcul" / "donnees" / f"{n}.json").read_text(encoding="utf-8"))          # noqa: E731
 PL = lire("comparaison_planchers")
 CM = 1 / 2.54
 

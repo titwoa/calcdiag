@@ -28,7 +28,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `calcdiag`. `ju
 
 + Ouvrir le dossier `livrables/`.
 + Double-cliquer sur `calcdiag.html` : c'est le site entier, sans connexion.
-+ Les guides sont `guide-planchers-1-terrain.pdf` et `guide-planchers-2-reference.pdf` ; la note est `note-theme-diagnostic.pdf`.
++ Les six guides sont les PDF dont le nom commence par `guide_` : un pour les investigations, un par famille de calcul ; la note est `note_normes_diagnostic-structure.pdf`.
 + Les six classeurs Excel sont dans `livrables/classeurs/`.
 
 *Contrôle* : `just etat-pdf` dit quels PDF sont présents, et lesquels sont à refaire.
@@ -77,12 +77,13 @@ Si la correspondance s'arrête sur une règle, relire l'autre côté. Puis figer
 
 = Modifier un guide
 
-*Objectif* : corriger une page des guides 1 ou 2.
+*Objectif* : corriger une page d'un guide.
 
 *Résultat attendu* : le PDF dans `livrables/`, et sa copie dans le site.
 
-+ Modifier le texte dans `travail/guide_calcul_plancher/textes/`, ou la mise en page dans `travail/guide_calcul_plancher/content/`.
-+ `just compiler`, puis `just apercu 12 2` pour voir la page 12 du guide 2.
++ Modifier le texte dans `travail/guides_calcul/textes/`, ou la mise en page dans `travail/guides_calcul/content/`. Les chapitres de `content/site/` sont tirés du site : corriger la page dans `web/textes/`.
++ `just compiler beton`, puis `just apercu beton 12` pour voir la page 12 du guide Béton armé.
++ Titre, couverture, version et parties d'un guide : `travail/guides_calcul/donnees/guides.json`.
 + `just publier`.
 + `just web`, si des pages ont bougé : les renvois du site suivent.
 

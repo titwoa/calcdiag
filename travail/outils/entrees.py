@@ -15,7 +15,7 @@ import csv
 import math
 from pathlib import Path
 
-CSV = Path(__file__).resolve().parents[1] / "guide_calcul_plancher" / "donnees" / "releves"
+CSV = Path(__file__).resolve().parents[1] / "guides_calcul" / "donnees" / "releves"
 CLASSES = (12, 16, 20, 25, 30, 35, 40, 45, 50)           # NF EN 1992-1-1, tableau 3.1
 NOMS = ("Projet", "Carottes", "Detection", "Penetrometre", "Autres", "Statistiques")
 

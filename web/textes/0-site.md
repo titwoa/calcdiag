@@ -5,10 +5,10 @@ sous_titre: "Que peut porter cet ouvrage existant ? Sol, bois, béton armé, aci
 # Onglets du haut, dans l'ordre. elements : menu de gauche, noms des fichiers de textes sans leur numéro ; voir : éléments d'une autre famille rappelés sous ce menu. Une famille sans élément est annoncée, en grisé.
 familles:
   - { id: ouvrage, nom: "Relevé", elements: [ouvrage, descente] }
-  - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante] }
-  - { id: pierre, nom: "Pierre, brique", elements: [mur, arc], voir: [linteau, filante, descente] }
+  - { id: sol, nom: "Sol", elements: [portance], voir: [dallage, semelle, filante, soutenement] }
+  - { id: pierre, nom: "Pierre, brique", elements: [mur, arc, soutenement], voir: [linteau, filante, descente] }
   - { id: bois, nom: "Bois", elements: [solive, plancherbois], voir: [profile, feu] }
-  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante, linteau, feu], voir: [portance, longrine] }
+  - { id: beton, nom: "Béton armé", elements: [dallage, plancher, poutrelles, poutre, poteau, semelle, filante, linteau, feu], voir: [portance, longrine, soutenement] }
   - { id: acier, nom: "Acier", elements: [profile, continue, assemblage, longrine], voir: [poutrelles, solive] }
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
@@ -77,12 +77,16 @@ pages:
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
-documents_texte: "Les guides 1 et 2 expliquent les méthodes et leurs sources ; la note présente les normes du diagnostic. Les renvois marqués PDF ouvrent le guide à la bonne page."
-# fichier : nom du PDF, copié par « just guides-site » dans web/public/guides
+documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; la note présente les normes du diagnostic. Les renvois marqués PDF ouvrent le guide à la bonne page."
+# fichier : nom du PDF, copié par « just guides-site » dans web/public/guides ; pages : pages du site dont l'encadré « Dans les guides » le cite
 documents:
-  - { guide: "1", fichier: "guide-planchers-1-terrain.pdf", titre: "Guide 1, sur le terrain", texte: "Que mesurer, avec quoi, et quand s'arrêter." }
-  - { guide: "2", fichier: "guide-planchers-2-reference.pdf", titre: "Guide 2, de référence", texte: "Les méthodes de calcul, les essais, les renforts et les exemples complets." }
-  - { guide: "diagnostic", fichier: "note-theme-diagnostic.pdf", titre: "Note, les normes du diagnostic", texte: "Quels textes suivre pour un bâtiment existant, et un exemple jusqu'aux travaux." }
+  - { guide: "investigations", fichier: "guide_investigations_ouvrages-existants.pdf", titre: "Guide Investigations", texte: "Que relever, avec quel appareil, et comment lire la réponse.", pages: "ouvrage dallage plancher poutrelles poutre portance" }
+  - { guide: "sol", fichier: "guide_calcul_sol-fondations.pdf", titre: "Guide Sol et fondations", texte: "Dallage, portance, semelles, descente de charges, mur de soutènement.", pages: "dallage portance semelle filante descente soutenement" }
+  - { guide: "beton", fichier: "guide_calcul_beton-arme.pdf", titre: "Guide Béton armé", texte: "Dalle sur poutres, poutrelles, poteau, tenue au feu.", pages: "plancher poutrelles poutre poteau feu descente" }
+  - { guide: "maconnerie", fichier: "guide_calcul_maconnerie.pdf", titre: "Guide Maçonnerie", texte: "Mur, appui de poutre, linteau, arc et voûte.", pages: "mur linteau arc soutenement" }
+  - { guide: "bois", fichier: "guide_calcul_bois.pdf", titre: "Guide Bois", texte: "Solive, poutre, plancher complet, renforts.", pages: "solive plancherbois feu" }
+  - { guide: "metal", fichier: "guide_calcul_metal.pdf", titre: "Guide Métal", texte: "Poutre, poutre continue, assemblages, longrine.", pages: "profile continue assemblage longrine" }
+  - { guide: "diagnostic", fichier: "note_normes_diagnostic-structure.pdf", titre: "Note, les normes du diagnostic", texte: "Quels textes suivre pour un bâtiment existant, et un exemple jusqu'aux travaux." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: true
@@ -106,6 +110,30 @@ avis:
   valeurs: "Valeurs saisies"
   verdict: "Taux affiché"
 commun:
+  vue3d:
+    titre: "En perspective"
+    texte: "En orange : la pièce que cette page calcule. Dessin de principe, qui ne suit pas vos données."
+    pages:
+      dallage: "Dalle posée sur le sol, coupée par des joints en quatre panneaux ; une machine sur quatre pieds occupe le panneau étudié"
+      plancher: "Dalle en béton portée par des poutres et des poteaux ; la dalle et une poutre sont étudiées"
+      poutrelles: "Plancher en cours de montage : poutrelles, entrevous, puis béton coulé par-dessus"
+      poutre: "Poutre en béton entre deux poteaux, sous le bord d'une dalle"
+      poteau: "Poteau d'un rez-de-chaussée, sous une dalle, avec le poteau de l'étage au-dessus"
+      semelle: "Fouille ouverte sur la semelle carrée d'un poteau, sous le sol du bâtiment"
+      filante: "Fouille ouverte au pied d'un mur : la semelle court sous toute sa longueur"
+      portance: "Terrain coupé en trois couches : une semelle appuie sur le sol, une sonde le mesure à côté"
+      profile: "Poutre en acier entre deux murs, sous les solives d'un plancher"
+      longrine: "Deux profilés en acier posés sur un plancher ancien, sous une machine"
+      solive: "Poutre en bois entre deux murs, renforcée par deux profilés en acier vissés sur ses côtés"
+      descente: "Bâtiment de trois étages : un poteau et sa semelle reçoivent une part de chaque plancher"
+      mur: "Mur en maçonnerie sur deux étages, qui porte les solives d'un plancher"
+      linteau: "Linteau au-dessus d'une porte, dans un mur de brique"
+      plancherbois: "Plancher en bois complet : solives et poutre maîtresse, sur deux murs et un pilier"
+      feu: "Pièce où brûle un feu : la dalle et la poutre au-dessus sont étudiées"
+      assemblage: "Bout de poutre boulonné sur un plat soudé au poteau, et tirant plat boulonné sur un gousset"
+      arc: "Arc en pierre entre deux massifs, avec les terres qu'il porte"
+      soutenement: "Deux murs de soutènement coupés : un mur en pierre épais, et un mur mince en béton armé sur une semelle large"
+      continue: "Poutre en acier d'un seul tenant sur deux murs et deux poteaux"
   boutons:
     croquis: "Vue schéma"
     calcul: "Note de calcul"
@@ -235,6 +263,7 @@ commun:
     bloc: "Prélever quelques briques ou pierres et les faire écraser."
     mortier: "Faire mesurer le mortier sur place, au pénétromètre, ou en prélever."
     maconnerie: "Demander un essai sur place, par exemple avec des vérins plats."
+    terres: "Prélever les terres et le sol, et demander leur angle de frottement en laboratoire."
     appui_mur: "Ouvrir un empochement et mesurer la profondeur de l'appui."
     autre: "Mesurer cette valeur sur place."
   # Valeurs communes à tous les onglets
@@ -287,28 +316,28 @@ commun:
     chapeau: "Une charge non comptée n'est pas une charge nulle : si elle existe chez vous, le résultat de cette page ne suffit pas."
     colonnes: ["Charge", "Cette page", "Précision"]
     etats: { C: "Calculée", S: "À ajouter vous-même", N: "Non comptée", "-": "Sans objet" }
-    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur linteau plancherbois feu continue assemblage arc"
+    pages: "dallage plancher poutrelles poutre poteau semelle filante portance profile longrine solive descente mur linteau plancherbois feu continue assemblage arc soutenement"
     lignes:
-      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCCCCCC-C", ""]
-      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSSSSSSSS", ""]
-      - ["Cloisons mobiles", "SSSSSSSSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
-      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCSCCCCSC", ""]
-      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-SSNNNSC", "dallage : cas « Un pied »"]
-      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCSCNNNSC", ""]
-      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNSSNNNSN", "classes FL 1 à FL 6, effet dynamique compris"]
-      - ["Freinage du chariot", "NNNNNNNNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
-      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCSSSSSSS", ""]
-      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCNNNNNNN", "sans réduction, tout est ajouté en entier : c'est prudent"]
-      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NCN--CNC", "poteau avec un moment, semelle filante décalée"]
-      - ["Travées chargées une sur deux", "-NNNS---NNNSNNNNCN-", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
-      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNNNNNNNN", ""]
-      - ["Poussée des terres et de l'eau", "N---NNNN---NNN----N", ""]
-      - ["Température et retrait empêchés", "NNNNNNNNNNNNNNNNNNN", ""]
-      - ["Chocs et vibrations", "NNNNNNNNNNNNNNCNNNN", "plancher en bois : vibrations sous les pas seulement"]
-      - ["Fatigue", "NNNNNNNNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
-      - ["Incendie", "NNNNNNNNNNNNNNNCNNN", "feu normalisé, sur une dalle, une poutre ou un poteau en béton armé, ou une poutre en bois"]
-      - ["Séisme", "NNNNNNNNNNNNNNNNNNN", ""]
-      - ["Ponts, réservoirs, silos, soutènements", "NNNNNNNNNNNNNNNNNNN", "génie civil : hors du site"]
+      - ["Poids propre de l'élément étudié", "-CSCCCCSCSCCCCCCC-CC", ""]
+      - ["Revêtements, chapes, cloisons fixes", "-SSSSSSSSSSSSSSSSSSS", ""]
+      - ["Cloisons mobiles", "SSSSSSSSSSSSSSSSSSSS", "de 0,5 à 1,2 kN/m² à ajouter à la charge répartie, selon leur poids (EN 1991-1-1, 6.3.1.2 (8))"]
+      - ["Exploitation répartie : personnes, meubles, stockage", "CCCCSSSSCCCCSCCCCSCC", ""]
+      - ["Charge ponctuelle de l'usage, Qk, seule", "SCCC----CNC-SSNNNSCN", "dallage : cas « Un pied »"]
+      - ["Machine, palettier ou poteau posé", "CCCCSSCSCCCCSCNNNSCN", ""]
+      - ["Chariot élévateur qui roule", "CCCCSSSSCNNNSSNNNSNN", "classes FL 1 à FL 6, effet dynamique compris"]
+      - ["Freinage du chariot", "NNNNNNNNNNNNNNNNNNNN", "30 % de l'essieu, à l'horizontale (EN 1991-1-1, 6.3.2.3 (6))"]
+      - ["Neige et entretien de la toiture", "-SSSSSSSS-SCSSSSSSSS", ""]
+      - ["Charges variables réduites par ψ₀ quand elles se cumulent", "-NNNSSSSNNNCNNNNNNN-", "sans réduction, tout est ajouté en entier : c'est prudent"]
+      - ["Poids favorable, compté à 1,0 au lieu de 1,35", "----C-CN---NCN--CNCC", "poteau avec un moment, semelle filante décalée"]
+      - ["Travées chargées une sur deux", "-NNNS---NNNSNNNNCN--", "poteau : par le moment saisi ; descente : par la majoration de continuité"]
+      - ["Vent, stabilité d'ensemble", "-NNNNNNNNNNNNNNNNNNN", ""]
+      - ["Poussée des terres et de l'eau", "N---NNNN---NNN----NC", ""]
+      - ["Température et retrait empêchés", "NNNNNNNNNNNNNNNNNNNN", ""]
+      - ["Chocs et vibrations", "NNNNNNNNNNNNNNCNNNNN", "plancher en bois : vibrations sous les pas seulement"]
+      - ["Fatigue", "NNNNNNNNNNNNNNNNNNNN", "sauf les coefficients de trafic du dallage"]
+      - ["Incendie", "NNNNNNNNNNNNNNNCNNNN", "feu normalisé, sur une dalle, une poutre ou un poteau en béton armé, ou une poutre en bois"]
+      - ["Séisme", "NNNNNNNNNNNNNNNNNNNN", ""]
+      - ["Ponts, réservoirs, silos, parois enterrées", "NNNNNNNNNNNNNNNNNNNN", "génie civil : hors du site"]
   # Contrôles faits par la page à chaque calcul (src/calcul/moteur-interne.js)
   interne:
     oui: "Contrôles internes : {n} faits, aucun en échec."
@@ -328,6 +357,8 @@ commun:
     cause_nonv: "Non vérifié"
     motifs:
       soulevement: "Un appui se soulève : le calcul suppose que la poutre y est attachée vers le bas. À vérifier, ou à faire."
+      soutenement_abime: "Mur bombé, penché, fissuré ou déplacé : le calcul suppose un mur droit et immobile. En chercher la cause d'abord."
+      soutenement_fragile: "Moins d'acier que le minimum de l'Eurocode 2 (9.2.1.1) : le béton pourrait rompre d'un coup, dès sa première fissure."
       arc_abime: "Arc déformé, fissuré ou d'état inconnu : le calcul suppose un arc régulier et des joints pleins. En chercher la cause d'abord."
       mur_abime: "Mur fissuré, bombé, creux, ou d'état inconnu : le calcul suppose un mur sain. En chercher la cause d'abord."
       linteau_haut: "Linteau trop haut pour sa portée : sous trois fois la hauteur, l'Eurocode 2 (5.3.1 (3)) ne parle plus de poutre, et ces formules ne sont plus sûres."
@@ -397,6 +428,11 @@ commun:
     al_tassement: "Enfoncement calculé de {w} mm : au-delà de 10 mm, à faire juger par un géotechnicien."
     al_hausse: "La charge dépasse de {h} % celle déjà portée sans désordre."
     al_moins: "La charge reste inférieure de {h} % à celle déjà portée sans désordre. C'est rassurant, mais ce n'est pas une preuve."
+  # Coupes de l'ouvrage étudié, pages bois et acier (src/calcul/coupes.js)
+  ouvrage:
+    long: "Coupe le long de la pièce"
+    travers: "Coupe A-A, en travers"
+    decor: "La pièce, ses appuis et leurs écarts sont à l'échelle. La hauteur d'étage, l'épaisseur des murs et le personnage ne sont là que pour situer."
   aide_ouvrir: "Aide pour ces valeurs"
   sommaire: "Sur cette page"
   dans_guide: "Dans les guides"

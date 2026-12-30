@@ -1,12 +1,12 @@
 """courbes.py — courbes de sensibilité du guide, tracées avec matplotlib (SVG) à partir du programme de calcul.
 
 Chaque courbe refait le calcul du guide (calculs.py) en faisant varier un seul paramètre autour du cas fil rouge
-(données : travail/guide_calcul_plancher/donnees/fil_rouge.json) ; aucune valeur n'est saisie à la main.
+(données : travail/guides_calcul/donnees/fil_rouge.json) ; aucune valeur n'est saisie à la main.
 Mise en forme (méthode « dataviz ») : trois séries au plus par graphique (bleu, orange, aqua, palette validée),
 traits de 1,5 pt, étiquettes directes en bout de courbe et légende, grille horizontale discrète, texte en
 Atkinson Hyperlegible comme le corps du guide.
 
-    python travail/outils/courbes.py   → travail/guide_calcul_plancher/images/courbes/<nom>.svg
+    python travail/outils/courbes.py   → travail/guides_calcul/images/courbes/<nom>.svg
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ import calculs as C  # noqa: E402
 import fil_rouge as FR  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[1]
-DOSSIER = RACINE / "guide_calcul_plancher" / "images" / "courbes"
-D = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
+DOSSIER = RACINE / "guides_calcul" / "images" / "courbes"
+D = json.loads((RACINE / "guides_calcul" / "donnees" / "fil_rouge.json").read_text(encoding="utf-8"))
 
 SERIES = ["#257de0", "#f47230", "#00b894"]          # emplacements 1 à 3 de la palette validée
 TEXTE, TEXTE2, GRILLE, LIMITE = "#191919", "#666666", "#e4e4e4", "#8a8a8a"
@@ -173,7 +173,7 @@ def repartiteur():
 
 
 # ---- Mezzanine : moments de la poutre dans les trois états, fenêtre du vérin, incertitudes ------------------------
-MZ = json.loads((RACINE / "guide_calcul_plancher" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
+MZ = json.loads((RACINE / "guides_calcul" / "donnees" / "mezzanine.json").read_text(encoding="utf-8"))
 
 
 def mezz_moments():

@@ -21,6 +21,23 @@ for (const c of JSON.parse(readFileSync(new URL("cas.json", import.meta.url), "u
   for (const [k, [ref, tol]] of Object.entries(c.attendus)) noter(c.page, `${c.id}, ${k}`, k.split(".").reduce((o, x) => o?.[x], r), ref, tol);
 }
 
+// ---- 1 ter. Guide Cerema des murs de soutènement (NF P94-281, mai 2017) : tableaux 58, 60 et 86
+{
+  const { GLISSE, inclinaison } = await import("../src/calcul/moteur-soutenement.js"), page = "Mur de soutènement";
+  for (const [ex, H, N, De, B, i] of [["2, ELU 1", 184.5, 688.8, .28, 6.3, .46], ["2, ELU 2", 184.5, 526.1, .28, 6.3, .33], ["4, ELU 1", 77.7, 265, 1, 2, .5], ["4, ELU 2", 86.7, 265, 1, 2, .46], ["4, ELU 4", 86.7, 199.4, 1, 2, .35]]) noter(page, `Cerema, exemple ${ex}, inclinaison`, inclinaison(H, N, De, B), i, .03);
+  for (const [N, R] of [[688.8, 487.2], [526.1, 372.1], [510.2, 360.9]]) noter(page, `Cerema, exemple 2, glissement sous ${N} kN`, N * Math.tan(35 * Math.PI / 180) / GLISSE, R, .001);
+}
+
+// ---- 1 quater. Bout de poutre sur un plat soudé : exemples 1 et 3 du guide SCI-BCSA P358 (2014), résistances en kN. fu = 410 MPa y est pris pour l’acier S275, 430 ici ; écarts jusqu’à 3 %, car le guide arrondit α et β à deux chiffres
+{
+  const { deverse, verifier } = await import("../src/calcul/moteur-assemblage.js"), base = { genre: "about", G: 100 / 1.35, Q: 0, cl: "c88", d: 20, nuance: "S275", e1: 40, p1: 70, e2: 50, p2: 60, tp: 10, jeu: 10, a: 5.7 }, k = 410 / 430;
+  for (const [nom, I, [F, Pp, Pa, Mp]] of [["406 UKB", { n1: 4, n2: 1, z: 50, hp: 290, tw: 9.5, hb: 412.8 }, [288, 332, 291, 771]], ["533 UKB", { n1: 5, n2: 2, z: 80, hp: 360, tw: 10.1, hb: 533.1 }, [577, 586, 565, 742]]]) {
+    const r = verifier({ ...base, ...I }), R = id => { const v = r.V.find(v => v.id === id); return 100 / v.taux; };
+    noter("Assemblages", `P358, ${nom}, boulons`, R("F"), F, .015); noter("Assemblages", `P358, ${nom}, trous du plat`, 100 / r.trous[0].taux * k, Pp, .03); noter("Assemblages", `P358, ${nom}, trous de l'âme`, 100 / r.trous[1].taux * k, Pa, .03); noter("Assemblages", `P358, ${nom}, plat plié`, R("Mp"), Mp, .005);
+  }
+  for (const [l, chi] of [[.5, .78], [1, .47], [2, .18]]) noter("Assemblages", `P358, tableau 5.2, élancement ${l}`, deverse(1.5 * (l * 93.9 * Math.sqrt(235 / 275) / 2.8) ** 2, 1, 1, 275).chi, chi, .03);
+}
+
 // ---- 1 bis. Cas publiés de code_aster : controles/code_aster.json, avec la source de chaque cas et les écarts attendus
 {
   const D = JSON.parse(readFileSync(new URL("code_aster.json", import.meta.url), "utf8")), F = D.flexion, T = D.tranchant, I = D.interaction, fc = c => c.fck / m.GC, fy = c => c.fyk / m.GS;
@@ -77,13 +94,13 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
 // ---- 6. Témoins : chaque page, chaque mode ; et la charge admissible, juste sous et juste au-dessus
 {
   const { sansPage, etatDe } = await import("../src/calcul/onglet.js"), { vide } = await import("../src/calcul/releve.js"), f = new URL("temoins.json", import.meta.url), T = {}, pages = {};
-  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur", "linteau", "plancherbois", "feu", "continue", "assemblage", "arc"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
+  for (const id of ["dallage", "plancher", "poutrelles", "poutre", "poteau", "semelle", "filante", "portance", "profile", "longrine", "solive", "descente", "mur", "linteau", "plancherbois", "feu", "continue", "assemblage", "arc", "soutenement"]) pages[id] = (await import(`../src/calcul/${id}.js`)).default;
   for (const [id, faire] of Object.entries(pages)) {
     const { o, C } = sansPage(x => faire({ ...x, autres: pages }));
     for (const mode of o.modes || [""]) {
       const S = etatDe(vide(), id, o); S.mode = mode; o.surMode?.(S.E, mode); Object.assign(C, S.choix); const V = o.evaluer(S.E, mode); T[`${id}${mode && ", " + mode}`] = Object.fromEntries(V.map(v => [v.id, [+v.taux.toPrecision(8), v.etat || ""]]));
       const M = await import(`../src/calcul/moteur-${{ profile: "acier", solive: "bois", descente: "ouvrage" }[id] || id}.js`); if (!M.admissible || !o.entrees || ["solive", "profile", "dallage", "longrine"].includes(id)) continue;
-      const I = o.entrees(S.E, mode), adm = M.admissible(I); if (!adm) continue; const val = (adm.tout || adm).val, cle = { plancherbois: { "": "q" }, continue: { "": "q" }, feu: { bois: "q" }, arc: { repartie: "q" }, linteau: { repartie: "q", ponctuelle: "PQ" }, poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
+      const I = o.entrees(S.E, mode), adm = M.admissible(I); if (!adm) continue; const val = (adm.tout || adm).val, cle = { plancherbois: { "": "q" }, continue: { "": "q" }, feu: { bois: "q" }, arc: { repartie: "q" }, soutenement: { poids: "q", console: "q" }, linteau: { repartie: "q", ponctuelle: "PQ" }, poutre: { repartie: "q", ponctuelle: "Q" }, plancher: { repartie: "q", ilot: "qs" }, poutrelles: { repartie: "q", ilot: "qs" } }[id]?.[mode] || (["semelle", "filante", "portance", "poteau"].includes(id) ? "NQ" : id === "mur" ? "NQf" : "Q");
       if (val > 0) { const t = k => Math.max(...M.verifier(I.P?.Q >= 0 ? { ...I, P: { ...I.P, Q: val * k } } : { ...I, [cle]: val * k }).V.map(v => v.taux)); n += 2; vrai(id, `charge admissible, ${mode}`, t(.999) <= 1 && t(1.002) > 1, `${val} : taux ${t(.999)} et ${t(1.002)}`); }
     }
   }

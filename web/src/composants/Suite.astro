@@ -16,7 +16,7 @@ const { id, meta: m, html, sommaire } = Astro.props, mots = site.meta.commun, ca
     <Avis onglet={m.onglet} revision={revisionDe(id)} /></article>
   <aside>
     <nav class="carte" aria-label={mots.sommaire}><h3>{mots.sommaire}</h3>{sommaire.map((s) => <a href={`#${s.ancre}`}>{s.titre}</a>)}{cas.length > 0 && <a href={`#${id}-charges`}>{mc.titre}</a>}</nav>
-    <div class="carte"><h3>{mots.dans_guide}</h3>{(m.guide ?? []).map((g: string) => <p set:html={g} />)}<Documents court /></div>
+    <div class="carte"><h3>{mots.dans_guide}</h3>{(m.guide ?? []).map((g: string) => <p set:html={g} />)}<Documents court page={id} /></div>
     <nav class="carte" aria-label={mots.autres}><h3>{mots.autres}</h3>{elements.filter((a) => a.id !== id).map((a) => <a href={lien(a.id)}>{a.meta.onglet}</a>)}</nav>
   </aside>
 </div>

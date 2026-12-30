@@ -15,7 +15,21 @@ Ce qui a donné, ou peut encore donner, un résultat trompeur. Une note en PDF p
 - **Chariots sur dallage.** Les majorations de trafic (1,2 ou 1,4) et de roulage (1,15) viennent du DTU 13.3 de 2005. L'édition de 2021, lue en partie sur une copie non officielle, garde 1,15 ; son tableau des majorations de trafic n'a pas pu être lu. L'essieu est vérifié seul, sans stockage voisin.
 
 - **Cinq pages récentes** (30 décembre 2026) : Plancher complet, Tenue au feu, Poutre continue, Assemblages, Arc et voûte. Elles sont comparées au second programme et à quelques valeurs faites à la main, mais à aucun logiciel ni cas réel. Les guides PDF ne les expliquent pas encore.
-- **Assemblages : coefficient 1,27** sur le plat coupé d'un bout de poutre. Il est écrit de mémoire, faute du texte d'origine.
+- **Mur de soutènement** (30 décembre 2026). Réglé sur les exemples du guide du Cerema de 2017 ; le texte de la norme NF P94-281 n'a pas été lu.
+
+## Corrigés le 30 décembre 2026
+
+Page Assemblages, bout de poutre sur un plat soudé, comparée au guide britannique SCI-BCSA P358 :
+
+| Ce qui était faux | Sens de l'erreur |
+|---|---|
+| Pression dans les trous : seule la plus forte des deux directions était comptée, au lieu des deux ensemble. Dans l'exemple, le taux passe de 0,71 à 0,75 | Dangereux |
+| Le bord de l'âme était pris à la même distance que celui du plat ; il dépend du jeu au bout de la poutre | Dangereux si le jeu est grand |
+| L'âme de la poutre coupée et le déversement d'un plat long n'étaient pas vérifiés | Dangereux |
+| Rien ne disait si l'attache peut tourner sans casser : épaisseurs, bords, hauteur du plat, soudure | Dangereux, sans avertissement |
+| La perspective montrait une platine d'about et une poutre raboutée, que la page ne calcule pas | Trompeur |
+
+Le coefficient 1,27, écrit de mémoire, est confirmé par ce guide.
 
 ## Corrigés le 28 décembre 2026
 

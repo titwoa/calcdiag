@@ -1,7 +1,8 @@
 // continue.js — onglet « Poutre continue » de la famille Acier : profilé sur trois à cinq appuis. Textes : textes/18-continue.md.
 import { admissible, verifier } from "./moteur-continue.js";
 import { elancement } from "./reperes.js";
-import { brancherProfils, champsProfil, dessinProfil, fauxProfil, listeProfils, NUANCE, nomProfil, profilDe, suivreProfil } from "./acier.js";
+import { contour, brancherProfils, champsProfil, dessinProfil, fauxProfil, listeProfils, NUANCE, nomProfil, profilDe, suivreProfil } from "./acier.js";
+import { TEINTE, ouvrage, piece } from "./coupes.js";
 import { fr, pct, T, LG, RC, SVG, nappe, coteH, tableau, liste } from "./commun.js";
 
 export const champs = {
@@ -16,6 +17,10 @@ export default ({ $, t, C, recalculer }) => {
   let E; const HAUT = 'paint-order="stroke" stroke="#fff" stroke-width="4"';
   const donnees = () => ({ L: [E.L1, E.L2, E.L3, E.L4].slice(0, +C.nt), ...profilDe(E, C), haute: C.haute === "oui", Lb: E.Lb, la: E.la / 100, li: E.li / 100, g: E.g, q: E.q, lT: E.lT, lA: E.lA }), erreurs = () => fauxProfil(E) ? [t("alertes.cotes")] : [], noms = i => String.fromCharCode(65 + i);
   const abs = L => L.reduce((s, l) => [...s, s.at(-1) + l], [0]);
+  function situer(I, r) {
+    const S = r.S, l = 1.3;
+    $("ouvrage").innerHTML = ouvrage(t, { portees: I.L, la: I.la, li: I.li, h: S.h, ailes: S.tf, fond: TEINTE.acier, dessus: null, ep: .15, note: t("vues.ouvrage.note") }, { g: l, d: l, murs: [false, false], la: 0, etage: false, ep: .15, h: S.h, pieces: [[0, (X, Y, k) => `<path d="${contour(S, X, Y, k)}" fill="${TEINTE.acier}" stroke="#16202a" stroke-width="1.6"/>`]], fond: [-Math.max(.2, S.b * .75), Math.max(.2, S.b * .75)], cotes: [[-S.b / 2, S.b / 2, `${fr(S.b * 100, 1)} cm`]] });
+  }
   function elevation(I, r) {
     const W = 760, A = abs(I.L), k = 640 / A.at(-1), x0 = 60, X = x => x0 + x * k, y0 = 92, h = Math.min(34, Math.max(12, r.S.h * k)), y1 = y0 + h, ch = r.tM.c.c; let s = nappe(X(0), X(A.at(-1)), y0 - 3, 20, "") + T(X(0), 40, t("vues.elev.charges", { g: fr(I.g + r.S.g, 1), q: fr(I.q, 1) }), 'style="fill:var(--charge)" font-weight="700"');
     ch.forEach((c, i) => { if (c) s += RC(X(A[i]) + 2, y0 - 38, I.L[i] * k - 4, 14, 'fill="#2b6cb0" fill-opacity=".45"'); }); s += RC(X(0), y0, A.at(-1) * k, h, 'fill="#a9c3db" stroke="#16202a" stroke-width="1.4"');
@@ -50,7 +55,7 @@ export default ({ $, t, C, recalculer }) => {
       E = E_; suivreProfil($, E); const l = erreurs(), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
       const I = donnees(), r = verifier(I); if (r.C.classe > 3) return { bloque: [t("alertes.classe4")] };
       si(I.haute, "tenue"); si(r.B.chi < .8, "deverse", { p: fr((1 - r.B.chi) * 100, 0) }); si(r.souleve < 0, "souleve", { r: fr(-r.souleve, 1) }); si(E.pe > 0, "rouille", { p: fr(E.pe, 1) }); si(r.V.some(v => /^[RWI]$/.test(v.id) && v.taux > 1), "raidisseur"); si(true, "continuite");
-      elevation(I, r); enveloppe(I, r); coupe(I, r); deroule(I, r);
+      elevation(I, r); situer(I, r); enveloppe(I, r); coupe(I, r); deroule(I, r);
       const G = r.cas[2 ** I.L.length - 1], total = G.u.reduce((s, u, i) => s + u * I.L[i], 0), somme = I.L.reduce((s, l, i) => s + (G.u[i] * l / 2 + (G.m[i + 1] - G.m[i]) / l) + (G.u[i] * l / 2 - (G.m[i + 1] - G.m[i]) / l), 0);
       const resume = [["profil", `${nomProfil(t, E)}, ${fr(I.fy, 0)} MPa`], elancement(t, Math.max(...I.L), E.h / 1000, nomProfil(t, E).startsWith("HE") ? "he" : "ipe"), ["appui", `${fr(r.neg.M, 1)} / ${fr(r.B.MbRd, 1)} kN·m`, r.neg.M > r.B.MbRd ? "non" : ""], ["travee", `${fr(r.pos.M, 1)} / ${fr(r.H.MbRd, 1)} kN·m`, r.pos.M > r.H.MbRd ? "non" : ""], ["fleche", `${fr(r.T.w, 1)} mm`]];
       return { V: r.V, interne: [["reactions", somme, total, "kN"]], resume, avis, adm: admissible(I), unite: t("unites.repartie"), decimales: 1 };

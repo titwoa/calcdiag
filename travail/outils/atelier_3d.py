@@ -12,8 +12,8 @@ import System.Drawing as SD
 from Rhino.Geometry import BlendType, Box, Brep, Circle, Cylinder, Interval, Plane, Point3d, PolylineCurve, RailType, Surface, Vector3d
 
 PROJET = os.environ["PROJET"]
-G = json.load(open(PROJET + "/travail/guide_calcul_plancher/donnees/atelier.json", encoding="utf-8"))
-VUES = PROJET + "/travail/guide_calcul_plancher/images/vues3d"
+G = json.load(open(PROJET + "/travail/guides_calcul/donnees/atelier.json", encoding="utf-8"))
+VUES = PROJET + "/travail/guides_calcul/images/vues3d"
 A, B, C, EQ, PA = G["A"], G["B"], G["C"], G["equipements"], G["parcelle"]
 TOL = 1e-4                                          # modèle en mètres
 BETON, ENDUIT, ACIER, TOIT = (.80, .80, .78), (.93, .90, .83), (.35, .42, .50), (.55, .60, .63)

@@ -1,31 +1,58 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Deux guides et une note à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion."
+chapeau: "Six guides et une note à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion."
 guides_titre: "Les guides et la note, en PDF"
-guides_texte: "Les pages du site renvoient aux guides 1 et 2, à la bonne page."
+guides_texte: "Un guide par famille. Les pages du site y renvoient, à la bonne page."
 guides_pour_titre: "Ce qu'on y trouve"
 guides_limites_titre: "Ce qu'il ne fait pas"
 ouvrir: "Ouvrir le document"
 guides_version: "PDF, {poids}. Pas encore relu par un ingénieur extérieur."
 # Un bloc par guide, dans l'ordre de « documents » (0-site.md), qui donne le fichier, le titre et la phrase d'introduction
 guides:
-  "1":
+  investigations:
     pour:
       - "Dans quel ordre mesurer, avec quel appareil, et une fiche de relevé à photocopier."
-      - "Trois planchers : dallage sur le sol, dalle sur poutres, poutrelles et hourdis."
-      - "Pour chacun, un calcul à la main et quand s'arrêter."
-      - "Comment passer du relevé à la note de calcul."
+      - "Armatures, carottes, sol, et le mode d'emploi du matériel."
+      - "Passer du relevé à la note de calcul, et lire un verdict avec ses doutes."
+      - "Les bases communes : Eurocodes, notations, exercices, sources, vocabulaire."
     limites:
-      - "Il ne remplace pas la note de calcul : ses calculs à la main servent à décider sur place."
-  "2":
+      - "Il ne calcule pas l'ouvrage : les cinq guides de calcul s'en chargent."
+  sol:
     pour:
-      - "Les méthodes complètes : dallage, dalle sur poutres, poutrelles et hourdis, plancher en bois."
-      - "Les investigations : armatures, carottes, sol, et le mode d'emploi du matériel."
-      - "Un même bâtiment d'exemple, calculé avant travaux, avec une machine, puis renforcé."
-      - "Poteaux, murs et fondations, jusqu'au sol."
+      - "Le dallage, sur le terrain puis en détail, avec un exemple avant et après renfort."
+      - "La portance du sol, les semelles isolées et filantes, la descente de charges."
+      - "Le mur de soutènement, en pierre ou en béton armé : glissement, bascule, sol."
     limites:
-      - "Ni séisme, ni machines à chocs, ni dalles alvéolaires ou planchers sur bac acier."
+      - "Ni pieux, ni stabilité des pentes, ni sols gonflants, ni séisme."
+  beton:
+    pour:
+      - "La dalle sur poutres et le plancher à poutrelles, sur le terrain puis en détail."
+      - "Un même bâtiment d'exemple, calculé avant travaux, avec une machine, puis renforcé."
+      - "Le poteau, et la tenue au feu."
+    limites:
+      - "Ni séisme, ni machines à chocs, ni dalles alvéolaires, ni béton précontraint hors poutrelles."
+  maconnerie:
+    pour:
+      - "Le mur porteur et l'appui d'une poutre, en pierre ou en brique."
+      - "Le linteau en béton armé et la charge qui lui revient."
+      - "L'arc et la voûte, avec leur poussée."
+    limites:
+      - "Ni vent, ni séisme. Le mur de soutènement est dans le guide Sol et fondations."
+  bois:
+    pour:
+      - "Une poutre ou une solive : résistance, flèche après des années, appuis."
+      - "Son renfort par des profilés ou du bois lamellé."
+      - "Un plancher complet, vibrations comprises."
+    limites:
+      - "Ni charpente de toit, ni assemblages traditionnels, ni ossature."
+  metal:
+    pour:
+      - "Une poutre en profilé : flexion, déversement, âme sous charge locale, flèche."
+      - "La poutre continue et les assemblages boulonnés ou soudés."
+      - "La longrine qui répartit une charge sur un plancher."
+    limites:
+      - "Ni poteau métallique, ni portique, ni stabilité d'ensemble."
   diagnostic:
     pour:
       - "Quel texte suivre pour évaluer un bâtiment existant, et dans quel ordre."
