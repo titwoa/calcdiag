@@ -1,0 +1,191 @@
+{
+ "capteur": {
+  "vitesse": 1.21851,
+  "lente": 1.18393,
+  "rapide": 1.25421,
+  "thermique": -0.03071,
+  "ouverture_2ans": 6.44439,
+  "brut_printemps": 0.42625,
+  "saison": 0.61379,
+  "journalier": 0.26875
+ },
+ "duree": [
+  {
+   "mois": 3,
+   "brut": 1.42241,
+   "corrige": 0.80753
+  },
+  {
+   "mois": 6,
+   "brut": 1.56691,
+   "corrige": 0.48765
+  },
+  {
+   "mois": 12,
+   "brut": 0.28969,
+   "corrige": 0.14813
+  },
+  {
+   "mois": 24,
+   "brut": 0.0883,
+   "corrige": 0.04885
+  }
+ ],
+ "alertes": {
+  "brut_faux": 52,
+  "brut_vrai": 2,
+  "corrige_faux": 0,
+  "corrige_vrai": 8,
+  "corrige_retard": 1,
+  "ouverture_3ans": 8.12053
+ },
+ "parc": {
+  "classes": [
+   179,
+   409,
+   258,
+   125,
+   29
+  ],
+  "niveaux": [
+   880,
+   97,
+   14,
+   9
+  ],
+  "attendus": 13.81593,
+  "vrais": 11.9505,
+  "retard": 330,
+  "inconnue": 263,
+  "caches": 33,
+  "caches_10": 2,
+  "calmes": 67,
+  "cote3": 154,
+  "niveau_classe": [
+   [
+    179,
+    0,
+    0,
+    0
+   ],
+   [
+    403,
+    5,
+    1,
+    0
+   ],
+   [
+    231,
+    26,
+    1,
+    0
+   ],
+   [
+    66,
+    52,
+    5,
+    2
+   ],
+   [
+    1,
+    14,
+    7,
+    7
+   ]
+  ],
+  "au_moins_un": 1.0,
+  "gpc36": 2,
+  "caches_riviere": 18,
+  "calmes_stables": 53
+ },
+ "priorites": [
+  {
+   "nom": "Cote d'état",
+   "tous": 0.39538,
+   "vital": 0.2963
+  },
+  {
+   "nom": "G × P × C",
+   "tous": 0.29229,
+   "vital": 0.58431
+  },
+  {
+   "nom": "IRP",
+   "tous": 0.49504,
+   "vital": 0.34946
+  },
+  {
+   "nom": "IRP ÷ seuil",
+   "tous": 0.4768,
+   "vital": 0.48802
+  }
+ ],
+ "verification": [
+  {
+   "niveau": "faible",
+   "ponts": 2640,
+   "annonce": 11.57304,
+   "double": 23.14609,
+   "observe": 8
+  },
+  {
+   "niveau": "modéré",
+   "ponts": 291,
+   "annonce": 12.04664,
+   "double": 24.09329,
+   "observe": 9
+  },
+  {
+   "niveau": "élevé",
+   "ponts": 42,
+   "annonce": 5.51642,
+   "double": 11.03285,
+   "observe": 2
+  },
+  {
+   "niveau": "critique",
+   "ponts": 27,
+   "annonce": 12.31167,
+   "double": 22.82335,
+   "observe": 12
+  }
+ ],
+ "brier": {
+  "irp": 0.00846,
+  "double": 0.01114,
+  "sans": 0.01023
+ },
+ "vieillissement": [
+  {
+   "nom": "Ne rien faire",
+   "debut": 0.154,
+   "fin": 0.55597,
+   "depense": 0.0
+  },
+  {
+   "nom": "Réparer",
+   "debut": 0.154,
+   "fin": 0.05208,
+   "depense": 4376.56465
+  },
+  {
+   "nom": "Entretenir et réparer",
+   "debut": 0.154,
+   "fin": 0.02512,
+   "depense": 3741.38142
+  }
+ ],
+ "sejour": [
+  15.0,
+  25.0,
+  20.0,
+  30.0
+ ],
+ "cout_egal": 2.93311,
+ "delais_fissure": [
+  2.95305,
+  4.55933,
+  7.03879
+ ],
+ "marge": 5.55561
+}

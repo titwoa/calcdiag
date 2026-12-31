@@ -28,7 +28,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `calcdiag`. `ju
 
 + Ouvrir le dossier `livrables/`.
 + Double-cliquer sur `calcdiag.html` : c'est le site entier, sans connexion.
-+ Les six guides sont les PDF dont le nom commence par `guide_` : un pour les investigations, un par famille de calcul ; les deux notes sont `note_normes_diagnostic-structure.pdf` et `note_diagnostic_bati-ancien.pdf`.
++ Les six guides sont les PDF dont le nom commence par `guide_` : un pour les investigations, un par famille de calcul ; les trois notes sont `note_normes_diagnostic-structure.pdf`, `note_diagnostic_bati-ancien.pdf` et `note_pronostic_ouvrages-existants.pdf`.
 + Les six classeurs Excel sont dans `livrables/classeurs/`.
 
 *Contrôle* : `just etat-pdf` dit quels PDF sont présents, et lesquels sont à refaire.
@@ -89,7 +89,7 @@ Si la correspondance s'arrête sur une règle, relire l'autre côté. Puis figer
 
 *Contrôle* : `just etat-pdf` affiche les guides à jour.
 
-La note du diagnostic a son propre mode d'emploi, `livrables/HOWTO_note-diagnostic.pdf`. Elle se refait par `just note-diagnostic`. Celle des bâtiments anciens se refait par `just note-ancien` ; son mode d'emploi, `livrables/HOWTO_note-ancien.pdf`, explique aussi comment faire une autre note avec la même couverture.
+La note sur le pronostic se refait par `just note-pronostic`, simulations comprises ; son mode d'emploi est `livrables/HOWTO_note-pronostic.pdf`. La note du diagnostic a son propre mode d'emploi, `livrables/HOWTO_note-diagnostic.pdf`. Elle se refait par `just note-diagnostic`. Celle des bâtiments anciens se refait par `just note-ancien` ; son mode d'emploi, `livrables/HOWTO_note-ancien.pdf`, explique aussi comment faire une autre note avec la même couverture.
 
 = Faire la note d'un bâtiment
 

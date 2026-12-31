@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0.2" class="in-text" default-locale="fr-FR">
+  <info>
+    <title>Français — références numériques</title>
+    <title-short>FR-num</title-short>
+    <id>https://manus.local/styles/francais-num</id>
+    <link href="https://manus.local/styles/francais-num" rel="self"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="fr">
+    <terms>
+      <term name="accessed">consulté le</term>
+      <term name="and">et</term>
+      <term name="available at">Disponible à l’adresse</term>
+      <term name="page">p.</term>
+      <term name="volume">vol.</term>
+      <term name="issue">n°</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " initialize-with="."/>
+      <substitute>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="day" suffix=" "/>
+      <date-part name="month" form="long" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="container">
+    <group delimiter=", ">
+      <text variable="container-title" font-style="italic"/>
+      <group delimiter=" ">
+        <text term="volume" form="short"/>
+        <text variable="volume"/>
+      </group>
+      <group delimiter=" ">
+        <text term="issue" form="short"/>
+        <text variable="issue"/>
+      </group>
+      <group delimiter=" ">
+        <text term="page" form="short"/>
+        <text variable="page"/>
+      </group>
+    </group>
+  </macro>
+  <citation>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="1" line-spacing="1">
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=". "/>
+      <text variable="title" font-style="italic" suffix=". "/>
+      <text macro="container" suffix=". "/>
+      <text macro="issued" suffix=". "/>
+      <group delimiter=" ">
+        <text term="available at" suffix=" : "/>
+        <text variable="URL"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

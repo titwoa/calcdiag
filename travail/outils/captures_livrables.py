@@ -29,6 +29,7 @@ PAGES = {
     "guide_calcul_metal": "Application numérique",
     "note_normes_diagnostic-structure": "Semelle filante",
     "note_diagnostic_bati-ancien": "aspect que prend un matériau",
+    "note_pronostic_ouvrages-existants": "En haut, on croit voir la fissure",
 }
 
 

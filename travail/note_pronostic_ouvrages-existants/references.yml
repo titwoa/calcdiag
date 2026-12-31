@@ -1,0 +1,43 @@
+ref_irp:
+  type: Report
+  title: "L’IRP d’un ouvrage, manuel, version 1.5, document interne"
+  author: "BET Regrain"
+  date: 2026-11-01
+ref_iqoa:
+  type: Report
+  title: "IQOA, image de la qualité des ouvrages d’art : classification des ouvrages"
+  author: "Sétra"
+  date: 1996-05
+ref_itseoa:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 0"
+  author: "Sétra"
+  date: 2010-12
+ref_vsc:
+  type: Report
+  title: "Méthode VSC, visites simplifiées comparées, fiche n° 1"
+  author: "Cerema"
+  date: 2025-12
+ref_imgc:
+  type: Report
+  title: "Identifier et gérer les ouvrages à risques, groupe de travail 7, livret 2"
+  author: "IMGC"
+  date: 2024-11
+ref_carla:
+  type: Web
+  title: "Guidelines on the use of inverse velocity method as a tool for setting alarm thresholds and forecasting landslides and structure collapses, Landslides, vol. 14, p. 517-534"
+  author: ["Carlà, Tommaso", "Intrieri, Emanuele", "Di Traglia, Federico"]
+  date: 2017
+  url: "https://doi.org/10.1007/s10346-016-0731-5"
+ref_note_ancien:
+  type: Web
+  title: "Diagnostic des bâtiments anciens"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_diagnostic_bati-ancien.pdf"
+ref_vatanpour:
+  type: Web
+  title: "Can Public Health Risk Assessment Using Risk Matrices Be Misleading?, Int. J. Environ. Res. Public Health, vol. 12, p. 9575"
+  author: ["Vatanpour, Shabnam", "Hrudey, Steve", "Dinu, Irina"]
+  date: 2015-08-14
+  url: "https://doi.org/10.3390/ijerph120809575"
