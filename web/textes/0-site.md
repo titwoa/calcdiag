@@ -66,6 +66,17 @@ accueil:
   note_points: ["Le verdict et chaque vérification, avec l'article de l'Eurocode", "Vos données, et leurs doutes si vous en avez saisi", "Les formules, avec vos valeurs", "Les efforts et les déformées", "Les dessins cotés, au trait, sur une feuille A3"]
   note_lien: "Ouvrir l'exemple en PDF"
   note_image: "Première page de la note de calcul d'une poutre en bois, et le plan de son renfort sur une feuille A3."
+  # Bas de l'accueil : le détail est dans 0-colophon.md. {depot} : l'adresse du dépôt, dans « avis » plus bas
+  colophon_titre: "Comment ce site est fait"
+  colophon_textes:
+    - "Le site est servi gratuitement par GitHub, qui le contrôle et le reconstruit à chaque modification. Tout ce qui le fabrique est dans un dépôt public : les textes, les calculs, les guides et leurs programmes."
+    - "Les normes, les livres et les catalogues consultés sont à part, dans un dépôt privé : leurs auteurs n'autorisent pas à les rediffuser. Ils ne servent ni à lire le site, ni à le reconstruire ; leurs références sont dans les guides."
+    - "Vous pouvez faire une remarque ou corriger un texte sans rien installer, avec un compte GitHub gratuit, ou copier tout le projet pour le modifier."
+  colophon_liens:
+    - { nom: "Corriger ou reprendre le site", page: "participer" }
+    - { nom: "Pourquoi deux dépôts", page: "colophon" }
+    - { nom: "Faire une remarque", adresse: "{depot}/issues" }
+    - { nom: "Les deux dépôts expliqués (PDF)", adresse: "{depot}/blob/main/livrables/ARCHITECTURE.pdf" }
 # Pages autour des calculs, dans l'ordre des menus : nom court ; leurs textes sont dans 0-<page>.md (« methode » : 0-regles.md)
 pages:
   diagnostic: { nom: "Diagnostic" }

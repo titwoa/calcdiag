@@ -58,3 +58,34 @@ participer:
     texte: "Parlons-en d'abord. Donnez l'article de la norme et un exemple résolu, avec ses nombres. Chaque calcul est refait par un second programme, écrit à part, et GitHub relance des cas de référence : la modification n'est acceptée que si tout concorde."
 regle: "Ne joignez ni nom, ni adresse, ni plan d'un client, ni copie d'une norme : tout est public, et les normes sont protégées par le droit d'auteur. Citez l'article et reformulez."
 ---
+
+## Reprendre le projet sur votre ordinateur
+
+### Le site
+
+Il faut [Git](https://git-scm.com/) et [Node.js](https://nodejs.org/) 26. Ces commandes copient le projet et lancent le site ; l'adresse à ouvrir s'affiche dans le terminal. Un texte corrigé s'y voit aussitôt.
+
+```sh
+git clone https://github.com/titwoa/calcdiag.git
+cd calcdiag/web
+npm ci
+npm run dev
+```
+
+Les textes sont dans [web/textes](https://github.com/titwoa/calcdiag/tree/main/web/textes), les calculs dans [web/src/calcul](https://github.com/titwoa/calcdiag/tree/main/web/src/calcul).
+
+### Les guides et les notes
+
+Leurs sources sont dans [travail](https://github.com/titwoa/calcdiag/tree/main/travail), en Typst. Les outils à installer et la marche à suivre sont dans le [mode d'emploi](https://github.com/titwoa/calcdiag/blob/main/livrables/HOWTO.pdf), les règles à respecter dans [CONTRIBUTING.md](https://github.com/titwoa/calcdiag/blob/main/CONTRIBUTING.md).
+
+## Les documents à se procurer soi-même
+
+Les documents protégés ne sont pas dans la copie : son dossier `DE/` est vide. La page [À propos](lien:colophon) dit pourquoi.
+
+Pour construire le site : rien. Pour refaire une partie du reste :
+
+- **[Programme de vente ArcelorMittal V2026-3](https://constructalia.arcelormittal.com/files/V2026_3_Sales%20programme_FR_EN_DE--123b7234b68e0b1b5576b03bb791a537.pdf)**, pour relire les cotes des profilés. À placer dans `DE/catalogues/arcelormittal/`, sous le nom `ArcelorMittal_Programme_de_vente_2026-3.pdf`. Sans lui, les cotes déjà relevées servent.
+- **[Avis technique KP1 3.1/18-957_V4](https://www.batipedia.com/atecstream/pdfDoc/UQOC-4.pdf)**, page 24, pour vérifier les résistances des poutrelles. Sans lui, les valeurs déjà relevées servent.
+- **[Police Satoshi](https://www.fontshare.com/fonts/satoshi)**, à placer dans `travail/assets/fonts/`, pour refaire les guides à l'identique. Sans elle, leur mise en page change.
+
+Les autres documents ne servent qu'à vérifier une règle. Chacun est cité, avec son édition et son adresse quand elle existe, dans la bibliographie des guides ; ce qui a été lu, et ce qui ne l'a pas été, est sur la page [Méthode](lien:methode).

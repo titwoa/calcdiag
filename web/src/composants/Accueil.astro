@@ -30,6 +30,7 @@ const pdf = seul ? 'exemples-notes/calcdiag_exemple-solive.pdf' : `${base}exempl
     <a class="feuilles" href={pdf} target="_blank" rel="noopener" aria-label={a.note_lien}><img src={note1} alt={a.note_image} width="800" height="1131"><img src={note2} alt="" width="800" height="566"></a>
     </div>
     <h2>{s.documents_titre}</h2><p>{s.documents_texte}</p><Documents />
-    <div class="suite" id="site-participer">{infos.map((i) => <a class="carte-element" href={lien(i.id)}><strong>{i.titre}</strong><span>{i.chapeau}</span></a>)}</div><span id="site-colophon"></span>
+    <div class="suite" id="site-participer">{infos.map((i) => <a class="carte-element" href={lien(i.id)}><strong>{i.titre}</strong><span>{i.chapeau}</span></a>)}</div>
+    <div id="site-colophon"><h2>{a.colophon_titre}</h2>{a.colophon_textes.map((x: string) => <p>{x}</p>)}<p class="appels">{(a.colophon_liens as { nom: string; page?: string; adresse?: string }[]).map((l) => l.page ? <a href={lien(l.page)}>{l.nom}</a> : <a href={l.adresse!.replace('{depot}', `https://github.com/${s.avis.depot}`)} target="_blank" rel="noopener">{l.nom}</a>)}</p></div>
   </div>
 </section>

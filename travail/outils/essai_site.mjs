@@ -83,7 +83,7 @@ try {
     if (!b) fautes.push(`${o} : pas de note en PDF`); else { writeFileSync(join(SORTIE, `calcdiag_${nu ? "exemple" : "note"}-${o}.pdf`), Buffer.from(b, "base64")); console.log("note       ", o, `${Math.round(b.length * .75 / 1000)} ko, ${((Date.now() - t0) / 1000).toFixed(1)} s`); }
   }
   if (partie === "releve") {
-  await taille(420, 900); for (const o of ["", "ouvrage", "poteau", "descente"]) { await aller(o); await photo(`${o || "accueil"}-etroit`); const l = await js("document.documentElement.scrollWidth"); if (l > 420) fautes.push(`${o} : déborde en largeur sur téléphone (${l} px)`); }
+  await taille(420, 900); for (const o of ["", "ouvrage", "poteau", "descente", "participer"]) { await aller(o); await photo(`${o || "accueil"}-etroit`); const l = await js("document.documentElement.scrollWidth"); if (l > 420) fautes.push(`${o} : déborde en largeur sur téléphone (${l} px)`); }
   await taille(1280, 800); await aller("poteau"); await photo("poteau-1280"); const nav = await js("(()=>{const n=document.querySelector('header nav');return n.scrollWidth-n.clientWidth})()"); console.log("menu 1280  ", nav > 1 ? `dépasse de ${nav} px` : "entier");
   }
   if (fautes.length) { console.log([...new Set(fautes)].join("\n")); code = 1; } else console.log(partie, ": aucune erreur");

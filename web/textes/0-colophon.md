@@ -48,4 +48,11 @@ Les versions ont été relevées le 24 décembre 2026. Polices, toutes sous lice
 
 Le programme et les textes du site sont sous licence libre EUPL 1.2 (licence publique de l'Union européenne). Les photos, les polices et les guides PDF ont leurs propres droits.
 
-Tout est public dans [le dépôt CalcDiag](https://github.com/titwoa/calcdiag) : les calculs du site, le second programme en Python qui les contrôle, et les sources des guides, pour les vérifier ou les refaire.
+### Deux dépôts, et pourquoi
+
+- **[Le dépôt CalcDiag](https://github.com/titwoa/calcdiag), public** : les calculs du site, le second programme en Python qui les contrôle, les sources des guides et des notes. De quoi tout vérifier et tout refaire.
+- **Un dépôt privé** : les normes, livres, catalogues et guides consultés. Une norme se vend, et avoir le droit de la lire ne donne pas celui de la redonner. Sur une copie du projet, son dossier `DE/` reste donc vide.
+
+Une présentation illustrée, sans informatique : [Comment CalcDiag est rangé](https://github.com/titwoa/calcdiag/blob/main/livrables/ARCHITECTURE.pdf).
+
+Pour faire une remarque, corriger un texte ou reprendre le projet sur votre ordinateur : page [Participer](lien:participer).
