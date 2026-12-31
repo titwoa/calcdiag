@@ -3,8 +3,7 @@
   <info>
     <title>Français — références numériques</title>
     <title-short>FR-num</title-short>
-    <id>https://manus.local/styles/francais-num</id>
-    <link href="https://manus.local/styles/francais-num" rel="self"/>
+    <id>francais-num</id>
     <updated>2026-12-28T00:00:00+00:00</updated>
   </info>
   <locale xml:lang="fr">
