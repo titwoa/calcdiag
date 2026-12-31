@@ -53,3 +53,18 @@ ref_note_normes:
   author: "Olivier Turlier"
   date: 2026-12-30
   url: "https://regrain.fr/calcdiag/guides/note_normes_diagnostic-structure.pdf"
+ref_iscs:
+  type: Web
+  title: "Glossaire illustré sur les formes d’altération de la pierre, Monuments et sites XV"
+  author: "ICOMOS-ISCS"
+  date: 2008
+  url: "https://www.icomos.org/public/publications/monuments_and_sites/15/pdf/Monuments_and_Sites_15_ISCS_Glossary_Stone.pdf"
+ref_lcpc_bois:
+  type: Report
+  title: "Recommandations pour l’inspection détaillée des ouvrages en bois, guide technique"
+  author: "Laboratoire central des ponts et chaussées"
+ref_irp:
+  type: Report
+  title: "L’IRP d’un ouvrage, manuel, version 1.5, document interne"
+  author: "BET Regrain"
+  date: 2026-11-01

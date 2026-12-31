@@ -4,7 +4,7 @@
   title: "Diagnostic des bâtiments anciens",
   subtitle: "Bâti ancien et monuments historiques",
   document-id: "CalcDiag-NOTE-BATI-ANCIEN",
-  version: "1.0",
+  version: "1.1",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -15,8 +15,8 @@
 )
 #metadata((
   titre: meta.title, auteur: meta.author, editeur: meta.editor, droits: meta.copyright, version: meta.version,
-  sujet: meta.subtitle + ". Démarches, matériaux, sondages, et un exemple calculé. " + meta.document-id + ", " + lower(meta.status) + ".",
-  mots_cles: ("diagnostic structurel", "bâti ancien", "monument historique", "maçonnerie", "plancher bois", "plancher fer", "sondages"),
+  sujet: meta.subtitle + ". Démarches, matériaux, altérations, sondages, pronostic, et un exemple calculé. " + meta.document-id + ", " + lower(meta.status) + ".",
+  mots_cles: ("diagnostic structurel", "bâti ancien", "monument historique", "maçonnerie", "plancher bois", "plancher fer", "sondages", "faciès d'altération", "pronostic"),
 )) <pdfmeta>
 #let meta-date = meta.issue-date.display("[day].[month].[year]")
 
@@ -54,11 +54,66 @@
 #let ep-degarni = tr.epaisseur - 0.10
 #let s2 = contrainte(ep-degarni)
 
-// Le texte de l'exemple suppose ces résultats : s'ils changent, la compilation s'arrête et le chapitre 7 est à relire
-#assert(solives.map(s => classe(s.q)) == ("Trop faible", "Juste", "Large"), message: "exemple : le classement des solives a changé, relire le chapitre 7")
-#assert(sB2.q < e.q and sA.flexion > 1.25 * e.q and sB2.flexion > 1.25 * e.q, message: "exemple : la conclusion sur les solives a changé, relire le chapitre 7")
-#assert(admise(tr.joint_cm) < mesnager / 10, message: "exemple : la pierre limite le trumeau, relire le chapitre 7")
-#assert(s2 < admise(4) + 0.1 and s2 > admise(4) and s1 < admise(4), message: "exemple : la conclusion sur le trumeau a changé, relire le chapitre 7")
+// Le texte de l'exemple suppose ces résultats : s'ils changent, la compilation s'arrête et le chapitre 9 est à relire
+#assert(solives.map(s => classe(s.q)) == ("Trop faible", "Juste", "Large"), message: "exemple : le classement des solives a changé, relire le chapitre 9")
+#assert(sB2.q < e.q and sA.flexion > 1.25 * e.q and sB2.flexion > 1.25 * e.q, message: "exemple : la conclusion sur les solives a changé, relire le chapitre 9")
+#assert(admise(tr.joint_cm) < mesnager / 10, message: "exemple : la pierre limite le trumeau, relire le chapitre 9")
+#assert(s2 < admise(4) + 0.1 and s2 > admise(4) and s1 < admise(4), message: "exemple : la conclusion sur le trumeau a changé, relire le chapitre 9")
+
+// ---- Pronostic de l'exemple : méthode IRP, délais = marge ÷ vitesse, probabilité linéaire par morceaux ------------------------
+#let pr = e.pronostic
+#let proba(d, h) = {
+  let (a, b, c) = d
+  if h <= a { 0.1 * h / a } else if h <= b { 0.1 + 0.4 * (h - a) / (b - a) } else if h <= c { 0.5 + 0.4 * (h - b) / (c - b) } else { calc.min(1, 0.9 + 0.4 * (h - c) / (c - b)) }
+}
+#let delais(ans) = (ans / 2, ans, ans * 2)
+// Perte par flanc qui amène la solive B à la contrainte admise ; la sous-face perd deux fois plus, comme au sondage
+#let x-critique = { let (bas, haut) = (0.0, sB.b / 2)
+  for _ in range(40) { let m = (bas + haut) / 2; if solive(sB.b - 2 * m, sB.h - 2 * m).flexion > e.q { bas = m } else { haut = m } }
+  bas }
+#let creux-critique = (tr.epaisseur - N / 1000 / (tr.largeur * admise(4))) / 2
+#let d-corniche = pr.corniche.delais
+#let d-appui = delais((pr.appui.sain_cm - pr.appui.minimum_cm) / pr.appui.vitesse_cm)
+#let d-section = delais((x-critique - e.sondage_B.chaque_flanc) * 1000 / pr.section.vitesse_mm)
+#let d-joints = delais((creux-critique * 1000 - pr.joints.creux_mm) / pr.joints.vitesse_mm)
+#let cas = (
+  (nom: "Corniche", consequence: "Modérée", seuil: 0.25, p: h => 1 - calc.pow(1 - proba(d-corniche, h), pr.corniche.nombre)),
+  (nom: "Appui d'une solive", consequence: "Importante", seuil: 0.10, p: h => proba(d-appui, h)),
+  (nom: "Section de la solive B", consequence: "Importante", seuil: 0.10, p: h => proba(d-section, h)),
+  (nom: "Joints du trumeau", consequence: "Importante", seuil: 0.10, p: h => proba(d-joints, h)),
+)
+#let echeance(c) = if (c.p)(1) >= c.seuil { "Court" } else if (c.p)(5) >= c.seuil { "Moyen" } else if (c.p)(10) >= c.seuil { "Long" } else { "Surveiller" }
+#let irp(l) = 1 - l.map(p => 1 - p).product()
+#let irp-avant = irp(cas.slice(1).map(c => (c.p)(1)) + (pr.fond_facade,))
+#let irp-apres = irp((proba(pr.apres.bois, 1), proba(pr.apres.bois, 1), proba(pr.apres.joints, 1), pr.fond_facade))
+#let pc(v, d: 1) = [#n(100 * v, d: d)\u{00A0}%]
+#let delais-txt(d) = d.map(v => n(v, d: if v < 1 { 1 } else { 0 })).join(" / ")
+#assert(cas.map(echeance) == ("Court", "Moyen", "Long", "Long"), message: "exemple : une échéance a changé, relire le chapitre 9")
+#assert(irp-avant >= 0.02 and irp-avant < 0.1 and irp-apres < 0.02, message: "exemple : le niveau de l'IRP a changé, relire le chapitre 9")
+
+// ---- Photos : images/photos/, auteurs et licences dans credits.json, repris en fin de note --------------------------------------
+#let credits = json("images/photos/credits.json")
+#let _numero = counter("photo")
+#let planche(..l) = block(above: 1.1em, below: 1.5em, width: 100%, pad(left: -retrait, grid(columns: (1fr,) * 3, column-gutter: 0.35cm, row-gutter: 0.45cm,
+  ..l.pos().map(((nom, legende)) => block(width: 100%, breakable: false, {
+    _numero.step()
+    [#metadata(nom) <photo>]
+    block(radius: 3pt, clip: true, below: 0.45em, image("images/photos/" + nom + ".jpg", width: 100%, height: 3.6cm, fit: "cover"))
+    set text(size: 8.6pt); set par(leading: 0.5em)
+    [#text(weight: "bold", fill: report-accent, context _numero.display()) #legende]
+  })))))
+
+// Un scénario sur quatre termes : ce qui arrive sans travaux, ce qu'il faut faire
+#let matrice(titre, consequence, evolution, action) = block(above: 1.3em, below: 1.5em, width: 100%, breakable: false, pad(left: -retrait, {
+  block(below: 0.5em, [#text(size: 11pt, weight: "bold", fill: report-navy, titre) #h(0.4em) #text(size: 8.8pt, fill: report-muted)[Conséquence : #lower(consequence)]])
+  set text(size: 8.8pt); set par(leading: 0.5em)
+  table(columns: (1.9cm, 1fr, 1fr, 1fr, 1fr), inset: (x: 5pt, y: 5pt), align: left + top,
+    fill: (x, y) => if y == 2 and x > 0 { report-pale },
+    stroke: (x, y) => if y == 1 { (top: 1.2pt + report-accent) } else if y == 2 { (top: 0.4pt + report-line) },
+    ..([], [Moins de 3 mois], [Moins d'un an], [1 à 5 ans], [5 à 10 ans]).map(c => text(size: 8.3pt, weight: "bold", fill: report-accent, c)),
+    text(weight: "bold", fill: report-non)[Sans rien faire], ..evolution,
+    text(weight: "bold", fill: report-navy)[À faire], ..action)
+}))
 
 #show: report-theme.with(title: meta.title, author: meta.author, footer-label: [#meta.document-id · v#meta.version])
 
@@ -81,11 +136,12 @@
 
 #repere([Objet], [Un bâtiment d'avant le béton armé : murs en pierre ou en brique, planchers en bois ou en fer, mortier de chaux. Protégé ou non.])
 
-#repere([Cinq règles], [
+#repere([Six règles], [
   + *Demander d'abord si le bâtiment est protégé.* La réponse change qui décide, et les délais.
   + *Chercher l'eau* avant de chercher la charge.
   + *Relever, calculer, puis sonder.* Le calcul désigne les pièces à ouvrir.
   + *Un sondage n'a de valeur que s'il change une décision.*
+  + *Dater chaque préconisation* : très court, court, moyen ou long terme.
   + *Garder ce qui travaille.* Une pièce qui dépasse la limite de flèche du neuf n'est pas une pièce qui casse.
 ])
 
@@ -94,6 +150,7 @@
   ..solives.map(s => ([#s.nom, #n(s.b * 100, d: 0) × #n(s.h * 100, d: 0) cm], u(s.q, "kN/m²", d: 1), classe(s.q))).zip(([Pas de sondage : à renforcer, ou flèche acceptée par écrit.], [Sondée. Bois sain réduit : #u(sB2.q, "kN/m²", d: 1).], [Conservée, sans sondage.])).map(((a, b)) => (..a, b)).flatten(),
   [Trumeau en moellon], [#u(admise(tr.joint_cm), "MPa")], [Large], [#u(s1, "MPa") demandé. Conservé, joints à regarnir.],
 )
+#repere([Pronostic], [Risque à un an, sans travaux : #pc(irp-avant). Après travaux : #pc(irp-apres). La corniche se purge tout de suite ; l'appui pourri s'étaie, puis se répare avant 5 ans.])
 
 #repere([Sommaire], { set text(size: 9.3pt); set par(leading: 0.5em); outline(depth: 1, title: none) })
 
@@ -237,7 +294,105 @@ Le mortier est presque toujours plus faible que la pierre, et un joint mince le 
 #repere([Ne pas souder], [Le fer puddlé est fait de fibres et de scories : il se boulonne. Pour un acier ancien, analyse chimique d'abord : au-delà de 0,40 % de carbone équivalent, la soudure risque de fissurer @ref_canopee_essais.], couleur: report-non)
 #repere([La fonte], [Bonne en compression, faible en traction (50 et 10 MPa admis en 1869, @ref_fredet_laurent, § 16.2), elle casse sans prévenir. Une colonne se garde ; elle ne se perce pas et ne se charge pas de côté sans étude.])
 
-= Lire les désordres
+= Reconnaître les altérations
+
+Un *faciès* est l'aspect que prend un matériau quand il s'altère. Il oriente vers une cause ; il ne la prouve pas. La colonne « Ce qui tranche » dit comment la vérifier, la dernière renvoie au scénario du chapitre 8.
+
+== Pierre
+
+#planche(
+  ("pierre_alveoles", [*Alvéoles* dans un grès, ici sur un rocher : même aspect en façade.]),
+  ("pierre_delitage", [*Délitage* : le soubassement d'une église s'ouvre en feuillets.]),
+  ("pierre_plaque", [*Plaque* : la peau de la pierre se fend et se décolle.]),
+  ("pierre_croix", [*Désagrégation* : le fût a perdu sa surface, grain après grain.]),
+  ("pierre_relief", [*Relief effacé*, dépôts sombres sous la corniche.]),
+  ("pierre_balustre", [*Éclats et arêtes perdues* sur un appui mouluré.]),
+)
+
+#tableau((1.1fr, 2fr, 1.9fr, 1.9fr, 0.95fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Scénario]), large: true, pas: 5pt,
+  [Alvéoles], [Trous arrondis, souvent reliés], [Sels et vent, pierre peu homogène], [Dosage des sels, provenance de l'eau], [Pierre],
+  [Délitage], [Feuillets qui suivent les lits de la pierre], [Pierre posée en délit, gel, eau], [Sens des lits, comparé à la charge], [Pierre, chute],
+  [Desquamation], [Écailles ou plaques parallèles à la surface, sans lien avec les lits], [Sels ou gel sous la surface, joint au ciment], [Sonner au marteau, mesurer l'épaisseur], [Pierre, chute],
+  [Désagrégation], [Sable ou poudre sous le doigt], [Sels, gel, pollution], [Profondeur atteinte, humidité], [Pierre],
+  [Croûte noire], [Dépôt dur et sombre, à l'abri de la pluie], [Pollution, gypse], [Sonner : la pierre est parfois en poudre dessous], [Pierre, chute],
+  [Efflorescence], [Voile ou duvet blanc en surface], [Eau qui s'évapore en laissant ses sels], [Nature des sels, chemin de l'eau], [Mur],
+  [Éclat], [Morceau détaché, souvent près d'une agrafe], [Fer qui gonfle en rouillant, choc, surcharge], [Détecteur de métaux, trace de rouille], [Chute],
+  [Fissure de la pierre], [Trait qui traverse le bloc], [Charge concentrée, appui dur, tassement], [Traverse-t-elle aussi les joints ?], [Mur],
+)
+#text(size: 8.5pt, fill: report-muted)[Définitions d'après le glossaire de l'ICOMOS @ref_iscs. Causes et vérifications : glossaire, @ref_mc_pierre et @ref_fredet_laurent.]
+
+#repere([Le plus trompeur], [Les sels qui cristallisent *sous* la surface ne se voient pas. La pierre sonne creux, puis part en plaque. Une façade sans trace blanche n'est donc pas une façade sans sels.])
+
+== Mur, joint, enduit
+
+#planche(
+  ("mur_lezarde", [*Lézarde* : elle suit les joints et passe par l'ouverture.]),
+  ("mur_baie", [*Fissure à l'angle d'une baie*, point faible du mur.]),
+  ("mur_porche", [*Fissures en escalier* de part et d'autre d'un oculus, au-dessus d'un arc.]),
+  ("mur_cheminee", [*Fissure ouverte* au-dessus d'une cheminée, sur toute la hauteur.]),
+  ("mur_brique", [*Brique éclatée* : le mortier, plus dur, reste en saillie.]),
+  ("mur_depots", [*Coulures blanches* : l'eau traverse le mur et dépose ce qu'elle a dissous.]),
+  ("mur_enduit", [*Enduit décollé* : il cloque, se fend, puis tombe.]),
+  ("mur_enduit2", [*Enduit par plaques* autour d'une descente rouillée.]),
+  ("mur_infiltration", [*Infiltration* en tête de mur : auréoles et plâtre qui tombe.]),
+)
+
+#tableau((1.1fr, 2fr, 1.9fr, 1.9fr, 0.95fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Scénario]), large: true, pas: 5pt,
+  [Joint creusé], [Mortier en retrait, sable au pied], [Eau qui ruisselle ou circule dans le mur], [Profondeur à la tige, sur les deux faces], [Mur],
+  [Ventre], [Parement bombé, sonne creux], [Parements décousus, eau dans le remplissage], [Fil à plomb, endoscope], [Mur],
+  [Lézarde], [Fissure large qui traverse le mur], [Tassement, poussée, façade qui s'écarte], [Jauges, faux aplomb, sol au pied], [Façade],
+  [Brique éclatée], [Face perdue, cœur tendre visible], [Gel, sels, joint au ciment], [Dureté du mortier, humidité], [Mur],
+  [Coulure blanche], [Dépôt dur, parfois en petites stalactites], [Eau qui lessive la chaux ou le ciment], [Source de l'eau, joints vidés], [Mur, voûte],
+  [Enduit qui cloque], [Son creux, fissures en carte, plaques], [Eau derrière l'enduit, support trop tendre], [Sonner toute la surface], [Chute],
+  [Plâtre taché], [Auréole brune, plâtre mou], [Fuite de toiture ou de réseau], [Humidimètre, *bois caché à l'aplomb*], [Appui de bois],
+)
+
+== Bois
+
+#planche(
+  ("bois_cubes", [*Pourriture cubique* : le bois brunit et se casse en petits cubes.]),
+  ("bois_seuil", [*Pièce de seuil pourrie* sous un assemblage : la peinture cachait la perte.]),
+  ("bois_plancher", [*Plancher détruit par la mérule*.]),
+  ("bois_merule", [*Mérule* : centre brun rouille, bord blanc cotonneux.]),
+  ("bois_vrillette", [*Petite vrillette* à la sortie de son trou. L'insecte a 1,5 mm de diamètre.]),
+  ("bois_capricorne", [*Capricorne des maisons* : la femelle pond dans une fente du bois.]),
+  ("bois_gerces", [*Fentes de séchage* en bout de poutre : elles partent du cœur.]),
+  ("bois_pan", [*Pan de bois* : le remplissage s'est décollé des pièces.]),
+  ("bois_sabliere", [*Sablière altérée* : le poteau et les briques ne sont plus calés.]),
+)
+
+#tableau((1.1fr, 2fr, 1.9fr, 1.9fr, 0.95fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Scénario]), large: true, pas: 5pt,
+  [Fente de séchage], [Fente dans le sens du fil], [Bois qui a séché en place], [Profondeur ; en biais ou aux appuis, la prendre au sérieux], [Aucun, sauf aux appuis],
+  [Pourriture cubique], [Bois brun, cassé en cubes, sans résistance], [Champignon ; bois resté humide], [Poinçon, humidité, source d'eau], [Appui de bois],
+  [Pourriture fibreuse], [Bois clair, mou, en lamelles ou en fibres], [Champignon ; bois très humide], [Poinçon, humidité], [Appui de bois],
+  [Mérule], [Filaments, voile blanc, masse brun rouille ; traverse les murs], [Humidité et air confiné], [Laboratoire ; ouvrir au-delà de la zone visible], [Appui de bois],
+  [Capricorne], [Trous ovales, résineux surtout], [Larves dans l'aubier], [Vermoulure fraîche, poinçon], [Insectes],
+  [Vrillette], [Petits trous ronds, poudre], [Bois ancien, souvent humide], [Vermoulure fraîche, poinçon], [Insectes],
+  [Lyctus], [Petits trous ronds, aubier de chêne], [Bois feuillu mis en œuvre récemment], [Le cœur est-il intact ?], [Insectes],
+  [Termites], [*Ni trou ni poudre.* Cordonnets de terre, bois feuilleté], [Sol humide, bois au contact], [Poinçon ; diagnostic termites], [Insectes],
+)
+#text(size: 8.5pt, fill: report-muted)[Fredet et Laurent @ref_fredet_laurent (§ 20.2 et annexe sur les insectes).]
+
+#repere([Humidité], [Au-delà de 25 %, fort danger de pourriture ; de 20 à 25 %, à suivre dans le temps @ref_lcpc_bois (§ 5.2). La mesure se fait aux appuis et en pied de poteau, pas au milieu de la pièce.])
+
+== Fer, fonte, acier
+
+#planche(
+  ("metal_voutains", [*Voûtains en cave* : poutrelle feuilletée, brique tachée par l'eau.]),
+  ("metal_poutrelle", [*Rouille par points* sous la peinture : l'aile inférieure est atteinte.]),
+  ("metal_balcon", [*Balcon* : l'eau entre par le dessus, les fers rouillent dans la dalle.]),
+)
+
+#tableau((1.1fr, 2fr, 1.9fr, 1.9fr, 0.95fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Scénario]), large: true, pas: 5pt,
+  [Points de rouille], [Peinture cloquée, taches], [Peinture usée, air humide], [Gratter : le métal est-il creusé ?], [Fer],
+  [Rouille feuilletée], [Lamelles qui se détachent, profil gonflé], [Eau durable, plâtre au contact], [Épaisseur restante, après décapage], [Fer],
+  [Fer noyé], [Plâtre, brique ou pierre fendus le long du fer], [Fer qui gonfle dans son logement], [Ouvrir au droit de la fente], [Fer, chute],
+  [Voûtain fissuré], [Fissure en clé, brique qui tombe], [Poutrelle rouillée ou qui s'écarte], [Entretoises, ailes, appuis], [Fer],
+  [Fonte fendue], [Trait net, sans déformation], [Choc, gel de l'eau dans une colonne creuse, charge de côté], [Examen de près, ressuage], [Fer : *étayer*],
+)
+#text(size: 8.5pt, fill: report-muted)[Fredet et Laurent @ref_fredet_laurent (§ 20.3 et 24.4). Sous un plancher en fer, les zones à ouvrir d'abord : cuisines, sanitaires, paliers, cave mal ventilée.]
+
+= Lire les désordres de l'ouvrage
 
 #tableau((1.35fr, 1.9fr, 2.2fr), ([Ce que l'on voit], [Cause fréquente], [À vérifier]), large: true, pas: 5.5pt,
   [Fissure verticale entre façade et mur intérieur], [Façade qui s'écarte, ou qui s'est tassée autrement que le mur], [Tirants et ancres, faux aplomb, sol et réseaux au pied],
@@ -295,7 +450,67 @@ Pour chaque sondage, écrire la question, la réponse attendue, et ce que chaque
 
 #repere([Ne pas savoir], [Écrire dans le rapport ce que l'on n'a pas vu, ce que l'on suppose à la place, et ce qui ferait rouvrir la question.])
 
-#pagebreak()
+= Pronostic : quoi, et quand
+
+Le diagnostic dit ce qui est. Le pronostic dit ce qui arrivera *si l'on ne fait rien*. La méthode est celle de l'indice de risque prévisionnel (IRP) du bureau d'études Regrain @ref_irp ; en voici l'essentiel.
+
+#etapes(
+  ([Nommer], [Relier chaque faciès à un *scénario* : un évènement redouté, écrit en une phrase.]),
+  ([Dire s'il bouge], [Mort, saisonnier, évolutif ou inconnu. Sans mesure, on écrit « inconnu » et l'on pose des jauges.]),
+  ([Estimer le délai], [Ce qui reste avant le seuil, divisé par la vitesse. Trois valeurs : pessimiste, probable, optimiste.]),
+  ([Lire la probabilité], [10 % au délai pessimiste, 50 % au probable, 90 % à l'optimiste ; une droite entre deux.]),
+  ([En tirer l'échéance], [Le premier terme où la probabilité atteint le seuil d'action.]),
+)
+
+#tableau((1fr, 2.6fr, 1fr), ([Conséquence], [Exemples], [Seuil d'action]), alignement: (left, left, right),
+  [Majeure], [Plancher, voûte, façade ou pan de bois qui tombe], [5 %],
+  [Importante], [Solive ou poutrelle perdue, mur décousu], [10 %],
+  [Modérée], [Éclat, enduit, pierre isolée], [25 %],
+)
+
+#tableau((1.2fr, 1.1fr, 3.2fr), ([Terme], [Délai], [Ce qu'on y met]),
+  [Très court], [Moins de 3 mois], [Ce qui protège les personnes : fermer, purger, étayer, couper l'eau],
+  [Court], [Moins d'un an], [Mesures, sondages, et travaux dont le seuil est atteint à 1 an],
+  [Moyen], [1 à 5 ans], [Réparations durables, une fois la cause supprimée],
+  [Long], [5 à 10 ans], [Entretien, contrôle, travaux que l'on peut regrouper],
+)
+
+#repere([Les personnes d'abord], [Le très court terme ne se calcule pas. *Une pierre qui bouge au-dessus d'un trottoir se purge aujourd'hui*, même si le calcul lui donne deux ans.], couleur: report-non)
+
+== Huit scénarios
+
+Les vitesses changent d'un bâtiment à l'autre. Ces tableaux donnent l'ordre des choses pour un désordre *actif* ; la mesure sur place les corrige.
+
+#matrice([Pierre qui se désagrège], [Modérée], 
+  ([Poudre et éclats au pied], [Écailles à chaque hiver], [Moulures et arêtes perdues], [Section du mur réduite]),
+  ([Purger ce qui bouge, protéger le passage], [Trouver l'eau et les sels ; ôter les joints au ciment], [Dessaler, remplacer les pierres perdues, rejointoyer à la chaux], [Contrôle après chaque hiver rude]))
+#matrice([Chute d'enduit, de corniche ou de pierre], [Modérée, mais des personnes dessous],
+  ([Chute possible à tout moment], [Autres éléments décollés par le gel], [Zones voisines atteintes], [Façade à refaire]),
+  ([Sonner, purger, fermer le pied], [Réparer gouttières et bandeaux], [Refixer ou refaire, à la chaux], [Sonner de nouveau tous les 5 ans]))
+#matrice([Mur qui se décout], [Importante],
+  ([Peu de changement visible], [Joints qui se vident là où l'eau passe], [Ventre, pierres déplacées], [Parement qui se sépare et tombe]),
+  ([Étayer si le ventre progresse], [Couper l'eau, sonder l'intérieur du mur], [Regarnir les joints, couler à la chaux, relier les parements], [Contrôle d'aplomb ; désherber]))
+#matrice([Façade qui s'écarte], [Importante à majeure],
+  ([Fissure à la jonction des murs], [Elle s'ouvre un peu plus chaque année], [Solives qui sortent de leur appui], [Façade qui bascule]),
+  ([Étayer si une solive a perdu son appui], [Jauges et aplomb pendant un an ; sol et réseaux], [Tirants et ancres ; reprise du sol si le tassement est prouvé], [Aplomb à 1 an, 3 ans, puis tous les 5 ans]))
+#matrice([Appui de solive ou de poutre pourri], [Importante],
+  ([Plancher souple au bord], [Le bois mou gagne tant que l'eau arrive], [Appui insuffisant : affaissement], [Plancher local perdu, autres pièces atteintes]),
+  ([Étayer, couper la fuite], [Ouvrir les appuis voisins, mesurer l'humidité], [Prothèse, sabot ou pièce jumelée ; appui ventilé], [Humidité contrôlée chaque année]))
+#matrice([Insectes dans le bois], [Importante],
+  ([Peu de changement visible], [Vermoulure fraîche chaque printemps], [Aubier perdu, section réduite], [Pièces secondaires, puis assemblages perdus]),
+  ([Étayer si le poinçon traverse], [Identifier l'insecte, mesurer le bois sain], [Traiter, renforcer ce qui est trop réduit], [Chercher la vermoulure ; garder le bois sec]))
+#matrice([Poutrelle en fer rouillée, voûtain], [Importante],
+  ([Éclats de plâtre ou de brique], [Rouille qui se feuillette], [Aile inférieure amincie, brique décousue], [Poutrelle sous la charge demandée]),
+  ([Étayer un voûtain fissuré, purger], [Couper l'eau, ventiler, mesurer l'épaisseur], [Décaper, protéger ; plats *boulonnés* si la section manque], [Retouches de peinture, nouvelle mesure]))
+#matrice([Voûte de cave ou pan de bois déformé], [Majeure],
+  ([Pierre qui descend, porte qui coince], [Forme qui change peu à peu], [Voûte aplatie, panneaux de travers], [Effondrement]),
+  ([Cintrer ou étayer ; aucune charge dessus], [Relevé de forme, repères, réseaux enterrés], [Voûte : joints et coulis à la chaux. Pan de bois : pièces pourries et écharpes remises], [Même relevé, tous les 5 ans]))
+
+#text(size: 8.5pt, fill: report-muted)[Scénarios et remèdes tirés du catalogue de la méthode @ref_irp, qui cite notamment Fredet et Laurent (chap. 21 à 27). L'ordre dans le temps est notre lecture ; aucun texte ne le fixe.]
+
+#repere([Limites], [Une probabilité tirée de trois délais estimés vaut ce que valent ces délais. Elle sert à *classer* et à fixer une date, pas à prédire.])
+
+#pagebreak(weak: true)
 = Exemple : un immeuble vers 1880
 
 Un immeuble imaginaire de trois niveaux : murs en moellon de calcaire tendre, planchers en chêne remplis de plâtras. On veut y garder des logements.
@@ -374,6 +589,36 @@ Le trumeau du rez-de-chaussée porte trois niveaux de façade, trois planchers e
 
 La charge d'usage ne pèse que #u(N-q, "kN", d: 0) sur #n(N, d: 0), soit #n(100 * N-q / N, d: 0) %. Dans un mur ancien, c'est le plus souvent le poids propre qui commande.
 
+== Pronostic et échéances
+
+Quatre désordres de l'immeuble, avec la méthode du chapitre 8. Pessimiste : l'altération va deux fois plus vite. Optimiste : deux fois moins vite.
+
+#tableau((1.35fr, 1.75fr, 1.75fr, 1.15fr), ([Désordre], [Ce qui reste], [Vitesse supposée], [Délais, ans]), large: true, alignement: (left, left, left, right),
+  [Corniche], [#pr.corniche.nombre pierres bougent à la main], [Quelques hivers], delais-txt(d-corniche),
+  [Appui d'une solive], [#n(pr.appui.sain_cm, d: 0) cm de bois sain, #n(pr.appui.minimum_cm, d: 0) au moins], [#n(pr.appui.vitesse_cm, d: 1) cm par an, bois humide], delais-txt(d-appui),
+  [Section de la solive B], [#n((x-critique - e.sondage_B.chaque_flanc) * 1000, d: 1) mm par flanc avant la contrainte admise], [#n(pr.section.vitesse_mm, d: 1) mm par an], delais-txt(d-section),
+  [Joints du trumeau], [Creusés de #n(pr.joints.creux_mm, d: 0) mm par face, #n(creux-critique * 1000, d: 0) au plus], [#n(pr.joints.vitesse_mm, d: 1) mm par an], delais-txt(d-joints),
+)
+#text(size: 8.5pt, fill: report-muted)[Mesures et vitesses imaginaires, à remplacer par celles du chantier. Appui minimal de #n(pr.appui.minimum_cm, d: 0) cm : hypothèse de l'exemple. Section : la sous-face perd deux fois plus que chaque flanc, comme au sondage. Joints : largeur de 4 cm, cas le plus défavorable. On date l'atteinte de la contrainte *admise*, pas la rupture : le résultat est prudent.]
+
+#tableau((1.5fr, 1.1fr, 0.6fr, 0.6fr, 0.65fr, 0.7fr, 1fr), ([Désordre], [Conséquence], [Seuil], [1 an], [5 ans], [10 ans], [Échéance]), alignement: (left, left, right, right, right, right, right), large: true,
+  ..cas.map(c => (c.nom, c.consequence, pc(c.seuil, d: 0), ..(1, 5, 10).map(h => { let v = (c.p)(h); if v >= c.seuil { text(weight: "bold", fill: report-non, pc(v)) } else { pc(v) } }), echeance(c))).flatten(),
+)
+
+#repere([Calcul], [Corniche à 1 an : une pierre, $10 + 40 times (1 - #n(d-corniche.at(0), d: 1)) / (#n(d-corniche.at(1), d: 0) - #n(d-corniche.at(0), d: 1)) = #n(100 * proba(d-corniche, 1), d: 0)$ %. Pour #pr.corniche.nombre pierres : $1 - (1 - #n(proba(d-corniche, 1)))^#pr.corniche.nombre$, soit #pc((cas.at(0).p)(1), d: 0).])
+
+#donnees((pc(irp-avant), [IRP à 1 an, sans travaux : modéré]), (pc(irp-apres), [IRP à 1 an, après travaux : faible]))
+#text(size: 8.5pt, fill: report-muted)[IRP : probabilité qu'au moins un scénario de conséquence importante ou majeure survienne dans l'année. Façade comprise : elle ne bouge pas, on lui garde 0,1 % par an. Après travaux : 40, 60 et 100 ans pour le bois mis au sec, 15, 30 et 50 ans pour les joints refaits @ref_irp. Faible au-dessous de 2 %, modéré jusqu'à 10 %, élevé jusqu'à 25 %.]
+
+#tableau((1.05fr, 3.2fr, 2fr), ([Terme], [Préconisation], [Pourquoi à ce terme]), large: true,
+  [Très court], [Purger les pierres de corniche, fermer le trottoir. Étayer la solive dont l'appui est pourri, couper l'eau.], [Des personnes passent dessous],
+  [Court], [Remettre la corniche en état. Ouvrir les appuis voisins. Mesurer l'humidité du bois.], [Corniche : #pc((cas.at(0).p)(1), d: 0) à 1 an, pour un seuil de 25 %],
+  [Moyen], [Réparer l'appui, puis renforcer A et B, ou accepter leur souplesse par écrit.], [Appui : #pc((cas.at(1).p)(5), d: 0) à 5 ans, pour un seuil de 10 %],
+  [Long], [Regarnir les joints du trumeau à la chaux. Contrôler le bois et les aplombs.], [Joints : #pc((cas.at(3).p)(10), d: 0) à 10 ans, pour un seuil de 10 %],
+)
+
+#decide[Rien ne presse pour le trumeau, mais l'échafaudage de la corniche le dessert : on regarnit ses joints en même temps.]
+
 = Réparer et surveiller
 
 == Principes
@@ -417,10 +662,22 @@ Tirés de la charte ICOMOS @ref_icomos_structures :
 #set text(size: 8.4pt)
 #bibliography("references.yml", style: "francais.csl", title: none, full: true)
 
+#heading(numbering: none)[Crédits des photos]
+
+#set text(size: 8pt)
+Photos recadrées et réduites. Celles sous licence Creative Commons gardent leur licence ; la licence de la note ne s'y applique pas. Textes des licences : #link("https://creativecommons.org/licenses/")[creativecommons.org/licenses]. Elles illustrent un aspect, pas l'état actuel des bâtiments montrés.
+
+#context pad(left: -retrait, { set par(leading: 0.45em, spacing: 0.6em)
+  let l = query(<photo>).enumerate().map(((i, m)) => { let c = credits.at(m.value)
+    [*#(i + 1)* #c.auteur, #c.licence#if c.page != "" [, #link(c.page)[Wikimedia Commons]].] })
+  let moitie = calc.ceil(l.len() / 2)
+  grid(columns: (1fr, 1fr), column-gutter: 0.6cm, l.slice(0, moitie).join(parbreak()), l.slice(moitie).join(parbreak()))
+})
+
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date. Première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date. Faciès d'altération par matériau avec photos, scénarios, pronostic et préconisations à quatre termes. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
-  *Olivier Turlier* : choix du sujet et de la forme, expérience de missions de diagnostic, rendue anonyme. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
+  *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, photos de l'auteur et expérience de missions de diagnostic, rendues anonymes. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 
   *Claude Opus 5.6* (Anthropic), dans Claude Code : rédaction, calculs et mise en page, à la demande de l'auteur.
 ]

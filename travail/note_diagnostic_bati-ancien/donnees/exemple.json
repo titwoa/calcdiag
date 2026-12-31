@@ -1,5 +1,5 @@
 {
- "_lisez_moi": "Immeuble de ville imaginaire, vers 1880, murs en moellon et planchers en chêne. Unités : m, kN, MPa. Chaque valeur est justifiée au chapitre 7 de la note.",
+ "_lisez_moi": "Immeuble de ville imaginaire, vers 1880, murs en moellon et planchers en chêne. Unités : m, kN, MPa. Chaque valeur est justifiée au chapitre 9 de la note.",
  "q": 1.5,
  "plancher": { "remplissage_cm": 8, "plafond": 0.2, "portee": 4.5, "entraxe": 0.4 },
  "chene": { "flexion": 11.5, "cisaillement": 1.5, "E": 10000 },
@@ -16,5 +16,13 @@
   "baie": { "largeur": 1.2, "hauteur": 1.8 },
   "poids_volumique": 18, "couverture": 1.3, "neige": 0.36,
   "mortier_rupture": 3.5, "joint_cm": 2
+ },
+ "pronostic": {
+  "corniche": { "nombre": 2, "delais": [0.5, 2, 6] },
+  "appui": { "sain_cm": 7, "minimum_cm": 5, "vitesse_cm": 0.5 },
+  "section": { "vitesse_mm": 0.5 },
+  "joints": { "creux_mm": 10, "vitesse_mm": 0.5 },
+  "fond_facade": 0.001,
+  "apres": { "bois": [40, 60, 100], "joints": [15, 30, 50] }
  }
 }

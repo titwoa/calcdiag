@@ -128,7 +128,7 @@ Les programmes, les textes et les classeurs Excel du site, ainsi que les deux no
 
 Ne sont pas couverts par cette licence :
 
-- les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos` ;
+- les **photos**, de Wikimedia Commons ou de Regrain : auteur et licence de chacune dans [web/textes/0-site.md](web/textes/0-site.md), sous `photos`, et pour la note sur les bâtiments anciens dans [credits.json](travail/note_diagnostic_bati-ancien/images/photos/credits.json) ;
 - les **polices**, chacune sous sa licence : voir [LICENCES-TIERS.md](LICENCES-TIERS.md) ;
 - les **six guides** (`travail/guides_calcul/` et leurs PDF), qui portent leurs propres mentions ;
 - les **bibliothèques** installées par `npm`, chacune sous sa licence.

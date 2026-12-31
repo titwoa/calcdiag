@@ -71,8 +71,10 @@ guides:
     pour:
       - "Bâtiment classé, inscrit ou aux abords d'un monument : qui décide, et en combien de temps."
       - "Poids et résistances de la pierre, du chêne, du fer et de la fonte, selon l'époque."
+      - "Les altérations de la pierre, du mur, du bois et du fer, en 27 photos : cause, vérification, scénario."
+      - "Ce qui arrive sans travaux et ce qu'il faut faire : moins de 3 mois, 1 an, 5 ans, 10 ans."
       - "Lire les désordres, puis choisir les seuls sondages qui changent une décision."
-      - "Un immeuble vers 1880 : trois solives et un trumeau, calculés puis triés."
+      - "Un immeuble vers 1880 : trois solives et un trumeau calculés, un pronostic chiffré."
     limites:
       - "Il ne traite ni le séisme, ni le feu. Pour un bâtiment protégé, l'avis de la DRAC passe avant."
 classeurs_titre: "Les classeurs Excel"

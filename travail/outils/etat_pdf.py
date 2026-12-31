@@ -27,7 +27,7 @@ PDF = {
     "guides": ("Guides", "livrables/guide_*.pdf", GUIDES, "publier"),
     "note_diagnostic": ("Note, normes du diagnostic", "livrables/note_normes_diagnostic-structure.pdf", [NOTE + "note_normes*.typ", NOTE + "annexe*.typ", NOTE + "report-theme.typ", NOTE + "references.yml", NOTE + "donnees/*", NOTE + "images/**/*.svg", NOTE + "images/**/*.png", *MODELES], "note-diagnostic"),
     "howto_diagnostic": ("Mode d'emploi de la note du diagnostic", "livrables/HOWTO_note-diagnostic.pdf", [NOTE + "HOWTO.typ", *MODELES], "note-diagnostic"),
-    "note_ancien": ("Note, bâtiments anciens", "livrables/note_diagnostic_bati-ancien.pdf", [ANCIEN + "note_*.typ", ANCIEN + "references.yml", ANCIEN + "donnees/*", ANCIEN + "images/*.svg", NOTE + "report-theme.typ"], "note-ancien"),
+    "note_ancien": ("Note, bâtiments anciens", "livrables/note_diagnostic_bati-ancien.pdf", [ANCIEN + "note_*.typ", ANCIEN + "references.yml", ANCIEN + "donnees/*", ANCIEN + "images/*.svg", ANCIEN + "images/photos/*", NOTE + "report-theme.typ"], "note-ancien"),
     "howto_ancien": ("Mode d'emploi, bâtiments anciens", "livrables/HOWTO_note-ancien.pdf", [ANCIEN + "HOWTO.typ", *MODELES], "note-ancien"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),
