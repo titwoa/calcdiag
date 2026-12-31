@@ -61,20 +61,33 @@ figure("poutre", 236, ("avant", "Aujourd'hui", appui(P["sain_2026_cm"], "la"), (
 
 
 def facade(mm, etat):
-    d = mm * .42; y0, y1, b = 34, 222, 46; x = 118; s = rect(0, y1, 300, 40, "url(#terre)", "none")
-    for y in (92, 156): s += rect(x + b - 2 - d * (y1 - y) / (y1 - y0), y, 200, 9, BOIS)
-    s += poly([(x, y1), (x - d, y0), (x - d + b, y0), (x + b, y1)], PIERRE) + trait(f"M{x} {y1}V{y0 - 22}", GRIS, 1.3, 'stroke-dasharray="6 4"')
-    c = [(x - d - 18, y0), (x - d - 18, y0 - 13), (x - d + 14, y0 - 13), (x - d + 14, y0)]; s += rect(x - d + 15, y0 - 13, b - 15, 13, "#E9E1D0")
-    if etat == "tombe": return s + tourne(poly(c, "#E9E1D0", ROUGE, 2.2), -38, x - d, y0, -22, 128) + fleche(x - d - 28, 48, x - d - 28, 138) + trait(f"M{x + b} {y1}l-15 -5M{x + b - 1} {y1 - 14}l-13 -4", ROUGE, 2.8) + t(x + b + 12, 212, "le pied s'ouvre", ROUGE, g=True, n=15) + cote(x - d, x, y0 + 26, "") + t(x + b - d + 14, y0 + 6, f"{fr(mm)} mm", ROUGE, g=True)
-    if etat == "repare":
-        n = rect(0, y1, 300, 40, "url(#terre)", "none") + "".join(rect(x + b - 2, y, 200, 9, BOIS) for y in (92, 156)) + poly([(x, y1), (x, y0), (x + b, y0), (x + b, y1)], PIERRE, SARC, 2.6) + rect(x - 18, y0 - 13, b + 18, 13, "#E9E1D0", SARC, 2.4)
-        n += "".join(trait(f"M{x - 7} {y - 9}v26M{x - 7} {y + 4}H{x + 118}", SARC, 3.4) for y in (92, 156)) + poly([(x, y1), (x - d, y0), (x, y0)], "none", GRIS, 1.4, 'stroke-dasharray="5 4"') + trait(f"M{x} {y0 - 13}V{y0 - 24}", GRIS, 1.3, 'stroke-dasharray="6 4"')
-        return n + t(x + 62, 84, "ancrages", SARC, g=True, n=15) + t(x + b + 8, 32, "mur remonté", SARC, g=True, n=15) + t(x + b + 8, 50, "d'aplomb", SARC, g=True, n=15) + t(12, 130, "ancien mur", GRIS, n=15)
-    return s + poly(c, "#E9E1D0", ROUGE, 2.4, 'stroke-dasharray="5 3"') + t(x + 34, 20, "2 pierres bougent", ROUGE, g=True, n=15) + cote(x - d, x, y0 + 26, "") + t(x + b - d + 14, y0 + 46, f"{mm} mm de travers", g=True, n=15)
+    """Penchement et épaisseur à la même échelle (b px pour l'épaisseur) ; la hauteur est raccourcie."""
+    y0, y1, x, b = 44, 222, 62, 56; d = mm * b / (F["epaisseur_cm"] * 10); neuf = etat == "repare"; c = SARC if neuf else ENCRE; d = 0 if neuf else d
+    s = rect(0, y1, 300, 40, "url(#terre)", "none") + "".join(rect(x + b - 2 - d * (y1 - y) / (y1 - y0), y, 200, 9, BOIS) for y in (98, 160))
+    s += poly([(x, y1), (x - d, y0), (x - d + b, y0), (x + b, y1)], PIERRE, c, 2.6 if neuf else 1.6)
+    s += trait(f"M{x} {y1}V{y0 - 30}", GRIS, 1.3, 'stroke-dasharray="6 4"')
+    pierres = poly([(x - d - 16, y0), (x - d - 16, y0 - 13), (x - d + 14, y0 - 13), (x - d + 14, y0)], "#E9E1D0", ROUGE, 2.2)
+    if neuf:
+        s += rect(x - 16, y0 - 13, b + 16, 13, "#E9E1D0", SARC, 2.4) + "".join(trait(f"M{x - 6} {y - 9}v26M{x - 6} {y + 4}H{x + 116}", SARC, 3.4) for y in (98, 160))
+        return s + t(x + b + 9, 60, "mur neuf,", SARC, g=True, n=15) + t(x + b + 9, 78, "d'aplomb", SARC, g=True, n=15) + t(x + b + 9, 140, "ancrages", SARC, g=True, n=15)
+    s += rect(x - d + 15, y0 - 13, b - 15, 13, "#E9E1D0") + t(x + b + 9, 60, f"{fr(mm)} mm", ROUGE, g=True) + t(x + b + 9, 78, "de travers", ROUGE, n=15) + fleche(x + 26, y0 + 22, x + 2, y0 + 22, ROUGE, 2)
+    if etat == "tombe": return s + tourne(pierres, -38, x - d, y0, -20, 118) + fleche(x - d - 26, 58, x - d - 26, 130) + trait(f"M{x + b} {y1}l-15 -5M{x + b - 1} {y1 - 14}l-13 -4", ROUGE, 2.8) + t(x + b + 9, 212, "le pied s'ouvre", ROUGE, g=True, n=13)
+    return s + pierres + t(8, 18, "2 pierres bougent", ROUGE, g=True, n=14)
+
+
+def redresser():
+    """Le bâtiment entier : la façade avant est tirée contre la façade arrière."""
+    y0, y1, g, dr, e = 44, 222, 34, 160, 26
+    s = rect(0, y1, 300, 40, "url(#terre)", "none") + "".join(rect(g + e - 2, y, dr - g - e + 4, 8, BOIS) for y in (98, 160)) + rect(g, y0, e, y1 - y0, PIERRE, SARC, 2.4) + rect(dr, y0, e, y1 - y0, PIERRE)
+    s += poly([(g, y1), (g - 9, y0), (g - 9 + e, y0), (g + e, y1)], "none", GRIS, 1.4, 'stroke-dasharray="5 4"')
+    for y in (90, 152): s += trait(f"M{g - 5} {y}H{dr + e + 5}", SARC, 3.6) + trait(f"M{g - 6} {y - 12}v24M{dr + e + 6} {y - 12}v24", SARC, 6) + rect(102, y - 6, 18, 12, "#fff", SARC, 2.4)
+    s += fleche(g - 8, 30, g + 26, 30, SARC, 3) + t(g + 34, 35, "on tire", SARC, g=True, n=15) + t(111, 126, "tirants", SARC, "middle", True, 15)
+    return s + t(g, 245, "avant", ENCRE, n=14) + t(dr - 6, 245, "arrière", ENCRE, n=14)
 lim = (F["epaisseur_cm"] - 2 * F["joints_vides_cm"]) / 3 * 10
-figure("facade", 250, ("avant", "Aujourd'hui", facade(F["aplomb_2026_mm"], "la"), ("La façade penche, lentement.", "Les pierres du haut bougent à la main.")),
-       ("pire", "Si l'on ne fait rien", facade(lim, "tombe"), ("Les pierres tombent les premières.", f"Le mur, lui, a de la marge jusqu'à {fr(lim)} mm.")),
-       ("apres", "Après travaux", facade(F["aplomb_2026_mm"], "repare"), ("Façade reconstruite, planchers étayés", "pendant les travaux, puis accrochés.")))
+figure("facade", 250, ("avant", "Aujourd'hui", facade(F["aplomb_2026_mm"], "la"), ("La façade penche, lentement.", "Le haut se descelle.")),
+       ("pire", "Si l'on ne fait rien", facade(lim, "tombe"), ("Les pierres tombent d'abord.", f"À {fr(lim)} mm, le mur se décolle.")),
+       ("apres", "Solution 1 : redresser", redresser(), ("Tirants d'une façade à l'autre,", "serrés peu à peu.")),
+       ("apres", "Solution 2 : reconstruire", facade(0, "repare"), ("Planchers étayés, mur remonté,", "puis accroché.")))
 
 # ---- Bâtiment récent --------------------------------------------------------------------------------------------------------
 B = E["recent"]["balcon"]; K = 3.6

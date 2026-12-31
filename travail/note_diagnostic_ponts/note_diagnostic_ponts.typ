@@ -4,7 +4,7 @@
   title: "Diagnostic des ponts",
   subtitle: "Ponts, ponceaux et buses",
   document-id: "CalcDiag-NOTE-PONTS",
-  version: "1.2",
+  version: "1.3",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -360,7 +360,9 @@ L'état se croise ensuite avec un *indice stratégique*, de 1 (ouvrage vital) à
 
 == Trois approches comparées
 
-L'ITSEOA dit *qui visite, et quand*. L'IQOA est la note que l'on donne à la visite d'évaluation. Les deux vont ensemble. La VSC est une autre façon de faire, complète elle aussi. « IQOA+ » est une fiche proposée par Regrain @ref_compendium : elle garde la note officielle, et ajoute huit champs.
+L'ITSEOA dit *qui visite, et quand*. L'IQOA est la note que l'on donne à la visite d'évaluation. Les deux vont ensemble. La VSC est une autre façon de faire, complète elle aussi. « IQOA+ » est une fiche proposée par l'auteur : elle garde la note officielle, et ajoute huit champs.
+
+#repere([Statut d'IQOA+], [*Une proposition, pas encore appliquée ni validée.* Ce n'est pas une version officielle d'IQOA : le Cerema n'y a pas participé. Origine de chaque champ, fiche vierge et essais à faire : note « Deux méthodes en projet » @ref_irp.], couleur: report-non)
 
 #tableau((1.15fr, 1.75fr, 1.75fr, 1.9fr), ([Question], [ITSEOA et IQOA], [VSC], [IQOA+]), large: true,
   [Ce que c'est], [L'instruction de l'État et sa classe], [Une méthode de gestion de parc, du Cerema], [La fiche IQOA, avec huit champs de plus],
@@ -380,6 +382,7 @@ L'ITSEOA dit *qui visite, et quand*. L'IQOA est la note que l'on donne à la vis
 
 #decide[Pas de guerre des méthodes. L'IQOA pour parler la même langue que les autres. La VSC pour ne pas oublier l'usage et l'enjeu. IQOA+ pour savoir ce que vaut la note, et ce qu'elle cache.]
 
+#pagebreak(weak: true)
 == Ce qu'ajoute IQOA+
 
 Chaque champ prend une ligne sur la fiche. Chacun répond à une question que le tableau de bord ne pouvait pas poser.
@@ -524,7 +527,7 @@ On ne mesure que ce qui change une décision. D'abord une méthode qui voit larg
 
 == Donner une date
 
-La méthode est celle de l'indice de risque prévisionnel (IRP) @ref_irp, expliquée dans la note « Calculer un pronostic » @ref_note_pronostic. Le délai est ce qui reste avant le seuil, divisé par la vitesse. On retient 10 % de probabilité au délai pessimiste, 50 % au probable, 90 % à l'optimiste.
+La méthode est celle de l'indice de risque prévisionnel (IRP), *une proposition pas encore appliquée* @ref_irp, expliquée dans la note « Calculer un pronostic » @ref_note_pronostic. Le délai est ce qui reste avant le seuil, divisé par la vitesse. On retient 10 % de probabilité au délai pessimiste, 50 % au probable, 90 % à l'optimiste.
 
 #tableau((1fr, 2.7fr, 1fr), ([Conséquence], [Exemples], [Seuil d'action]), alignement: (left, left, right),
   [Majeure], [Travée ou pile qui tombe, personne qui chute], [5 %],
@@ -756,7 +759,7 @@ La même visite, du même pont imaginaire, écrite de trois façons : c'est l'ex
 
 #heading(level: 2, numbering: none)[La fiche IQOA+]
 
-#fiche([IQOA+ · proposition de Regrain], [Classe : *#p1.classe, S* · file : *#file(p1)*], rgb("#1F5F4A"), {
+#fiche([IQOA+ · proposition, pas encore appliquée], [Classe : *#p1.classe, S* · file : *#file(p1)*], rgb("#1F5F4A"), {
   identite(([Ouvrage], [P1, pont-dalle de #e.pont.annee]), ([Visite], [#p1.vu, évaluation]), ([Enjeu #champ(5)], [écoliers, détour de 14 km]))
   grille((0.75fr, 2.2fr, 0.65fr, 1.45fr, 1.15fr, 1.35fr), ([Nom #champ(8)], [Désordre], [Classe], [Étendue #champ(1)], [Évolution #champ(3)], [Vu #champ(2)]),
     [EQ-01], [Garde-corps : poteaux qui bougent], mention-s, [3 poteaux], [évolutif], [ce jour],
@@ -770,7 +773,7 @@ La même visite, du même pont imaginaire, écrite de trois façons : c'est l'ex
     [*Points de vue* #champ(7) \ V1 : sous-face, depuis la rive gauche. V2 : pile amont, depuis la berge.],
     [*Ce qui en sort* \ ST-01 gagne un tiers de point par an : (4 − 2) ÷ 6.])
 })
-#text(size: 8.5pt, fill: report-muted)[Les numéros renvoient aux huit champs du chapitre 4. Fiche sans valeur officielle @ref_compendium.]
+#text(size: 8.5pt, fill: report-muted)[Les numéros renvoient aux huit champs du chapitre 4. Proposition, sans valeur officielle @ref_irp.]
 
 #repere([Ce qu'elle dit], [Deux choses à faire, et non une. *Aujourd'hui, une barrière devant le garde-corps. Aux basses eaux, sonder la pile*, que personne n'a revue.])
 
@@ -795,7 +798,7 @@ Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creati
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date : croquis, trois fiches remplies et écran en annexe. *1.1* du 31/12/2026 : IQOA, VSC et IQOA+ comparés, tableau de bord. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date : statut d'IQOA+ et de l'IRP. *1.2* du 31/12/2026 : croquis, trois fiches remplies et écran en annexe. *1.1* du 31/12/2026 : IQOA, VSC et IQOA+ comparés, tableau de bord. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, fiche IQOA+, méthode IRP et compendium des ouvrages d'art. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

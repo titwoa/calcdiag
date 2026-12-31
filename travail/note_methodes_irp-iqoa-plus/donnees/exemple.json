@@ -1,0 +1,11 @@
+{
+ "note": "Maison imaginaire. Les délais et les probabilités sont des hypothèses, choisies pour montrer le calcul.",
+ "voute": { "delais": [2, 8, 20] },
+ "plancher": { "p1": 0.04 },
+ "charpente": { "p1": 0.03 },
+ "pierres": { "p1": 0.32 },
+ "examines_sans_signe": 6,
+ "fond": 0.001,
+ "seuils": { "majeure": 0.05, "importante": 0.10, "moderee": 0.25 },
+ "niveaux": [0.02, 0.10, 0.25]
+}

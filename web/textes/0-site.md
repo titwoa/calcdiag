@@ -13,7 +13,7 @@ familles:
 menu_familles: "Matériaux"
 menu_voir: "Voir aussi"
 menu_avenir: "À venir"
-pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : guides « Contre-calcul des planchers »."
+pied: "Aide à la vérification : ne remplace pas la note d'un ingénieur structure. Méthodes et sources : page Méthode et guides en PDF."
 # Photos : src/images/photo-<nom>_c.webp, originaux dans src/images/img-orig/ ; auteurs et licences affichés sous l'image et au colophon
 photos_titre: "Les photos"
 photos_texte: "Elles viennent de Wikimedia Commons, ou de visites faites par Regrain, sans indication de lieu. Elles illustrent un matériau ou un geste, pas un cas calculé ici. Elles sont réduites et recadrées."
@@ -77,7 +77,7 @@ pages:
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
-documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; une note présente les normes du diagnostic, une autre les bâtiments anciens et les monuments historiques, une troisième le calcul d'un pronostic, une quatrième les ponts. Les renvois marqués PDF ouvrent le guide à la bonne page."
+documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; une note présente les normes du diagnostic, une autre les bâtiments anciens et les monuments historiques, une troisième le calcul d'un pronostic, une quatrième les ponts, une cinquième deux méthodes encore en projet. Les renvois marqués PDF ouvrent le guide à la bonne page."
 # fichier : nom du PDF, copié par « just guides-site » dans web/public/guides ; pages : pages du site dont l'encadré « Dans les guides » le cite
 documents:
   - { guide: "investigations", fichier: "guide_investigations_ouvrages-existants.pdf", titre: "Guide Investigations", texte: "Que relever, avec quel appareil, et comment lire la réponse.", pages: "ouvrage dallage plancher poutrelles poutre portance" }
@@ -90,6 +90,7 @@ documents:
   - { guide: "ancien", fichier: "note_diagnostic_bati-ancien.pdf", titre: "Note, les bâtiments anciens", texte: "Bâti ancien et monuments historiques : démarches, altérations en photos, sondages, pronostic." }
   - { guide: "pronostic", fichier: "note_pronostic_ouvrages-existants.pdf", titre: "Note, calculer un pronostic", texte: "Quatre exemples : immeuble ancien, bâtiment récent, pont, mur de soutènement. Capteurs et seuils d'alerte, méthodes comparées, tableaux de bord." }
   - { guide: "ponts", fichier: "note_diagnostic_ponts.pdf", titre: "Note, les ponts", texte: "Ponts, ponceaux et buses : désordres en photos, IQOA, VSC et IQOA+ comparées, tableau de bord, affouillement, pronostic." }
+  - { guide: "methodes", fichier: "note_methodes_irp-iqoa-plus.pdf", titre: "Note, IRP et IQOA+", texte: "Deux méthodes proposées, pas encore appliquées : d'où elles viennent, comment les refaire, ce qu'il reste à prouver." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: true

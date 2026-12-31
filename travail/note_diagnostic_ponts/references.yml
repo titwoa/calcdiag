@@ -83,14 +83,15 @@ ref_vipp_risques:
   date: 2010-04
 ref_compendium:
   type: Report
-  title: "Compendium des ouvrages d’art et fiche IQOA+, document interne"
+  title: "Compendium des ouvrages d’art, document de travail de l’auteur, non publié"
   author: "BET Regrain"
   date: 2026
 ref_irp:
-  type: Report
-  title: "L’IRP d’un ouvrage, manuel, version 1.5, document interne"
-  author: "BET Regrain"
-  date: 2026-11-01
+  type: Web
+  title: "Deux méthodes en projet : IRP et IQOA+"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_methodes_irp-iqoa-plus.pdf"
 ref_note_pronostic:
   type: Web
   title: "Calculer un pronostic"

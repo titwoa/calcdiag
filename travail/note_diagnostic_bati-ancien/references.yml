@@ -64,7 +64,8 @@ ref_lcpc_bois:
   title: "Recommandations pour l’inspection détaillée des ouvrages en bois, guide technique"
   author: "Laboratoire central des ponts et chaussées"
 ref_irp:
-  type: Report
-  title: "L’IRP d’un ouvrage, manuel, version 1.5, document interne"
-  author: "BET Regrain"
-  date: 2026-11-01
+  type: Web
+  title: "Deux méthodes en projet : IRP et IQOA+"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_methodes_irp-iqoa-plus.pdf"

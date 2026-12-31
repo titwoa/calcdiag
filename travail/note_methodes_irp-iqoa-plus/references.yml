@@ -1,0 +1,46 @@
+ref_iqoa_formation:
+  type: Web
+  title: "Formation IQOA, initiation : la méthode IQOA"
+  author: "Cerema"
+  url: "https://piles.cerema.fr/IMG/pdf/formation_iqoa_methodeiqoa_cle1f2831.pdf"
+ref_iqoa_murs:
+  type: Web
+  title: "IQOA murs, guide méthodologique"
+  author: "Sétra"
+  date: 2005-03
+  url: "https://piles.cerema.fr/IMG/pdf/guide_murs_mars05_cle25b17f.pdf"
+ref_vsc_lcpc:
+  type: Web
+  title: "VSC, méthode d’aide à la gestion de patrimoines, guide technique"
+  author: "LCPC"
+  date: 2006-08
+  url: "https://collections.univ-gustave-eiffel.fr/ouvrages/lcpc/GuideTechnique/GuideTechnique-LCPC-VSC.pdf"
+ref_vsc_principes:
+  type: Web
+  title: "Principes de la méthode VSC, visites simplifiées comparées"
+  author: "Cerema"
+  date: 2022-01-21
+  url: "https://piles.cerema.fr/IMG/pdf/cerema_principes_de_la_methode_vsc_janvier2022_cle12373c.pdf"
+ref_imgc:
+  type: Report
+  title: "Identifier et gérer les ouvrages à risques, groupe de travail 7, livret 2"
+  author: "IMGC"
+  date: 2024-11
+ref_vatanpour:
+  type: Web
+  title: "Can Public Health Risk Assessment Using Risk Matrices Be Misleading?, Int. J. Environ. Res. Public Health, vol. 12, p. 9575"
+  author: ["Vatanpour, Shabnam", "Hrudey, Steve", "Dinu, Irina"]
+  date: 2015-08-14
+  url: "https://doi.org/10.3390/ijerph120809575"
+ref_note_pronostic:
+  type: Web
+  title: "Calculer un pronostic"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_pronostic_ouvrages-existants.pdf"
+ref_note_ponts:
+  type: Web
+  title: "Diagnostic des ponts"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_diagnostic_ponts.pdf"

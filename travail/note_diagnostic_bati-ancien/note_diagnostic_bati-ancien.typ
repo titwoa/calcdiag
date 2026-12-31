@@ -4,7 +4,7 @@
   title: "Diagnostic des bâtiments anciens",
   subtitle: "Bâti ancien et monuments historiques",
   document-id: "CalcDiag-NOTE-BATI-ANCIEN",
-  version: "1.2",
+  version: "1.3",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -454,7 +454,9 @@ Pour chaque investigation autre qu'un constat visuel, évaluer la méthode envis
 
 = Pronostic : quoi, et quand
 
-Le diagnostic dit ce qui est. Le pronostic dit ce qui arrivera *si l'on ne fait rien*. La méthode est celle de l'indice de risque prévisionnel (IRP) du bureau d'études Regrain @ref_irp ; en voici l'essentiel.
+Le diagnostic dit ce qui est. Le pronostic dit ce qui arrivera *si l'on ne fait rien*. La méthode est celle de l'indice de risque prévisionnel (IRP), dont voici l'essentiel.
+
+#repere([Statut de l'IRP], [*Une proposition, pas encore appliquée ni validée.* Elle part de méthodes existantes et cherche à les améliorer. Ses seuils sont des choix de l'auteur. Tout est écrit, sources comprises, dans la note « Deux méthodes en projet » @ref_irp.], couleur: report-non)
 
 #etapes(
   ([Nommer], [Relier chaque faciès à un *scénario* : un évènement redouté, écrit en une phrase.]),
@@ -494,7 +496,7 @@ Les vitesses changent d'un bâtiment à l'autre. Ces tableaux donnent l'ordre de
   ([Étayer si le ventre progresse], [Couper l'eau, sonder l'intérieur du mur], [Regarnir les joints, couler à la chaux, relier les parements], [Contrôle d'aplomb ; désherber]))
 #matrice([Façade qui s'écarte], [Importante à majeure],
   ([Fissure à la jonction des murs], [Elle s'ouvre un peu plus chaque année], [Solives qui sortent de leur appui], [Façade qui bascule]),
-  ([Étayer si une solive a perdu son appui], [Jauges et aplomb pendant un an ; sol et réseaux], [Tirants et ancres ; reprise du sol si le tassement est prouvé], [Aplomb à 1 an, 3 ans, puis tous les 5 ans]))
+  ([Étayer si une solive a perdu son appui], [Jauges et aplomb pendant un an ; sol et réseaux], [Mur sain : le redresser par des tirants de façade à façade. Mur décousu : le reconstruire. Reprise du sol si le tassement est prouvé], [Aplomb à 1 an, 3 ans, puis tous les 5 ans]))
 #matrice([Appui de solive ou de poutre pourri], [Importante],
   ([Plancher souple au bord], [Le bois mou gagne tant que l'eau arrive], [Appui insuffisant : affaissement], [Plancher local perdu, autres pièces atteintes]),
   ([Étayer, couper la fuite], [Ouvrir les appuis voisins, mesurer l'humidité], [Prothèse, sabot ou pièce jumelée ; appui ventilé], [Humidité contrôlée chaque année]))
@@ -677,7 +679,7 @@ Photos recadrées et réduites. Celles sous licence Creative Commons gardent leu
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date : scénarios numérotés. *1.1* du 31/12/2026 : faciès d'altération par matériau avec photos, scénarios, pronostic et préconisations à quatre termes. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date : façade à remettre d'aplomb, statut de l'IRP. *1.2* du 31/12/2026 : scénarios numérotés. *1.1* du 31/12/2026 : faciès d'altération par matériau avec photos, scénarios, pronostic et préconisations à quatre termes. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, photos de l'auteur et expérience de missions de diagnostic, rendues anonymes. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

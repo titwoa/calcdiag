@@ -28,7 +28,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `calcdiag`. `ju
 
 + Ouvrir le dossier `livrables/`.
 + Double-cliquer sur `calcdiag.html` : c'est le site entier, sans connexion.
-+ Les six guides sont les PDF dont le nom commence par `guide_` : un pour les investigations, un par famille de calcul ; les quatre notes sont `note_normes_diagnostic-structure.pdf`, `note_diagnostic_bati-ancien.pdf`, `note_pronostic_ouvrages-existants.pdf` et `note_diagnostic_ponts.pdf`.
++ Les six guides sont les PDF dont le nom commence par `guide_` : un pour les investigations, un par famille de calcul ; les cinq notes sont `note_normes_diagnostic-structure.pdf`, `note_diagnostic_bati-ancien.pdf`, `note_pronostic_ouvrages-existants.pdf`, `note_diagnostic_ponts.pdf` et `note_methodes_irp-iqoa-plus.pdf`.
 + Les six classeurs Excel sont dans `livrables/classeurs/`.
 
 *Contrôle* : `just etat-pdf` dit quels PDF sont présents, et lesquels sont à refaire.

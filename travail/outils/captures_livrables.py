@@ -34,6 +34,7 @@ PAGES = {
     "note_diagnostic_bati-ancien": "aspect que prend un matériau",
     "note_pronostic_ouvrages-existants": "En haut, on croit voir la fissure",
     "note_diagnostic_ponts": "aspect que prend un désordre",
+    "note_methodes_irp-iqoa-plus": "Fiche IQOA+",
 }
 
 

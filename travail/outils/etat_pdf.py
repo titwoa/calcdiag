@@ -24,6 +24,7 @@ NOTE = "travail/note_normes_diagnostic-structure/"
 ANCIEN = "travail/note_diagnostic_bati-ancien/"
 PRONOSTIC = "travail/note_pronostic_ouvrages-existants/"
 PONTS = "travail/note_diagnostic_ponts/"
+METHODES = "travail/note_methodes_irp-iqoa-plus/"
 # clé : (nom, PDF, sources, recette) ; un motif de PDF en désigne plusieurs
 PDF = {
     "guides": ("Guides", "livrables/guide_*.pdf", GUIDES, "publier"),
@@ -35,6 +36,8 @@ PDF = {
     "howto_pronostic": ("Mode d'emploi, pronostic", "livrables/HOWTO_note-pronostic.pdf", [PRONOSTIC + "HOWTO.typ", *MODELES], "note-pronostic"),
     "note_ponts": ("Note, ponts", "livrables/note_diagnostic_ponts.pdf", [PONTS + "note_*.typ", PONTS + "references.yml", PONTS + "donnees/*", PONTS + "images/*.svg", PONTS + "images/*.png", PONTS + "images/photos/*", NOTE + "report-theme.typ"], "note-ponts"),
     "howto_ponts": ("Mode d'emploi, ponts", "livrables/HOWTO_note-ponts.pdf", [PONTS + "HOWTO.typ", *MODELES], "note-ponts"),
+    "note_methodes": ("Note, IRP et IQOA+", "livrables/note_methodes_irp-iqoa-plus.pdf", [METHODES + "note_*.typ", METHODES + "references.yml", METHODES + "donnees/*", METHODES + "images/*.svg", NOTE + "report-theme.typ"], "note-methodes"),
+    "howto_methodes": ("Mode d'emploi, IRP et IQOA+", "livrables/HOWTO_note-methodes.pdf", [METHODES + "HOWTO.typ", *MODELES], "note-methodes"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),
     "relecture": ("Dossiers de relecture", "livrables/relecture/relecture_*.pdf", ["travail/outils/relecture.py", "web/textes/*.md", "web/src/calcul/*.js"], "relecture"),

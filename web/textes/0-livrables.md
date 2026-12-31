@@ -1,7 +1,7 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et quatre notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+chapeau: "Six guides et cinq notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
 # {version} : lue dans le document par « just captures »
 mention: "{poids}, {version}"
 detail_titre: "Le détail de chaque document"
@@ -102,6 +102,14 @@ guides:
       - "Un pont-dalle de 1962 : trois désordres cotés, calculés et classés par échéance."
     limites:
       - "Il ne traite ni le séisme, ni les ponts à câbles, ni les murs de soutènement. Il ne remplace pas une inspection détaillée."
+  methodes:
+    pour:
+      - "L'IRP : la chance qu'un désordre grave arrive dans l'année. Ses formules, ses seuils, et un exemple à refaire à la main."
+      - "IQOA+ : huit champs de plus sur la fiche de visite d'un pont, et ce qui existait déjà pour chacun."
+      - "Les méthodes publiées dont elles partent, avec les liens pour les lire."
+      - "Une fiche vierge de chaque, à imprimer."
+    limites:
+      - "Ce sont des propositions : elles ne sont pas encore appliquées, et personne ne les a validées. Les essais à faire y sont décrits."
 classeurs_titre: "Les classeurs Excel"
 classeurs_texte: "Des feuilles de calcul à remplir et à garder avec votre dossier. Chacune s'ouvre sur un exemple inventé."
 telecharger: "Télécharger le classeur"
@@ -219,4 +227,4 @@ Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un secon
 
 ## Droits
 
-Les classeurs et les quatre notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.
+Les classeurs et les cinq notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.

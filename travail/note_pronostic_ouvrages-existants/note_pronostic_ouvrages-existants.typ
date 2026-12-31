@@ -4,7 +4,7 @@
   title: "Calculer un pronostic",
   subtitle: "De l'ouvrage seul au parc d'ouvrages",
   document-id: "CalcDiag-NOTE-PRONOSTIC",
-  version: "2.1",
+  version: "2.2",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -275,7 +275,9 @@ Aucune n'est à jeter. Chacune répond à une question ; peu répondent à « qu
   [Matrice gravité × probabilité], [Un produit de rangs, une couleur.], [Rapide, compris de tous.], [« Probable » n'y vaut aucun pourcentage. Deux risques très différents tombent dans la même case.],
   [IRP @ref_irp], [Une probabilité à 1, 5 et 10 ans, et une échéance par désordre.], [Se compare à ce qui arrive ensuite. Chiffre l'effet des travaux.], [Vaut ce que valent les délais estimés. Demande une vitesse.],
 )
-#source[IRP : indice de risque prévisionnel, méthode du bureau d'études Regrain. L'auteur de cette note l'a conçue ; les autres méthodes sont publiques.]
+#source[IRP : indice de risque prévisionnel, proposé par l'auteur de cette note. Les autres méthodes sont publiques.]
+
+#repere([Statut de l'IRP], [*Une proposition, pas encore appliquée ni validée.* Elle part de méthodes existantes et cherche à les améliorer. Ses seuils sont des choix de l'auteur. Tout est écrit, sources comprises, dans la note « Deux méthodes en projet » @ref_irp.], couleur: report-non)
 
 #repere([Obligation], [Pour les ouvrages de l'État, l'instruction technique demande une cote au moins tous les trois ans @ref_itseoa (p. 17). Le pronostic s'ajoute à la cote. Il ne la remplace pas.])
 
@@ -596,7 +598,7 @@ Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planch
 
 #croquis("poutre", [L'appui de la poutre, vu en coupe.])
 
-#croquis("facade", [La façade, vue en coupe. Le penchement est grossi.])
+#croquis("facade", [La façade, vue en coupe. Penchement et épaisseur du mur sont à la même échelle ; la hauteur est raccourcie.])
 
 == Le calcul
 
@@ -615,21 +617,28 @@ Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planch
 
 #pronostic(cas-ancien)
 #donnees((pc(irp-ancien), [IRP, #irp-nom(irp-ancien)]), (pc(irp-ancien2), [après réparation de la poutre, #irp-nom(irp-ancien2)]))
-#source[IRP : poutre, façade, et #pc(e.fond) pour les fondations, examinées sans signe. Poutre réparée : #an.apres.poutre.map(str).join(" / ") ans, hypothèse. Le gain de la façade reconstruite n'est pas compté : le risque après travaux sera plus faible encore.]
+#source[IRP : poutre, façade, et #pc(e.fond) pour les fondations, examinées sans signe. Poutre réparée : #an.apres.poutre.map(str).join(" / ") ans, hypothèse. Le gain de la façade remise d'aplomb n'est pas compté : le risque après travaux sera plus faible encore.]
 
 #tableau((0.9fr, 3.4fr, 2.1fr), ([Terme], [Préconisation], [Pourquoi]), large: true,
   [Très court], [Barrer le trottoir sous la corniche. Arrêter la fuite.], [Des gens passent. L'eau est la cause],
   [Court], [Resceller ou déposer les deux pierres.], [#pc((cas-ancien.at(0).p)(1), d: 0) à 1 an, seuil #pc(s.moderee, d: 0)],
   [Moyen], [Étayer les planchers, couper le bois pourri, refaire l'appui. Sonder les poutres voisines.], [#pc((cas-ancien.at(1).p)(5), d: 0) à 5 ans, seuil #pc(s.importante, d: 0)],
-  [Moyen, même chantier], [*Reconstruire la façade penchée* : la déposer, la remonter d'aplomb, y accrocher les planchers. D'ici là, mesurer l'aplomb tous les six mois.], [Le dévers ne se rattrape pas. Les planchers sont déjà étayés, et l'appui neuf se fait dans un mur neuf],
+  [Moyen, même chantier], [*Remettre la façade d'aplomb* : la redresser par des tirants de façade à façade, ou la reconstruire. D'ici là, mesurer l'aplomb tous les six mois.], [Les planchers sont déjà étayés : un seul chantier suffit],
 )
 
 #repere([Ce qui trompe], [La façade penchée inquiète tout le monde ; elle avance d'un demi-millimètre par an. La poutre, cachée par un plafond, passe avant elle. Attention : *cette poutre retient aussi la façade.* Si son appui cède, la vitesse de la façade ne vaut plus rien. On refait alors le calcul.])
 
-#repere([Le calcul ne décide pas seul], [La façade n'a que #pc((cas-ancien.at(2).p)(10)) de risque à 10 ans, sous le seuil. *On la reconstruit quand même.* Des tirants arrêtent le mouvement, ils ne redressent pas le mur : il resterait penché au-dessus de la rue. Le pronostic dit seulement qu'on a le temps de préparer ce chantier.])
+#repere([Le calcul ne décide pas seul], [La façade n'a que #pc((cas-ancien.at(2).p)(10)) de risque à 10 ans, sous le seuil. *On la remet d'aplomb quand même* : on ne laisse pas un mur penché au-dessus de la rue. Le pronostic dit seulement qu'on a le temps de préparer ce chantier.])
 
-#repere([À dire au propriétaire], [« Deux pierres peuvent tomber cet hiver : on barre le trottoir aujourd'hui. La poutre sous la salle de bains a plus d'une chance sur trois de perdre son appui avant #(2026 + 5) : prévoyez les travaux d'ici là. La façade penche lentement, mais elle ne se redressera pas : on la reconstruit dans le même chantier. »])
+#tableau((1fr, 2.4fr, 2.4fr), ([Solution], [Quand la choisir], [Ce qu'il faut vérifier]), large: true,
+  [1. Redresser], [Le mur est sain : pierres liées, mortier qui tient, parements solidaires], [La façade arrière peut supporter la traction. La façade avant est libre de bouger : murs de refend et planchers désolidarisés, étayés. Les plaques ne poinçonnent pas le mur],
+  [2. Reconstruire], [Le mur est décousu : joints vides en profondeur, ventre, parements séparés. Il ne se redresserait pas d'un bloc], [Les planchers tiennent sur leurs étais. La fondation est bonne pour le mur neuf],
+)
+#source[Ici, les joints sont vides sur #fa.joints_vides_cm cm de chaque côté : un sondage dans l'épaisseur décide. Les tirants se serrent par étapes, en mesurant l'aplomb à chacune. L'effort et les ancrages se calculent.]
 
+#repere([À dire au propriétaire], [« Deux pierres peuvent tomber cet hiver : on barre le trottoir aujourd'hui. La poutre sous la salle de bains a plus d'une chance sur trois de perdre son appui avant #(2026 + 5) : prévoyez les travaux d'ici là. La façade penche lentement, mais elle ne se redressera pas seule : dans le même chantier, on la tire d'aplomb avec des tirants, ou on la reconstruit si le mur est trop abîmé. »])
+
+#pagebreak(weak: true)
 = Exemple : un bâtiment récent <c-recent>
 
 Des logements de #re.annee, en béton armé, avec balcons et parking en sous-sol. En hiver, les voitures y apportent le sel de la route.
@@ -1127,7 +1136,7 @@ Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creati
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*2.1* du 31/12/2026 : plusieurs capteurs, seuils appris, conduites à tenir ; croquis avant / après ; tableaux de bord d'un parc et d'un ouvrage, en annexe. *2.0* du 31/12/2026 : chapitre pour débuter, quatre exemples complets par type d'ouvrage, note de qualité des données, coût d'attendre. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*2.2* du 31/12/2026 : façade redressée ou reconstruite, statut de l'IRP. *2.1* du 31/12/2026 : plusieurs capteurs, seuils appris, conduites à tenir ; croquis avant / après ; tableaux de bord d'un parc et d'un ouvrage, en annexe. *2.0* du 31/12/2026 : chapitre pour débuter, quatre exemples complets par type d'ouvrage, note de qualité des données, coût d'attendre. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, essais de tableaux de bord et de capteurs. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 
