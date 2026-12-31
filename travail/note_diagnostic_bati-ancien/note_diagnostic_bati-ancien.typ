@@ -4,7 +4,7 @@
   title: "Diagnostic des bâtiments anciens",
   subtitle: "Bâti ancien et monuments historiques",
   document-id: "CalcDiag-NOTE-BATI-ANCIEN",
-  version: "1.1",
+  version: "1.2",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -104,8 +104,10 @@
   })))))
 
 // Un scénario sur quatre termes : ce qui arrive sans travaux, ce qu'il faut faire
-#let matrice(titre, consequence, evolution, action) = block(above: 1.3em, below: 1.5em, width: 100%, breakable: false, pad(left: -retrait, {
-  block(below: 0.5em, [#text(size: 11pt, weight: "bold", fill: report-navy, titre) #h(0.4em) #text(size: 8.8pt, fill: report-muted)[Conséquence : #lower(consequence)]])
+#let _scenario = counter("scenario")
+#let matrice(titre, consequence, evolution, action) = block(above: 1.6em, below: 1.8em, width: 100%, breakable: false, pad(left: -retrait, {
+  _scenario.step()
+  block(below: 0.6em, [#box(fill: report-accent, radius: 2pt, inset: (x: 5pt), outset: (y: 3pt), text(size: 9.5pt, weight: "bold", fill: white, context _scenario.display())) #h(0.3em) #text(size: 10pt, weight: "bold", fill: report-accent, titre) #h(0.4em) #text(size: 8.8pt, fill: report-muted)[Conséquence : #lower(consequence)]])
   set text(size: 8.8pt); set par(leading: 0.5em)
   table(columns: (1.9cm, 1fr, 1fr, 1fr, 1fr), inset: (x: 5pt, y: 5pt), align: left + top,
     fill: (x, y) => if y == 2 and x > 0 { report-pale },
@@ -675,7 +677,7 @@ Photos recadrées et réduites. Celles sous licence Creative Commons gardent leu
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date. Faciès d'altération par matériau avec photos, scénarios, pronostic et préconisations à quatre termes. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date : scénarios numérotés. *1.1* du 31/12/2026 : faciès d'altération par matériau avec photos, scénarios, pronostic et préconisations à quatre termes. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, photos de l'auteur et expérience de missions de diagnostic, rendues anonymes. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

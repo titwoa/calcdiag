@@ -92,7 +92,8 @@ guides:
     pour:
       - "Le point faible de chaque famille : voûte, dalle, poutres précontraintes, acier, buse."
       - "Reconnaître les désordres en 27 photos : cause, vérification, classe IQOA."
-      - "Ce que la cote IQOA ne dit pas : étendue, vitesse, parties non vues."
+      - "IQOA, VSC et IQOA+ comparées, question par question, et ce que chacune fait gagner."
+      - "De la fiche de visite au tableau de bord : huit ponts rangés en quatre files d'action."
       - "Calculer l'affouillement d'une pile, et dire si sa semelle tient encore."
       - "Limiter, fermer ou étayer, puis dater les travaux : moins de 3 mois, 1 an, 5 ans, 10 ans."
       - "Un pont-dalle de 1962 : trois désordres cotés, calculés et classés par échéance."

@@ -8,9 +8,9 @@
   societe:     "CalcDiag",
   slogan:      "HOWTO",
   auteur:      "OLT",
-  version:     "1.0",
+  version:     "1.1",
   version-date: "31/12/2026",
-  version-description: "première édition",
+  version-description: "changer un pont du tableau de bord",
   logo:        "../logo/logo_calcdiag.svg",
   tdm-profondeur: 1,
   doc,
@@ -42,6 +42,17 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_d
 
 *Contrôle* : avec 2,2 m/s, la compilation s'arrête sur « la stabilité de la pile a changé, relire le chapitre 9 ». Corriger alors les phrases du chapitre, puis la ligne `#assert` en tête du fichier `.typ`.
 
+= Changer un pont du tableau de bord
+
+*Objectif* : par exemple, voir ce que devient la buse P4 si elle est visitée en 2026.
+
+*Résultat attendu* : `note_diagnostic_ponts.pdf`, avec les quatre files du chapitre 4 recalculées.
+
++ Ouvrir `donnees/exemple.json`. Dans `tableau_de_bord`, ligne `P4`, écrire `"vu": 2026`.
++ Lancer `just rapport`.
+
+*Contrôle* : la compilation s'arrête sur « tableau de bord : une file a changé, relire le chapitre 4 ». P4 passe de « Aller voir » à « Suivre ». Corriger les phrases du chapitre, puis la ligne `#assert` en tête du fichier `.typ`.
+
 = Ajouter une photo
 
 *Objectif* : par exemple, montrer une fissure en clé de voûte au chapitre 3.
@@ -56,6 +67,6 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_d
 *Contrôle* : la photo porte le numéro 4, et la ligne 4 des crédits donne son auteur.
 
 #metadata((
-  titre: "Mode d'emploi de la note « Diagnostic des ponts »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2026 Olivier Turlier, sous licence EUPL 1.2", version: "1.0",
+  titre: "Mode d'emploi de la note « Diagnostic des ponts »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2026 Olivier Turlier, sous licence EUPL 1.2", version: "1.1",
   sujet: "Lire la note, changer l'exemple, ajouter une photo.", mots_cles: ("mode d'emploi", "pont", "Typst"),
 )) <pdfmeta>

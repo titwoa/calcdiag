@@ -7,5 +7,18 @@
  "crue_retour": 50,
  "dalle": { "diametre_mm": 20, "mesure_mm": 19.6, "taux_travail": 0.85, "perte_mm_an": 0.1 },
  "garde_corps": { "delais": [1, 3, 8] },
- "apres": { "crue_retour": 500, "dalle": [15, 30, 50], "garde_corps": [15, 30, 50] }
+ "apres": { "crue_retour": 500, "dalle": [15, 30, 50], "garde_corps": [15, 30, 50] },
+ "tableau_de_bord": {
+  "annee": 2026, "delai_visite": 3,
+  "ponts": [
+   {"id": "P1", "nom": "Pont-dalle de 1962", "classe": "2E", "s": true, "part": 4, "evolution": "évolutif", "vu": 2026, "iem": 2, "ieu": 1, "is": 2, "cache": null, "raison": "garde-corps descellé"},
+   {"id": "P2", "nom": "Voûte en pierre", "classe": "3", "s": false, "part": 1, "evolution": "stable", "vu": 2026, "iem": 3, "ieu": 4, "is": 4, "cache": null, "raison": "une pierre fendue, immobile"},
+   {"id": "P3", "nom": "Poutres précontraintes, 1958", "classe": "2", "s": false, "part": 0, "evolution": "inconnue", "vu": 2026, "iem": 4, "ieu": 4, "is": 1, "cache": "câbles", "raison": "câbles jamais vus"},
+   {"id": "P4", "nom": "Buse métallique", "classe": "2E", "s": false, "part": 10, "evolution": "inconnue", "vu": 2017, "iem": 3, "ieu": 4, "is": 3, "cache": null, "raison": "note recopiée depuis 2017"},
+   {"id": "P5", "nom": "Cadre en béton", "classe": "1", "s": false, "part": 0, "evolution": "stable", "vu": 2025, "iem": 4, "ieu": 4, "is": 2, "cache": null, "raison": "rien à signaler"},
+   {"id": "P6", "nom": "Pont mixte", "classe": "3U", "s": false, "part": 2, "evolution": "évolutif", "vu": 2026, "iem": 2, "ieu": 3, "is": 1, "cache": null, "raison": "soudure fissurée"},
+   {"id": "P7", "nom": "Voûte à trois arches", "classe": "3", "s": false, "part": 35, "evolution": "évolutif", "vu": 2026, "iem": 2, "ieu": 3, "is": 2, "cache": null, "raison": "joints vidés, un tiers du pont"},
+   {"id": "P8", "nom": "Pont-dalle de 1975", "classe": "2", "s": false, "part": 3, "evolution": "stable", "vu": 2019, "iem": 4, "ieu": 3, "is": 3, "cache": null, "raison": "note de 2019"}
+  ]
+ }
 }

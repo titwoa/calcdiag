@@ -4,7 +4,7 @@
   title: "Diagnostic des ponts",
   subtitle: "Ponts, ponceaux et buses",
   document-id: "CalcDiag-NOTE-PONTS",
-  version: "1.0",
+  version: "1.1",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -15,7 +15,7 @@
 )
 #metadata((
   titre: meta.title, auteur: meta.author, editeur: meta.editor, droits: meta.copyright, version: meta.version,
-  sujet: meta.subtitle + ". Surveillance, désordres, cotation IQOA et IQOA+, affouillement, pronostic, et un exemple calculé. " + meta.document-id + ", " + lower(meta.status) + ".",
+  sujet: meta.subtitle + ". Surveillance, désordres, cotation IQOA, VSC et IQOA+ comparées, tableau de bord, affouillement, pronostic, et un exemple calculé. " + meta.document-id + ", " + lower(meta.status) + ".",
   mots_cles: ("diagnostic structurel", "pont", "ouvrage d'art", "ITSEOA", "IQOA", "affouillement", "pont-dalle", "maçonnerie", "précontrainte", "buse métallique", "pronostic"),
 )) <pdfmeta>
 #let meta-date = meta.issue-date.display("[day].[month].[year]")
@@ -81,9 +81,22 @@
     [#text(weight: "bold", fill: report-accent, context _numero.display()) #legende]
   })))))
 
+// ---- Tableau de bord : huit ponts imaginaires (donnees/exemple.json), lus par trois approches ----------------------------------
+#let bord = e.tableau_de_bord
+#let ie(p) = calc.min(p.iem, p.ieu)
+#let ans-vue(p) = bord.annee - p.vu
+#let file(p) = if p.s or p.classe == "3U" { "Agir" } else if ans-vue(p) > bord.delai_visite or p.cache != none { "Aller voir" } else if p.evolution in ("évolutif", "en aggravation") and p.classe in ("2E", "3") { "Programmer" } else { "Suivre" }
+#let files = ("Agir", "Aller voir", "Programmer", "Suivre")
+#let rang-iqoa(p) = ("3U", "3", "2E", "2", "1").position(c => c == p.classe) + 1
+#let rang-vsc(p) = if ie(p) == 1 { 1 } else if ie(p) * p.is <= 4 { 2 } else if ie(p) * p.is <= 8 { 3 } else { 4 }
+#assert(files.map(f => bord.ponts.filter(p => file(p) == f).map(p => p.id)) == (("P1", "P6"), ("P3", "P4", "P8"), ("P7",), ("P2", "P5")), message: "tableau de bord : une file a changé, relire le chapitre 4")
+#assert(bord.ponts.map(rang-vsc) == (1, 4, 2, 4, 3, 2, 2, 4), message: "tableau de bord : une priorité VSC a changé, relire le chapitre 4")
+
 // Un scénario sur quatre termes : ce qui arrive sans travaux, ce qu'il faut faire
-#let matrice(titre, consequence, evolution, action) = block(above: 1.3em, below: 1.5em, width: 100%, breakable: false, pad(left: -retrait, {
-  block(below: 0.5em, [#text(size: 11pt, weight: "bold", fill: report-navy, titre) #h(0.4em) #text(size: 8.8pt, fill: report-muted)[Conséquence : #lower(consequence)]])
+#let _scenario = counter("scenario")
+#let matrice(titre, consequence, evolution, action) = block(above: 1.6em, below: 1.8em, width: 100%, breakable: false, pad(left: -retrait, {
+  _scenario.step()
+  block(below: 0.6em, [#box(fill: report-accent, radius: 2pt, inset: (x: 5pt), outset: (y: 3pt), text(size: 9.5pt, weight: "bold", fill: white, context _scenario.display())) #h(0.3em) #text(size: 10pt, weight: "bold", fill: report-accent, titre) #h(0.4em) #text(size: 8.8pt, fill: report-muted)[Conséquence : #lower(consequence)]])
   set text(size: 8.8pt); set par(leading: 0.5em)
   table(columns: (1.9cm, 1fr, 1fr, 1fr, 1fr), inset: (x: 5pt, y: 5pt), align: left + top,
     fill: (x, y) => if y == 2 and x > 0 { report-pale },
@@ -322,20 +335,97 @@ Un *faciès* est l'aspect que prend un désordre. Il oriente vers une cause ; il
 )
 #text(size: 8.5pt, fill: report-muted)[Classification IQOA, 1996 @ref_iqoa_1996, résumée. Seuls les défauts de structure donnent 3 ou 3U ; les appareils d'appui et le sol de fondation en font partie. En principe, la note de l'ouvrage est la plus défavorable de ses parties.]
 
-== Ce que la classe ne dit pas
+== VSC
 
-La classe sert à compter et à comparer un parc. Elle ne suffit pas à décider pour un pont. « IQOA+ » est une fiche proposée par Regrain : elle garde la cote officielle et ajoute ce qui manque @ref_compendium.
+Les visites simplifiées comparées du Cerema @ref_vsc notent deux choses à part : la *structure* et l'*usage*. L'indice d'état est le plus mauvais des deux.
 
-#tableau((1.3fr, 2.4fr, 2.4fr), ([Question], [IQOA], [IQOA+ ajoute]),
-  [Quelle étendue ?], [Un mot : localisé, étendu, généralisé], [La part de la surface atteinte, en %],
-  [À quelle vitesse ?], [Rien, sauf la lettre E], [Deux mesures datées, et leur écart],
-  [Vu par qui, quand ?], [Une date de visite], [Pour chaque constat : observé ce jour, ou *reconduit* de telle visite],
-  [Quoi de caché ?], [Rarement écrit], [Les parties non vues, et la date où elles le seront],
-  [Quel mécanisme ?], [Rien], [Les aspects à risque, comme un maillage régulier : gonflement interne ?],
-  [Quel enjeu ?], [Rien], [Trafic, détour, réseaux portés],
+#tableau((0.6fr, 2.5fr, 2.5fr, 1.7fr), ([Indice], [Structure], [Usage], [Action]),
+  [*1*], [Désordre grave, ruine immédiate possible], [Danger immédiat pour les usagers], [Mettre en sécurité],
+  [*2*], [Désordre grave, sans ruine immédiate], [Exploitation difficile], [Réparer],
+  [*3*], [Matériaux dégradés, sans gravité], [Inconfort], [Entretien spécialisé],
+  [*4*], [Bon état], [Bon état], [Entretien courant],
+)
+#text(size: 8.5pt, fill: report-muted)[Fiche n° 1, p. 11 à 16, résumée. Attention au sens : ici, 1 est le pire. En IQOA, 1 est le meilleur.]
+
+L'état se croise ensuite avec un *indice stratégique*, de 1 (ouvrage vital) à 4, fixé par le gestionnaire. Une seule règle est imposée : un ouvrage d'indice d'état 1 est prioritaire, même s'il compte peu.
+
+== Trois approches comparées
+
+L'ITSEOA dit *qui visite, et quand*. L'IQOA est la note que l'on donne à la visite d'évaluation. Les deux vont ensemble. La VSC est une autre façon de faire, complète elle aussi. « IQOA+ » est une fiche proposée par Regrain @ref_compendium : elle garde la note officielle, et ajoute huit champs.
+
+#tableau((1.15fr, 1.75fr, 1.75fr, 1.9fr), ([Question], [ITSEOA et IQOA], [VSC], [IQOA+]), large: true,
+  [Ce que c'est], [L'instruction de l'État et sa classe], [Une méthode de gestion de parc, du Cerema], [La fiche IQOA, avec huit champs de plus],
+  [Pour qui], [Obligatoire pour l'État, reprise par des collectivités], [Tout propriétaire ; aussi quais, digues, bâtiments], [Qui cote déjà en IQOA. *Proposition, sans valeur officielle*],
+  [Rythme], [Évaluation tous les 3 ans], [Tous les 3 à 5 ans], [Celui de l'IQOA],
+  [La note], [1, 2, 2E, 3, 3U], [État de 1 à 4, le pire des deux indices], [Celle de l'IQOA, inchangée],
+  [Danger pour l'usager], [Mention S, à côté de la classe], [*Dans l'indice d'usage*], [Mention S, avec le désordre qui la cause],
+  [Enjeu du pont], [Hors de la classe], [*Indice stratégique*], [Trafic, détour, secours],
+  [Étendue], [Des mots : localisé, étendu], [Pas de relevé complet], [*Une part, en %*],
+  [Vitesse], [E et U disent l'urgence, pas la vitesse], [En comparant les visites], [*Stable, évolutif, en aggravation, inconnue*],
+  [Ce qu'on n'a pas vu], [Remarque libre], [Pas de champ dans la fiche n° 1], [*Partie, raison, date de retour*],
+  [Une note recopiée], [Ne se voit pas], [Ne se voit pas], [*Se voit : « reconduit », avec la date*],
+  [Pour décider], [Classe par classe], [*État croisé avec enjeu*], [Files d'action, puis pronostic daté],
+  [Son prix], [Visite d'évaluation], [Visite rapide, visiteur formé], [Saisie plus longue ; l'ancien procès-verbal en main],
+)
+#text(size: 8.5pt, fill: report-muted)[Notre lecture des textes @ref_itseoa_0 @ref_iqoa_1996 @ref_vsc. En gras : l'approche qui répond le mieux à la question.]
+
+#decide[Pas de guerre des méthodes. L'IQOA pour parler la même langue que les autres. La VSC pour ne pas oublier l'usage et l'enjeu. IQOA+ pour savoir ce que vaut la note, et ce qu'elle cache.]
+
+== Ce qu'ajoute IQOA+
+
+Chaque champ prend une ligne sur la fiche. Chacun répond à une question que le tableau de bord ne pouvait pas poser.
+
+#tableau((1.25fr, 2.35fr, 2.6fr), ([Champ], [Ce qu'on écrit], [Ce que le tableau de bord en fait]), large: true,
+  [1. Étendue], [« Moins de 1 % du tablier »], [Sépare un éclat isolé d'un tablier entier, tous deux en 3],
+  [2. Vu ou reconduit], [Observé ce jour, ou recopié de telle visite], [Compte les notes trop vieilles pour être crues],
+  [3. Évolution], [Stable, évolutif, en aggravation, inconnue], [Fait passer ce qui bouge avant ce qui est ancien],
+  [4. Aspects suspects], [Maillage régulier : gonflement interne ?], [Lance une analyse avant que la classe ne tombe],
+  [5. Enjeu], [Trafic, détour, école, secours. *Une seule fois*], [Trie à état égal],
+  [6. Non-vu], [Quoi, pourquoi, et quand on y retourne], [Remplit le programme des visites],
+  [7. Points de vue], [Même photo, du même endroit], [Montre deux dates côte à côte],
+  [8. Un nom par désordre], [« ST-02 », pour toujours], [Suit un désordre, et donne sa *vitesse*],
 )
 
 #repere([Reconduit], [Une cote recopiée d'une visite à l'autre finit par passer pour une observation. *Écrire « non revu depuis » coûte une ligne* et change la lecture du rapport.])
+
+== De la fiche au tableau de bord
+
+Le tableau de bord ne note rien. Il lit les fiches, et range les ponts en quatre files. Une règle simple décide, toujours dans cet ordre :
+
+#etapes(
+  ([Agir], [Mention S, ou classe 3U. Aujourd'hui, sans calcul.]),
+  ([Aller voir], [Note de plus de #bord.delai_visite ans, ou partie vitale jamais vue. On ne programme pas sur une note que l'on ne croit pas.]),
+  ([Programmer], [Classe 2E ou 3, et le désordre avance. Le pronostic du chapitre 8 donne la date.]),
+  ([Suivre], [Tout le reste, y compris un 3 petit et immobile.]),
+)
+
+#let teinte-file = (report-non, rgb("#C98500"), report-accent, report-muted)
+#block(above: 1.4em, below: 1.2em, breakable: false, width: 100%, pad(left: -retrait, grid(columns: (1fr,) * 4, column-gutter: 0.3cm,
+  ..files.zip(teinte-file).map(((f, c)) => { let l = bord.ponts.filter(p => file(p) == f)
+    block(width: 100%, height: 4.1cm, stroke: 0.6pt + report-line, radius: 3pt, clip: true, {
+      block(width: 100%, fill: c, inset: (x: 7pt, y: 6pt), below: 0.6em, text(fill: white, weight: "bold")[#f #h(1fr) #l.len()])
+      set text(size: 8.4pt); set par(leading: 0.45em)
+      for p in l { block(inset: (x: 7pt), above: 0.55em, below: 0.55em)[*#p.id, #p.nom* \ #text(fill: report-muted)[#p.classe#if p.s [ S] · #p.raison]] }
+    }) }))))
+#text(size: 8.5pt, fill: report-muted)[Huit ponts imaginaires, au 31/12/#bord.annee. P1 est le pont du chapitre 9. Files calculées par la règle ci-dessus.]
+
+== Les mêmes ponts, trois listes
+
+#tableau((0.45fr, 1.75fr, 0.8fr, 0.8fr, 0.75fr, 1fr, 0.75fr, 0.75fr, 1.1fr), ([], [Pont], [Classe], [Étendue], [Vu en], [Évolution], [IQOA], [VSC], [IQOA+]), large: true, alignement: (left, left, left, right, right, left, right, right, left),
+  ..bord.ponts.map(p => (p.id, p.nom, [#p.classe#if p.s [ S]], [#if p.part == 0 [–] else [#p.part %]], if ans-vue(p) > bord.delai_visite { text(weight: "bold", fill: report-non)[#p.vu] } else { [#p.vu] }, p.evolution, [#rang-iqoa(p)], [#rang-vsc(p)], file(p))).flatten(),
+)
+#text(size: 8.5pt, fill: report-muted)[IQOA : rang de la classe, 1 pour 3U. VSC : état 1 d'abord, puis état × indice stratégique, 4 au plus en priorité 2, 8 au plus en priorité 3. Ce croisement est notre choix : la méthode le laisse au gestionnaire. Indices dans `donnees/exemple.json`.]
+
+#repere([Ce qu'on voit], [
+  - *P1* : 2E, donc au milieu de la liste IQOA. La VSC et IQOA+ le mettent en tête, à cause du garde-corps.
+  - *P2* : 3, donc deuxième. Mais 1 % de la surface, et rien ne bouge : il attend.
+  - *P3* : 2, donc en bas de la liste IQOA. Ses câbles n'ont jamais été vus. La VSC le remonte, parce qu'il compte beaucoup. *Seul le champ « non-vu » dit quoi aller voir.*
+  - *P4* : 2E depuis #bord.ponts.at(3).vu, recopié à chaque visite. La note n'est pas fausse : elle est périmée.
+])
+
+#repere([À compter chaque mois], [Ponts en « Agir » sans mesure prise ; notes de plus de #bord.delai_visite ans ; non-vus dont la date est passée ; désordres d'évolution inconnue. *Chaque nombre ouvre sa liste de ponts.* Le tri d'un grand parc et la vérification des pronostics sont dans la note « Calculer un pronostic » @ref_note_pronostic (chapitres 11 et 12).])
+
+#repere([Limites], [Une fiche plus riche n'aide que si elle est remplie. L'étendue et l'évolution s'estiment à l'œil : deux visiteurs peuvent différer. IQOA+ n'a pas encore été essayé en vrai sur un parc entier, et ne remplace pas la note officielle.])
 
 = Remonter à la cause
 
@@ -596,7 +686,7 @@ Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creati
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date : première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date : IQOA, VSC et IQOA+ comparés, tableau de bord. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, fiche IQOA+, méthode IRP et compendium des ouvrages d'art. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

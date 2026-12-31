@@ -93,3 +93,8 @@ ref_note_pronostic:
   author: "Olivier Turlier"
   date: 2026-12-31
   url: "https://regrain.fr/calcdiag/guides/note_pronostic_ouvrages-existants.pdf"
+ref_vsc:
+  type: Report
+  title: "Méthode VSC, visites simplifiées comparées, fiche n° 1"
+  author: "Cerema"
+  date: 2025-12
