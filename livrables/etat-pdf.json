@@ -1,11 +1,13 @@
 {
  "guide1": "af57cdbf98a15c9f",
  "guide2": "af57cdbf98a15c9f",
- "guides": "f47483db5ff64a11",
- "howto": "d8f09995bddfc72a",
+ "guides": "24ac36c100a8cf86",
+ "howto": "6dd216e834740571",
+ "howto_ancien": "c8cf634dde6fbf53",
  "howto_diagnostic": "8df38d728a18d361",
  "note": "b758e247a5b617f4",
+ "note_ancien": "828e1a2a3a9bc5fd",
  "note_diagnostic": "5ccab987dd916000",
- "notes": "7af5a66674763b04",
- "relecture": "810ade85b774b3bf"
+ "notes": "74dbbfb0cc08638e",
+ "relecture": "94760f99716e8e58"
 }

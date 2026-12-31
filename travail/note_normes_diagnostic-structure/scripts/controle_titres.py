@@ -1,10 +1,11 @@
 """Contrôle : sous chaque titre du PDF, il reste de quoi écrire au moins N lignes, et quelque chose suit bien le titre sur la page."""
 import re
 import sys
+from pathlib import Path
 
 import pymupdf
 
-theme = open("report-theme.typ", encoding="utf-8").read()
+theme = (Path(__file__).parents[1] / "report-theme.typ").read_text(encoding="utf-8")
 N = int(re.search(r"lignes-sous-titre = (\d+)", theme)[1])
 doc, fautes, titres = pymupdf.open(sys.argv[1]), [], 0
 for niveau, titre, page, d in doc.get_toc(simple=False):

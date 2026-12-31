@@ -1,10 +1,10 @@
 set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
-# CalcDiag : site de calcul, six guides et une note en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
+# CalcDiag : site de calcul, six guides et deux notes en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
 # Guides : nom, fichier, couverture, version et parties sont dans travail/guides_calcul/donnees/guides.json. Clés : investigations, sol, beton, maconnerie, bois, metal
 sources  := "travail/guides_calcul"
 liste    := "travail/guides_calcul/donnees/guides.json"
-note     := "note_normes_diagnostic-structure.pdf"
+notes    := "note_normes_diagnostic-structure.pdf,note_diagnostic_bati-ancien.pdf"
 images   := "travail/guides_calcul/images"
 racine   := "travail"                         # --root de Typst (les guides importent travail/assets)
 polices  := "travail/assets/fonts"
@@ -37,7 +37,7 @@ web-dev: controle-web guides-site
 
 # Tous les PDF, puis leur état : présent, à jour, nombre de pages (environ 5 min)
 [group("1. Chaque jour")]
-pdf: publier note-diagnostic dossier relecture web-notes howto etat-pdf
+pdf: publier note-diagnostic note-ancien dossier relecture web-notes howto etat-pdf
 
 # Tous les contrôles rapides : second programme, cas de référence, accord du site et des guides (environ 2 min)
 [group("1. Chaque jour")]
@@ -74,6 +74,13 @@ note-diagnostic:
     just --justfile travail/note_normes_diagnostic-structure/justfile --working-directory travail/note_normes_diagnostic-structure calculs rapport howto
     Copy-Item travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.pdf livrables/note_normes_diagnostic-structure.pdf; Copy-Item travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.pdf web/public/guides/note_normes_diagnostic-structure.pdf; Copy-Item travail/note_normes_diagnostic-structure/HOWTO.pdf livrables/HOWTO_note-diagnostic.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_diagnostic howto_diagnostic
+
+# Note « Diagnostic des bâtiments anciens », et son mode d'emploi
+[group("2. PDF")]
+note-ancien:
+    just --justfile travail/note_diagnostic_bati-ancien/justfile --working-directory travail/note_diagnostic_bati-ancien rapport howto
+    Copy-Item travail/note_diagnostic_bati-ancien/note_diagnostic_bati-ancien.pdf livrables/; Copy-Item travail/note_diagnostic_bati-ancien/note_diagnostic_bati-ancien.pdf web/public/guides/; Copy-Item travail/note_diagnostic_bati-ancien/HOWTO.pdf livrables/HOWTO_note-ancien.pdf
+    & '{{python}}' travail/outils/etat_pdf.py --fait note_ancien howto_ancien
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)
 [group("2. PDF")]
@@ -133,7 +140,7 @@ captures:
 # Copie les guides et la note dans le site ; ses renvois ouvrent les guides à la bonne page
 [group("3. Site")]
 guides-site:
-    $l = @((Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.PSObject.Properties.Value.fichier | ForEach-Object { "$_.pdf" }) + '{{note}}'; New-Item -ItemType Directory -Force web/public/guides | Out-Null; if ($l | Where-Object { -not (Test-Path "livrables/$_") }) { Copy-Item web/public/guides/*.pdf livrables/ }; foreach ($f in $l) { Copy-Item "livrables/$f" web/public/guides/ }
+    $l = @((Get-Content {{liste}} -Raw | ConvertFrom-Json).guides.PSObject.Properties.Value.fichier | ForEach-Object { "$_.pdf" }) + ('{{notes}}' -split ','); New-Item -ItemType Directory -Force web/public/guides | Out-Null; if ($l | Where-Object { -not (Test-Path "livrables/$_") }) { Copy-Item web/public/guides/*.pdf livrables/ }; foreach ($f in $l) { Copy-Item "livrables/$f" web/public/guides/ }
     & '{{python}}' travail/outils/renvois_site.py; if ($LASTEXITCODE) { exit 1 }
     & '{{python}}' travail/outils/correspondance.py; if ($LASTEXITCODE) { exit 1 }
 

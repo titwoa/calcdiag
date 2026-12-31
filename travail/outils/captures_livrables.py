@@ -28,6 +28,7 @@ PAGES = {
     "guide_calcul_bois": "Couper le U en plusieurs pièces",
     "guide_calcul_metal": "Application numérique",
     "note_normes_diagnostic-structure": "Semelle filante",
+    "note_diagnostic_bati-ancien": "Trier les solives",
 }
 
 

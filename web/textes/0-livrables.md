@@ -1,13 +1,13 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et une note à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+chapeau: "Six guides et deux notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
 mention_pdf: "PDF, {poids}"
 mention_excel: "Excel, {poids}"
 detail_titre: "Le détail de chaque document"
 retour: "Retour aux images"
 image: "Une page du document : {titre}"
-guides_titre: "Les guides et la note, en PDF"
+guides_titre: "Les guides et les notes, en PDF"
 guides_texte: "Un guide par famille. Les pages du site y renvoient, à la bonne page."
 guides_pour_titre: "Ce qu'on y trouve"
 guides_limites_titre: "Ce qu'il ne fait pas"
@@ -67,6 +67,14 @@ guides:
       - "Les sections des treillis et des barres du commerce."
     limites:
       - "Il résume les normes sans les remplacer : le texte officiel fait foi."
+  ancien:
+    pour:
+      - "Bâtiment classé, inscrit ou aux abords d'un monument : qui décide, et en combien de temps."
+      - "Poids et résistances de la pierre, du chêne, du fer et de la fonte, selon l'époque."
+      - "Lire les désordres, puis choisir les seuls sondages qui changent une décision."
+      - "Un immeuble vers 1880 : trois solives et un trumeau, calculés puis triés."
+    limites:
+      - "Il ne traite ni le séisme, ni le feu. Pour un bâtiment protégé, l'avis de la DRAC passe avant."
 classeurs_titre: "Les classeurs Excel"
 classeurs_texte: "Des feuilles de calcul à remplir et à garder avec votre dossier. Chacune s'ouvre sur un exemple inventé."
 telecharger: "Télécharger le classeur"
@@ -184,4 +192,4 @@ Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un secon
 
 ## Droits
 
-Les classeurs et la note du diagnostic suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.
+Les classeurs et les deux notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.

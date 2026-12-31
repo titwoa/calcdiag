@@ -15,8 +15,8 @@ const insecables = (s: string) => s.replace(/ ([:;!?%»])/g, `${N}$1`).replaceAl
   .replace(/(\d|\}) (cm|mm|m|kN|kPa|MPa|kN\/m²|kN·m)(?![\p{L}\d])/gu, `$1${N}$2`).replace(/(\p{L})'/gu, '$1’');
 
 const guides = collection.guides as Record<string, { fichier: string; court: string }>;
-// Les guides et la note : dans guides/ sur le site ; à côté du fichier hors ligne, dans livrables/
-export const lienGuide = (g: string) => (process.env.SEUL ? '' : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guides/`) + (guides[g]?.fichier ?? 'note_normes_diagnostic-structure') + '.pdf';
+// Les guides et les notes : dans guides/ sur le site ; à côté du fichier hors ligne, dans livrables/
+export const lienGuide = (g: string) => (process.env.SEUL ? '' : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guides/`) + (guides[g]?.fichier ?? (g === 'ancien' ? 'note_diagnostic_bati-ancien' : 'note_normes_diagnostic-structure')) + '.pdf';
 //   [formule] Nom | formule ; [exemple] texte ; [voir] texte : blocs du calcul pas à pas. Le nom d'une formule, et les « noms » cités par [voir], doivent être affichés plus haut dans l'onglet : sinon, la page n'est pas produite.
 const mots = (x: any): string[] => typeof x === 'string' ? [x.split('|')[0].trim()] : x && typeof x === 'object' ? Object.values(x).flatMap(mots) : [];
 let communs: any;

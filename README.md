@@ -79,7 +79,7 @@ Les recettes sont écrites pour Windows. Il faut [Python](https://www.python.org
 just installer     # bibliothèques Python, dans .venv
 just compiler      # les six guides, sans compression ni protection ; un seul : just compiler bois
 just publier       # les six guides, comme ils sont publiés
-just pdf           # tous les PDF : guides, note, mode d'emploi, dossiers
+just pdf           # tous les PDF : guides, notes, mode d'emploi, dossiers
 ```
 
 Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guides_calcul/textes/` (Markdown), la mise en page et les tableaux dans `travail/guides_calcul/content/` (Typst), les nombres dans `travail/guides_calcul/donnees/`, écrits par les programmes. Les chapitres de `content/site/` sont écrits par `travail/outils/chapitres_site.mjs`, d'après les pages du site. Les croquis et les courbes sont versionnés ; `just croquis` les redessine. Dans un chapitre tiré du site, les formules du calcul pas à pas se présentent en tableau (formule, données, application numérique) : les données de chacune sont dans `travail/outils/donnees_formules.mjs`. Chaque donnée d'entrée des exemples porte son origine, écrite dans `travail/guides_calcul/donnees/origines.yml` : `just publier` s'arrête si une origine manque ou si la valeur a changé.
@@ -111,11 +111,12 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 | `web/src/calcul/` | Les calculs du site et leur affichage |
 | `web/controles/` | Les cas de référence, les invariants et la relecture des lignes affichées, lancés par GitHub avant toute publication |
 | `web/src/note/` | La note en PDF, composée par Typst dans le navigateur |
-| `web/public/` | Les classeurs Excel, les six guides et la note en PDF joints au site |
+| `web/public/` | Les classeurs Excel, les six guides et les deux notes en PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
 | `travail/guides_calcul/` | Les sources des six guides : un par famille de calcul, et un pour les investigations. Nom d'un document : `guide_calcul_<famille>` ou `note_<sujet>_<précision>` |
 | `DE/` | Les normes, catalogues et guides consultés, et la liste de ceux qui manquent |
 | `travail/note_normes_diagnostic-structure/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
+| `travail/note_diagnostic_bati-ancien/` | La note « Diagnostic des bâtiments anciens » : bâti ancien et monuments historiques. Même thème et même couverture, autre couleur |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |
@@ -123,7 +124,7 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 
 ## Licence
 
-Les programmes, les textes et les classeurs Excel du site, ainsi que la note du diagnostic (`travail/note_normes_diagnostic-structure/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site, ainsi que les deux notes (`travail/note_normes_diagnostic-structure/` et `travail/note_diagnostic_bati-ancien/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 

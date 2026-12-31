@@ -6,6 +6,7 @@ Les recettes du `justfile` écrivent ici les PDF, les classeurs et la version ho
 |---|---|---|
 | `guide_investigations_ouvrages-existants.pdf`, `guide_calcul_sol-fondations.pdf`, `guide_calcul_beton-arme.pdf`, `guide_calcul_maconnerie.pdf`, `guide_calcul_bois.pdf`, `guide_calcul_metal.pdf` | Même nom en `.typ` dans `travail/guides_calcul/` : il assemble des parties de `content/`. Les parties de `content/site/` viennent des textes du site, `web/textes/` | `just publier` |
 | `note_normes_diagnostic-structure.pdf` | `travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.typ` | `just note-diagnostic` |
+| `note_diagnostic_bati-ancien.pdf` | `travail/note_diagnostic_bati-ancien/note_diagnostic_bati-ancien.typ` | `just note-ancien` |
 | `HOWTO.pdf` | `travail/HOWTO.typ` | `just howto` |
 | `dossiers/<nom>/` | `releves/Releves_<nom>.xlsx` et `travail/note/Note.typ` | `just dossier <nom>` |
 | `relecture/` | Textes du site, `web/textes/` | `just relecture` |

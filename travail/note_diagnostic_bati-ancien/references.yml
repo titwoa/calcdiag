@@ -1,0 +1,55 @@
+ref_fredet_laurent:
+  type: Book
+  title: "Guide du diagnostic des structures dans les bâtiments d’habitation anciens"
+  author: ["Fredet, Jacques", "Laurent, Jean-Christophe"]
+  publisher: "Éditions du Moniteur"
+  date: 2018
+ref_icomos_structures:
+  type: Web
+  title: "Charte ICOMOS, principes pour l’analyse, la conservation et la restauration des structures du patrimoine architectural (2003), version anglaise"
+  author: "ICOMOS"
+  date: 2003
+  url: "https://rcu.gov.sa/getmedia/13abf31e-ce57-4005-9caf-dbbc984a0d28/Zimbabwe-Charter_Principles-for-the-analysis-of-Architectural-Heritage.pdf"
+ref_mc_classe:
+  type: Web
+  title: "Intervenir sur un immeuble classé"
+  author: "Ministère de la Culture"
+  url: "https://www.culture.gouv.fr/Thematiques/monuments-sites/Interventions-demarches/Travaux-sur-un-objet-un-immeuble-un-espace/intervenir-sur-un-immeuble-classe"
+ref_mc_inscrit:
+  type: Web
+  title: "Intervenir sur un immeuble inscrit"
+  author: "Ministère de la Culture"
+  url: "https://www.culture.gouv.fr/thematiques/monuments-sites/interventions-demarches/travaux-sur-un-objet-un-immeuble-un-espace/intervenir-sur-un-immeuble-inscrit"
+ref_mc_guide_classes:
+  type: Web
+  title: "Le maître d’ouvrage et les travaux sur les immeubles protégés au titre des monuments historiques, livret I, immeubles classés"
+  author: "Ministère de la Culture"
+  date: 2012-10
+  url: "https://www.culture.gouv.fr/Media/Regions/Dac-Martinique/Files/Guide-pratique-Travaux-MH-Classes"
+ref_sp_mh:
+  type: Web
+  title: "Travaux sur monuments historiques"
+  author: "Service-Public.fr"
+  url: "https://entreprendre.service-public.gouv.fr/vosdroits/F32190"
+ref_mc_pierre:
+  type: Report
+  title: "Ouvrages en pierre de taille"
+  author: "Ministère de la Culture"
+  date: 2003-07
+ref_codifab_guide_bois:
+  type: Web
+  title: "Guide diagnostic solidité des structures bois des bâtiments existants"
+  author: "CODIFAB / IBC"
+  date: 2025-12-19
+  url: "https://www.codifab.fr/uploads/media/696e6a80b361a/guide-diag-ibc-2025-12-19.pdf"
+ref_canopee_essais:
+  type: Report
+  title: "Diagnostics des ouvrages d’art en béton, acier et maçonnerie, document de travail"
+  author: "Canopée"
+  date: 2026-06-14
+ref_note_normes:
+  type: Web
+  title: "Normes applicables au diagnostic structurel"
+  author: "Olivier Turlier"
+  date: 2026-12-30
+  url: "https://regrain.fr/calcdiag/guides/note_normes_diagnostic-structure.pdf"

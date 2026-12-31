@@ -24,7 +24,7 @@ Mode d'emploi court : `textes/0-LISEZMOI.md`. Tous les textes sont dans `textes/
 
 ## Les guides en PDF
 
-`just publier` et `just note-diagnostic` copient les deux guides et la note dans `public/guides/` ; `just web` refait la copie. Leur liste est dans `textes/0-site.md` (`documents:`). Tout lien vers un guide porte la classe `pdf`, qui affiche l'icône. La page Livrables les décrit, avec les classeurs : `textes/0-livrables.md`.
+`just publier`, `just note-diagnostic` et `just note-ancien` copient les six guides et les deux notes dans `public/guides/` ; `just web` refait la copie. Leur liste est dans `textes/0-site.md` (`documents:`). Tout lien vers un guide porte la classe `pdf`, qui affiche l'icône. La page Livrables les décrit, avec les classeurs : `textes/0-livrables.md`.
 
 Les imagettes de la page Livrables sont dans `public/captures/`. `just web` refait celles des documents qui ont changé (`just captures`) ; la page montrée pour chaque guide se choisit dans `travail/outils/captures_livrables.py`.
 

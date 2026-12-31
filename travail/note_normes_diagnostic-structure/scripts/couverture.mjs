@@ -1,6 +1,8 @@
 // couverture.mjs — image de couverture : lignes de niveau des moments (mx + my) dans une dalle de 5 × 7,07 m portée sur ses quatre côtés, sous cinq charges. Écrit images/couverture.svg.
-import { writeFileSync, mkdirSync } from "node:fs";
-const CALCDIAG = new URL("../../../web/", import.meta.url), SORTIE = new URL("../images/", import.meta.url);
+// Une autre note reprend le motif sur un autre fond : node couverture.mjs "#3A1D17" ../note_diagnostic_bati-ancien/images/couverture.svg (chemin pris du dossier courant).
+import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const CALCDIAG = new URL("../../../web/", import.meta.url), [FOND = "#0E2438", CIBLE] = process.argv.slice(2), SORTIE = CIBLE ? pathToFileURL(CIBLE) : new URL("../images/couverture.svg", import.meta.url);
 await import(new URL("controles/lignes.mjs", CALCDIAG));
 const { plaque } = await import(new URL("src/calcul/moteur-plaque.js", CALCDIAG));
 const L = 5, H = 5 * 297 / 210, NX = 150, NY = 212, DEB = .16;                       // DEB : la dalle dépasse un peu de la page, ses bords ne se voient pas
@@ -21,6 +23,5 @@ function niveau(v) {                                                            
 }
 const N = 46, chemins = [];
 for (let k = 1; k < N; k++) { const t = (k / N) ** 1.55, chaud = t > .36, f = Math.min(1, t / .36); chemins.push(`<path d="${niveau(t * max)}" fill="none" stroke="${chaud ? "#FF6A55" : "#7FD3DA"}" stroke-width="${k % 5 ? .22 : .5}" stroke-opacity="${chaud ? .95 : (.22 + .6 * f).toFixed(2)}" stroke-linejoin="round"/>`); }
-mkdirSync(SORTIE, { recursive: true });
-writeFileSync(new URL("couverture.svg", SORTIE), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><rect width="210" height="297" fill="#0E2438"/>${chemins.join("")}</svg>\n`);
-console.log("images/couverture.svg écrit");
+writeFileSync(SORTIE, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><rect width="210" height="297" fill="${FOND}"/>${chemins.join("")}</svg>\n`);
+console.log("couverture.svg écrit, fond " + FOND);

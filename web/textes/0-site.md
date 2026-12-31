@@ -77,7 +77,7 @@ pages:
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
-documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; la note présente les normes du diagnostic. Les renvois marqués PDF ouvrent le guide à la bonne page."
+documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; une note présente les normes du diagnostic, une autre les bâtiments anciens et les monuments historiques. Les renvois marqués PDF ouvrent le guide à la bonne page."
 # fichier : nom du PDF, copié par « just guides-site » dans web/public/guides ; pages : pages du site dont l'encadré « Dans les guides » le cite
 documents:
   - { guide: "investigations", fichier: "guide_investigations_ouvrages-existants.pdf", titre: "Guide Investigations", texte: "Que relever, avec quel appareil, et comment lire la réponse.", pages: "ouvrage dallage plancher poutrelles poutre portance" }
@@ -87,6 +87,7 @@ documents:
   - { guide: "bois", fichier: "guide_calcul_bois.pdf", titre: "Guide Bois", texte: "Solive, poutre, plancher complet, renforts.", pages: "solive plancherbois feu" }
   - { guide: "metal", fichier: "guide_calcul_metal.pdf", titre: "Guide Métal", texte: "Poutre, poutre continue, assemblages, longrine.", pages: "profile continue assemblage longrine" }
   - { guide: "diagnostic", fichier: "note_normes_diagnostic-structure.pdf", titre: "Note, les normes du diagnostic", texte: "Quels textes suivre pour un bâtiment existant, et un exemple jusqu'aux travaux." }
+  - { guide: "ancien", fichier: "note_diagnostic_bati-ancien.pdf", titre: "Note, les bâtiments anciens", texte: "Bâti ancien et monuments historiques : démarches, matériaux, sondages utiles." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: true

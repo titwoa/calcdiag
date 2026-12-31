@@ -91,3 +91,5 @@ La plupart ne changent pas le calcul de résistance ; elles disent si l'ouvrage 
 ## ch-inv-autres-2
 
 L'arrachement est à proscrire pour estimer la résistance {source:cerema-d17}. Avant toute découverte ou carotte dans un bâtiment ancien, vérifier le repérage de l'amiante et la présence de réseaux noyés.
+
+Pierre, bois ancien, fer, ou bâtiment protégé au titre des monuments historiques : la démarche change, et les sondages se préparent avec la DRAC. Voir la note de CalcDiag « Diagnostic des bâtiments anciens ».
