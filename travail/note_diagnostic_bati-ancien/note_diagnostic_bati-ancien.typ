@@ -399,9 +399,9 @@ Un *faciès* est l'aspect que prend un matériau quand il s'altère. Il oriente 
   [Fissure de plafond le long de la façade, plus large au milieu], [Façade sans attache aux planchers, qui bombe], [Ancrage des solives et des poutres, élancement du mur],
   [Fissures en biais dans les cloisons], [Plancher qui fléchit sous elles], [Section et entraxe des solives, charges ajoutées],
   [Plancher en pente vers le mur intérieur], [Mur intérieur plus chargé, souvent en pan de bois, qui s'est tassé], [Longueur d'appui des solives : risque de déboîtement],
-  [Plancher creux], [Recharges successives, bois attaqué, poutre coupée], [Épaisseur du sol, bois aux appuis],
+  [Plancher affaissé au centre], [Recharges successives, bois attaqué, poutre coupée], [Épaisseur du sol, bois aux appuis],
   [Linteau fissuré, baie déformée], [Ouverture élargie, bois ou fer altéré, tassement], [Nature du linteau, arc de décharge, appuis],
-  [Voûte de cave ouverte, joints vides], [Fuite d'eaux usées ou pluviales, poussée, charge au-dessus], [Réseaux, forme de l'arc, murs qui le butent],
+  [Voûte de cave fissurée en tête, joints dégarnis], [Fuite d'eaux usées ou pluviales, poussée, charge excessive au-dessus, portance du sol], [Réseaux, forme de l'arc, murs qui le butent, sols],
   [Voûtains entre fers rouillés, en cave], [Humidité et remplissage en plâtras], [Épaisseur de l'âme en bas du profilé, là où il rouille le plus],
   [Pierre qui s'écaille, sels blancs, croûte noire], [Remontée d'eau, sels, gel, pollution], [Humidité et sels, enduit ou joints au ciment],
   [Chute d'enduit ou d'éclats], [Eau derrière l'enduit, fer rouillé, corniche fendue], [Sonner au marteau, purger, protéger le passage],
@@ -422,12 +422,12 @@ Le guide Codifab demande de regarder @ref_codifab_guide_bois (p. 80) :
 
 #repere([Insectes, mérule], [État parasitaire selon la NF P 03-200. La mérule se déclare en mairie (Code de la construction, L. 133-7 à L. 133-9), rappelle le guide Codifab, p. 110.])
 
-= Sonder utile
+= Investiguer utilement
 
-Pour chaque sondage, écrire la question, la réponse attendue, et ce que chaque réponse change. Si rien ne change, on ne sonde pas.
+Pour chaque investigation autre qu'un constat visuel, évaluer la méthode envisagée, ce qu'elle apporte comme réponse, et ce que chaque réponse change. Si rien ne change, on ne sonde pas.
 
 #tableau((1.75fr, 2.3fr, 1.9fr, 0.95fr), ([Moyen], [Question], [Limite], [Trace]), large: true, pas: 5.5pt,
-  [Relevé 3D, fil à plomb], [Le mur penche-t-il, le plancher est-il creux ?], [Ne voit que la surface], [Aucune],
+  [Relevé 3D, théodolite, fil à plomb], [Le mur penche-t-il, le plancher est-il creux ?], [Ne voit que la surface], [Aucune],
   [Détecteur de métaux], [Y a-t-il des fers, des tirants, à quel entraxe ?], [Ne donne pas la section], [Aucune],
   [Caméra thermique], [Où sont les pans de bois, les baies bouchées, l'eau ?], [Demande un écart de température], [Aucune],
   [Jauge, fissuromètre], [La fissure bouge-t-elle ?], [6 à 12 mois], [Deux points de colle],
