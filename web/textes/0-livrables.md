@@ -2,8 +2,8 @@
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
 chapeau: "Six guides et quatre notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
-mention_pdf: "PDF, {poids}"
-mention_excel: "Excel, {poids}"
+# {version} : lue dans le document par « just captures »
+mention: "{poids}, {version}"
 detail_titre: "Le détail de chaque document"
 retour: "Retour aux images"
 image: "Une page du document : {titre}"
@@ -13,7 +13,7 @@ guides_pour_titre: "Ce qu'on y trouve"
 guides_limites_titre: "Ce qu'il ne fait pas"
 ouvrir: "Ouvrir le document"
 telecharger_pdf: "Télécharger"
-guides_version: "PDF, {poids}. Pas encore relu par un ingénieur extérieur."
+guides_version: "PDF, {poids}, {version}. Pas encore relu par un ingénieur extérieur."
 # Un bloc par guide, dans l'ordre de « documents » (0-site.md), qui donne le fichier, le titre et la phrase d'introduction
 guides:
   investigations:
@@ -80,14 +80,16 @@ guides:
   pronostic:
     pour:
       - "Pour débuter, sans calcul : ce que veut dire « 10 % », et les trois façons de céder."
-      - "Quatre exemples complets : immeuble ancien, bâtiment récent, pont, mur de soutènement."
+      - "Quatre exemples complets, avec croquis avant et après : immeuble ancien, bâtiment récent, pont, mur."
       - "Chiffrer ce qui risque d'arriver sans travaux : trois délais, une probabilité, une échéance."
       - "Tirer une vitesse d'un capteur de fissure, sans se laisser tromper par la température."
+      - "Plusieurs capteurs : retirer le bruit, apprendre un an, régler le seuil, écrire la conduite à tenir."
+      - "Six méthodes de détection comparées, dont la forêt d'isolement et un réseau de neurones."
       - "Le même pont coté par l'IQOA, la méthode VSC, l'indicateur de criticité et l'IRP."
-      - "Le tableau de bord d'un parc : quelles questions, quelle liste, qui traiter d'abord."
+      - "Les tableaux de bord d'un parc et d'un seul ouvrage, en annexe."
       - "Vérifier ses pronostics, et comparer trois politiques d'entretien sur trente ans."
     limites:
-      - "Les ouvrages, le capteur et le parc sont imaginaires. Il montre comment calculer ; il ne donne pas de vitesse à reprendre telle quelle."
+      - "Les ouvrages, les capteurs et le parc sont imaginaires. Il montre comment calculer ; il ne donne pas de vitesse à reprendre telle quelle."
   ponts:
     pour:
       - "Le point faible de chaque famille : voûte, dalle, poutres précontraintes, acier, buse."
@@ -105,7 +107,7 @@ telecharger: "Télécharger le classeur"
 pour_titre: "Ce qu'il calcule"
 corrections_titre: "Corrigé pour cette version"
 limites_titre: "Ce qu'il ne fait pas"
-version: "Version du 27/12/2026, {poids}. Pas encore relu par un ingénieur extérieur."
+version: "Excel, {poids}, {version}. Pas encore relu par un ingénieur extérieur."
 classeurs:
   - fichier: "calcdiag_classeur-carottes.xlsx"
     titre: "Carottes de béton"

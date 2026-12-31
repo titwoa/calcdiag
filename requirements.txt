@@ -8,3 +8,4 @@ PyYAML
 scipy
 lxml
 pillow
+scikit-learn

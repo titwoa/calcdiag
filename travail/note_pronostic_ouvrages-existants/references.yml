@@ -67,3 +67,13 @@ ref_carbo:
   author: ["Université Gustave Eiffel", "Cerema"]
   date: 2017
   url: "https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheD1-1-cahier_interactif_auscultation_ouvrages_art.pdf"
+ref_itseoa_3:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 3, auscultation, surveillance renforcée, haute surveillance, mesures de sécurité immédiate ou de sauvegarde"
+  author: "Sétra"
+  date: 2010-12
+ref_liu:
+  type: Article
+  title: "Isolation Forest, Eighth IEEE International Conference on Data Mining, p. 413-422"
+  author: ["Liu, Fei Tony", "Ting, Kai Ming", "Zhou, Zhi-Hua"]
+  date: 2008

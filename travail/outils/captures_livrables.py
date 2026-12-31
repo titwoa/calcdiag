@@ -1,11 +1,14 @@
 """captures_livrables.py — images de la page Livrables du site : une couverture et une page de chaque PDF, la synthèse et une feuille de saisie de chaque classeur.
 
     python travail/outils/captures_livrables.py     → web/public/captures/<fichier>_1.webp (carte) et _2.webp (description)
+                                                    → web/src/versions.json : la version écrite dans chaque document
 
 La page intérieure d'un PDF se choisit par un texte qu'elle contient : si ce texte disparaît du guide, le programme s'arrête.
 Un document plus ancien que ses images n'est pas refait.
 """
 import io
+import json
+import re
 import shutil
 import subprocess
 import sys
@@ -90,7 +93,24 @@ def classeurs():
                 ecrire(f.stem, image(d[s], True), image(d[0 if s else 1], True))
 
 
+def versions():
+    """La version se lit dans le document : couverture du PDF, ligne « Version du site CalcDiag » du classeur."""
+    v = {}
+    for nom in PAGES:
+        with pymupdf.open(PUBLIC / f"guides/{nom}.pdf") as d:
+            m = re.search(r"version\s+([A-Z]?\d+(?:\.\d+)*)", d[0].get_text(), re.I)
+        v[f"{nom}.pdf"] = m and f"version {m[1]}"
+    for f in sorted((PUBLIC / "classeurs").glob("*.xlsx")):
+        b = openpyxl.load_workbook(f, read_only=True)
+        m = next((m for s in b for l in s.iter_rows(values_only=True) for c in l if isinstance(c, str) and (m := re.match(r"Version du site CalcDiag, (\d\d/\d\d/\d{4})", c))), None)
+        v[f.name] = m and f"version du {m[1]}"
+    if manque := [n for n, x in v.items() if not x]:
+        sys.exit(f"aucun numéro de version trouvé dans : {', '.join(manque)}")
+    (RACINE / "web/src/versions.json").write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 SORTIE.mkdir(parents=True, exist_ok=True)
+versions()
 guides()
 classeurs()
 print(f"captures : {len(list(SORTIE.glob('*.webp')))} images, {sum(f.stat().st_size for f in SORTIE.glob('*.webp')) / 1000:.0f} ko")

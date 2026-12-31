@@ -22,9 +22,16 @@ default:
 # Tout refaire : calculs, couverture, note, mode d'emploi
 all: calculs couverture rapport howto
 
-# Refaire le capteur, le parc et les courbes (→ donnees/resultats.json, images/*.svg)
+# Refaire les simulations, les courbes et les tableaux de bord (→ donnees/resultats*.json, images/, tableaux/), environ 1 min
 calculs:
     @$env:PYTHONUTF8 = '1'; & '{{python}}' python/calculs.py | Out-Null; if ($LASTEXITCODE) { exit 1 }; Write-Host "OK donnees/resultats.json et images"
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' python/capteurs.py | Out-Null; if ($LASTEXITCODE) { exit 1 }; Write-Host "OK donnees/resultats_capteurs.json"
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' python/croquis.py; if ($LASTEXITCODE) { exit 1 }
+    @just tableaux
+
+# Refaire les deux tableaux de bord et leurs captures, par Edge (→ tableaux/*.html, images/tableau_*.png)
+tableaux:
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' python/tableaux.py; if ($LASTEXITCODE) { exit 1 }
 
 # Redessiner la couverture : le motif commun, sur la couleur « fond »
 couverture:

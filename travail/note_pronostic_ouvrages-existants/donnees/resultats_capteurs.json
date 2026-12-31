@@ -1,0 +1,302 @@
+{
+ "methodes": [
+  {
+   "nom": "Un seuil par capteur",
+   "faux": 0.61209,
+   "saut": {
+    "vus": 0.99167,
+    "delai": 4.0
+   },
+   "ensemble": {
+    "vus": 0.775,
+    "delai": 15.0
+   },
+   "lien": {
+    "vus": 0.0,
+    "delai": null
+   },
+   "derive": {
+    "vus": 1.0,
+    "delai": 150.5
+   }
+  },
+  {
+   "nom": "Ellipse",
+   "faux": 0.6566,
+   "saut": {
+    "vus": 0.96667,
+    "delai": 4.0
+   },
+   "ensemble": {
+    "vus": 0.95,
+    "delai": 4.0
+   },
+   "lien": {
+    "vus": 0.45833,
+    "delai": 23.0
+   },
+   "derive": {
+    "vus": 0.98333,
+    "delai": 127.0
+   }
+  },
+  {
+   "nom": "Forêt d'isolement",
+   "faux": 0.58427,
+   "saut": {
+    "vus": 0.15,
+    "delai": 41.5
+   },
+   "ensemble": {
+    "vus": 0.40833,
+    "delai": 17.0
+   },
+   "lien": {
+    "vus": 0.08333,
+    "delai": 36.0
+   },
+   "derive": {
+    "vus": 0.44167,
+    "delai": 177.0
+   }
+  },
+  {
+   "nom": "Forêt, trois indicateurs",
+   "faux": 0.45628,
+   "saut": {
+    "vus": 0.93333,
+    "delai": 4.0
+   },
+   "ensemble": {
+    "vus": 0.775,
+    "delai": 6.0
+   },
+   "lien": {
+    "vus": 0.10833,
+    "delai": 15.0
+   },
+   "derive": {
+    "vus": 0.88333,
+    "delai": 147.5
+   }
+  },
+  {
+   "nom": "Réseau de neurones",
+   "faux": 0.6566,
+   "saut": {
+    "vus": 0.975,
+    "delai": 4.0
+   },
+   "ensemble": {
+    "vus": 0.94167,
+    "delai": 4.0
+   },
+   "lien": {
+    "vus": 0.425,
+    "delai": 23.0
+   },
+   "derive": {
+    "vus": 0.99167,
+    "delai": 128.0
+   }
+  },
+  {
+   "nom": "Somme cumulée",
+   "faux": 0.79572,
+   "saut": {
+    "vus": 0.98333,
+    "delai": 13.0
+   },
+   "ensemble": {
+    "vus": 0.93333,
+    "delai": 23.0
+   },
+   "lien": {
+    "vus": 0.0,
+    "delai": null
+   },
+   "derive": {
+    "vus": 1.0,
+    "delai": 109.0
+   }
+  }
+ ],
+ "adapte": 0.45,
+ "durees": [
+  {
+   "mois": 3,
+   "faux": 8.05
+  },
+  {
+   "mois": 6,
+   "faux": 10.25
+  },
+  {
+   "mois": 12,
+   "faux": 3.58333
+  },
+  {
+   "mois": 24,
+   "faux": 0.825
+  }
+ ],
+ "archives": {
+  "Un seuil par capteur": 0.93333,
+  "Ellipse": 1.0,
+  "Forêt d'isolement": 0.825
+ },
+ "brut": {
+  "Ellipse": {
+   "faux": 0.68999,
+   "vus": 0.89167
+  },
+  "Forêt d'isolement": {
+   "faux": 0.91257,
+   "vus": 0.11667
+  }
+ },
+ "regimes": {
+  "Forêt, les deux capteurs du joint": {
+   "faux": 0.66773,
+   "vus": 0.80833
+  },
+  "Un seuil par capteur": {
+   "faux": 0.70112,
+   "vus": 0.0
+  },
+  "Ellipse": {
+   "faux": 0.58983,
+   "vus": 0.0
+  },
+  "Forêt d'isolement": {
+   "faux": 0.5954,
+   "vus": 0.06667
+  },
+  "Réseau de neurones": {
+   "faux": 0.66773,
+   "vus": 0.98333
+  }
+ },
+ "cas": {
+  "mesures": 262800,
+  "impulsions": 278,
+  "impulsions_vraies": 278,
+  "ecartes": 278,
+  "muet_jours": 25,
+  "muet_apres": 1,
+  "muet_autres": 0,
+  "retard": {
+   "Un seuil par capteur": 34,
+   "Ellipse": 4,
+   "Forêt, trois indicateurs": 4,
+   "Somme cumulée": 23
+  },
+  "faux": {
+   "Un seuil par capteur": 0,
+   "Ellipse": 0,
+   "Forêt, trois indicateurs": 0,
+   "Somme cumulée": 0
+  },
+  "seuil_un": 4.12099,
+  "max_un": 3.13958,
+  "jour": 774,
+  "sigma": [
+   3.13958,
+   1.49057,
+   0.61106,
+   2.0008,
+   2.94223,
+   -0.51062,
+   2.57928,
+   -0.55329
+  ],
+  "part_danger": [
+   0.10382,
+   0.03747,
+   0.02402,
+   0.04158,
+   0.07655,
+   0.01317,
+   0.08918,
+   0.01791
+  ],
+  "saut": [
+   0.15574,
+   0.0562,
+   0.03603,
+   0.06237,
+   0.07655,
+   -0.01317,
+   0.13376,
+   -0.02686
+  ],
+  "coupes": [
+   3.175,
+   10.62
+  ]
+ },
+ "parc": {
+  "liste": [
+   {
+    "pont": 39,
+    "note": 0.81902,
+    "quoi": "plus grand saut en 7 jours",
+    "valeur": 0.47212,
+    "mediane": 0.07129,
+    "defaut": 2
+   },
+   {
+    "pont": 27,
+    "note": 0.70591,
+    "quoi": "plus grand saut en 7 jours",
+    "valeur": 0.16511,
+    "mediane": 0.07129,
+    "defaut": 3
+   },
+   {
+    "pont": 32,
+    "note": 0.68853,
+    "quoi": "réponse à la température",
+    "valeur": 0.42286,
+    "mediane": 1.00121,
+    "defaut": 1
+   },
+   {
+    "pont": 28,
+    "note": 0.58438,
+    "quoi": "vitesse de la dérive",
+    "valeur": 0.53521,
+    "mediane": 0.06709,
+    "defaut": 0
+   },
+   {
+    "pont": 56,
+    "note": 0.56649,
+    "quoi": "réponse à la température",
+    "valeur": 1.20165,
+    "mediane": 1.00121,
+    "defaut": null
+   },
+   {
+    "pont": 48,
+    "note": 0.46777,
+    "quoi": "réponse à la température",
+    "valeur": 0.86392,
+    "mediane": 1.00121,
+    "defaut": null
+   }
+  ],
+  "trouves": [
+   1.0,
+   1.0,
+   1.0,
+   0.94
+  ],
+  "simple": [
+   1.0,
+   1.0,
+   1.0,
+   0.81
+  ]
+ }
+}

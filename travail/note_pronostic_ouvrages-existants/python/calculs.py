@@ -133,6 +133,7 @@ p_vu = np.where(inconnue, np.array(P["p_classe"])[cote] * np.dot(K["part"], K["e
 irp = expit(logit(np.clip(p_vu, 1e-5, .6)) + alea.normal(0, P["erreur_estimation"], N))
 G = np.array([1, 2, 2, 3, 4])[cote]; Pn = np.where(inconnue, 2, np.array([1, 3, 4])[cin]); gpc = G * Pn * enjeu
 bornes = [0, .02, .10, .25, 1.01]; niveau = np.digitize(irp, bornes) - 1
+(ICI / "donnees/parc.csv").write_text("classe;gpc;irp;enjeu;retard;inconnue;riviere\n" + "".join(f"{P['classes'][cote[i]]};{gpc[i]};{irp[i]:.5f};{enjeu[i]};{int(retard[i])};{int(inconnue[i])};{int(aff[i])}\n" for i in range(N)), encoding="utf-8", newline="\n")
 R["parc"] = {"classes": np.bincount(cote, minlength=5).tolist(), "niveaux": np.bincount(niveau, minlength=4).tolist(), "attendus": float(irp.sum()), "vrais": float(p_vrai.sum()),
              "retard": int(retard.sum()), "inconnue": int(inconnue.sum()), "caches": int(((irp >= .02) & (cote <= 2)).sum()), "caches_10": int(((irp >= .10) & (cote <= 2)).sum()), "calmes": int(((irp < .02) & (cote >= 3)).sum()), "cote3": int((cote >= 3).sum()),
              "niveau_classe": [[int(((cote == c) & (niveau == k)).sum()) for k in range(4)] for c in range(5)], "au_moins_un": float(1 - np.prod(1 - irp)), "gpc36": int((gpc >= 36).sum()), "caches_riviere": int(((irp >= .02) & (cote <= 2) & aff).sum()), "calmes_stables": int(((irp < .02) & (cote >= 3) & ~inconnue & (cin == 0)).sum())}

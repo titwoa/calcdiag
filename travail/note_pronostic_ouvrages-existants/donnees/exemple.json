@@ -59,5 +59,124 @@
    "Réparer": { "3U": 1.0, "3": 0.5 },
    "Entretenir et réparer": { "3U": 1.0, "3": 0.5, "2E": 0.25 }
   }
+ },
+ "reseau": {
+  "graine": 11,
+  "effets": {
+   "F1": [
+    "fissure de la culée",
+    "mm",
+    -0.03,
+    0.01,
+    0.05
+   ],
+   "F2": [
+    "fissure à la clé",
+    "mm",
+    -0.022,
+    0.0,
+    0.04
+   ],
+   "F3": [
+    "fissure du mur de tête",
+    "mm",
+    -0.026,
+    0.0,
+    0.05
+   ],
+   "F4": [
+    "fissure de la pile",
+    "mm",
+    -0.012,
+    0.02,
+    0.03
+   ],
+   "I1": [
+    "inclinaison de la pile",
+    "mm/m",
+    0.006,
+    0.035,
+    0.03
+   ],
+   "I2": [
+    "inclinaison de la culée",
+    "mm/m",
+    0.01,
+    0.015,
+    0.03
+   ],
+   "T1": [
+    "tassement de la pile",
+    "mm",
+    0.008,
+    0.06,
+    0.06
+   ],
+   "T2": [
+    "tassement de la culée",
+    "mm",
+    0.01,
+    0.02,
+    0.06
+   ]
+  },
+  "inertie_jours": 5,
+  "memoire_jours": 6,
+  "part_commune": 0.5,
+  "apprentissage_jours": 365,
+  "reglage_jours": 183,
+  "exploitation_jours": 547,
+  "quantile": 0.995,
+  "persistance_jours": 3,
+  "arbres": 200,
+  "neurones": [
+   12,
+   3,
+   12
+  ],
+  "evenements": {
+   "saut": {
+    "capteurs": [
+     "F1"
+    ],
+    "sigma": 4.5
+   },
+   "ensemble": {
+    "capteurs": [
+     "F1",
+     "F4",
+     "I1",
+     "T1"
+    ],
+    "sigma": 2.0
+   },
+   "lien": {
+    "capteurs": [
+     "F2"
+    ]
+   },
+   "derive": {
+    "capteurs": [
+     "F1"
+    ],
+    "sigma_an": 6
+   }
+  },
+  "marge_cumul": 1.3, "durees_jours": [91, 183, 365, 730],
+  "archives": {"capteurs": ["F1", "F4", "I1", "T1"], "sigma": 3, "jours": 5, "liste": 10},
+  "regimes": {"capteurs": ["F1", "I2"], "sigma": 4, "reste": 0.6},
+  "cas": {"graine": 10, "jours_apres": 14, "fige": {"capteur": "F3", "jour": 600, "jours": 25}, "crue": {"jour": 760, "sigma": 2.4}, "impulsions_an": 12, "bruit_horaire": 0.6, "danger": {"mm": 1.5, "mm/m": 1.0}},
+  "fenetre_jours": 60,
+  "fenetre_derive_jours": 365,
+  "ouvrages_simules": 120,
+  "parc_equipe": {
+   "graine": 5,
+   "ponts": 60, "liste": 6,
+   "essais": 100,
+   "saut_mm": 0.5,
+   "acceleration": 4,
+   "blocage": 0.4,
+   "bruit": 5
+  }
  }
 }

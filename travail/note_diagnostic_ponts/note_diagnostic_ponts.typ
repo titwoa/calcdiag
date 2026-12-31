@@ -423,7 +423,7 @@ Le tableau de bord ne note rien. Il lit les fiches, et range les ponts en quatre
   - *P4* : 2E depuis #bord.ponts.at(3).vu, recopié à chaque visite. La note n'est pas fausse : elle est périmée.
 ])
 
-#repere([À compter chaque mois], [Ponts en « Agir » sans mesure prise ; notes de plus de #bord.delai_visite ans ; non-vus dont la date est passée ; désordres d'évolution inconnue. *Chaque nombre ouvre sa liste de ponts.* Le tri d'un grand parc et la vérification des pronostics sont dans la note « Calculer un pronostic » @ref_note_pronostic (chapitres 11 et 12).])
+#repere([À compter chaque mois], [Ponts en « Agir » sans mesure prise ; notes de plus de #bord.delai_visite ans ; non-vus dont la date est passée ; désordres d'évolution inconnue. *Chaque nombre ouvre sa liste de ponts.* Le tri d'un grand parc et la vérification des pronostics sont dans la note « Calculer un pronostic » @ref_note_pronostic (chapitres 12 et 13).])
 
 #repere([Limites], [Une fiche plus riche n'aide que si elle est remplie. L'étendue et l'évolution s'estiment à l'œil : deux visiteurs peuvent différer. IQOA+ n'a pas encore été essayé en vrai sur un parc entier, et ne remplace pas la note officielle.])
 

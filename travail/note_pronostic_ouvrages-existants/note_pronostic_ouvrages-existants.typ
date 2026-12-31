@@ -4,7 +4,7 @@
   title: "Calculer un pronostic",
   subtitle: "De l'ouvrage seul au parc d'ouvrages",
   document-id: "CalcDiag-NOTE-PRONOSTIC",
-  version: "2.0",
+  version: "2.1",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -15,8 +15,8 @@
 )
 #metadata((
   titre: meta.title, auteur: meta.author, editeur: meta.editor, droits: meta.copyright, version: meta.version,
-  sujet: meta.subtitle + ". Probabilité, échéance, capteur de fissure, comparaison des méthodes, tableau de bord. " + meta.document-id + ", " + lower(meta.status) + ".",
-  mots_cles: ("pronostic", "indice de risque prévisionnel", "ouvrages d'art", "capteur de fissure", "tableau de bord", "IQOA", "VSC", "calibration", "bâtiment", "pont", "mur de soutènement"),
+  sujet: meta.subtitle + ". Probabilité, échéance, capteurs, détection d'anomalies, comparaison des méthodes, tableau de bord. " + meta.document-id + ", " + lower(meta.status) + ".",
+  mots_cles: ("pronostic", "indice de risque prévisionnel", "ouvrages d'art", "capteur de fissure", "tableau de bord", "forêt d'isolement", "seuil d'alerte", "IQOA", "VSC", "calibration", "bâtiment", "pont", "mur de soutènement"),
 )) <pdfmeta>
 #let meta-date = meta.issue-date.display("[day].[month].[year]")
 
@@ -24,6 +24,13 @@
 #let e = json("donnees/exemple.json")
 #let r = json("donnees/resultats.json")
 #let cap = r.capteur
+#let rc = json("donnees/resultats_capteurs.json")
+#let re-c = e.reseau
+#let ev = re-c.evenements
+#let fg = re-c.cas.fige
+#let pq = re-c.parc_equipe
+#let K = re-c.effets.len()
+#let met(i) = rc.methodes.at(i)
 #let pt = e.pont
 #let pa = r.parc
 #let s = e.seuils
@@ -112,12 +119,12 @@
 )
 #let irp-mur = irp((crue(mu.retour, 1), proba(d-devers, 1), e.fond))
 #let irp-mur2 = irp((crue(mu.apres.retour, 1), proba(mu.apres.devers, 1), e.fond))
-#assert(cas-ancien.map(echeance) == ("Court", "Moyen", "Surveiller"), message: "immeuble ancien : une échéance a changé, relire le chapitre 5")
-#assert(cas-recent.map(echeance) == ("Court", "Moyen", "Surveiller") and ba-plan <= 1 and ba-reel > 1, message: "bâtiment récent : une conclusion a changé, relire le chapitre 6")
-#assert(cas-mur.map(echeance) == ("Moyen", "Long") and r.mur.eau_critique < 1.2, message: "mur : une conclusion a changé, relire le chapitre 8")
-#assert((irp-ancien, irp-recent, irp-mur).map(irp-nom) == ("modéré",) * 3 and (irp-ancien2, irp-recent2, irp-mur2).map(irp-nom) == ("faible",) * 3, message: "un niveau d'IRP a changé, relire les chapitres 5, 6, 8 et 9")
+#assert(cas-ancien.map(echeance) == ("Court", "Moyen", "Surveiller"), message: "immeuble ancien : une échéance a changé, relire le chapitre 6")
+#assert(cas-recent.map(echeance) == ("Court", "Moyen", "Surveiller") and ba-plan <= 1 and ba-reel > 1, message: "bâtiment récent : une conclusion a changé, relire le chapitre 7")
+#assert(cas-mur.map(echeance) == ("Moyen", "Long") and r.mur.eau_critique < 1.2, message: "mur : une conclusion a changé, relire le chapitre 9")
+#assert((irp-ancien, irp-recent, irp-mur).map(irp-nom) == ("modéré",) * 3 and (irp-ancien2, irp-recent2, irp-mur2).map(irp-nom) == ("faible",) * 3, message: "un niveau d'IRP a changé, relire les chapitres 6, 7, 9 et 10")
 
-// Les trois ponts du chapitre 10
+// Les trois ponts du chapitre 11
 #let icr(c) = (c.robustesse + c.etat + c.contexte.sum() / c.contexte.len()) / 3
 #let icr-classe(v) = if v < 0.625 { "C4" } else if v < 0.75 { "C3" } else if v < 0.875 { "C2" } else { "C1" }
 #let gpc(c) = c.gpc.product()
@@ -126,15 +133,21 @@
 #let irp3 = (irp((e.fond,) * 4), irp-avant, irp((e.fond,) * 3 + (crue(T, 1),)))
 
 // Le texte suppose ces résultats : s'ils changent, la compilation s'arrête et le chapitre est à relire
-#assert(cas.map(echeance) == ("Moyen", "Moyen", "Court"), message: "pont : une échéance a changé, relire le chapitre 7")
-#assert(irp-nom(irp-avant) == "modéré" and irp-nom(irp-apres) == "faible", message: "pont : le niveau de l'IRP a changé, relire le chapitre 7")
-#assert((cA, cB, cC).map(c => icr-classe(icr(c))) == ("C2", "C2", "C2") and (cA, cB, cC).map(gpc) == (9, 27, 27), message: "comparaison : relire le chapitre 10")
+#assert(cas.map(echeance) == ("Moyen", "Moyen", "Court"), message: "pont : une échéance a changé, relire le chapitre 8")
+#assert(irp-nom(irp-avant) == "modéré" and irp-nom(irp-apres) == "faible", message: "pont : le niveau de l'IRP a changé, relire le chapitre 8")
+#assert((cA, cB, cC).map(c => icr-classe(icr(c))) == ("C2", "C2", "C2") and (cA, cB, cC).map(gpc) == (9, 27, 27), message: "comparaison : relire le chapitre 11")
 #assert(r.alertes.corrige_faux == 0 and r.alertes.brut_faux > 20, message: "capteur : les alertes ont changé, relire le chapitre 4")
-#assert(r.priorites.at(3).tous > r.priorites.at(0).tous and r.priorites.at(3).vital > r.priorites.at(2).vital and r.priorites.at(1).vital > r.priorites.at(3).vital, message: "parc : l'ordre des méthodes a changé, relire le chapitre 11")
-#assert(r.vieillissement.at(2).depense < r.vieillissement.at(1).depense, message: "vieillissement : relire le chapitre 13")
+#assert(r.priorites.at(3).tous > r.priorites.at(0).tous and r.priorites.at(3).vital > r.priorites.at(2).vital and r.priorites.at(1).vital > r.priorites.at(3).vital, message: "parc : l'ordre des méthodes a changé, relire le chapitre 12")
+#assert(r.vieillissement.at(2).depense < r.vieillissement.at(1).depense, message: "vieillissement : relire le chapitre 14")
+
+#assert(rc.methodes.all(m => m.faux < 1) and met(2).saut.vus < 0.3 and met(3).saut.vus > 0.85 and met(0).ensemble.vus < 0.85 and met(1).ensemble.vus >= 0.9 and met(1).lien.vus < 0.5 and calc.min(..rc.methodes.map(m => m.derive.delai)) == met(5).derive.delai, message: "réseau de capteurs : l'ordre des méthodes a changé, relire le chapitre 5")
+#assert(rc.regimes.at("Ellipse").vus < 0.1 and rc.regimes.at("Forêt, les deux capteurs du joint").vus > 0.7 and rc.adapte < 0.6 and rc.cas.retard.Ellipse < rc.cas.retard.at("Un seuil par capteur") and rc.durees.at(2).faux > 2 * met(1).faux, message: "réseau de capteurs : une conclusion a changé, relire le chapitre 5")
+#assert(rc.parc.trouves.all(v => v > 0.85), message: "parc équipé : relire le chapitre 12")
 
 #let courbe(nom, legende, larg: 13.4cm, large: false) = { let g = figure(image("images/" + nom + ".svg", width: if large { 100% } else { larg }), caption: legende, supplement: [Figure])
   block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, if large { pad(left: -retrait, g) } else { g }) }
+// Croquis avant / après, écrits par python/croquis.py
+#let croquis(nom, legende) = courbe("croquis_" + nom, legende, large: true)
 // Probabilités d'un ouvrage : seuil atteint en rouge
 #let pronostic(l) = tableau((2fr, 1.1fr, 0.7fr, 0.75fr, 0.75fr, 0.75fr, 1fr), ([Désordre], [Conséquence], [Seuil], [1 an], [5 ans], [10 ans], [Terme]), alignement: (left, left, right, right, right, right, right), large: true,
   ..l.map(c => (c.nom, c.consequence, pc(c.seuil, d: 0), ..(1, 5, 10).map(h => { let v = (c.p)(h); if v >= c.seuil { text(weight: "bold", fill: report-non, pc(v)) } else { pc(v) } }), echeance(c))).flatten())
@@ -192,6 +205,8 @@
   [Mur de soutènement], [L'eau, derrière des barbacanes bouchées], pc(irp-mur), pc(irp-mur2), context counter(page).at(<c-mur>).first(),
 )
 
+#repere([Capteurs], [Un programme apprend les jours ordinaires, puis signale les autres. Une *ellipse* suffit souvent ; la *forêt d'isolement* demande des indicateurs bien choisis. La consigne s'écrit avant l'alerte.])
+
 #repere([Parc], [Sur mille ponts simulés, #pa.caches ponts bien cotés portent un risque qui n'est pas faible, et #pa.calmes ponts mal cotés un risque faible. La cote d'état seule ne les montre pas.])
 
 #repere([Sommaire], { set text(size: 9.3pt); set par(leading: 0.5em); outline(depth: 1, title: none) })
@@ -213,6 +228,8 @@ Tout le reste de la note découle de cette question : comment l'ouvrage peut-il 
   [Il casse sans prévenir], [Une corde usée. Rien ne bouge, puis elle lâche.], [Câble, balcon, acier fissuré], [*Rien.* On protège, puis on vérifie],
 )
 
+#croquis("facons", [Trois façons de céder, avant et après.])
+
 == Ce que veut dire « 10 % »
 
 Imaginons cent ouvrages identiques au vôtre, dans le même état, laissés sans travaux. « 10 % à cinq ans » veut dire : dans cinq ans, une dizaine auront connu le désordre. On ne sait pas lesquels.
@@ -230,6 +247,8 @@ Une bougie mesure 12 cm. Elle brûle de 2 cm par heure. Combien de temps reste-t
   ([Vitesse], [la cire brûlée en une heure], u(2, "cm/h", d: 0)),
   ([Délai], $"marge" / "vitesse" = 12 / 2$, u(6, "heures", d: 0)),
 )
+
+#croquis("bougie", [La même bougie, deux vitesses. C'est la vitesse qui décide, et c'est elle qu'on connaît le moins.])
 
 Pour un ouvrage, le calcul est le même. Deux choses changent. La fin n'est pas la ruine, mais une limite que l'on choisit avant : ici, disons, un centimètre de cire. Et la vitesse est mal connue : un courant d'air, et la bougie brûle deux fois plus vite. *C'est pourquoi on donne trois délais, et pas un.*
 
@@ -292,7 +311,7 @@ La vitesse vient parfois d'une mesure, parfois d'une impression. On le dit par u
 #tableau((0.5fr, 2.5fr, 1.3fr, 1.4fr, 0.8fr, 0.8fr), ([Note], [D'où vient la vitesse], [Écart], [Délais si le probable est 6 ans], [À 1 an], [À 5 ans]), alignement: (left, left, left, left, right, right), large: true,
   ..(("A", [Mesurée en continu, un an au moins, température retirée]), ("B", [Deux mesures datées, même méthode, même saison]), ("C", [Avis de l'ingénieur, comparaison avec d'autres ouvrages])).map(((k, t)) => { let d = trois(6, k); (k, t, [÷ et × #n(fd.at(k), d: if calc.fract(fd.at(k)) == 0 { 0 } else { 1 })], [#d.map(v => n(v, d: 0)).join(" / ") ans], pc(proba(d, 1)), pc(proba(d, 5), d: 0)) }).flatten(),
 )
-#source[Écarts proposés par l'auteur, à corriger avec l'expérience (chapitre 12). Quand la mesure donne elle-même une fourchette, on prend la sienne.]
+#source[Écarts proposés par l'auteur, à corriger avec l'expérience (chapitre 13). Quand la mesure donne elle-même une fourchette, on prend la sienne.]
 
 #repere([À lire], [Moins on en sait, plus le risque *de cette année* monte, à délai probable égal. Une mesure ne répare rien, mais elle peut enlever une urgence, ou en montrer une.])
 
@@ -307,7 +326,7 @@ $T$ est la période de retour de l'évènement qui suffit, en années. $c$ est l
 
 #repere([Piège], [Une crue « de cinquante ans » n'attend pas cinquante ans. Elle a une chance sur cinquante chaque année, y compris l'année qui suit la précédente.])
 
-#courbe("probabilite", [Les deux désordres du pont du chapitre 7. Le premier part de presque rien et s'accélère ; le second monte d'un pas régulier.], larg: 13.4cm)
+#courbe("probabilite", [Les deux désordres du pont du chapitre 8. Le premier part de presque rien et s'accélère ; le second monte d'un pas régulier.], larg: 13.4cm)
 
 == Le seuil d'action
 
@@ -402,6 +421,158 @@ La vitesse change. On compare celle des six derniers mois à la précédente, *t
 
 #repere([L'inverse de la vitesse], [Avant certaines ruptures, $1 "/" v$ descend presque en ligne droite vers zéro. On prolonge la droite. Exemple : 2 mm par jour, puis 4 mm par jour dix jours après. $1 "/" v$ passe de 0,50 à 0,25 ; il atteindrait zéro *dix jours plus tard*. Méthode née pour les glissements de terrain ; elle a aussi été testée, après coup, sur l'effondrement d'un mur d'enceinte ancien. Elle ne vaut que pour un mouvement qui accélère, sur des mesures lissées, et pas pour une rupture brusque @ref_carla.])
 
+= Plusieurs capteurs, beaucoup de mesures <c-reseau>
+
+Dix capteurs, une mesure par heure, trois ans : #n(rc.cas.mesures, d: 0) nombres. Personne ne les lira. Un programme peut le faire, s'il sait à quoi ressemble un jour ordinaire. Ce chapitre suit un pont imaginaire : #K capteurs sur la structure, plus la température et le niveau de l'eau.
+
+#etapes(
+  ([Trier], [Écarter ce qui n'est pas une mesure : choc, parasite, capteur figé.]),
+  ([Corriger], [Retirer la température et l'eau, comme au chapitre 4.]),
+  ([Apprendre], [Un an pour connaître les jours ordinaires.]),
+  ([Régler], [Six mois pour fixer le seuil, sur des jours que le programme n'a pas appris.]),
+  ([Surveiller], [Noter chaque jour. Une alerte ouvre une consigne déjà écrite.]),
+)
+
+#croquis("capteurs", [Le pont suivi dans ce chapitre. L'enfoncement est très grossi : en vrai, un dixième de millimètre.])
+
+== Retirer le bruit
+
+#tableau((1.35fr, 2.1fr, 2.3fr), ([Ce qui trompe], [À quoi on le reconnaît], [Le remède]),
+  [Choc, parasite], [Un point seul, très loin de ses voisins], [Le remplacer par la valeur du milieu sur cinq heures (médiane)],
+  [Tremblement de la mesure], [Un peu plus, un peu moins, sans suite], [La moyenne du jour],
+  [Capteur figé], [*Plus aucun* tremblement], [L'écarter, et envoyer quelqu'un. Un seuil ne le voit jamais.],
+  [Silence], [Rien ne parvient plus], [Une alerte à part : *le silence n'est pas le calme*],
+  [Saison, crue], [Tout revient au même point], [La correction par la température et l'eau],
+  [Même saut partout], [Tous les ouvrages le même jour], [Chercher le logiciel ou la météo, pas la structure],
+)
+
+#courbe("chaine", [Inclinaison de la pile. Le programme a écarté #rc.cas.impulsions des #rc.cas.impulsions_vraies parasites ajoutés aux dix capteurs. La crue, invisible sur les deux premières courbes, apparaît sur la troisième.], large: true)
+
+#repere([L'écart type, σ], [La dernière courbe ne compte plus en millimètres, mais en σ : l'ampleur habituelle des jours ordinaires. À 1 σ, rien de spécial. À 4 σ, presque jamais vu. Cette unité commune permet de *comparer une fissure et une inclinaison*.])
+
+== Cinq façons de repérer l'inhabituel
+
+#tableau((1.25fr, 2.6fr, 2.2fr), ([Méthode], [L'idée], [Son point faible]), large: true,
+  [Un seuil par capteur], [Chaque capteur a sa limite], [Ne voit pas quatre petits écarts en même temps],
+  [Somme cumulée], [Les petits écarts du même côté s'additionnent, jour après jour], [Lente pour un saut],
+  [Ellipse], [Les jours ordinaires forment un nuage. On mesure la distance à ce nuage, *tous capteurs ensemble*. Nom savant : distance de Mahalanobis.], [Croit qu'il n'y a qu'un nuage],
+  [Forêt d'isolement], [Un jour rare est facile à séparer des autres], [Se perd quand on lui donne trop de capteurs],
+  [Réseau de neurones], [Il apprend à recopier les jours ordinaires. Ce qu'il recopie mal est inhabituel. Nom savant : auto-encodeur.], [Difficile à expliquer ; demande beaucoup de données],
+)
+
+#repere([Le point commun], [Aucune n'a besoin d'exemples de ruine. Elles apprennent *l'ordinaire*, puis signalent le reste. C'est la seule voie possible : les ruines sont rares, heureusement.])
+
+== La forêt d'isolement
+
+On coupe le nuage au hasard : un capteur tiré au sort, une valeur tirée au sort. On garde le côté du jour étudié, et l'on recommence jusqu'à ce qu'il soit seul. Un jour rare est seul très vite. Un arbre est une suite de coupes ; une forêt en fait la moyenne sur #re-c.arbres arbres @ref_liu.
+
+#courbe("foret_principe", [Le point rouge est isolé en #n(rc.cas.coupes.at(0), d: 0) coupes en moyenne à gauche, en #n(rc.cas.coupes.at(1), d: 0) à droite. Nuage inventé, deux capteurs.], large: true)
+
+#repere([Du deep learning ?], [Non. La forêt d'isolement est de l'*apprentissage automatique*, mais sans neurones : que des coupes au hasard. Le _deep learning_, ou apprentissage profond, empile des couches de neurones. L'auto-encodeur en est un exemple ; le nôtre est tout petit, avec trois couches.])
+
+== Qui voit quoi ?
+
+Même pont, #re-c.ouvrages_simules tirages, quatre évènements ajoutés après l'apprentissage. En gros, la part des évènements vus ; à côté, le délai médian.
+
+#let vu(x) = [#text(weight: if x.vus >= 0.9 { "bold" } else { "regular" }, fill: if x.vus < 0.5 { report-non } else { report-ink }, pc(x.vus, d: 0)) #if x.delai != none and x.vus >= 0.1 [#text(size: 7.8pt, fill: report-muted)[#n(x.delai, d: 0) j]]]
+#tableau((1.75fr, 1fr, 1fr, 1.15fr, 1fr, 1fr), ([Méthode], [Fausses alertes par an], [Saut d'un capteur], [Petits écarts, quatre capteurs], [Lien rompu], [Dérive lente]), alignement: (left, right, right, right, right, right), large: true,
+  ..rc.methodes.map(m => (m.nom, n(m.faux, d: 1), vu(m.saut), vu(m.ensemble), vu(m.lien), vu(m.derive))).flatten(),
+)
+#source[Saut : #n(ev.saut.sigma, d: 1) σ. Petits écarts : #n(ev.ensemble.sigma, d: 0) σ chacun. Lien rompu : un capteur garde la même ampleur, mais bouge à l'inverse des autres. Dérive : #ev.derive.sigma_an σ par an, cherchée pendant un an ; #re-c.fenetre_jours jours pour les autres. Une alerte demande #re-c.persistance_jours jours de suite au-dessus du seuil. Gras : 90 % et plus. Rouge : moins de la moitié.]
+
+#repere([Ce qu'on voit], [
+  - *L'ellipse suffit souvent.* C'est la plus simple des méthodes d'ensemble, et le petit réseau de neurones ne fait pas mieux ici.
+  - *La forêt ne marche pas toute seule.* Nourrie des #K capteurs, elle voit #pc(met(2).saut.vus, d: 0) des sauts. Nourrie de trois indicateurs choisis, #pc(met(3).saut.vus, d: 0). Ce ne sont pas les données qui manquaient, c'est la question.
+  - *La dérive lente reste lente* : trois à six mois avant l'alerte. La somme cumulée est la plus rapide.
+])
+
+#repere([Trois indicateurs], [Le pire écart d'un capteur, la distance à l'ellipse, et la plus forte variation en sept jours. L'ingénieur les choisit : c'est là qu'il met sa connaissance de l'ouvrage.])
+
+== Quand la forêt devient utile
+
+Certains ouvrages ont *deux* comportements normaux. Un joint ouvert l'hiver, fermé l'été : deux nuages. S'il se bloque à mi-course, il tombe entre les deux. Chaque valeur, seule, est banale.
+
+#tableau((2.6fr, 1.2fr, 1.2fr), ([Le joint se bloque à mi-course], [Vu], [Fausses alertes par an]), alignement: (left, right, right),
+  ..("Un seuil par capteur", "Ellipse", "Forêt d'isolement", "Forêt, les deux capteurs du joint", "Réseau de neurones").map(m => { let x = rc.regimes.at(m); (if m == "Forêt d'isolement" [Forêt, les #K capteurs] else [#m], if x.vus >= 0.5 { strong(pc(x.vus, d: 0)) } else { pc(x.vus, d: 0) }, n(x.faux, d: 1)) }).flatten(),
+)
+
+L'ellipse place son centre entre les deux nuages : le joint bloqué lui paraît *parfaitement normal*. La forêt et le réseau de neurones le voient.
+
+#repere([Fouiller des archives], [Autre usage : trois ans de mesures, personne ne sait ce qui s'y cache, aucune période calme pour apprendre. On demande à chaque méthode les #re-c.archives.liste jours les plus étranges. Un évènement de #re-c.archives.jours jours y figure dans #pc(rc.archives.at("Forêt d'isolement"), d: 0) des cas avec la forêt, #pc(rc.archives.at("Ellipse"), d: 0) avec l'ellipse. *Dix jours à relire au lieu de mille.*])
+
+#repere([Avec dix capteurs ou mille], [Une dizaine : seuils, somme cumulée, ellipse. Des centaines, ou des images : le réseau de neurones prend l'avantage, avec les données et la personne qu'il lui faut. *Commencer simple, et ne compliquer que si l'on mesure un gain.*])
+
+== Apprendre assez longtemps
+
+#tableau((1.6fr, 1fr), ([Durée d'apprentissage], [Fausses alertes, l'année suivante]), alignement: (left, right),
+  ..rc.durees.map(l => ([#l.mois mois], n(l.faux, d: 1))).flatten(),
+  [12 mois, *puis 6 mois de réglage du seuil*], strong(n(met(1).faux, d: 1)),
+)
+#source[Ellipse. Sans réglage à part, le seuil est fixé sur les jours mêmes qui ont servi à apprendre : il est trop bas.]
+
+Avant un an, le programme n'a pas vu toutes les saisons : l'hiver qui vient lui paraît étrange. L'instruction de l'État dit la même chose. Elle demande un an au moins pour corriger les saisons, et une « période d'apprentissage » pour valider les seuils provisoires @ref_itseoa_3 (p. 17 et 22).
+
+#repere([Pendant ce temps], [L'ouvrage n'attend pas. Le premier jour, on pose des seuils provisoires, larges, tirés du calcul. On garde les visites. *Un ouvrage dont on craint la ruine ne s'observe pas un an : on le protège.*])
+
+== Régler le seuil
+
++ Noter chaque jour des six mois de réglage.
++ Placer le seuil au-dessus de presque toutes ces notes. Ici, #n(100 * re-c.quantile, d: 1) %.
++ Exiger #re-c.persistance_jours jours de suite : un jour bizarre ne réveille personne.
++ Compter les fausses alertes. Moins d'une par an : on s'en occupe encore. Une par semaine : plus personne ne regarde.
+
+#repere([Le seuil qui s'habitue], [Certains logiciels recalent leur seuil sur les derniers mois. Une dérive lente devient alors la nouvelle normale. Dans nos essais, un seuil recalé sur 90 jours voit #pc(rc.adapte, d: 0) des dérives, un seuil fixe #pc(met(0).derive.vus, d: 0). *On réapprend après des travaux, sur décision écrite, jamais tout seul.*], couleur: report-non)
+
+#repere([Ne pas apprendre un désordre], [Si l'ouvrage bouge déjà pendant l'apprentissage, le programme le trouvera normal. On cherche d'abord une dérive dans la période apprise.])
+
+== Deux seuils, deux questions
+
+#tableau((1.1fr, 2.2fr, 2.2fr), ([], [Seuil appris], [Seuil de danger]),
+  [Question], [Est-ce inhabituel ?], [Est-ce dangereux ?],
+  [D'où il vient], [Des mesures passées], [Du calcul de la structure, par l'ingénieur],
+  [Unité], [σ], [mm, mm/m],
+  [Il change ?], [Après des travaux], [Seulement si le calcul est refait],
+  [Il déclenche], [Une vérification], [Une mise en sécurité],
+)
+
+Le premier alerte tôt, pour des écarts minuscules. Le second protège. *L'un ne remplace jamais l'autre.*
+
+== Écrire la conduite à tenir avant
+
+Pour un ouvrage sous haute surveillance, l'instruction demande des consignes « écrites établies à l'avance », connues de tous, avec le rôle de chacun @ref_itseoa_3 (p. 23). Le principe vaut pour tout ouvrage équipé.
+
+#tableau((1.05fr, 1.75fr, 2.4fr, 1.25fr), ([Niveau], [Ce qui le déclenche], [Ce qu'on fait], [Qui, quand]), large: true,
+  [Suivre], [Rien ne dépasse], [Relire une fois par mois ; vérifier que tous les capteurs parlent], [Technicien],
+  [#text(fill: rgb("#5B6B79"))[Réparer la mesure]], [Capteur figé, muet, ou seul à bouger], [Mesurer à la main, remplacer], [Technicien, une semaine],
+  [#text(fill: rgb("#8A5A00"))[Vérifier]], [Seuil appris dépassé #re-c.persistance_jours jours], [Météo, crue, travaux, autres capteurs : chercher une cause banale], [Technicien, 2 jours],
+  [#text(fill: rgb("#8A5A00"))[Aller voir]], [Plusieurs capteurs d'accord, ou dérive confirmée], [Visite ciblée, mesure de contrôle, pronostic refait], [Ingénieur, 48 heures],
+  [#text(fill: report-non)[Protéger]], [Seuil de danger atteint, ou mouvement qui *accélère*], [Limiter ou fermer, prévenir, étayer. On discute après.], [Astreinte, tout de suite],
+)
+#source[Niveaux et délais proposés par l'auteur, à fixer pour chaque ouvrage selon la vitesse possible de la rupture.]
+
+#repere([La fiche d'une consigne], [Le seuil et son unité. Le nom de celui qui reçoit, et de son remplaçant. Le délai. Le geste. Qui peut lever l'alerte. *Un essai par an*, avec une fausse alerte.])
+
+#repere([Dans le doute], [Si l'on ne peut pas conclure dans le délai prévu, on applique la mesure de l'hypothèse la plus défavorable @ref_itseoa_3 (p. 23).])
+
+#repere([La rupture sans prévenir], [Câble, acier fragile, fonte : rien ne bouge avant. La surveillance par capteurs y est « généralement inopérante » @ref_itseoa_3 (p. 21). On protège d'abord.], couleur: report-non)
+
+== Le pont aux dix capteurs
+
+#courbe("notes_reseau", [La note de chaque jour. Pointillé : seuil réglé pendant la zone ocre. Points rouges : alertes. Tirage choisi pour être lisible ; les résultats moyens sont dans le tableau « Qui voit quoi ? ».], large: true)
+
+#etapes(
+  ([Jour #fg.jour], [Le capteur #fg.capteur se fige. Le tremblement disparaît : il est écarté dès le premier jour, remplacé #fg.jours jours après. Niveau : réparer la mesure.]),
+  ([Jour #re-c.cas.crue.jour], [Une crue. La pile s'enfonce un peu, s'incline, et deux fissures s'ouvrent.]),
+  ([Jour #(re-c.cas.crue.jour + rc.cas.retard.Ellipse - 1)], [L'ellipse alerte. Aucun capteur n'est encore hors de son propre seuil ; le premier le sera #(rc.cas.retard.at("Un seuil par capteur") - rc.cas.retard.Ellipse) jours plus tard.]),
+  ([Jour #rc.cas.jour], [Quatre capteurs bougent ensemble, dont trois sur la pile. Niveau : *aller voir*, et sonder le lit.]),
+)
+
+#repere([Alerte, pas danger], [Ce jour-là, le capteur le plus avancé est à #pc(calc.max(..rc.cas.part_danger), d: 0) de son seuil de danger. *On a le temps d'aller voir, et c'est tout l'intérêt.*])
+
+#repere([Une alerte s'explique], [« Note de 8 » ne dit rien à un maire. « La pile s'est enfoncée de #n(rc.cas.saut.at(6), d: 1) mm depuis la crue, et trois autres capteurs le confirment », si. Le programme donne toujours les capteurs qui ont fait monter la note.])
+
+#repere([Limites], [Mesures simulées, avec un bruit plus sage que le vrai. Un ouvrage réel a des trous, des capteurs remplacés, des travaux. Les pourcentages classent les méthodes sur ce cas ; *ils ne se transposent pas*.], couleur: report-non)
+
 = Exemple : un immeuble ancien <c-ancien>
 
 Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planchers sur poutres de chêne. Une salle de bains a fui pendant des années contre la façade.
@@ -420,6 +591,10 @@ Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planch
   [Façade qui penche], [Tête du mur en avant de #fa.aplomb_1998_mm mm en 1998, #fa.aplomb_2026_mm mm en 2026], [B], [#n(aplomb-max, d: 0) mm : au-delà, le pied du mur commence à s'ouvrir du côté intérieur],
 )
 #source[Mesures imaginaires. Sur un vrai chantier : même outil, même point, même saison.]
+
+#croquis("poutre", [L'appui de la poutre, vu en coupe.])
+
+#croquis("facade", [La façade, vue en coupe. Le penchement est grossi.])
 
 == Le calcul
 
@@ -477,6 +652,8 @@ Les aciers d'un balcon sont en *haut* de la dalle, là où elle s'étire. Sur le
 
 #decide[On interdit les balcons et on les étaie. Un balcon casse d'un coup : aucune vitesse à mesurer, donc aucun pronostic à attendre.]
 
+#croquis("balcon", [Le balcon, vu en coupe. Les épaisseurs sont grossies. Deux centimètres d'écart sur l'acier suffisent.])
+
 == Ensuite la façade : le temps n'avance pas droit
 
 L'air pénètre dans le béton et lui retire ce qui protège l'acier : c'est la *carbonatation*. On la mesure en pulvérisant un produit qui vire au rose sur le béton sain. Trois carottes donnent #ca.front_mm mm, de #ca.front_min_mm à #ca.front_max_mm. Les aciers courants sont à #ca.enrobage_mm mm.
@@ -488,6 +665,8 @@ L'air pénètre dans le béton et lui retire ce qui protège l'acier : c'est la 
   ([Délai probable], [#n(age + reste(ca.front_mm), d: 0) − #age], u(reste(ca.front_mm), "ans", d: 0)),
   ([Trois délais], [avec #ca.front_max_mm, #ca.front_mm et #ca.front_min_mm mm], [#d-carbo.map(v => n(v, d: 0)).join(" / ") ans]),
 )
+
+#croquis("carbonatation", [La peau de la façade, agrandie. L'air entre par la gauche.])
 
 #courbe("carbonatation", [Le même point mesuré, deux façons de le prolonger. Bande : les trois carottes. La droite ferait refaire la façade bien trop tôt.])
 
@@ -502,6 +681,8 @@ L'air pénètre dans le béton et lui retire ce qui protège l'acier : c'est la 
   ([Trois délais], [note B : ÷ 2 et × 2], [#d-poteau.map(v => n(v, d: 1)).join(" / ") ans]),
 )
 #source[Limite : au-delà de 10 % de section perdue, il convient de renforcer @ref_afgc (p. 32 du fichier). Vitesse : supposée mesurée au corrosimètre deux hivers de suite, au milieu de la plage « modérée » du manuel @ref_irp, de 5 à 50 µm par an. Diamètre : au pied à coulisse, après brossage, sur la barre la plus rongée.]
+
+#croquis("poteau", [Le pied du poteau, vu en coupe.])
 
 == Le pronostic
 
@@ -535,6 +716,8 @@ Un pont routier en pierre d'avant 1900, une pile dans l'eau. Trois désordres, e
   [Crue qui déchausse la pile], [Semelle peu profonde. Une crue de #T ans creuserait jusqu'à sa base (de #pt.affouillement.retour_court à #pt.affouillement.retour_long ans).], [Étude hydraulique et relevé du lit, ici supposés],
   [Moellons descellés], [#nb pierres bougent à la main au-dessus de la rivière. Délais : #n(pt.moellons.delais.at(0), d: 1) / #pt.moellons.delais.at(1) / #pt.moellons.delais.at(2) ans.], [Estimation : quelques hivers @ref_irp],
 )
+
+#croquis("pont", [Le pont de côté. L'enfoncement de la pile est grossi.])
 
 == Le délai de la fissure
 
@@ -584,6 +767,8 @@ Un mur en moellons de #n(mu.H, d: 0) m de haut, au bord d'une route. Il a #n(mu.
 == Ce que l'eau change
 
 Une terre pleine d'eau pousse beaucoup plus. L'eau pousse elle-même, et soulève le mur par-dessous : il pèse moins sur le sol, donc il glisse plus facilement. On compare ce qui retient le mur à ce qui le pousse. En dessous de 1, il part.
+
+#croquis("mur", [Le mur, vu en coupe. Les barbacanes sont les trous qui le traversent.])
 
 #tableau((2fr, ..(1fr,) * r.mur.niveaux.len()), ([Eau derrière le mur], ..r.mur.niveaux.map(l => [#n(l.eau, d: 1) m])), alignement: (left,) + (right,) * r.mur.niveaux.len(), large: true,
   [Il bascule], ..r.mur.niveaux.map(l => if l.renversement < 1 { text(weight: "bold", fill: report-non, n(l.renversement)) } else { n(l.renversement) }),
@@ -655,7 +840,7 @@ Faut-il un pronostic différent pour chaque type d'ouvrage ? *Non : un seul calc
   - *Noter chaque donnée* A, B ou C, et le dire dans le rapport.
   - *Mesurer d'abord ce qui est noté C* : ici, l'eau derrière le mur.
   - *Donner la fourchette* avec le chiffre, jamais le chiffre seul.
-  - *Revenir voir*, et compter ce qui est arrivé (chapitre 12).
+  - *Revenir voir*, et compter ce qui est arrivé (chapitre 13).
 ])
 
 = Le même pont, vu par chaque méthode
@@ -663,7 +848,7 @@ Faut-il un pronostic différent pour chaque type d'ouvrage ? *Non : un seul calc
 Trois ponts en pierre d'avant 1900, tous cotés *3* : « structure altérée, réparation sans urgence ».
 
 - *Pont A* : même fissure, mais immobile depuis vingt ans. Aucun appui dans l'eau.
-- *Pont B* : le pont du chapitre 7.
+- *Pont B* : le pont du chapitre 8.
 - *Pont C* : fissure immobile, mais la pile déchaussée du pont B.
 
 #let ligne(nom, g) = (nom, ..(cA, cB, cC).map(g))
@@ -720,6 +905,46 @@ Un tableau de bord ne décrit pas un patrimoine. Il répond à des questions, da
 #repere([Deux principes], [*Chaque nombre ouvre sa liste* : « #pa.inconnue ponts » donne les #pa.inconnue noms, sinon c'est un argument d'autorité. *La couleur ne parle jamais seule* : tout reste lisible en noir et blanc.])
 
 #repere([Un export suffit], [Le tableau de bord lit une copie datée de la base du service. Il n'y écrit rien. Un champ absent de la base ne s'invente pas : c'est souvent l'enjeu, qui manque.])
+
+== À quoi il ressemble
+
+#let mini(nom) = block(stroke: 0.6pt + report-line, radius: 3pt, clip: true, width: 100%, height: 7.6cm, place(top + left, box(width: 100%, height: 30cm, align(top, image("images/tableau_" + nom + ".png", width: 100%)))))
+#block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, pad(left: -retrait, figure(grid(columns: (1fr, 1fr), column-gutter: 0.4cm, mini("parc"), mini("ouvrage")), caption: [À gauche, un parc de mille ponts. À droite, un seul pont et ses capteurs. Les écrans entiers sont en annexe, page #context counter(page).at(<annexe>).first().], supplement: [Figure])))
+
+== Les capteurs d'un parc
+
+Sur un parc, on ne compare plus un pont à son passé, mais *à ses semblables*. Quatre nombres par pont : la vitesse de la fissure, sa réponse à la température, son plus grand saut, et le bruit du capteur. La forêt d'isolement cherche les ponts à part.
+
+#tableau((2.4fr, 1.2fr, 1.4fr), ([Défaut caché dans #pq.ponts ponts], [Forêt], [Tri par le pire des quatre nombres]), alignement: (left, right, right),
+  ..("Fissure qui accélère", "Appui ou joint qui se bloque", "Saut de " + str(pq.saut_mm).replace(".", ",") + " mm", "Capteur qui s'abîme").zip(rc.parc.trouves, rc.parc.simple).map(((a, b, c)) => (a, pc(b, d: 0), pc(c, d: 0))).flatten(),
+)
+#source[Part des cas où le pont touché est parmi les #pq.liste premiers de la liste. #pq.essais parcs tirés au sort, quatre défauts dans chacun.]
+
+#repere([Lecture], [Le tri simple fait presque aussi bien. Il a un avantage : tout le monde le comprend. La liste désigne toujours #pq.liste ponts, même si tout va bien : *être premier n'est pas être malade*.])
+
+== Le tableau d'un seul ouvrage
+
+Il montre le pont du chapitre 5, #re-c.cas.jours_apres jours après la crue. En haut, la note d'ensemble dépasse le seuil appris, alors qu'aucun capteur ne dépasse le sien. Au milieu, un schéma dit où ça bouge. En bas, la consigne écrite à l'avance.
+
+== Mêmes questions, deux échelles
+
+#tableau((1.15fr, 2.2fr, 2.2fr), ([Question], [Un parc], [Un seul ouvrage]), large: true,
+  [On compare à quoi ?], [Aux autres ponts], [À son propre passé],
+  [Une ligne, c'est…], [Un pont], [Un capteur],
+  [Rythme], [Une fois par semaine ou par mois], [Chaque jour ; chaque heure en haute surveillance],
+  [Ce qui sort du lot], [Un pont qui bouge plus que ses semblables], [Des capteurs qui bougent ensemble],
+  [Fausse piste], [Tous sautent le même jour : le logiciel], [Un seul bouge : le capteur],
+  [Ce qu'on décide], [Où envoyer l'équipe], [Vérifier, aller voir, protéger],
+  [Qui lit], [Le responsable du parc], [L'ingénieur de l'ouvrage, puis l'astreinte],
+)
+
+#repere([Pour commencer], [
+  + Un tableur ou un fichier par ouvrage : date, capteur, valeur. *Garder toujours la mesure brute.*
+  + Un programme qui trie, corrige et note, chaque nuit.
+  + Une page qui affiche l'alerte, sa cause probable et la consigne.
+  + Un message si le programme lui-même s'arrête.
+  + Un journal : chaque alerte, ce qu'on a trouvé, qui l'a levée. C'est lui qui dira si le seuil est bon.
+])
 
 == Coter mieux, sans mesurer plus
 
@@ -862,12 +1087,29 @@ Le pourcentage vient après, avec sa fourchette. Le détail du calcul va en anne
 
 #repere([Voir aussi], [Pour les bâtiments, les faciès d'altération et huit scénarios sont dans la note « Diagnostic des bâtiments anciens » @ref_note_ancien ; pour les ponts, dans la note « Diagnostic des ponts » @ref_note_ponts.])
 
+#pagebreak(weak: true)
+#heading(numbering: none)[Annexe : les écrans] <annexe>
+
+Deux tableaux de bord, écrits par le programme de la note à partir de ses simulations. Aucun pont montré n'existe.
+
+#let ecran(nom, legende, larg: 100%) = block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, pad(left: -retrait, figure(block(stroke: 0.6pt + report-line, radius: 3pt, clip: true, width: larg, image("images/tableau_" + nom + ".png", width: 100%)), caption: legende, supplement: [Figure])))
+
+#ecran("parc", larg: 84%, [Le parc simulé, vu par son tableau de bord. Présentation reprise d'un tableau de bord de l'auteur ; carte et numéros inventés.])
+
+#ecran("parc_capteurs", [La suite : la liste triée, puis les soixante ponts équipés. Chaque ligne dit *ce qui* est inhabituel, et *quoi faire*.])
+
+#heading(level: 2, numbering: none)[Un seul pont]
+
+#ecran("ouvrage", [Le pont du chapitre 5, #re-c.cas.jours_apres jours après la crue. La note dépasse le seuil appris, et aucun capteur ne dépasse le sien.])
+
+#ecran("ouvrage_capteurs", [La suite : chaque capteur, puis la consigne écrite à l'avance.])
+
 #heading(numbering: none)[Références]
 
 #set text(size: 8.4pt)
 #bibliography("references.yml", style: "francais.csl", title: none, full: true)
 
-#repere([Simulations], [Le capteur, la stabilité du mur, le parc et son vieillissement sont calculés par `python/calculs.py`, à partir de `donnees/exemple.json`, dans le dépôt public de CalcDiag. Tirages fixés : le programme redonne les mêmes chiffres.])
+#repere([Simulations], [Le capteur, la stabilité du mur, le parc et son vieillissement sont calculés par `python/calculs.py` ; le réseau de capteurs par `python/capteurs.py`, avec la bibliothèque scikit-learn ; les croquis et les tableaux de bord par `python/croquis.py` et `python/tableaux.py`. Tout part de `donnees/exemple.json`, dans le dépôt public de CalcDiag. Tirages fixés : le programme redonne les mêmes chiffres.])
 
 #heading(numbering: none)[Crédits des photos]
 
@@ -881,7 +1123,7 @@ Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creati
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*2.0* du 31/12/2026 : chapitre pour débuter, quatre exemples complets par type d'ouvrage, note de qualité des données, coût d'attendre. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*2.1* du 31/12/2026 : plusieurs capteurs, seuils appris, conduites à tenir ; croquis avant / après ; tableaux de bord d'un parc et d'un ouvrage, en annexe. *2.0* du 31/12/2026 : chapitre pour débuter, quatre exemples complets par type d'ouvrage, note de qualité des données, coût d'attendre. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, essais de tableaux de bord et de capteurs. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 
