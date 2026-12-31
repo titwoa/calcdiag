@@ -23,6 +23,7 @@ GUIDES = ["travail/guides_calcul/*.typ", "travail/guides_calcul/content/**/*", "
 NOTE = "travail/note_normes_diagnostic-structure/"
 ANCIEN = "travail/note_diagnostic_bati-ancien/"
 PRONOSTIC = "travail/note_pronostic_ouvrages-existants/"
+PONTS = "travail/note_diagnostic_ponts/"
 # clé : (nom, PDF, sources, recette) ; un motif de PDF en désigne plusieurs
 PDF = {
     "guides": ("Guides", "livrables/guide_*.pdf", GUIDES, "publier"),
@@ -32,6 +33,8 @@ PDF = {
     "howto_ancien": ("Mode d'emploi, bâtiments anciens", "livrables/HOWTO_note-ancien.pdf", [ANCIEN + "HOWTO.typ", *MODELES], "note-ancien"),
     "note_pronostic": ("Note, calculer un pronostic", "livrables/note_pronostic_ouvrages-existants.pdf", [PRONOSTIC + "note_*.typ", PRONOSTIC + "references.yml", PRONOSTIC + "donnees/*", PRONOSTIC + "images/*.svg", NOTE + "report-theme.typ"], "note-pronostic"),
     "howto_pronostic": ("Mode d'emploi, pronostic", "livrables/HOWTO_note-pronostic.pdf", [PRONOSTIC + "HOWTO.typ", *MODELES], "note-pronostic"),
+    "note_ponts": ("Note, ponts", "livrables/note_diagnostic_ponts.pdf", [PONTS + "note_*.typ", PONTS + "references.yml", PONTS + "donnees/*", PONTS + "images/*.svg", PONTS + "images/photos/*", NOTE + "report-theme.typ"], "note-ponts"),
+    "howto_ponts": ("Mode d'emploi, ponts", "livrables/HOWTO_note-ponts.pdf", [PONTS + "HOWTO.typ", *MODELES], "note-ponts"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),
     "relecture": ("Dossiers de relecture", "livrables/relecture/relecture_*.pdf", ["travail/outils/relecture.py", "web/textes/*.md", "web/src/calcul/*.js"], "relecture"),

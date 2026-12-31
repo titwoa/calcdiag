@@ -1,7 +1,7 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et trois notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+chapeau: "Six guides et quatre notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
 mention_pdf: "PDF, {poids}"
 mention_excel: "Excel, {poids}"
 detail_titre: "Le détail de chaque document"
@@ -86,6 +86,16 @@ guides:
       - "Vérifier ses pronostics, et comparer trois politiques d'entretien sur trente ans."
     limites:
       - "Le pont, le capteur et le parc sont imaginaires. Il montre comment calculer ; il ne donne pas de vitesse à reprendre telle quelle."
+  ponts:
+    pour:
+      - "Le point faible de chaque famille : voûte, dalle, poutres précontraintes, acier, buse."
+      - "Reconnaître les désordres en 27 photos : cause, vérification, classe IQOA."
+      - "Ce que la cote IQOA ne dit pas : étendue, vitesse, parties non vues."
+      - "Calculer l'affouillement d'une pile, et dire si sa semelle tient encore."
+      - "Limiter, fermer ou étayer, puis dater les travaux : moins de 3 mois, 1 an, 5 ans, 10 ans."
+      - "Un pont-dalle de 1962 : trois désordres cotés, calculés et classés par échéance."
+    limites:
+      - "Il ne traite ni le séisme, ni les ponts à câbles, ni les murs de soutènement. Il ne remplace pas une inspection détaillée."
 classeurs_titre: "Les classeurs Excel"
 classeurs_texte: "Des feuilles de calcul à remplir et à garder avec votre dossier. Chacune s'ouvre sur un exemple inventé."
 telecharger: "Télécharger le classeur"
@@ -203,4 +213,4 @@ Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un secon
 
 ## Droits
 
-Les classeurs et les trois notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.
+Les classeurs et les quatre notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.

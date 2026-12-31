@@ -1,0 +1,37 @@
+set shell := ["pwsh", "-NoLogo", "-NonInteractive", "-Command"]
+
+typst := "typst"
+node  := "node"
+python := justfile_directory() / "../../.venv/Scripts/python.exe"
+gs := "gswin64c"
+# Dossier de Ghostscript, que son installeur n'ajoute pas toujours au PATH
+export PATH := env("PATH") + ";C:/Program Files/gs/gs10.08.1/bin"
+
+# Thème, couverture, contrôle des titres et finition du PDF : ceux de la première note
+commun := "../note_normes_diagnostic-structure/scripts"
+nom := "note_diagnostic_ponts"
+fond := "#12332A"
+
+# Au-delà de ce poids en Mo, Ghostscript écrit aussi une copie allégée _c.pdf
+seuil_mo := "2.5"
+
+# Lister les recettes
+default:
+    @just --list
+
+# Tout refaire : couverture, note, mode d'emploi
+all: couverture rapport howto
+
+# Redessiner la couverture : le motif commun, sur la couleur « fond »
+couverture:
+    @& "{{node}}" {{commun}}/couverture.mjs '{{fond}}' images/couverture.svg; if ($LASTEXITCODE) { exit 1 }
+
+# Compiler la note (calculs compris), vérifier les titres en bas de page, puis métadonnées et signets
+rapport:
+    @& "{{typst}}" compile --root .. {{nom}}.typ {{nom}}.pdf; if ($LASTEXITCODE) { exit 1 }; Write-Host "OK {{nom}}.pdf"
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' {{commun}}/controle_titres.py {{nom}}.pdf; if ($LASTEXITCODE) { exit 1 }
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' {{commun}}/publier.py {{nom}}.typ {{nom}}.pdf --typst '{{typst}}' --gs '{{gs}}' --root .. --seuil {{seuil_mo}}; if ($LASTEXITCODE) { exit 1 }
+
+# Compiler le mode d'emploi (→ HOWTO.pdf)
+howto:
+    @& "{{typst}}" compile --root .. HOWTO.typ HOWTO.pdf; if ($LASTEXITCODE) { exit 1 }; $env:PYTHONUTF8 = '1'; & '{{python}}' {{commun}}/publier.py HOWTO.typ HOWTO.pdf --typst '{{typst}}' --gs '{{gs}}' --root .. --seuil {{seuil_mo}}; if ($LASTEXITCODE) { exit 1 }

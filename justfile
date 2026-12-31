@@ -1,10 +1,10 @@
 set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
-# CalcDiag : site de calcul, six guides et trois notes en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
+# CalcDiag : site de calcul, six guides et quatre notes en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
 # Guides : nom, fichier, couverture, version et parties sont dans travail/guides_calcul/donnees/guides.json. Clés : investigations, sol, beton, maconnerie, bois, metal
 sources  := "travail/guides_calcul"
 liste    := "travail/guides_calcul/donnees/guides.json"
-notes    := "note_normes_diagnostic-structure.pdf,note_diagnostic_bati-ancien.pdf,note_pronostic_ouvrages-existants.pdf"
+notes    := "note_normes_diagnostic-structure.pdf,note_diagnostic_bati-ancien.pdf,note_pronostic_ouvrages-existants.pdf,note_diagnostic_ponts.pdf"
 images   := "travail/guides_calcul/images"
 racine   := "travail"                         # --root de Typst (les guides importent travail/assets)
 polices  := "travail/assets/fonts"
@@ -37,7 +37,7 @@ web-dev: controle-web guides-site
 
 # Tous les PDF, puis leur état : présent, à jour, nombre de pages (environ 5 min)
 [group("1. Chaque jour")]
-pdf: publier note-diagnostic note-ancien note-pronostic dossier relecture web-notes howto etat-pdf
+pdf: publier note-diagnostic note-ancien note-pronostic note-ponts dossier relecture web-notes howto etat-pdf
 
 # Tous les contrôles rapides : second programme, cas de référence, accord du site et des guides (environ 2 min)
 [group("1. Chaque jour")]
@@ -88,6 +88,13 @@ note-pronostic:
     just --justfile travail/note_pronostic_ouvrages-existants/justfile --working-directory travail/note_pronostic_ouvrages-existants calculs rapport howto
     Copy-Item travail/note_pronostic_ouvrages-existants/note_pronostic_ouvrages-existants.pdf livrables/; Copy-Item travail/note_pronostic_ouvrages-existants/note_pronostic_ouvrages-existants.pdf web/public/guides/; Copy-Item travail/note_pronostic_ouvrages-existants/HOWTO.pdf livrables/HOWTO_note-pronostic.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_pronostic howto_pronostic
+
+# Note « Diagnostic des ponts », et son mode d'emploi
+[group("2. PDF")]
+note-ponts:
+    just --justfile travail/note_diagnostic_ponts/justfile --working-directory travail/note_diagnostic_ponts rapport howto
+    Copy-Item travail/note_diagnostic_ponts/note_diagnostic_ponts.pdf livrables/; Copy-Item travail/note_diagnostic_ponts/note_diagnostic_ponts.pdf web/public/guides/; Copy-Item travail/note_diagnostic_ponts/HOWTO.pdf livrables/HOWTO_note-ponts.pdf
+    & '{{python}}' travail/outils/etat_pdf.py --fait note_ponts howto_ponts
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)
 [group("2. PDF")]

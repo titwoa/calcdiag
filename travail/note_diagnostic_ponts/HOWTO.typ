@@ -1,0 +1,61 @@
+#import "../assets/templates/documentation_mdl.typ": *
+
+#_partie-courante.update("Mode d'emploi")
+
+#show: doc => documentation_mdl(
+  titre:       "Mode d'emploi",
+  sous-titre:  "Diagnostic des ponts",
+  societe:     "CalcDiag",
+  slogan:      "HOWTO",
+  auteur:      "OLT",
+  version:     "1.0",
+  version-date: "31/12/2026",
+  version-description: "première édition",
+  logo:        "../logo/logo_calcdiag.svg",
+  tdm-profondeur: 1,
+  doc,
+)
+
+Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_diagnostic_ponts` de CalcDiag.
+
+= Lire la note
+
+*Objectif* : reconnaître un désordre, le coter, ou fixer une échéance.
+
+*Résultat attendu* : `note_diagnostic_ponts.pdf`.
+
++ Lire la page 1 : les six règles, le résultat de l'exemple et le sommaire.
++ Avant la visite : chapitre 1, pour le point faible de la famille de pont.
++ Sur place : chapitre 3, avec les photos et la classe IQOA de chaque désordre.
++ Pont en rivière : chapitre 6. En cas de danger : chapitre 8.
+
+*Contrôle* : un repère ou une valeur en rouge signale un danger ou un seuil dépassé.
+
+= Calculer un autre affouillement
+
+*Objectif* : par exemple, passer la vitesse en crue de 2,5 à 2,2 m/s.
+
+*Résultat attendu* : `note_diagnostic_ponts.pdf` avec les nouveaux creux.
+
++ Ouvrir `donnees/exemple.json`. Dans `riviere`, écrire `"vitesse": 2.2`. Unités : mètres, m/s ; les grains en millimètres.
++ Lancer `just rapport`.
+
+*Contrôle* : avec 2,2 m/s, la compilation s'arrête sur « la stabilité de la pile a changé, relire le chapitre 9 ». Corriger alors les phrases du chapitre, puis la ligne `#assert` en tête du fichier `.typ`.
+
+= Ajouter une photo
+
+*Objectif* : par exemple, montrer une fissure en clé de voûte au chapitre 3.
+
+*Résultat attendu* : la photo numérotée dans sa planche, et son crédit en fin de note.
+
++ Vérifier le droit de la publier : photo personnelle sans lieu reconnaissable, ou licence libre.
++ L'enregistrer en 720 × 540 pixels, sous `images/photos/mac_fissure.jpg`.
++ Dans `images/photos/credits.json`, ajouter `"mac_fissure": { "auteur": "Olivier Turlier", "licence": "EUPL 1.2", "page": "" }`.
++ Dans le `.typ`, ajouter `("mac_fissure", [*Fissure en clé*.]),` à la planche de la maçonnerie, puis lancer `just rapport`.
+
+*Contrôle* : la photo porte le numéro 4, et la ligne 4 des crédits donne son auteur.
+
+#metadata((
+  titre: "Mode d'emploi de la note « Diagnostic des ponts »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2026 Olivier Turlier, sous licence EUPL 1.2", version: "1.0",
+  sujet: "Lire la note, changer l'exemple, ajouter une photo.", mots_cles: ("mode d'emploi", "pont", "Typst"),
+)) <pdfmeta>

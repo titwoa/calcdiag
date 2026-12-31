@@ -1,0 +1,95 @@
+ref_itseoa_0:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 0, dispositions générales applicables à tous les ouvrages"
+  author: "Sétra"
+  date: 2010-12
+ref_itseoa_3:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 3, auscultation, surveillance renforcée, haute surveillance, mesures de sécurité immédiate ou de sauvegarde"
+  author: "Sétra"
+  date: 2010-12
+ref_itseoa_21:
+  type: Report
+  title: "Guide d’application de l’instruction technique, fascicule 21, équipements des ouvrages d’art"
+  author: "Sétra"
+  date: 2011-11
+ref_itseoa_32:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 32, ponts en béton précontraint"
+  author: "Cerema"
+ref_itseoa_33:
+  type: Report
+  title: "Instruction technique pour la surveillance et l’entretien des ouvrages d’art, fascicule 33, ponts métalliques et mixtes"
+  author: "Cerema"
+  date: 2017-10
+ref_guide_communes:
+  type: Report
+  title: "Surveillance et entretien des ouvrages d’art routiers, fascicule 1, guide à l’intention des communes"
+  author: "Cerema"
+ref_guide_communes_2:
+  type: Report
+  title: "Surveillance et entretien des ouvrages d’art routiers, fascicule 2, recueil de fiches pratiques"
+  author: "Cerema"
+ref_preventif:
+  type: Report
+  title: "Traitement préventif des dégradations mineures des ponts communaux"
+  author: "Cerema"
+ref_iqoa_1996:
+  type: Report
+  title: "IQOA, image de la qualité des ouvrages d’art : classification des ouvrages"
+  author: "Sétra"
+  date: 1996-05
+ref_iqoa_maconnerie:
+  type: Report
+  title: "IQOA, pont en maçonnerie, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_dalle:
+  type: Report
+  title: "IQOA, tablier du pont-dalle en béton armé, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_vipp:
+  type: Report
+  title: "IQOA, tablier du pont à poutres précontraintes par post-tension, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_mixte:
+  type: Report
+  title: "IQOA, tablier du pont mixte acier-béton bi-poutre, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_enrobees:
+  type: Report
+  title: "IQOA, tablier du pont à poutrelles enrobées, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_buse:
+  type: Report
+  title: "IQOA, buse métallique, catalogue des désordres"
+  author: "Sétra"
+ref_iqoa_pile:
+  type: Report
+  title: "IQOA, appuis et appareils d’appui, pile en béton armé, catalogue des désordres"
+  author: "Sétra"
+ref_affouillement:
+  type: Report
+  title: "Analyse de risque des ponts en site affouillable, guide méthodologique"
+  author: "Cerema"
+  date: 2019-02
+ref_vipp_risques:
+  type: Report
+  title: "Synthèse de l’analyse des risques appliquée aux VIPP du réseau routier national, rapport d’étude"
+  author: "Sétra"
+  date: 2010-04
+ref_compendium:
+  type: Report
+  title: "Compendium des ouvrages d’art et fiche IQOA+, document interne"
+  author: "BET Regrain"
+  date: 2026
+ref_irp:
+  type: Report
+  title: "L’IRP d’un ouvrage, manuel, version 1.5, document interne"
+  author: "BET Regrain"
+  date: 2026-11-01
+ref_note_pronostic:
+  type: Web
+  title: "Calculer un pronostic"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_pronostic_ouvrages-existants.pdf"

@@ -8,6 +8,7 @@ Les recettes du `justfile` écrivent ici les PDF, les classeurs et la version ho
 | `note_normes_diagnostic-structure.pdf` | `travail/note_normes_diagnostic-structure/note_normes_diagnostic-structure.typ` | `just note-diagnostic` |
 | `note_diagnostic_bati-ancien.pdf` | `travail/note_diagnostic_bati-ancien/note_diagnostic_bati-ancien.typ` | `just note-ancien` |
 | `note_pronostic_ouvrages-existants.pdf` | `travail/note_pronostic_ouvrages-existants/note_pronostic_ouvrages-existants.typ` | `just note-pronostic` |
+| `note_diagnostic_ponts.pdf` | `travail/note_diagnostic_ponts/note_diagnostic_ponts.typ` | `just note-ponts` |
 | `HOWTO.pdf` | `travail/HOWTO.typ` | `just howto` |
 | `dossiers/<nom>/` | `releves/Releves_<nom>.xlsx` et `travail/note/Note.typ` | `just dossier <nom>` |
 | `relecture/` | Textes du site, `web/textes/` | `just relecture` |

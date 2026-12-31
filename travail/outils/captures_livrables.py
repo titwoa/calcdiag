@@ -30,6 +30,7 @@ PAGES = {
     "note_normes_diagnostic-structure": "Semelle filante",
     "note_diagnostic_bati-ancien": "aspect que prend un matériau",
     "note_pronostic_ouvrages-existants": "En haut, on croit voir la fissure",
+    "note_diagnostic_ponts": "aspect que prend un désordre",
 }
 
 
