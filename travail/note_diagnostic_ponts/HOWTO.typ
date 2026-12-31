@@ -8,9 +8,9 @@
   societe:     "CalcDiag",
   slogan:      "HOWTO",
   auteur:      "OLT",
-  version:     "1.1",
+  version:     "1.2",
   version-date: "31/12/2026",
-  version-description: "changer un pont du tableau de bord",
+  version-description: "croquis et tableau de bord",
   logo:        "../logo/logo_calcdiag.svg",
   tdm-profondeur: 1,
   doc,
@@ -28,6 +28,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_d
 + Avant la visite : chapitre 1, pour le point faible de la famille de pont.
 + Sur place : chapitre 3, avec les photos et la classe IQOA de chaque désordre.
 + Pont en rivière : chapitre 6. En cas de danger : chapitre 8.
++ Pour remplir une fiche : l'annexe montre le même pont noté en IQOA, en VSC et en IQOA+.
 
 *Contrôle* : un repère ou une valeur en rouge signale un danger ou un seuil dépassé.
 
@@ -49,9 +50,19 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_d
 *Résultat attendu* : `note_diagnostic_ponts.pdf`, avec les quatre files du chapitre 4 recalculées.
 
 + Ouvrir `donnees/exemple.json`. Dans `tableau_de_bord`, ligne `P4`, écrire `"vu": 2026`.
-+ Lancer `just rapport`.
++ Lancer `just illustrations`, puis `just rapport`.
 
-*Contrôle* : la compilation s'arrête sur « tableau de bord : une file a changé, relire le chapitre 4 ». P4 passe de « Aller voir » à « Suivre ». Corriger les phrases du chapitre, puis la ligne `#assert` en tête du fichier `.typ`.
+*Contrôle* : dans `tableaux/ponts.html`, P4 est passé dans « Suivre ». La compilation s'arrête sur « tableau de bord : une file a changé, relire le chapitre 4 ». Corriger les phrases du chapitre, puis la ligne `#assert` en tête du fichier `.typ`.
+
+= Ouvrir le tableau de bord
+
+*Objectif* : montrer les huit ponts sur un écran, en réunion.
+
+*Résultat attendu* : une page web, sans connexion.
+
++ Double-cliquer sur `tableaux/ponts.html`.
+
+*Contrôle* : la file « Agir » contient P1 et P6.
 
 = Ajouter une photo
 
@@ -67,6 +78,6 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_d
 *Contrôle* : la photo porte le numéro 4, et la ligne 4 des crédits donne son auteur.
 
 #metadata((
-  titre: "Mode d'emploi de la note « Diagnostic des ponts »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2026 Olivier Turlier, sous licence EUPL 1.2", version: "1.1",
+  titre: "Mode d'emploi de la note « Diagnostic des ponts »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2026 Olivier Turlier, sous licence EUPL 1.2", version: "1.2",
   sujet: "Lire la note, changer l'exemple, ajouter une photo.", mots_cles: ("mode d'emploi", "pont", "Typst"),
 )) <pdfmeta>

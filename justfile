@@ -92,7 +92,7 @@ note-pronostic:
 # Note « Diagnostic des ponts », et son mode d'emploi
 [group("2. PDF")]
 note-ponts:
-    just --justfile travail/note_diagnostic_ponts/justfile --working-directory travail/note_diagnostic_ponts rapport howto
+    just --justfile travail/note_diagnostic_ponts/justfile --working-directory travail/note_diagnostic_ponts illustrations rapport howto
     Copy-Item travail/note_diagnostic_ponts/note_diagnostic_ponts.pdf livrables/; Copy-Item travail/note_diagnostic_ponts/note_diagnostic_ponts.pdf web/public/guides/; Copy-Item travail/note_diagnostic_ponts/HOWTO.pdf livrables/HOWTO_note-ponts.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_ponts howto_ponts
 

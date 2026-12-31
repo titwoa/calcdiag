@@ -23,6 +23,7 @@ C = json.loads((ICI / "donnees/exemple.json").read_text(encoding="utf-8"))["rese
 NOMS = list(C["effets"]); K = len(NOMS)
 APP, REG, EXP = C["apprentissage_jours"], C["reglage_jours"], C["exploitation_jours"]
 BLEU, ROUGE, OCRE, ENCRE, GRIS, FILET = "#007A8C", "#C0322B", "#C98500", "#17324D", "#5B6B79", "#C3D0D6"
+TRACES = ("#0A84C6", "#D98A00", "#7A4FB5", "#C0322B", "#1FA187")
 plt.rcParams.update({"font.family": "Atkinson Hyperlegible Next", "font.size": 8.5, "svg.fonttype": "none", "svg.hashsalt": "calcdiag",
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": FILET, "axes.labelcolor": GRIS, "text.color": ENCRE,
                      "xtick.color": GRIS, "ytick.color": GRIS, "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#E6ECEF", "grid.linewidth": .6, "axes.axisbelow": True})
@@ -184,7 +185,7 @@ def virgule(ax):
 
 
 def ecrire(fig, nom):
-    fig.savefig(ICI / f"images/{nom}.svg", metadata={"Date": None}); plt.close(fig)
+    fig.savefig(ICI / f"images/{nom}.svg", metadata={"Date": None}, dpi=260); plt.close(fig)
 
 
 def cas():
@@ -211,15 +212,21 @@ def cas():
     lisse = np.stack([z[max(0, i - 2):i + 1].mean(0) for i in range(n)])
     r = {"mesures": int(brut.size + 2 * len(h)), "impulsions": int((ecartes & chocs).sum()), "impulsions_vraies": int(chocs.sum()), "ecartes": int(ecartes.sum()), "muet_jours": int(muet[:, f].sum()), "muet_apres": int(np.flatnonzero(muet[:, f]).min() - fige["jour"] + 1),
          "muet_autres": int(muet.sum() - muet[:, f].sum()), "retard": retard, "faux": avant, "seuil_un": float(s1), "max_un": float(lisse[t].__abs__().max()), "jour": t, "sigma": [float(x) for x in lisse[t]], "part_danger": [float(abs(x) / g) for x, g in zip(saut, dang)], "saut": [float(x) for x in saut]}
-    deb = max(0, t - 120); tab = {"jour": t, "crue": d, "noms": NOMS, "effets": C["effets"], "z": np.round(lisse[deb:t + 1], 2).tolist(), "debut": deb, "ellipse": np.round(notes["Ellipse"][:t + 1], 2).tolist(), "seuil": seuils["Ellipse"], "app": APP, "reg": REG, "fige": fige, **{k: r[k] for k in ("sigma", "part_danger", "saut", "seuil_un", "mesures")}, "eau": round(float(eau[t]), 2), "temp": round(float(temp[t]), 1), "alarmes": np.flatnonzero(al["Ellipse"][:t + 1]).tolist()}
+    deb = max(0, t - 120); tab = {"jour": t, "crue": d, "noms": NOMS, "effets": C["effets"], "z": np.round(lisse[deb:t + 1], 2).tolist(), "debut": deb, "cinq": {"noms": C["cas"]["traces"], "couleurs": TRACES, "z": np.round(np.stack([z[max(0, i - 6):i + 1][:, [NOMS.index(c) for c in C["cas"]["traces"]]].mean(0) for i in range(t + 1)]), 2).tolist()}, "ellipse": np.round(notes["Ellipse"][:t + 1], 2).tolist(), "seuil": seuils["Ellipse"], "app": APP, "reg": REG, "fige": fige, **{k: r[k] for k in ("sigma", "part_danger", "saut", "seuil_un", "mesures")}, "eau": round(float(eau[t]), 2), "temp": round(float(temp[t]), 1), "alarmes": np.flatnonzero(al["Ellipse"][:t + 1]).tolist()}
     (ICI / "donnees/ouvrage_tableau.json").write_text(json.dumps(tab, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
-    k = NOMS.index("I1"); x = np.arange(n); fig, axs = plt.subplots(3, 1, figsize=(6.9, 4.4), sharex=True, layout="constrained")
-    axs[0].plot(h[::3], brut[::3, k], color=GRIS, lw=.4); q = np.flatnonzero(ecartes[:, k]); axs[0].plot(h[q], brut[q, k], "o", ms=3, color=ROUGE, mec="white", mew=.3); axs[0].set_title("1. Mesure brute, chaque heure (mm/m). En rouge : chocs et parasites, écartés", loc="left", fontsize=8.5, color=ENCRE)
-    axs[1].plot(x, jour[:, k], color=BLEU, lw=.9); axs[1].set_title("2. Moyenne de chaque jour (mm/m) : la saison et les crues dominent", loc="left", fontsize=8.5, color=ENCRE)
-    axs[2].plot(x, z[:, k], color=BLEU, lw=.9); axs[2].axhspan(-2, 2, color=BLEU, alpha=.1, lw=0); axs[2].set_title("3. Température et eau retirées, en écarts types (σ)", loc="left", fontsize=8.5, color=ENCRE)
-    axs[2].axvline(d, color=OCRE, lw=1.2); axs[2].text(d - 8, axs[2].get_ylim()[1] * .8, "crue", ha="right", color=ENCRE); axs[2].set_xlabel("jours depuis la pose"); axs[2].set_xlim(0, n)
-    for ax in axs: virgule(ax)
+    # Cinq capteurs ramenés à la même unité, et leur fuseau : du plus bas au plus haut, avec leur moyenne
+    x = np.arange(n); cinq = [NOMS.index(c) for c in C["cas"]["traces"]]; ref = lambda m: (m - jour[:APP].mean(0)) / sig; doux = lambda m: np.stack([np.convolve(np.pad(m[:, q], 3, "edge"), np.ones(7) / 7, "valid") for q in range(K)], 1)
+    fig, axs = plt.subplots(3, 1, figsize=(6.9, 5.8), sharex=True, layout="constrained", height_ratios=(1, 1, 1.25)); rb, rj, rz = ref(brut), ref(jour), doux(z)
+    for q, c in zip(cinq, TRACES):
+        axs[0].plot(h, rb[:, q], color=c, lw=.35, alpha=.8, rasterized=True); e = np.flatnonzero(ecartes[:, q]); axs[0].plot(h[e], rb[e, q], "o", ms=1.8, color=ENCRE, mec="none")
+        axs[1].plot(x, rj[:, q], color=c, lw=.7); axs[2].plot(x, rz[:, q], color=c, lw=.8, label=f"{NOMS[q]}, {C['effets'][NOMS[q]][0]}")
+    for ax, m in ((axs[1], rj), (axs[2], rz)): ax.fill_between(x, m[:, cinq].min(1), m[:, cinq].max(1), color=ENCRE, alpha=.13, lw=0, zorder=0); ax.plot(x, m[:, cinq].mean(1), color=ENCRE, lw=1.5)
+    axs[0].set_ylim(-28, 28)
+    for ax, titre in zip(axs, ("1. Mesures brutes, chaque heure. Points noirs : chocs et parasites, écartés", "2. Moyenne de chaque jour : la saison et les crues dominent", "3. Température et eau retirées, moyenne sur sept jours : le fuseau se resserre, puis monte")): ax.set_title(titre, loc="left", fontsize=8.5, color=ENCRE); ax.set_ylabel("écarts types, σ"); ax.axvline(d, color=OCRE, lw=1.2); virgule(ax)
+    axs[2].text(d - 8, axs[2].get_ylim()[1] * .82, "crue", ha="right", color=ENCRE); axs[2].set_xlabel("jours depuis la pose"); axs[2].set_xlim(0, n)
+    from matplotlib.lines import Line2D; from matplotlib.patches import Patch
+    l, m = axs[2].get_legend_handles_labels(); fig.legend(l + [Line2D([], [], color=ENCRE, lw=1.5), Patch(color=ENCRE, alpha=.13)], m + ["moyenne des cinq", "fuseau"], loc="outside lower center", ncols=4, frameon=False, fontsize=8)
     ecrire(fig, "chaine")
 
     fig, axs = plt.subplots(2, 1, figsize=(6.9, 3.8), sharex=True, layout="constrained")

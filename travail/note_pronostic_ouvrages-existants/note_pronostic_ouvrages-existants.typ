@@ -446,9 +446,11 @@ Dix capteurs, une mesure par heure, trois ans : #n(rc.cas.mesures, d: 0) nombres
   [Même saut partout], [Tous les ouvrages le même jour], [Chercher le logiciel ou la météo, pas la structure],
 )
 
-#courbe("chaine", [Inclinaison de la pile. Le programme a écarté #rc.cas.impulsions des #rc.cas.impulsions_vraies parasites ajoutés aux dix capteurs. La crue, invisible sur les deux premières courbes, apparaît sur la troisième.], large: true)
+#courbe("chaine", [Cinq des huit capteurs, dans la même unité. En gris, leur *fuseau* : du plus bas au plus haut. Trait épais : leur moyenne. Le programme a écarté #rc.cas.impulsions des #rc.cas.impulsions_vraies parasites ajoutés aux capteurs. La crue se perd dans la saison, puis saute aux yeux une fois la saison retirée.], large: true)
 
-#repere([L'écart type, σ], [La dernière courbe ne compte plus en millimètres, mais en σ : l'ampleur habituelle des jours ordinaires. À 1 σ, rien de spécial. À 4 σ, presque jamais vu. Cette unité commune permet de *comparer une fissure et une inclinaison*.])
+#repere([L'écart type, σ], [Une fissure se mesure en millimètres, une inclinaison en millimètres par mètre. On compte donc tout en σ : l'ampleur habituelle des jours ordinaires. À 1 σ, rien de spécial. À 4 σ, presque jamais vu. Cette unité commune permet de *tracer cinq capteurs ensemble*.])
+
+#repere([Lire un fuseau], [Large, mais plat : les capteurs bougent chacun de leur côté, c'est du bruit. *La moyenne monte* : plusieurs racontent la même chose, l'ouvrage a bougé. Une seule courbe s'écarte et la moyenne reste plate : regarder d'abord ce capteur.])
 
 == Cinq façons de repérer l'inhabituel
 
@@ -613,18 +615,20 @@ Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planch
 
 #pronostic(cas-ancien)
 #donnees((pc(irp-ancien), [IRP, #irp-nom(irp-ancien)]), (pc(irp-ancien2), [après réparation de la poutre, #irp-nom(irp-ancien2)]))
-#source[IRP : poutre, façade, et #pc(e.fond) pour les fondations, examinées sans signe. Poutre réparée : #an.apres.poutre.map(str).join(" / ") ans, hypothèse.]
+#source[IRP : poutre, façade, et #pc(e.fond) pour les fondations, examinées sans signe. Poutre réparée : #an.apres.poutre.map(str).join(" / ") ans, hypothèse. Le gain de la façade reconstruite n'est pas compté : le risque après travaux sera plus faible encore.]
 
 #tableau((0.9fr, 3.4fr, 2.1fr), ([Terme], [Préconisation], [Pourquoi]), large: true,
   [Très court], [Barrer le trottoir sous la corniche. Arrêter la fuite.], [Des gens passent. L'eau est la cause],
   [Court], [Resceller ou déposer les deux pierres.], [#pc((cas-ancien.at(0).p)(1), d: 0) à 1 an, seuil #pc(s.moderee, d: 0)],
-  [Moyen], [Étayer, couper le bois pourri, refaire l'appui et l'accrocher au mur. Sonder les poutres voisines.], [#pc((cas-ancien.at(1).p)(5), d: 0) à 5 ans, seuil #pc(s.importante, d: 0)],
-  [Long], [Mesurer l'aplomb tous les deux ans, au même point.], [Façade : #pc((cas-ancien.at(2).p)(10)) à 10 ans, sous le seuil],
+  [Moyen], [Étayer les planchers, couper le bois pourri, refaire l'appui. Sonder les poutres voisines.], [#pc((cas-ancien.at(1).p)(5), d: 0) à 5 ans, seuil #pc(s.importante, d: 0)],
+  [Moyen, même chantier], [*Reconstruire la façade penchée* : la déposer, la remonter d'aplomb, y accrocher les planchers. D'ici là, mesurer l'aplomb tous les six mois.], [Le dévers ne se rattrape pas. Les planchers sont déjà étayés, et l'appui neuf se fait dans un mur neuf],
 )
 
 #repere([Ce qui trompe], [La façade penchée inquiète tout le monde ; elle avance d'un demi-millimètre par an. La poutre, cachée par un plafond, passe avant elle. Attention : *cette poutre retient aussi la façade.* Si son appui cède, la vitesse de la façade ne vaut plus rien. On refait alors le calcul.])
 
-#repere([À dire au propriétaire], [« Deux pierres peuvent tomber cet hiver : on barre le trottoir aujourd'hui. La poutre sous la salle de bains a plus d'une chance sur trois de perdre son appui avant #(2026 + 5) : prévoyez les travaux d'ici là. La façade penche, mais lentement : on la mesure. »])
+#repere([Le calcul ne décide pas seul], [La façade n'a que #pc((cas-ancien.at(2).p)(10)) de risque à 10 ans, sous le seuil. *On la reconstruit quand même.* Des tirants arrêtent le mouvement, ils ne redressent pas le mur : il resterait penché au-dessus de la rue. Le pronostic dit seulement qu'on a le temps de préparer ce chantier.])
+
+#repere([À dire au propriétaire], [« Deux pierres peuvent tomber cet hiver : on barre le trottoir aujourd'hui. La poutre sous la salle de bains a plus d'une chance sur trois de perdre son appui avant #(2026 + 5) : prévoyez les travaux d'ici là. La façade penche lentement, mais elle ne se redressera pas : on la reconstruit dans le même chantier. »])
 
 = Exemple : un bâtiment récent <c-recent>
 
@@ -1094,13 +1098,13 @@ Deux tableaux de bord, écrits par le programme de la note à partir de ses simu
 
 #let ecran(nom, legende, larg: 100%) = block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, pad(left: -retrait, figure(block(stroke: 0.6pt + report-line, radius: 3pt, clip: true, width: larg, image("images/tableau_" + nom + ".png", width: 100%)), caption: legende, supplement: [Figure])))
 
-#ecran("parc", larg: 84%, [Le parc simulé, vu par son tableau de bord. Présentation reprise d'un tableau de bord de l'auteur ; carte et numéros inventés.])
+#ecran("parc", larg: 94%, [Le parc simulé, vu par son tableau de bord. Présentation reprise d'un tableau de bord de l'auteur ; carte et numéros inventés.])
 
 #ecran("parc_capteurs", [La suite : la liste triée, puis les soixante ponts équipés. Chaque ligne dit *ce qui* est inhabituel, et *quoi faire*.])
 
 #heading(level: 2, numbering: none)[Un seul pont]
 
-#ecran("ouvrage", [Le pont du chapitre 5, #re-c.cas.jours_apres jours après la crue. La note dépasse le seuil appris, et aucun capteur ne dépasse le sien.])
+#ecran("ouvrage", larg: 86%, [Le pont du chapitre 5, #re-c.cas.jours_apres jours après la crue. La note dépasse le seuil appris, et aucun capteur ne dépasse le sien.])
 
 #ecran("ouvrage_capteurs", [La suite : chaque capteur, puis la consigne écrite à l'avance.])
 

@@ -165,7 +165,7 @@
   "marge_cumul": 1.3, "durees_jours": [91, 183, 365, 730],
   "archives": {"capteurs": ["F1", "F4", "I1", "T1"], "sigma": 3, "jours": 5, "liste": 10},
   "regimes": {"capteurs": ["F1", "I2"], "sigma": 4, "reste": 0.6},
-  "cas": {"graine": 10, "jours_apres": 14, "fige": {"capteur": "F3", "jour": 600, "jours": 25}, "crue": {"jour": 760, "sigma": 2.4}, "impulsions_an": 12, "bruit_horaire": 0.6, "danger": {"mm": 1.5, "mm/m": 1.0}},
+  "cas": {"graine": 10, "jours_apres": 14, "traces": ["F1", "F4", "I1", "T1", "F2"], "fige": {"capteur": "F3", "jour": 600, "jours": 25}, "crue": {"jour": 760, "sigma": 2.4}, "impulsions_an": 12, "bruit_horaire": 0.6, "danger": {"mm": 1.5, "mm/m": 1.0}},
   "fenetre_jours": 60,
   "fenetre_derive_jours": 365,
   "ouvrages_simules": 120,

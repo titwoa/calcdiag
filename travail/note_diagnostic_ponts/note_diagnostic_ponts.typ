@@ -4,7 +4,7 @@
   title: "Diagnostic des ponts",
   subtitle: "Ponts, ponceaux et buses",
   document-id: "CalcDiag-NOTE-PONTS",
-  version: "1.1",
+  version: "1.2",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -92,6 +92,9 @@
 #assert(files.map(f => bord.ponts.filter(p => file(p) == f).map(p => p.id)) == (("P1", "P6"), ("P3", "P4", "P8"), ("P7",), ("P2", "P5")), message: "tableau de bord : une file a changé, relire le chapitre 4")
 #assert(bord.ponts.map(rang-vsc) == (1, 4, 2, 4, 3, 2, 2, 4), message: "tableau de bord : une priorité VSC a changé, relire le chapitre 4")
 
+// Croquis écrits par python/illustrations.py
+#let croquis(..noms, legende, larg: 100%) = block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, pad(left: -retrait, figure(stack(spacing: 0.25cm, ..noms.pos().map(nom => image("images/croquis_" + nom + ".svg", width: larg))), caption: legende, supplement: [Figure])))
+
 // Un scénario sur quatre termes : ce qui arrive sans travaux, ce qu'il faut faire
 #let _scenario = counter("scenario")
 #let matrice(titre, consequence, evolution, action) = block(above: 1.6em, below: 1.8em, width: 100%, breakable: false, pad(left: -retrait, {
@@ -153,6 +156,8 @@
 
 Le type et l'âge disent où regarder d'abord.
 
+#croquis("parties", [Un pont-dalle, coupé en long.])
+
 #tableau((1.35fr, 2.5fr, 2.5fr), ([Famille], [Ce qui la met en danger], [À regarder d'abord]), large: true,
   [Voûte en maçonnerie], [Appui qui bouge, mortier lessivé], [Naissances, clé, joints, pied des piles],
   [Pont-dalle en béton armé], [Eau qui traverse la dalle. Sur pile, les aciers tendus sont en haut, cachés sous la chaussée.], [Sous-face, abouts, bord des trottoirs],
@@ -164,6 +169,8 @@ Le type et l'âge disent où regarder d'abord.
   [Buse métallique], [Rouille et abrasion du fond, remblai qui part], [Ligne d'eau, forme, extrémités],
 )
 #text(size: 8.5pt, fill: report-muted)[Synthèse des catalogues IQOA cités au chapitre 3, des fascicules 32 et 33 de l'instruction @ref_itseoa_32 @ref_itseoa_33 et du compendium des ouvrages d'art de Regrain @ref_compendium.]
+
+#croquis("familles_1", "familles_2", [Le point faible de chaque famille, cerclé de rouge. Coupes de principe.])
 
 #repere([VIPP], [Ces ponts à poutres préfabriquées, précontraintes par des câbles tendus après coulage, vieillissent mal quand ils sont anciens. Sur le réseau national, *tous ceux d'avant 1960 ont été classés en risque fort* @ref_vipp_risques (p. 9). L'instruction cite les VIPP d'avant 1967 parmi les ouvrages à surveiller de près @ref_itseoa_0.])
 
@@ -291,7 +298,7 @@ Un *faciès* est l'aspect que prend un désordre. Il oriente vers une cause ; il
   ("buse_route", [*Route emportée* après une forte pluie : il ne reste que les glissières.]),
 )
 
-#tableau((1.3fr, 2fr, 1.75fr, 1.8fr, 1.15fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Classe IQOA]), large: true, pas: 5pt,
+#tableau((1.3fr, 2fr, 1.75fr, 1.8fr, 1.15fr), ([Faciès], [Ce que l'on voit], [Cause fréquente], [Ce qui tranche], [Classe IQOA]), large: true, pas: 4pt,
   [Forme en poire], [Côtés qui rentrent, sommet pointu], [Remblai mal compacté sur les côtés], [Mesurer largeur et hauteur ; *les tôles glissent-elles ?*], [2 à 2E, 3 à 3U si elles glissent],
   [Aplatissement], [Sommet qui descend], [Charge, sol qui tasse], [Même mesure, comparée à l'origine], [1 à 3U],
   [Rouille], [Bande à la ligne d'eau], [Eau, sels, abrasion du zinc], [Épaisseur restante], [1 piqûres, 2 zones, 2E à 3 en feuilles, 3 à 3U percée],
@@ -334,6 +341,8 @@ Un *faciès* est l'aspect que prend un désordre. Il oriente vers une cause ; il
   [*S*], [Mention ajoutée : danger pour les usagers], [Agir tout de suite, quelle que soit la classe],
 )
 #text(size: 8.5pt, fill: report-muted)[Classification IQOA, 1996 @ref_iqoa_1996, résumée. Seuls les défauts de structure donnent 3 ou 3U ; les appareils d'appui et le sol de fondation en font partie. En principe, la note de l'ouvrage est la plus défavorable de ses parties.]
+
+#croquis("iqoa", [La même travée, de 1 à 3U. Un garde-corps qui cède ajouterait la mention S à chacune.])
 
 == VSC
 
@@ -409,6 +418,8 @@ Le tableau de bord ne note rien. Il lit les fiches, et range les ponts en quatre
     }) }))))
 #text(size: 8.5pt, fill: report-muted)[Huit ponts imaginaires, au 31/12/#bord.annee. P1 est le pont du chapitre 9. Files calculées par la règle ci-dessus.]
 
+#repere([En annexe], [Les trois fiches remplies pour P1, et l'écran entier, page #context counter(page).at(<annexe>).first().])
+
 == Les mêmes ponts, trois listes
 
 #tableau((0.45fr, 1.75fr, 0.8fr, 0.8fr, 0.75fr, 1fr, 0.75fr, 0.75fr, 1.1fr), ([], [Pont], [Classe], [Étendue], [Vu en], [Évolution], [IQOA], [VSC], [IQOA+]), large: true, alignement: (left, left, left, right, right, left, right, right, left),
@@ -460,6 +471,8 @@ L'eau enlève le sol sous un appui. Rien ne se voit du pont, et la rupture ne pr
   [$P_3$, local], [Le tourbillon au pied de la pile], [$2 K_1 K_2 K_3 K_4 a^(0.65) y^(0.35) F_"r"^(0.43)$],
 )
 #text(size: 8.5pt, fill: report-muted)[En m et m/s. $y$ : hauteur d'eau ; $q$ : vitesse × hauteur ; $D_50$ : taille médiane des grains ; $W_1$, $W_2$ : largeur du lit sans et avec les piles ; $a$, $L$ : largeur et longueur de la pile ; $F_"r" = V \/ sqrt(g y)$. $K_1$ : 0,9 à 1,1 selon la forme du nez. $K_2 = (cos theta + (L\/a) sin theta)^(0.65)$, $theta$ : angle du courant. $K_3$ : 1,1. $K_4$ : 1 pour un grain sous 2 mm, 0,4 au-delà.]
+
+#croquis("creux", [Les trois creusements s'additionnent au pied de la même pile.])
 
 #repere([Vitesse inconnue], [Le guide propose 3 m/s en rivière de pente inférieure à 1 %, 6 en rivière torrentielle, 10 en torrent. Une étude hydraulique vaut mieux.])
 
@@ -593,7 +606,7 @@ Un pont imaginaire en béton armé, trois travées de #e.pont.travees.map(v => s
 
 #{
   // Coupe à l'échelle : lit, semelle, creux dans l'axe et en biais
-  let (larg, haut, k) = (13.4cm, 5.6cm, 1.05cm)
+  let (larg, haut, k) = (13.4cm, 5cm, 0.95cm)
   let lit = 1.35cm
   let coupe(x0, s, titre, teinte) = {
     let axe = x0 + 3.25cm
@@ -617,9 +630,13 @@ Un pont imaginaire en béton armé, trois travées de #e.pont.travees.map(v => s
   }))
 }
 
+#croquis("pile", larg: 90%, [La pile amont, avant et après.])
+
 #decide[La pile ne tient plus en crue de retour #e.crue_retour ans. Le béton n'y est pour rien : *le courant a tourné*. On sonde le lit cette année, on enlève le banc de galets avec l'accord de la police de l'eau, puis on protège la semelle.]
 
 == Les aciers de la dalle
+
+#croquis("dalle", larg: 90%, [La dalle, vue en coupe. L'eau passe au-dessus, le béton tombe en dessous.])
 
 #calcul(
   ([Marge], [taux de travail #n(da.taux_travail) au recalcul], [#n(100 * (1 - da.taux_travail), d: 0) % d'acier]),
@@ -669,6 +686,98 @@ Un pont imaginaire en béton armé, trois travées de #e.pont.travees.map(v => s
 
 #repere([Le rapport], [Identité et plan, parties vues et non vues, constats *sans leur cause*, cote, causes, danger immédiat, pronostic daté, préconisations, repères pour la prochaine visite.])
 
+#pagebreak(weak: true)
+#heading(numbering: none)[Annexe : trois fiches, un écran] <annexe>
+
+La même visite, du même pont imaginaire, écrite de trois façons : c'est l'exemple du chapitre 9, le pont P1. Mises en page de l'auteur : elles montrent ce que chaque méthode demande, *pas les imprimés officiels*.
+
+#let _fond(c) = c.lighten(90%)
+#let pastille(c, t) = box(fill: c, radius: 2pt, inset: (x: 4pt), outset: (y: 2.5pt), text(fill: white, weight: "bold", size: 8pt, t))
+#let teinte-iqoa = ("1": rgb("#2A7A34"), "2": rgb("#56800F"), "2E": rgb("#96700A"), "3": rgb("#B85A00"), "3U": report-non)
+#let teinte-vsc = (report-non, rgb("#B85A00"), rgb("#96700A"), rgb("#2A7A34"))
+#let cl(c) = pastille(teinte-iqoa.at(c), c)
+#let mention-s = pastille(report-non, [S])
+#let ind(i) = pastille(teinte-vsc.at(i - 1), str(i))
+#let champ(i) = box(baseline: 0.12em, circle(radius: 0.55em, fill: report-accent, stroke: none, align(center + horizon, text(fill: white, weight: "bold", size: 7.4pt, str(i)))))
+#let fiche(titre, droite, c, corps) = block(width: 100%, breakable: false, above: 1.2em, below: 1.2em, pad(left: -retrait, block(width: 100%, stroke: 0.8pt + c, radius: 4pt, clip: true, {
+  set text(size: 8.8pt); set par(leading: 0.5em, spacing: 0.7em)
+  block(width: 100%, fill: c, inset: (x: 9pt, y: 7pt), above: 0pt, below: 0pt, text(fill: white)[#text(size: 11pt, weight: "bold", titre) #h(1fr) #droite])
+  block(width: 100%, inset: (x: 9pt, y: 9pt), above: 0pt, below: 0pt, corps)
+})))
+#let grille(cols, tetes, ..l) = table(columns: cols, inset: (x: 5pt, y: 4.5pt), align: left + horizon, stroke: 0.5pt + report-line, fill: (x, y) => if y == 0 { report-pale }, ..tetes.map(t => text(weight: "bold", fill: report-navy, t)), ..l)
+#let identite(..l) = grid(columns: (1fr,) * l.pos().len(), column-gutter: 8pt, ..l.pos().map(((a, b)) => [#text(size: 7.8pt, fill: report-muted, a) \ #b]))
+#let p1 = bord.ponts.at(0)
+
+#heading(level: 2, numbering: none)[La fiche IQOA]
+
+#fiche([IQOA · procès-verbal de visite], [Classe de l'ouvrage : *#p1.classe, S*], report-navy, {
+  identite(([Ouvrage], [P1, pont-dalle de #e.pont.annee]), ([Travées], [#e.pont.travees.map(str).join(" + ") m]), ([Franchit], [une rivière]), ([Visite], [#p1.vu, évaluation]))
+  grille((2.1fr, 3.4fr, 0.7fr, 0.7fr), ([Partie], [Désordre], [Classe], [S]),
+    table.cell(colspan: 4, fill: report-pale)[*I · Équipements*],
+    [Garde-corps], [Trois poteaux qui bougent], [], mention-s,
+    table.cell(colspan: 4, fill: report-pale)[*II · Éléments de protection*],
+    [Étanchéité], [Coulures sous la dalle], cl("2E"), [],
+    table.cell(colspan: 4, fill: report-pale)[*III · Structure*],
+    [Dalle], [Éclats, barres visibles peu réduites], cl("2"), [],
+    [Fondations, lit de la rivière], [Fosse au pied de la pile amont], cl("2E"), [],
+    table.cell(colspan: 2)[*L'ouvrage : la classe la plus défavorable*], cl(p1.classe), mention-s,
+  )
+})
+#text(size: 8.5pt, fill: report-muted)[Les trois parties sont celles des procès-verbaux du Sétra @ref_iqoa_pv (p. 7). Sur l'imprimé, chaque désordre porte un numéro de catalogue et un dessin.]
+
+#repere([Ce qu'elle dit], [Il faut un entretien urgent, et un danger existe pour les usagers. *Elle ne dit pas que la fosse n'a pas été revue depuis neuf ans*, ni que les éclats ont doublé.])
+
+#heading(level: 2, numbering: none)[La fiche VSC]
+
+#let objets = e.vsc_objets
+#let ie-objet(o) = calc.min(o.iem, o.ieu)
+#assert(calc.min(..objets.map(o => o.iem)) == p1.iem and calc.min(..objets.map(o => o.ieu)) == p1.ieu, message: "fiche VSC : les objets ne donnent plus les indices de P1, corriger donnees/exemple.json")
+
+#fiche([VSC · visite simplifiée comparée], [Indice d'état : *#ie(p1)* · indice stratégique : *#p1.is*], rgb("#3B4A8C"), {
+  identite(([Ouvrage], [P1, pont-dalle de #e.pont.annee]), ([Découpé en], [#objets.len() objets]), ([Enjeu], [écoliers, détour de 14 km]), ([Visite], [#p1.vu]))
+  grille((1fr, 2.3fr, 0.75fr, 2.3fr, 0.7fr, 0.75fr), ([Objet], [Structure], [IEm], [Usage], [IEu], [IE]),
+    ..objets.map(o => ([*#o.objet*], o.structure, ind(o.iem), o.usage, ind(o.ieu), ind(ie-objet(o)))).flatten(),
+    table.cell(colspan: 5)[*L'ouvrage : le plus petit indice de tous*], ind(ie(p1)),
+  )
+  [*Action de niveau 1* : mettre en sécurité tout de suite. Puis niveau 2 pour les piles : sonder, étudier, conforter.]
+})
+#text(size: 8.5pt, fill: report-muted)[IEm : indice d'état mécanique. IEu : indice d'état d'usage. IE : le plus petit des deux @ref_vsc (p. 11 à 15). Ici, 1 est le pire. VSC est une marque déposée du Cerema.]
+
+#let case-vsc(i, s) = { let l = bord.ponts.filter(p => ie(p) == i and p.is == s); let r = rang-vsc((iem: i, ieu: i, is: s))
+  block(width: 100%, height: 1.25cm, fill: teinte-vsc.at(r - 1).lighten(78%), stroke: 0.6pt + white, inset: 4pt, { place(top + right, text(size: 7pt, fill: teinte-vsc.at(r - 1))[priorité #r]); align(center + bottom, text(size: 10pt, weight: "bold", fill: report-ink, l.map(p => p.id).join(" · "))) }) }
+#block(breakable: false, width: 100%, above: 1.2em, below: 1.2em, figure(supplement: [Figure], caption: [Les huit ponts du chapitre 4, rangés par la VSC. Le découpage en priorités est notre choix ; seule la ligne du bas est imposée.], {
+  set text(size: 8.6pt)
+  grid(columns: (2.6cm,) + (2.6cm,) * 4, align: center + horizon,
+    ..(4, 3, 2, 1).map(i => (align(right, pad(right: 6pt)[État #ind(i)]), ..(1, 2, 3, 4).map(s => case-vsc(i, s)))).flatten(),
+    [], ..(1, 2, 3, 4).map(s => pad(top: 5pt)[Enjeu *#s*]))
+}))
+
+#repere([Ce qu'elle dit], [Le garde-corps suffit à mettre le pont en priorité 1. *Le danger d'usage pèse autant que la ruine.* En échange, on ne sait plus combien de béton est touché.])
+
+#heading(level: 2, numbering: none)[La fiche IQOA+]
+
+#fiche([IQOA+ · proposition de Regrain], [Classe : *#p1.classe, S* · file : *#file(p1)*], rgb("#1F5F4A"), {
+  identite(([Ouvrage], [P1, pont-dalle de #e.pont.annee]), ([Visite], [#p1.vu, évaluation]), ([Enjeu #champ(5)], [écoliers, détour de 14 km]))
+  grille((0.75fr, 2.2fr, 0.65fr, 1.45fr, 1.15fr, 1.35fr), ([Nom #champ(8)], [Désordre], [Classe], [Étendue #champ(1)], [Évolution #champ(3)], [Vu #champ(2)]),
+    [EQ-01], [Garde-corps : poteaux qui bougent], mention-s, [3 poteaux], [évolutif], [ce jour],
+    [PR-01], [Étanchéité : coulures. Entrée : joint de trottoir amont], cl("2E"), [travée centrale], [inconnue], [ce jour],
+    [ST-01], [Dalle : éclats, barres peu réduites], cl("2"), [*4 % de la sous-face*, 2 % il y a six ans], [évolutif], [ce jour],
+    [FO-01], [Pile amont : fosse au pied], cl("2E"), [non mesurée], [inconnue], text(fill: report-non, weight: "bold")[reconduit de #(p1.vu - 9)],
+  )
+  grid(columns: (1fr, 1fr), column-gutter: 10pt, row-gutter: 8pt,
+    [*Non vu* #champ(6) \ Semelle et lit au pied de la pile amont : eau trop haute. *Retour aux basses eaux de #(p1.vu + 1).*],
+    [*Aspects suspects* #champ(4) \ Maillage régulier, gonflement : cherchés, non trouvés.],
+    [*Points de vue* #champ(7) \ V1 : sous-face, depuis la rive gauche. V2 : pile amont, depuis la berge.],
+    [*Ce qui en sort* \ ST-01 gagne un tiers de point par an : (4 − 2) ÷ 6.])
+})
+#text(size: 8.5pt, fill: report-muted)[Les numéros renvoient aux huit champs du chapitre 4. Fiche sans valeur officielle @ref_compendium.]
+
+#repere([Ce qu'elle dit], [Deux choses à faire, et non une. *Aujourd'hui, une barrière devant le garde-corps. Aux basses eaux, sonder la pile*, que personne n'a revue.])
+
+#heading(level: 2, numbering: none)[L'écran]
+
+#block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, pad(left: -retrait, figure(block(stroke: 0.6pt + report-line, radius: 3pt, clip: true, image("images/tableau_ponts.png", width: 100%)), caption: [Capture du tableau de bord des huit ponts, rempli par leurs fiches IQOA+. À ouvrir dans un navigateur : `tableaux/ponts.html`.], supplement: [Figure])))
+
 #heading(numbering: none)[Références]
 
 #set text(size: 8pt)
@@ -686,7 +795,7 @@ Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creati
 })
 
 #set text(size: 9pt)
-#repere([Versions], [*#meta.version* du #meta.version-date : IQOA, VSC et IQOA+ comparés, tableau de bord. *1.0* du 31/12/2026 : première édition.])
+#repere([Versions], [*#meta.version* du #meta.version-date : croquis, trois fiches remplies et écran en annexe. *1.1* du 31/12/2026 : IQOA, VSC et IQOA+ comparés, tableau de bord. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, fiche IQOA+, méthode IRP et compendium des ouvrages d'art. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

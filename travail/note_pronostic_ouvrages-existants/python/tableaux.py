@@ -6,50 +6,23 @@ Présentation reprise d'un tableau de bord de l'auteur ; noms, carte et chiffres
 """
 import csv
 import json
-import shutil
-import subprocess
-import tempfile
+import sys
 from concurrent.futures import ThreadPoolExecutor
-from html import escape
+from functools import partial
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops
 
 ICI = Path(__file__).resolve().parents[1]
-EDGE = shutil.which("msedge") or "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
-LARGEUR = 940
+sys.path.insert(0, str(ICI.parent / "note_normes_diagnostic-structure/scripts"))
+from ecran import BLEU, CRIT, OK, PROG, VEILLE, page, tuile, tuiles
+from ecran import capturer as _capturer
+
+capturer = partial(_capturer, ICI / "images")
 E = json.loads((ICI / "donnees/exemple.json").read_text(encoding="utf-8"))
 R = json.loads((ICI / "donnees/resultats_capteurs.json").read_text(encoding="utf-8"))
 O = json.loads((ICI / "donnees/ouvrage_tableau.json").read_text(encoding="utf-8"))
-OK, VEILLE, PROG, CRIT, BLEU = "#109c4e", "#c9b100", "#e07800", "#d03b3b", "#1a5276"
 fr = lambda v, d=0: f"{v:,.{d}f}".replace(",", "\u202f").replace(".", ",").replace("-", "−")
-
-STYLE = """:root{--page:#f5f5f2;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#45443f;--muted:#65635d;--grid:#e1e0d9;--trait:rgba(11,11,11,.14);--ok:#109c4e;--veille:#c9b100;--prog:#e07800;--crit:#d03b3b;--bleu:#1a5276}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif}.enveloppe{width:940px;padding:16px 20px 20px}
-.bandeau{display:flex;align-items:center;gap:14px;padding-bottom:10px;margin-bottom:12px;border-bottom:3px solid var(--bleu)}.nom{font-size:18px;font-weight:660;line-height:1.2}.service{font-size:14px;color:var(--ink2)}.horodate{margin-left:auto;text-align:right;font-size:13px;color:var(--muted)}
-.simule{padding:7px 12px;border-radius:6px;background:#fdf3e2;border:1px solid #e8c98a;color:#6b4800;font-size:13.5px}h2{font-size:17px;margin:0 0 2px;font-weight:650}.chapeau{color:var(--ink2);font-size:14px;margin:0 0 10px}section{margin-top:20px}
-.bloc{background:var(--surface);border:1px solid var(--trait);border-radius:9px;padding:12px 14px;margin-top:10px}.tuiles{display:grid;gap:10px;grid-template-columns:repeat(var(--n,5),1fr)}
-.tuile{background:#f1f5f8;border:1px solid var(--trait);border-radius:8px;padding:9px 11px;border-left:4px solid var(--bleu)}.lab{font-size:13px;color:var(--ink2);line-height:1.3;min-height:2.6em}.val{font-size:26px;font-weight:660;letter-spacing:-.5px;line-height:1.3}.sub{font-size:13px;color:var(--ink2);line-height:1.3}
-.ok{border-left-color:var(--ok);background:#eff6ef}.veille{border-left-color:var(--veille);background:#fbf8e4}.prog{border-left-color:var(--prog);background:#fdf3e6}.crit{border-left-color:var(--crit);background:#fbebe9}.crit .val{color:#a32320}.prog .val{color:#8a4a00}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-weight:620;color:var(--ink2);border-bottom:1px solid #c9c7bd;padding:4px 7px}td{padding:4px 7px;border-bottom:1px solid #eceae4;vertical-align:middle}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.p{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}.etiq{display:inline-block;padding:0 7px;border-radius:4px;font-size:13px;font-weight:650;color:#fff}.barre{display:grid;grid-template-columns:170px 1fr 92px;gap:9px;align-items:center;font-size:14px;margin:4px 0}.piste{background:#eceae4;border-radius:3px;height:15px;overflow:hidden}.piste i{display:block;height:100%;border-radius:3px}.barre b{text-align:right;font-weight:400;color:var(--ink2)}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}.legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--ink2);margin-top:6px}.encadre{border-left:4px solid var(--crit);background:#fbebe9;padding:9px 13px;border-radius:0 6px 6px 0;font-size:14.5px;margin-top:10px}.encadre ol{margin:4px 0 0;padding-left:20px}svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}"""
-
-
-def page(titre, service, date, corps, simule):
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{escape(titre)}</title><style>{STYLE}</style></head><body><div class="enveloppe">
-<div class="bandeau"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="7" fill="{BLEU}"/><path d="M5 27h30M8 27a6 6 0 0 1 12 0M20 27a6 6 0 0 1 12 0M5 16h30" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><div class="nom">{titre}</div><div class="service">{service}</div></div><div class="horodate">{date}</div></div>
-{f'<div class="simule"><b>Simulation.</b> {simule}</div>' if simule else ''}{corps}</div></body></html>"""
-
-
-def tuile(lab, val, sub, genre=""):
-    return f'<div class="tuile {genre}"><div class="lab">{lab}</div><div class="val">{val}</div><div class="sub">{sub}</div></div>'
-
-
-def tuiles(*l):
-    return f'<div class="tuiles" style="--n:{len(l)}">{"".join(l)}</div>'
-
 
 # ---- Un parc ----------------------------------------------------------------------------------------------------------------
 P = [{k: float(v) if k != "classe" else v for k, v in l.items()} for l in csv.DictReader((ICI / "donnees/parc.csv").open(encoding="utf-8"), delimiter=";")]
@@ -105,20 +78,20 @@ def courbe():
     zones = "".join(f'<rect x="{x(a):.0f}" y="18" width="{x(b) - x(a):.0f}" height="{h - 40}" fill="{c}"/><text x="{(x(a) + x(b)) / 2:.0f}" y="12" text-anchor="middle" font-size="13.5" fill="#45443f">{n}</text>' for a, b, c, n in ((0, A, "#e3edf2", "apprendre : 12 mois"), (A, B, "#fbeed6", "régler : 6 mois"), (B, t, "#f3f2ee", "surveiller")))
     pts = "".join(f'<circle cx="{x(j):.1f}" cy="{y(v[j]):.1f}" r="3" fill="{CRIT}"/>' for j in O["alarmes"] if j >= B); f = O["fige"]
     return f'<svg viewBox="0 0 {w} {h}" width="100%">{zones}<polyline points="{" ".join(f"{x(i):.1f},{y(a):.1f}" for i, a in enumerate(v))}" fill="none" stroke="{BLEU}" stroke-width="1.2"/><path d="M{m} {y(seuil):.1f}H{w - 6}" stroke="#0b0b0b" stroke-dasharray="5 4"/><text x="{m + 6}" y="{y(seuil) - 5:.0f}" font-size="13.5">seuil : {fr(seuil, 1)}</text>{pts}<text x="{x(0):.0f}" y="{h - 5}" font-size="13" fill="#65635d">pose</text><text x="{x(t):.0f}" y="{h - 5}" font-size="13" text-anchor="end" fill="#65635d">aujourd\'hui, jour {t}</text></svg>'
+def fuseau():
+    """Cinq capteurs, une seule unité : du plus bas au plus haut, et leur moyenne."""
+    q = O["cinq"]; d0 = O["debut"]; v = np.array(q["z"])[d0:]; w, h, m = 850, 260, 34; b, c = -3, 5; y = lambda a: 10 + (c - a) / (c - b) * (h - 36); x = lambda i: m + i * (w - m - 6) / (t - d0); ligne = lambda u: [f"{x(i):.1f},{y(a):.1f}" for i, a in enumerate(u)]
+    s = "".join(f'<path d="M{m} {y(a):.1f}H{w - 6}" stroke="#e1e0d9"/><text x="{m - 6}" y="{y(a) + 5:.0f}" font-size="13" text-anchor="end" fill="#65635d">{fr(a)}</text>' for a in (-2, 0, 2, 4))
+    s += f'<polygon points="{" ".join(ligne(v.max(1)) + ligne(v.min(1))[::-1])}" fill="#17324D" fill-opacity=".16"/>' + "".join(f'<polyline points="{" ".join(ligne(v[:, k]))}" fill="none" stroke="{q["couleurs"][k]}" stroke-width="1.8"/>' for k in range(5)) + f'<polyline points="{" ".join(ligne(v.mean(1)))}" fill="none" stroke="#17324D" stroke-width="3.4"/>'
+    s += f'<path d="M{x(O["crue"] - d0):.1f} 8V{h - 24}" stroke="{PROG}" stroke-width="2"/><text x="{x(O["crue"] - d0) - 7:.0f}" y="24" font-size="14" text-anchor="end">crue, jour {O["crue"]}</text><text x="{m}" y="{h - 6}" font-size="13" fill="#65635d">jour {d0}</text><text x="{w - 6}" y="{h - 6}" font-size="13" text-anchor="end" fill="#65635d">aujourd’hui, jour {t}</text>'
+    cle = "".join(f'<span><i style="display:inline-block;width:20px;height:3px;background:{c};margin-right:6px;vertical-align:4px"></i>{n}, {O["effets"][n][0]}</span>' for n, c in zip(q["noms"], q["couleurs"])) + '<span><i style="display:inline-block;width:20px;height:4px;background:#17324D;margin-right:6px;vertical-align:4px"></i>moyenne des cinq</span><span><i style="display:inline-block;width:20px;height:12px;background:#17324D;opacity:.17;margin-right:6px;vertical-align:-1px"></i>fuseau : du plus bas au plus haut</span>'
+    return f'<svg viewBox="0 0 {w} {h}" width="100%">{s}</svg><div class="legende">{cle}</div>'
 premiere = next(j for j in O["alarmes"] if j >= O["crue"]); u1 = tuiles(tuile("Note d'ensemble", fr(note, 1), f"seuil {fr(seuil, 1)}, appris", "crit" if note > seuil else "veille"), tuile("Capteurs hors de leur seuil", f'{sum(abs(v) >= O["seuil_un"] for v in sig.values())} sur 8', f'le pire est à {fr(max(map(abs, sig.values())), 1)} σ, pour {fr(O["seuil_un"], 1)}', "ok"), tuile("Capteurs en service", "10 sur 10", f'{O["fige"]["capteur"]} remplacé au jour {O["fige"]["jour"] + O["fige"]["jours"]}', "ok"), tuile("Part du seuil de danger", f'{fr(100 * max(O["part_danger"]))} %', "capteur le plus proche", "ok"), tuile("Première alerte", f'{premiere - O["crue"] + 1} jours', "après la crue", ""))
 haut = u1 + f'''<section><h2>1 · Où ça bouge</h2><div class="bloc">{dessin}<div class="legende"><span><i class="p" style="background:{OK}"></i>moins de 2 σ : ordinaire</span><span><i class="p" style="background:{PROG}"></i>2 σ et plus : inhabituel, sous le seuil</span><span><i class="p" style="background:{CRIT}"></i>seuil dépassé ({fr(O["seuil_un"], 1)} σ)</span></div></div></section>
-<section><h2>2 · Tous les capteurs ensemble</h2><div class="bloc">{courbe()}</div></section>'''
+<section><h2>2 · Tous les capteurs ensemble</h2><p class="chapeau">Cinq capteurs dans la même unité, l'écart type σ. Quatre derniers mois, température et eau retirées, moyenne sur sept jours.</p><div class="bloc">{fuseau()}</div><div class="bloc"><b>La note d’ensemble, sur les huit capteurs, depuis la pose</b>{courbe()}</div></section>'''
 bas = f'''<section><h2>3 · Capteur par capteur</h2><div class="bloc"><table><tr><th></th><th>Mesure</th><th>Quatre derniers mois, température et eau retirées</th><th class="n">Écart</th><th class="n">Soit</th><th class="n">Danger à 100 %</th></tr>{tab}</table></div></section>
 <div class="encadre"><b>Conduite à tenir : aller voir, sous 48 heures.</b> {forts[0]}, {forts[1]}, {forts[2]} et {forts[3]} bougent ensemble depuis la crue : trois sont sur la pile, le quatrième sur la culée.<ol><li>Vérifier les capteurs par une mesure à la main.</li><li>Sonder le lit autour de la pile.</li><li>Rien vu, plus rien ne bouge : garder l'alerte ouverte un mois. Sinon, passer au niveau « protéger ».</li></ol></div>'''
 assert set(forts) == {"F1", "F4", "I1", "T1"} and note > seuil and max(map(abs, sig.values())) < O["seuil_un"], "tableau du pont : le texte ne correspond plus aux mesures, relire la conduite à tenir et le chapitre 12"
-
-
-def capturer(nom, html):
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        d = Path(d); (d / "p.html").write_text(html, encoding="utf-8")
-        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={d / 'profil'}", "--force-device-scale-factor=2", f"--window-size={LARGEUR},2400", f"--screenshot={d / 'p.png'}", (d / "p.html").as_uri()], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
-        im = Image.open(d / "p.png").convert("RGB"); b = ImageChops.difference(im, Image.new("RGB", im.size, im.getpixel((2, 2)))).getbbox(); im = im.crop((0, 0, im.width, min(im.height, b[3] + 30)))
-        im.quantize(128, dither=Image.Dither.NONE).save(ICI / f"images/tableau_{nom}.png", optimize=True); return f"tableau_{nom}.png {im.width} × {im.height}"
 
 
 if __name__ == "__main__":

@@ -4,63 +4,19 @@ Les cotes écrites viennent de donnees/exemple.json et resultats.json. Les défo
 Écrit images/croquis_*.svg. Rouge : le désordre. Sarcelle : les travaux.
 """
 import json
+import sys
+from functools import partial
 from math import sqrt
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ICI.parent / "note_normes_diagnostic-structure/scripts"))
+from dessin import BETON, BOIS, EAU, ENCRE, GRIS, ORANGE, PIERRE, ROUGE, SARC, cote, fleche, fr, poly, rect, t, tourne, trait
+from dessin import figure as _figure
+
+figure = partial(_figure, ICI / "images")
 E = json.loads((ICI / "donnees/exemple.json").read_text(encoding="utf-8"))
 R = json.loads((ICI / "donnees/resultats.json").read_text(encoding="utf-8"))
-ENCRE, GRIS, ROUGE, SARC, ORANGE = "#263746", "#5B6B79", "#C0322B", "#0F6B78", "#C77700"
-BOIS, BETON, EAU, SOL, PIERRE = "#D3AC74", "#D5D9DC", "#BBDCEA", "#D8C9A8", "url(#pierre)"
-fr = lambda v, d=0: f"{v:.{d}f}".replace(".", ",")
-L = 940
-DEFS = '''<defs><pattern id="pierre" width="34" height="22" patternUnits="userSpaceOnUse"><rect width="34" height="22" fill="#E9E1D0"/><path d="M0 .5H34M0 11.5H34M9 0V11M26 11V22" stroke="#B5A88D" stroke-width="1.1" fill="none"/></pattern>
-<pattern id="terre" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#D8C9A8"/><circle cx="4" cy="5" r="1" fill="#A8946A"/><circle cx="12" cy="12" r="1.2" fill="#A8946A"/></pattern>
-<pattern id="mouille" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#A9CCD8"/><path d="M2 6h5M9 13h5" stroke="#5E9DB4" stroke-width="1.4"/></pattern>
-<pattern id="pourri" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8A6238"/><path d="M0 0H8M0 0V8" stroke="#5C3F22" stroke-width="1.6"/></pattern></defs>'''
-
-
-def t(x, y, s, c=ENCRE, a="start", g=False, n=16):
-    return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{n}" fill="{c}" text-anchor="{a}"{" font-weight=\"700\"" if g else ""}>{s}</text>'
-
-
-def poly(pts, f="none", c=ENCRE, e=1.6, x=""):
-    return f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{f}" stroke="{c}" stroke-width="{e}" stroke-linejoin="round" {x}/>'
-
-
-def rect(x, y, w, h, f="none", c=ENCRE, e=1.6, x_=""):
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{f}" stroke="{c}" stroke-width="{e}" {x_}/>'
-
-
-def trait(d, c=ENCRE, e=1.6, x="", f="none"):
-    return f'<path d="{d}" fill="{f}" stroke="{c}" stroke-width="{e}" stroke-linecap="round" stroke-linejoin="round" {x}/>'
-
-
-def fleche(x1, y1, x2, y2, c=ROUGE, e=2.6):
-    d = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2); u, v = (x2 - x1) / d, (y2 - y1) / d; bx, by = x2 - 11 * u, y2 - 11 * v
-    return trait(f"M{x1:.1f} {y1:.1f}L{bx:.1f} {by:.1f}", c, e) + poly([(x2, y2), (bx - 5.5 * v, by + 5.5 * u), (bx + 5.5 * v, by - 5.5 * u)], c, c, .5)
-
-
-def cote(x1, x2, y, s, c=ENCRE, dy=-7):
-    return trait(f"M{x1} {y}H{x2}M{x1} {y - 5}v10M{x2} {y - 5}v10", c, 1.4) + t((x1 + x2) / 2, y + dy, s, c, "middle", True, 15)
-
-
-def tourne(s, a, x, y, dx=0, dy=0):
-    return f'<g transform="translate({dx} {dy}) rotate({a} {x} {y})">{s}</g>'
-
-
-TONS = {"avant": ENCRE, "pire": ROUGE, "apres": SARC}
-
-
-def figure(nom, h, *vignettes):
-    """Chaque vignette : (ton, titre, dessin, légende sur une ou deux lignes)."""
-    n = len(vignettes); w = (L - 20 * (n - 1)) / n; s = ""
-    for i, (ton, titre, dessin, bas) in enumerate(vignettes):
-        c = TONS[ton]
-        s += f'<svg x="{i * (w + 20):.1f}" y="0" width="{w:.1f}" height="{h + 78}">{rect(.8, 28, w - 1.6, h, "#FBFBF9", "#C3D0D6", 1.2)}{t(0, 17, titre, c, g=True, n=17)}<svg x="1" y="29" width="{w - 2:.1f}" height="{h - 2}">{dessin}</svg>{"".join(t(0, h + 48 + 20 * k, l, GRIS, n=15.5) for k, l in enumerate(bas))}</svg>'
-    (ICI / f"images/croquis_{nom}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {h + 78}" font-family="Atkinson Hyperlegible Next">{DEFS}{s}</svg>', encoding="utf-8", newline="\n")
-
-
 # ---- Comprendre -------------------------------------------------------------------------------------------------------------
 def deux(a, b):
     return f'<g>{a}</g><g transform="translate(150 0)">{b}</g>' + fleche(132, 95, 156, 95, GRIS, 2)
@@ -110,12 +66,15 @@ def facade(mm, etat):
     s += poly([(x, y1), (x - d, y0), (x - d + b, y0), (x + b, y1)], PIERRE) + trait(f"M{x} {y1}V{y0 - 22}", GRIS, 1.3, 'stroke-dasharray="6 4"')
     c = [(x - d - 18, y0), (x - d - 18, y0 - 13), (x - d + 14, y0 - 13), (x - d + 14, y0)]; s += rect(x - d + 15, y0 - 13, b - 15, 13, "#E9E1D0")
     if etat == "tombe": return s + tourne(poly(c, "#E9E1D0", ROUGE, 2.2), -38, x - d, y0, -22, 128) + fleche(x - d - 28, 48, x - d - 28, 138) + trait(f"M{x + b} {y1}l-15 -5M{x + b - 1} {y1 - 14}l-13 -4", ROUGE, 2.8) + t(x + b + 12, 212, "le pied s'ouvre", ROUGE, g=True, n=15) + cote(x - d, x, y0 + 26, "") + t(x + b - d + 14, y0 + 6, f"{fr(mm)} mm", ROUGE, g=True)
-    if etat == "repare": return s + poly(c, "#E9E1D0", SARC, 2.6) + "".join(trait(f"M{x - d * (y1 - y) / (y1 - y0) - 7} {y - 9}v26M{x - d * (y1 - y) / (y1 - y0) - 7} {y + 4}H{x + 118}", SARC, 3.4) for y in (92, 156)) + t(x + 62, 84, "tirants", SARC, g=True, n=15) + t(x + 34, 20, "pierres scellées", SARC, g=True, n=15)
+    if etat == "repare":
+        n = rect(0, y1, 300, 40, "url(#terre)", "none") + "".join(rect(x + b - 2, y, 200, 9, BOIS) for y in (92, 156)) + poly([(x, y1), (x, y0), (x + b, y0), (x + b, y1)], PIERRE, SARC, 2.6) + rect(x - 18, y0 - 13, b + 18, 13, "#E9E1D0", SARC, 2.4)
+        n += "".join(trait(f"M{x - 7} {y - 9}v26M{x - 7} {y + 4}H{x + 118}", SARC, 3.4) for y in (92, 156)) + poly([(x, y1), (x - d, y0), (x, y0)], "none", GRIS, 1.4, 'stroke-dasharray="5 4"') + trait(f"M{x} {y0 - 13}V{y0 - 24}", GRIS, 1.3, 'stroke-dasharray="6 4"')
+        return n + t(x + 62, 84, "ancrages", SARC, g=True, n=15) + t(x + b + 8, 32, "mur remonté", SARC, g=True, n=15) + t(x + b + 8, 50, "d'aplomb", SARC, g=True, n=15) + t(12, 130, "ancien mur", GRIS, n=15)
     return s + poly(c, "#E9E1D0", ROUGE, 2.4, 'stroke-dasharray="5 3"') + t(x + 34, 20, "2 pierres bougent", ROUGE, g=True, n=15) + cote(x - d, x, y0 + 26, "") + t(x + b - d + 14, y0 + 46, f"{mm} mm de travers", g=True, n=15)
 lim = (F["epaisseur_cm"] - 2 * F["joints_vides_cm"]) / 3 * 10
 figure("facade", 250, ("avant", "Aujourd'hui", facade(F["aplomb_2026_mm"], "la"), ("La façade penche, lentement.", "Les pierres du haut bougent à la main.")),
        ("pire", "Si l'on ne fait rien", facade(lim, "tombe"), ("Les pierres tombent les premières.", f"Le mur, lui, a de la marge jusqu'à {fr(lim)} mm.")),
-       ("apres", "Après travaux", facade(F["aplomb_2026_mm"], "repare"), ("Pierres scellées, poutres accrochées.", "Le mur reste penché : on le mesure.")))
+       ("apres", "Après travaux", facade(F["aplomb_2026_mm"], "repare"), ("Façade reconstruite, planchers étayés", "pendant les travaux, puis accrochés.")))
 
 # ---- Bâtiment récent --------------------------------------------------------------------------------------------------------
 B = E["recent"]["balcon"]; K = 3.6

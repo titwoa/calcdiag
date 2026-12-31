@@ -13,7 +13,7 @@ nom := "note_pronostic_ouvrages-existants"
 fond := "#2A1F45"
 
 # Au-delà de ce poids en Mo, Ghostscript écrit aussi une copie allégée _c.pdf
-seuil_mo := "2.5"
+seuil_mo := "4"
 
 # Lister les recettes
 default:

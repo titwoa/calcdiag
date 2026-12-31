@@ -39,6 +39,10 @@ ref_iqoa_1996:
   title: "IQOA, image de la qualité des ouvrages d’art : classification des ouvrages"
   author: "Sétra"
   date: 1996-05
+ref_iqoa_pv:
+  type: Report
+  title: "IQOA, pont en maçonnerie, procès-verbal de visite"
+  author: "Sétra"
 ref_iqoa_maconnerie:
   type: Report
   title: "IQOA, pont en maçonnerie, catalogue des désordres"

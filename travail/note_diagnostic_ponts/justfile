@@ -13,14 +13,18 @@ nom := "note_diagnostic_ponts"
 fond := "#12332A"
 
 # Au-delà de ce poids en Mo, Ghostscript écrit aussi une copie allégée _c.pdf
-seuil_mo := "2.5"
+seuil_mo := "4"
 
 # Lister les recettes
 default:
     @just --list
 
-# Tout refaire : couverture, note, mode d'emploi
-all: couverture rapport howto
+# Tout refaire : couverture, croquis, note, mode d'emploi
+all: couverture illustrations rapport howto
+
+# Redessiner les croquis et l'écran du tableau de bord, par Edge (→ images/, tableaux/)
+illustrations:
+    @$env:PYTHONUTF8 = '1'; & '{{python}}' python/illustrations.py; if ($LASTEXITCODE) { exit 1 }
 
 # Redessiner la couverture : le motif commun, sur la couleur « fond »
 couverture:

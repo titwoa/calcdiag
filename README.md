@@ -118,7 +118,7 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 | `travail/note_normes_diagnostic-structure/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
 | `travail/note_diagnostic_bati-ancien/` | La note « Diagnostic des bâtiments anciens » : bâti ancien et monuments historiques. Même thème et même couverture, autre couleur |
 | `travail/note_pronostic_ouvrages-existants/` | La note « Calculer un pronostic » : quatre ouvrages d'exemple, des capteurs, des tableaux de bord. Ses simulations sont en Python |
-| `travail/note_diagnostic_ponts/` | La note « Diagnostic des ponts » : désordres en photos, IQOA, VSC et IQOA+ comparées, tableau de bord, affouillement, pronostic |
+| `travail/note_diagnostic_ponts/` | La note « Diagnostic des ponts » : désordres en photos, IQOA, VSC et IQOA+ comparées, fiches remplies, tableau de bord, croquis, affouillement, pronostic |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |

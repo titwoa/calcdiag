@@ -8,6 +8,11 @@
  "dalle": { "diametre_mm": 20, "mesure_mm": 19.6, "taux_travail": 0.85, "perte_mm_an": 0.1 },
  "garde_corps": { "delais": [1, 3, 8] },
  "apres": { "crue_retour": 500, "dalle": [15, 30, 50], "garde_corps": [15, 30, 50] },
+ "vsc_objets": [
+  {"objet": "Tablier", "structure": "Dalle en béton armé", "iem": 3, "usage": "Garde-corps descellé", "ieu": 1},
+  {"objet": "Piles", "structure": "Béton armé, semelles dans le lit", "iem": 2, "usage": "Rien ne menace les usagers", "ieu": 4},
+  {"objet": "Culées", "structure": "Béton armé", "iem": 4, "usage": "Rien ne menace les usagers", "ieu": 4}
+ ],
  "tableau_de_bord": {
   "annee": 2026, "delai_visite": 3,
   "ponts": [
