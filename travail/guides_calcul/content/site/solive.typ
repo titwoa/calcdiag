@@ -20,11 +20,9 @@
 
 === #"1. Le bois seul suffit-il ?";
 
-#formule-site[#"Moment demandé";][#"M";#sub[#"Ed";];#" = (1,35 g + 1,5 q) L² / 8";]
-
-#formule-site[#"Flexion du bois";][#"M / W ≤ k";#sub[#"mod";];#" k";#sub[#"h";];#" f";#sub[#"m,k";];#" / 1,3";]
-
-#formule-site[#"Cisaillement du bois";][#"1,5 V / (0,67 b h) ≤ k";#sub[#"mod";];#" f";#sub[#"v,k";];#" / 1,3";]
+#calculs-site((([#"Moment demandé";], [#"M";#sub[#"Ed";];#" = (1,35 g + 1,5 q) L² / 8";], [#"L = 5 m";#linebreak();#"g = 1,5 kN/m² × 2,5 m + poids propre = 3,93 kN/m";#linebreak();#"q = 1,5 kN/m² × 2,5 m";], [#"(1,35 × 3,93 + 1,5 × 3,75) × 5² / 8";], [#strong[#"= 34,2 kN·m";];]),
+  ([#"Flexion du bois";], [#"M / W ≤ k";#sub[#"mod";];#" k";#sub[#"h";];#" f";#sub[#"m,k";];#" / 1,3";], [#"b = 20 cm ; h = 22 cm";#linebreak();#"C24 : 24 MPa ; k";#sub[#"mod";];#" = 0,80";#linebreak();#"bois seul, sans renfort";], [#"21,2 / 14,8 MPa";], [#strong[#"= 1,43";];]),
+  ([#"Cisaillement du bois";], [#"1,5 V / (0,67 b h) ≤ k";#sub[#"mod";];#" f";#sub[#"v,k";];#" / 1,3";], [#"b = 20 cm ; h = 22 cm";#linebreak();#"C24 : 4,0 MPa";#linebreak();#"part du bois, avec le renfort";], [#"9,6 kN ; 0,49 / 2,46 MPa";], [#strong[#"= 0,20";];]),))
 
 #"Le bois supporte mieux une charge brève qu’une charge durable : c’est le rôle de k";#sub[#"mod";];#". Le nombre 0,67 tient compte des fentes de séchage.";
 
@@ -40,9 +38,8 @@
 
 #"Les pièces boulonnées plient ensemble. Chacune prend donc une part égale à sa part de rigidité.";
 
-#formule-site[#"Part du renfort, au début";][#"E";#sub[#"r";];#" I";#sub[#"r";];#" / (E I + E";#sub[#"r";];#" I";#sub[#"r";];#")";]
-
-#formule-site[#"Part du renfort, après fluage";][#"la même, le module du bois étant divisé par 1 + k";#sub[#"def";];]
+#calculs-site((([#"Part du renfort, au début";], [#"E";#sub[#"r";];#" I";#sub[#"r";];#" / (E I + E";#sub[#"r";];#" I";#sub[#"r";];#")";], [#"bois : 1 952 kN·m²";#linebreak();#"deux UPE 160 : 3 826 kN·m²";], [#"3 826 / 5 778";], [#strong[#"= 66 %";];]),
+  ([#"Part du renfort, après fluage";], [#"la même, le module du bois étant divisé par 1 + k";#sub[#"def";];], [#"mêmes rigidités";#linebreak();#"k";#sub[#"def";];#" : tableau 3.2, local chauffé";], [#"k";#sub[#"def";];#" = 0,60";], [#strong[#"= 76 %";];]),))
 
 #astuce-exemple[#"Les deux U prennent 66 % de la charge au début, puis 76 %. Le bois descend à un taux de ";#strong[#"0,52";];#", et chaque U travaille à ";#strong[#"0,51";];#".";]
 
@@ -50,17 +47,14 @@
 
 #"La charge arrive sur le bois ; les boulons la transmettent aux renforts. Le bois peut s’écraser sous le boulon, le boulon plier, ou le bois se fendre.";
 
-#formule-site[#"Boulons courants";][#"charge transmise au mètre × espacement ≤ k";#sub[#"mod";];#" F";#sub[#"v,Rk";];#" / 1,3";]
+#calculs-site((([#"Boulons courants";], [#"charge transmise au mètre × espacement ≤ k";#sub[#"mod";];#" F";#sub[#"v,Rk";];#" / 1,3";], [#"écart maximal choisi = 40 cm";#linebreak();#"le boulon voisin de l’éclisse en porte davantage";#linebreak();#"un M14 porte 7,13 kN";], [#"4,32 kN/m × 0,47 m = 2,02 kN";], [#strong[#"= 0,28";];]),))
 
 #"Les boulons sont alternés, l’un en haut, l’autre en bas. À mi-hauteur, le bois subit le cisaillement le plus fort et il est souvent déjà fendu : y aligner des trous le couperait en deux. Les trous sont déduits du bois et du renfort.";
 
-#formule-site[#"Boulons, distance aux bords";][#"au moins quatre fois le diamètre";]
-
-#formule-site[#"Fendage du bois";][#"14 b √(h";#sub[#"e";];#" / (1 − h";#sub[#"e";];#" / h)), h";#sub[#"e";];#" étant la distance du boulon au bord chargé";]
+#calculs-site((([#"Boulons, distance aux bords";], [#"au moins quatre fois le diamètre";], [#"M14, au milieu de la hauteur";#linebreak();#"h = 22 cm";], [#"4 × 14 = 56 mm, pour 70 mm au moins";], [#strong[#"respectée";];]),
+  ([#"Fendage du bois";], [#"14 b √(h";#sub[#"e";];#" / (1 − h";#sub[#"e";];#" / h)), h";#sub[#"e";];#" étant la distance du boulon au bord chargé";], [#"b = 20 cm";#linebreak();#"h = 22 cm";#linebreak();#"h";#sub[#"e";];#" : du boulon au bord chargé";], [#"h";#sub[#"e";];#" = 7,0 cm ; 4,05 / 17,46 kN";], [#strong[#"= 0,23";];]),))
 
 #"Aucun boulon ne traverse le bois au droit de l’éclisse : il en faut un de chaque côté, à 5 cm du bout des plats. Avec deux U aux coupes croisées, cela fait deux endroits. Ces boulons portent un peu plus que les autres, et le calcul en tient compte.";
-
-#astuce-exemple[#"Un M14 tous les 40 cm au plus transmet 2,02 kN de chaque côté, pour 7,13 : taux de ";#strong[#"0,28";];#".";]
 
 === #"5. Faut-il couper le U ?";
 
@@ -72,11 +66,9 @@
 
 #"Au tiers, le moment est encore proche de son maximum. L’éclisse doit le transmettre presque entier, avec un plat sur l’âme et un plat sous l’aile du bas, de même longueur. Le plat du haut est facultatif : il gêne si le U est posé contre le plancher.";
 
-#formule-site[#"Contrainte dans les plats";][#"M y / I";#sub[#"net";];#" ≤ f";#sub[#"y";];#", les plats formant ensemble une seule section, trous déduits";]
-
-#formule-site[#"Boulons des ailes";][#"effort du plat d’aile / nombre de boulons d’un côté";]
-
-#formule-site[#"Boulons de l’âme";][#"la part de moment de l’âme, le tranchant et, sans plat du haut, l’effort du plat du bas en sens inverse";]
+#calculs-site((([#"Contrainte dans les plats";], [#"M y / I";#sub[#"net";];#" ≤ f";#sub[#"y";];#", les plats formant ensemble une seule section, trous déduits";], [#"plat d’âme = 12 mm ; plat d’aile = 12 mm";#linebreak();#"acier S355";#linebreak();#"M = 12,6 kN·m";], [#"301 / 355 MPa";], [#strong[#"= 0,85";];]),
+  ([#"Boulons des ailes";], [#"effort du plat d’aile / nombre de boulons d’un côté";], [#"plat du bas : 106,4 kN";#linebreak();#"3 boulons M16, classe 8.8";], [#"106,4 / 3 = 35,5, pour 60,3 et 81,1 kN";], [#strong[#"= 0,59";];]),
+  ([#"Boulons de l’âme";], [#"la part de moment de l’âme, le tranchant et, sans plat du haut, l’effort du plat du bas en sens inverse";], [#"6 boulons M16, classe 8.8";#linebreak();#"M = 12,6 kN·m";], [#"Σr² = 259 cm² ; 25,5 / 46,1 kN";], [#strong[#"= 0,55";];]),))
 
 #astuce-exemple[#"M = 12,6 kN·m. Le plat du bas prend 106,4 kN. Avec 3 boulons par aile et 6 dans l’âme, des plats de 12 mm en S355 : taux de l’éclisse de ";#strong[#"0,85";];#". Les mêmes plats en S235 donneraient 1,28 : refusé.";]
 
@@ -84,7 +76,7 @@
 
 === #"7. Plie-t-elle encore trop ?";
 
-#formule-site[#"Flèche finale";][#"charges durables avec le bois flué, puis le reste de q avec le bois non flué";]
+#calculs-site((([#"Flèche finale";], [#"charges durables avec le bois flué, puis le reste de q avec le bois non flué";], [#"L = 5 m";#linebreak();#"ψ";#sub[#"2";];#" = 0,3";#linebreak();#"limite : L / 250";#linebreak();#"renfort compris";], [#"12,4 / 20,0 mm (L / 250)";], [#strong[#"= 0,62";];]),))
 
 #astuce-exemple[#"La flèche finale tombe de 44,7 mm à ";#strong[#"12,4 mm";];#", pour 20,0. Taux le plus élevé, tout compris : ";#strong[#"0,85";];#".";]
 
@@ -129,11 +121,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Répartie";
 
 
-#donnees-site((([#"Portée, entre appuis";], [#"5 m";]), ([#"Largeur de plancher portée";], [#"2,5 m";]), ([#"Largeur b";], [#"20 cm";]), ([#"Hauteur h";], [#"22 cm";]), ([#"Longueur d’appui sur le mur";], [#"12 cm";]), ([#"Bois abîmé, par face";], [#"0 mm";]), ([#"Flèche mesurée";], [#"0 mm";]), ([#"Charge présente ce jour-là";], [#"0 kN/m²";]), ([#"Plancher, hors poids de la poutre";], [#"1,5 kN/m²";]), ([#"Charge répartie";], [#"1,5 kN/m²";]), ([#"Part durable de q, ψ2";], [#"0,3";]), ([#"Charge ponctuelle de l’usage, Qk";], [#"0 kN";]), ([#"Espacement des boulons";], [#"40 cm";]), ([#"Poids maximal d’une pièce";], [#"60 kg";]), ([#"Place de l’éclisse, en part de la portée";], [#"33 %";]), ([#"Épaisseur du plat d’âme";], [#"12 mm";]), ([#"Épaisseur des plats d’aile";], [#"12 mm";]), ([#"Écart entre boulons d’aile";], [#"70 mm";]), ([#"Au début : portée divisée par";], [#"300";]), ([#"Finale : portée divisée par";], [#"250";]), ([#"Classe du bois";], [#"C24, bon résineux";]), ([#"Milieu";], [#"Local chauffé (classe 1)";]), ([#"Usage du plancher";], [#"Logement, bureau (moyen terme)";]), ([#"Raideur du bois employée";], [#"Celle de la classe";]), ([#"Renfort";], [#"Profilé en U, acier";]), ([#"Côtés";], [#"Les deux";]), ([#"Nuance";], [#"S235";]), ([#"Pose du renfort";], [#"Poutre soulagée par des étais";]), ([#"Bouts du renfort";], [#"Posés sur les murs, comme la poutre";]), ([#"Hauteur de pose";], [#"Au milieu de la hauteur du bois";]), ([#"Diamètre";], [#"M14";]), ([#"Classe du boulon et de l’écrou";], [#"8.8, écrou 8";]), ([#"Couper le U en plusieurs pièces";], [#"Si une pièce est trop lourde";]), ([#"Plats de l’éclisse";], [#"Âme et aile du bas";]), ([#"Boulons en ligne par aile, par côté";], [#"Au besoin";]), ([#"Boulons d’âme, par côté";], [#"Au besoin";]), ([#"Diamètre";], [#"M16";]), ([#"Classe du boulon et de l’écrou";], [#"8.8, écrou 8";]), ([#"Nuance des plats";], [#"S355";]), ([#"Trous et serrage";], [#"Trous percés ensemble, sans jeu";]),))
+#donnees-site((([#"Portée, entre appuis";], [#"5 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Largeur de plancher portée";], [#"2,5 m";], [#"Exemple : écart entre poutres, à mesurer";]), ([#"Largeur b";], [#"20 cm";], [#"Exemple : à mesurer, bois sain seulement";]), ([#"Hauteur h";], [#"22 cm";], [#"Exemple : à mesurer, bois sain seulement";]), ([#"Longueur d’appui sur le mur";], [#"12 cm";], [#"Exemple : à mesurer par un sondage à l’appui";]), ([#"Bois abîmé, par face";], [#"0 mm";], [#"Exemple : bois supposé sain";]), ([#"Flèche mesurée";], [#"0 mm";], [#"Exemple : flèche non mesurée";]), ([#"Charge présente ce jour-là";], [#"0 kN/m²";], [#"Exemple : flèche non mesurée, donc sans objet";]), ([#"Plancher, hors poids de la poutre";], [#"1,5 kN/m²";], [#"Exemple : plancher et cloisons ; à calculer d’après les couches trouvées";]), ([#"Charge répartie";], [#"1,5 kN/m²";], [#"Habitation (EN 1991-1-1, tableau 6.2 : 1,5 à 2 kN/m²)";]), ([#"Part durable de q, ψ2";], [#"0,3";], [#"EN 1990, tableau A1.1 : habitation";]), ([#"Charge ponctuelle de l’usage, Qk";], [#"0 kN";], [#"Exemple : charge ponctuelle non étudiée";]), ([#"Espacement des boulons";], [#"40 cm";], [#"Projet de renfort : écart essayé, que le calcul vérifie";]), ([#"Poids maximal d’une pièce";], [#"60 kg";], [#"Choix de chantier : une pièce que deux personnes montent à la main";]), ([#"Place de l’éclisse, en part de la portée";], [#"33 %";], [#"Choix de projet : au tiers de la portée, loin du moment le plus fort";]), ([#"Épaisseur du plat d’âme";], [#"12 mm";], [#"Projet de renfort : épaisseur essayée, que le calcul vérifie";]), ([#"Épaisseur des plats d’aile";], [#"12 mm";], [#"Projet de renfort : épaisseur essayée, que le calcul vérifie";]), ([#"Écart entre boulons d’aile";], [#"70 mm";], [#"Projet de renfort : écart essayé, que le calcul vérifie";]), ([#"Au début : portée divisée par";], [#"300";], [#"EN 1995-1-1, tableau 7.2 : de 300 à 500";]), ([#"Finale : portée divisée par";], [#"250";], [#"EN 1995-1-1, tableau 7.2 : de 250 à 350";]), ([#"Classe du bois";], [#"C24, bon résineux";], [#"Exemple : à confirmer par un classement ; sinon, prendre C18";]), ([#"Milieu";], [#"Local chauffé (classe 1)";], [#"Exemple : logement chauffé";]), ([#"Usage du plancher";], [#"Logement, bureau (moyen terme)";], [#"EN 1995-1-1, 2.3.1.2 : charge d’exploitation d’un plancher";]), ([#"Raideur du bois employée";], [#"Celle de la classe";], [#"Exemple : flèche non mesurée, donc module de la classe";]), ([#"Renfort";], [#"Profilé en U, acier";], [#"Projet de renfort : choix à étudier";]), ([#"Côtés";], [#"Les deux";], [#"Projet de renfort : un U de chaque côté, sans torsion";]), ([#"Nuance";], [#"S235";], [#"Projet de renfort : nuance courante, à commander";]), ([#"Pose du renfort";], [#"Poutre soulagée par des étais";], [#"Projet de renfort : étais posés avant le boulonnage";]), ([#"Bouts du renfort";], [#"Posés sur les murs, comme la poutre";], [#"Projet de renfort : U aussi longs que la poutre";]), ([#"Hauteur de pose";], [#"Au milieu de la hauteur du bois";], [#"Projet de renfort";]), ([#"Diamètre";], [#"M14";], [#"Projet de renfort : diamètre essayé, que le calcul vérifie";]), ([#"Classe du boulon et de l’écrou";], [#"8.8, écrou 8";], [#"Projet de renfort : classe courante, à commander";]), ([#"Couper le U en plusieurs pièces";], [#"Si une pièce est trop lourde";], [#"Choix de calcul : le site coupe si une pièce dépasse 60 kg";]), ([#"Plats de l’éclisse";], [#"Âme et aile du bas";], [#"Projet de renfort";]), ([#"Boulons en ligne par aile, par côté";], [#"Au besoin";], [#"Choix de calcul : le plus petit nombre qui convient";]), ([#"Boulons d’âme, par côté";], [#"Au besoin";], [#"Choix de calcul : le plus petit nombre qui convient";]), ([#"Diamètre";], [#"M16";], [#"Projet de renfort : diamètre essayé, que le calcul vérifie";]), ([#"Classe du boulon et de l’écrou";], [#"8.8, écrou 8";], [#"Projet de renfort : classe courante, à commander";]), ([#"Nuance des plats";], [#"S355";], [#"Projet de renfort : nuance à commander";]), ([#"Trous et serrage";], [#"Trous percés ensemble, sans jeu";], [#"Projet de renfort : plats et U percés ensemble";]),))
 
 
 #dessin-site("solive-repartie-ouvrage.svg", [#"L’ouvrage étudié";])
@@ -195,7 +189,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Charge concentrée";], [#"3 kN";]), ([#"De la charge à l’appui gauche";], [#"2,5 m";]),))
+#donnees-site((([#"Charge concentrée";], [#"3 kN";], [#"Exemple : à remplacer par la charge réelle";]), ([#"De la charge à l’appui gauche";], [#"2,5 m";], [#"Calcul : le milieu de la portée, la pire place en flexion";]),))
 
 
 #dessin-site("solive-ponctuelle-elev.svg", [#"Élévation";])

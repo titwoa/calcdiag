@@ -249,10 +249,101 @@ Mettez l'adhérence à zéro. Avec γ<sub>M</sub> = 3, la page est alors sévèr
 - **L'épaisseur**, en tête et au pied, par un trou à travers le mur : c'est elle qui décide.
 - **La profondeur et la largeur de la base**, par une fouille courte, jamais sur toute la longueur.
 - **Les trous d'évacuation** : coulent-ils après la pluie ? Des traces d'eau sur le mur montrent un drain bouché.
-- **L'aplomb**, mesuré à plusieurs dates : un mur qui bouge encore est une urgence.
+- **L'aplomb**, mesuré à plusieurs dates : un mur qui bouge encore est une urgence. Voir plus bas les repères.
 - **Les aciers**, au radar, du côté des terres : ils ne se voient pas de l'autre face si le mur est épais.
 
 La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est inutile.
+
+## Le mur penche : quand s'inquiéter ?
+
+Un mur qui retient des terres bouge toujours un peu : c'est ce petit mouvement qui réduit la poussée à la valeur calculée ici. Il se fait surtout au début, puis il s'arrête. Ce qui inquiète est un mur qui penche trop, ou qui continue.
+
+### Mesurer l'inclinaison
+
+1. Posez une règle en tête du mur, qui dépasse du côté libre, et pendez-y un fil à plomb.
+2. Mesurez la distance du fil au mur, en haut puis en bas, et la hauteur H entre les deux points. W est la distance du bas moins celle du haut : si W est positif, la tête surplombe le pied.
+3. Recommencez tous les 2 ou 3 mètres, et dans une partie saine du même mur.
+
+**Ne pas confondre avec le fruit.** Beaucoup de murs en pierre ont été bâtis penchés vers les terres. Un tel mur peut avoir basculé sans que sa tête surplombe le pied. Comparez-le à sa partie saine : c'est l'écart entre les deux qui compte.
+
+### Les repères
+
+| Déplacement en tête, vers le vide | Pour 2 m | Pour 3 m | Pour 4 m | Lecture |
+|---|---|---|---|---|
+| Jusqu'à H / 500 | 4 mm | 6 mm | 8 mm | Mouvement normal, terres bien tassées |
+| Jusqu'à H / 200 | 10 mm | 15 mm | 20 mm | Encore normal, terres lâches |
+| Plus de H / 100 | 20 mm | 30 mm | 40 mm | Stabilité peut-être menacée : travaux urgents |
+
+Les deux premières lignes viennent de l'Eurocode 7 : c'est le mouvement qui met la poussée en jeu, quand le mur tourne autour de son pied. La dernière est le seuil du Cerema pour les murs de routes, en maçonnerie comme en béton armé. Entre les deux, ou si rien n'explique l'inclinaison, le Cerema demande déjà un entretien urgent. Ce sont des repères de visite, pas des limites de calcul.
+
+### Ce qui aggrave, même sous H / 100
+
+- **Le mouvement continue.** C'est le signe le plus grave, quelle que soit l'inclinaison.
+- **Une longue fissure dans le terrain, derrière le mur**, parallèle à lui, surtout si un bord est plus bas que l'autre.
+- **Un ventre**, des joints vidés, des pierres tombées, ou une fracture horizontale dont les bords sont décalés.
+- **Un mur mouillé**, dont les trous d'évacuation ne coulent pas.
+- **Le pied qui se dérobe** : terrain affaissé ou creusé par l'eau.
+- **Un mur qui penche vers les terres** alors qu'il a été bâti droit : le terrain glisse peut-être avec le mur entier. Le Cerema le classe toujours en travaux de réparation, urgents si le terrain est fissuré ou gonflé.
+
+### Savoir si le mur bouge encore
+
+Posez des repères fixes en tête et au pied, et une jauge sur chaque fissure. Mesurez toujours aux mêmes points, en notant la date, la température et la pluie récente. Suivez le mur sur une année au moins : il bouge aussi avec les saisons.
+
+Un suivi ne protège personne. Un mur en béton armé peut rompre d'un coup, sans que la mesure prévienne. Si la stabilité est en doute, éloignez d'abord les personnes et les charges.
+
+### Dans le calcul
+
+La page ne prend pas de mur penché, et l'effet direct est faible : à H / 100, le poids d'un mur de 2 m se décale de 1 cm environ. L'inclinaison est surtout un symptôme. Choisissez « Bombé, penché, fissuré ou déplacé », puis cherchez la cause : essayez de l'eau derrière le mur, une base moins large, un sol moins bon.
+
+## Les investigations complémentaires
+
+Chaque essai doit répondre à une question. S'il ne peut pas changer le conseil, il est inutile. Commencez par ce qui ne coûte rien : regarder après la pluie, mesurer l'aplomb, chercher les plans.
+
+Sur un mur qui bouge, pas de fouille ni de perçage sans l'avis d'un ingénieur : creuser au pied retire un appui.
+
+### Sur place
+
+| Essai | Ce qu'il donne | Case de la page |
+|---|---|---|
+| **Fil à plomb, relevé de géomètre** | Inclinaison, ventre, mouvement entre deux dates | État du mur |
+| **Jauge de fissure** | L'ouverture, et si elle évolue | État du mur |
+| **Carottage à travers le mur** | Épaisseur, vides, état du mortier ; des échantillons pour le laboratoire | Épaisseur en tête, largeur à la base |
+| **Fouille étroite au pied**, perpendiculaire au mur | Profondeur et largeur de la base, patin, sol au contact | Largeur à la base, patin, terre devant le mur |
+| **Radar, détecteur d'aciers** | Aciers et épaisseur du voile. Mesure depuis la face libre : dans un voile épais ou très armé, les aciers côté terres peuvent échapper | Aciers, épaisseur du voile |
+| **Ouverture locale du béton** | Diamètre réel, rouille : cale le radar | Aciers |
+| **Piézomètre** : tube crépiné dans le terrain, derrière le mur | Le niveau de l'eau, à suivre sur plusieurs saisons | Eau derrière le mur |
+| **Pénétromètre, pressiomètre** | Résistance du sol sous la base | Sol sous la base |
+| **Inclinomètre** : tube vertical dans le terrain | La profondeur à laquelle le terrain glisse | Aucune : la page ne calcule pas ce glissement |
+
+### Au laboratoire
+
+| Prélèvement | Essai | Ce qu'il donne |
+|---|---|---|
+| **Terres** derrière le mur, sol sous la base | Identification : grains, argile, teneur en eau | La nature du sol ; s'il draine ou s'il gonfle |
+| **Terres**, échantillon intact | Cisaillement à la boîte, ou essai triaxial | L'angle de frottement φ et la cohésion : la donnée qui pèse le plus sur la poussée |
+| **Pierres ou briques** | Écrasement | La résistance f<sub>b</sub> |
+| **Mortier** | Analyse chimique, microscope | Le liant, son dosage, son altération, les sels |
+| **Béton** | Écrasement, carbonatation, chlorures | La résistance f<sub>ck</sub> ; le risque de rouille |
+| **Acier** | Traction | La limite f<sub>yk</sub> |
+| **Eau** du terrain | Analyse chimique | Si elle attaque le mortier, le béton ou l'acier |
+
+Les terres d'un remblai sans cohésion se prélèvent rarement intactes. L'angle φ est alors estimé par un géotechnicien, d'après l'identification et les essais sur place.
+
+### Combiner selon ce que l'on voit
+
+Un essai seul prouve rarement une cause. Chaque ligne réunit ceux qui, ensemble, permettent de trancher.
+
+| Ce que l'on voit | Causes à départager | Investigations à combiner | Ce qu'on en déduit |
+|---|---|---|---|
+| **Mur qui penche vers le vide** | Poussée trop forte, eau ; sol qui cède sous l'avant de la base ; pied creusé | Suivi de l'aplomb ; niveau d'eau ; fouille au pied ; pénétromètre ou pressiomètre ; φ des terres | Eau haute : drainer d'abord. Eau absente et sol faible : la base est en cause. Ni l'un ni l'autre : mur trop mince, ou charge trop proche |
+| **Ventre, joints ouverts** | Eau ; mortier disparu ; mur fait de deux parements décollés | Observation après la pluie ; carottage à travers le mur ; analyse du mortier | Vide au milieu : les deux parements ne travaillent plus ensemble, et l'épaisseur calculée est fausse |
+| **Mur déplacé vers l'avant**, sans pencher | Glissement sur la base ; glissement du terrain entier | Relevé de géomètre, mur et terrain ; fouille ; niveau d'eau ; inclinomètre devant ou derrière le mur | Le terrain bouge sous la base : le mur n'est pas seul en cause, une étude de sol s'impose |
+| **Fissure verticale ou en biais**, plus ouverte en haut ou en bas | Base qui s'enfonce plus d'un côté ; pied creusé par l'eau | Jauge ; relevé de niveau de la tête ; fouille aux deux bouts ; pénétromètre | Un écart de sol ou de profondeur entre les deux fouilles désigne la base |
+| **Mur mouillé, traces blanches, végétation** | Drain absent ou bouché ; fuite d'une canalisation | Test des trous d'évacuation ; recherche de fuite ; piézomètre ; analyse de l'eau | L'eau suit la pluie : drain. Elle coule par temps sec : canalisation ou nappe |
+| **Béton armé : voile courbé vers le vide, ou rouille**. La fissure du pied s'ouvre côté terres : elle ne se voit pas | Aciers trop faibles ou rouillés côté terres ; poussée trop forte | Radar et ouverture locale ; carbonatation, chlorures ; carotte ; niveau d'eau | Acier restant à saisir dans la page. Pour voir les aciers tendus, il faut ouvrir côté terres : déblai par petites longueurs, conduit par un ingénieur |
+| **Terrain fissuré ou affaissé derrière le mur** | Mur qui avance ; terres emportées par l'eau ; glissement du terrain entier | Relevé de géomètre ; état des trous d'évacuation et des canalisations ; inclinomètre ; sondages | Boue à la sortie des trous : l'eau emporte les terres. Mouvement en profondeur : glissement du terrain |
+
+Relevez au moins trois coupes : au plus haut, là où le mur a bougé, et dans une partie saine. La comparaison apprend souvent plus qu'un essai de plus.
 
 ## Que faire si la limite est dépassée ?
 
@@ -272,7 +363,7 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 - Les charges concentrées, les véhicules, les bâtiments voisins et les chocs.
 - Les terres gonflantes, tassées à l'engin ou gelées, qui poussent plus fort.
 - L'eau qui circule sous le mur, et le ravinement au pied.
-- Le tassement et l'inclinaison du mur dans le temps.
+- Le tassement du mur, et l'effet d'un mur déjà penché : la page donne des repères, pas un calcul.
 - L'ancrage des barres, l'ouverture des fissures et la rouille du béton armé.
 - Les murs ancrés, cloués, à contreforts, en gabions, et les parois enterrées.
 - Le mur encastré dans un plancher ou tenu en tête, comme un mur de cave : il est poussé plus fort.
@@ -281,6 +372,8 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 Hypothèses : terres sans cohésion ; mur libre de bouger un peu, ce qui suffit à réduire la poussée ; poussée de Rankine sur le plan vertical à l'arrière de la base, sans frottement contre le mur ; eau immobile, au même niveau que la base devant le mur ; pression de l'eau sous la base qui diminue de l'arrière vers l'avant ; semelle rigide ; mur long, étudié par mètre.
 
 Sources : poussée, théorie classique de Rankine. Base du mur : règles de la NF P94-281 et de la NF P94-261, lues dans les guides du Cerema de mai 2017 et décembre 2015. La NF EN 1997-1 n'a pas été lue. Ces limites sont propres aux murs de soutènement : celles d'une semelle de bâtiment sont plus sévères. Pierre et béton armé : EN 1996-1-1 et EN 1992-1-1, lues en anglais avec leurs valeurs conseillées. Annexes nationales non lues.
+
+Inclinaison et désordres : [catalogue IQOA des murs poids en maçonnerie](https://piles.cerema.fr/IMG/pdf/iqoa_catalogue_desordres_et_pv_de_visite_murs_poids_maconnerie_types1et2_avril2018_cle74acf4.pdf), Cerema, 2018 (défauts 4110 et 4111) ; [analyse des risques des murs en béton armé sur semelle](https://piles.cerema.fr/IMG/pdf/cerema_guide_methodologique_analyse_des_risques_appliquee_aux_murs_en_beton_arme_sur_semelle_juin_2018__cle0f57ea.pdf), Cerema, 2018 (5.2.1, tableaux 15 et 16). Mouvement normal : NF EN 1997-1, tableau C.1, lu dans le guide du Cerema de 2017. Essais sur la maçonnerie : [présentation du Cerema](https://piles.cerema.fr/IMG/pdf/rroa_2022_analyse_risques_murs_de_soutenement_en_maconnerie_methodologie_cle7c9954.pdf) du 14 avril 2022. Ces documents visent les murs de routes. La comparaison à une partie saine, la durée du suivi, le nombre de coupes et le tableau qui combine les essais sont des avis de métier, pas des règles ; ils ne sont pas encore relus par un ingénieur.
 
 ## Comment ce calcul est contrôlé
 

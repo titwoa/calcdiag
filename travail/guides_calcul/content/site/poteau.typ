@@ -20,43 +20,34 @@
 
 #"On ajoute le poids du poteau, puis on majore les charges, par sécurité : 1,35 pour ce qui pèse toujours, 1,5 pour ce qui vient et repart.";
 
-#formule-site[#"Poids du poteau";][#"25 × b × h × H";]
-
-#formule-site[#"Effort de calcul, en pied";][#"N";#sub[#"Ed";];#" = 1,35 (N";#sub[#"G";];#" + poids) + 1,5 N";#sub[#"Q";];]
-
-#astuce-exemple[#"Poids : 25 × 0,30 × 0,30 × 2,94 = 6,6 kN. N";#sub[#"Ed";];#" = 1,35 × (300 + 6,6) + 1,5 × 150 = ";#strong[#"638,9 kN";];#".";]
+#calculs-site((([#"Poids du poteau";], [#"25 × b × h × H";], [#"béton armé : 25 kN/m³";#linebreak();#"b = 30 cm ; h = 30 cm";#linebreak();#"H = 2,94 m";], [#"25 × 0,30 × 0,30 × 2,94";], [#strong[#"= 6,6 kN";];]),
+  ([#"Effort de calcul, en pied";], [#"N";#sub[#"Ed";];#" = 1,35 (N";#sub[#"G";];#" + poids) + 1,5 N";#sub[#"Q";];], [#"N";#sub[#"G";];#" = 300 kN";#linebreak();#"N";#sub[#"Q";];#" = 150 kN";#linebreak();#"poids : 6,6 kN";], [#"1,35 × 306,6 + 1,5 × 150,0";], [#strong[#"= 638,9 kN";];]),))
 
 === #"2. Ce que valent le béton et l’acier";
 
 #"On ne calcule jamais avec la résistance mesurée : on la divise par un coefficient de sécurité.";
 
-#formule-site[#"Résistances de calcul";][#"f";#sub[#"cd";];#" = f";#sub[#"ck";];#" / 1,5    f";#sub[#"yd";];#" = f";#sub[#"yk";];#" / 1,15";]
+#calculs-site((([#"Résistances de calcul";], [#"f";#sub[#"cd";];#" = f";#sub[#"ck";];#" / 1,5    f";#sub[#"yd";];#" = f";#sub[#"yk";];#" / 1,15";], [#"f";#sub[#"ck";];#" = 25 MPa";#linebreak();#"f";#sub[#"yk";];#" = 500 MPa";#linebreak();#"1,5 et 1,15 : EN 1992-1-1, 2.4.2.4";], [#"25,0 / 1,5 ; 500 / 1,15";], [#strong[#"= 16,7 et 435 MPa";];]),))
 
-#astuce-exemple[#"f";#sub[#"cd";];#" = 25 / 1,5 = 16,7 MPa ; f";#sub[#"yd";];#" = 500 / 1,15 = 435 MPa.";]
-
-#formule-site[#"Section d’acier relevée";][#"A";#sub[#"s";];#" = nombre de barres × π Ø² / 4";]
-
-#astuce-exemple[#"4 barres de 16 mm : A";#sub[#"s";];#" = ";#strong[#"8,04 cm²";];#".";]
+#calculs-site((([#"Section d’acier relevée";], [#"A";#sub[#"s";];#" = nombre de barres × π Ø² / 4";], [#"4 barres, une par angle";#linebreak();#"Ø = 16 mm";], [#"4 × π × 1,6² / 4";], [#strong[#"= 8,04 cm²";];]),))
 
 === #"3. Le poteau peut-il s’écraser ?";
 
 #"Le béton et les barres portent ensemble. L’acier est limité à 400 MPa : il se raccourcit comme le béton, qui s’écrase avant que l’acier donne toute sa force.";
 
-#formule-site[#"Résistance en compression seule";][#"N";#sub[#"Rd";];#" = A";#sub[#"c";];#" f";#sub[#"cd";];#" + A";#sub[#"s";];#" × 400 MPa (ou f";#sub[#"yd";];#", s’il est plus petit)";]
-
-#astuce-exemple[#"N";#sub[#"Rd";];#" = 1 822 kN. Taux : 638,9 / 1 822 = ";#strong[#"0,35";];#".";]
+#calculs-site((([#"Résistance en compression seule";], [#"N";#sub[#"Rd";];#" = A";#sub[#"c";];#" f";#sub[#"cd";];#" + A";#sub[#"s";];#" × 400 MPa (ou f";#sub[#"yd";];#", s’il est plus petit)";], [#"A";#sub[#"c";];#" = 30 cm × 30 cm";#linebreak();#"f";#sub[#"cd";];#" et f";#sub[#"yd";];#" : 16,7 et 435 MPa";#linebreak();#"A";#sub[#"s";];#" = 8,04 cm²";], [#"900 cm² × 16,7 MPa + 8,04 cm² × 400 MPa";], [#strong[#"= 1 822 kN";];]),
+  ([#"Compression seule";], [#"N";#sub[#"Ed";];#" / N";#sub[#"Rd";];], [#"N";#sub[#"Ed";];#" = 638,9 kN";#linebreak();#"N";#sub[#"Rd";];#" = 1 822 kN";], [#"638,9 / 1 821,7";], [#strong[#"= 0,35";];]),))
 
 === #"4. Le poteau est-il assez mince pour flamber ?";
 
 #"On cherche d’abord la longueur de flambement l";#sub[#"0";];#", la distance entre deux points où le poteau peut tourner. Avec une rotule à chaque bout, choix prudent en bâtiment, β = 1.";
 
-#formule-site[#"Longueur de flambement";][#"l";#sub[#"0";];#" = β H";]
+#calculs-site((([#"Longueur de flambement";], [#"l";#sub[#"0";];#" = β H";], [#"β = 1 : rotule en pied et en tête";#linebreak();#"H = 2,94 m";], [#"1 × 2,94 m";], [#strong[#"= 2,94 m";];]),))
 
 #"L’élancement λ compare cette longueur à l’épaisseur du poteau.";
 
-#formule-site[#"Élancement";][#"λ = l";#sub[#"0";];#" √12 / h";]
-
-#formule-site[#"Élancement limite";][#"λ";#sub[#"lim";];#" = 20 A B C / √n";]
+#calculs-site((([#"Élancement";], [#"λ = l";#sub[#"0";];#" √12 / h";], [#"l";#sub[#"0";];#" = 2,94 m";#linebreak();#"h = 30 cm";], [#"2,94 × 3,464 / 0,30";], [#strong[#"= 33,9";];]),
+  ([#"Élancement limite";], [#"λ";#sub[#"lim";];#" = 20 A B C / √n";], [#"n = N";#sub[#"Ed";];#" / (A";#sub[#"c";];#" f";#sub[#"cd";];#")";#linebreak();#"ω = A";#sub[#"s";];#" f";#sub[#"yd";];#" / (A";#sub[#"c";];#" f";#sub[#"cd";];#")";#linebreak();#"C = 0,7 (5.8.3.1)";], [#"n = 0,43 ; ω = 0,23 ; C = 0,7";], [#strong[#"= 18,6";];]),))
 
 #list([#"n = N";#sub[#"Ed";];#" / (A";#sub[#"c";];#" f";#sub[#"cd";];#") : la part de la résistance du béton déjà utilisée.";], [#"A = 1 / (1 + 0,2 φ";#sub[#"ef";];#") : l’effet du fluage, soit 0,71 pour φ";#sub[#"ef";];#" = 2.";], [#"B = √(1 + 2 ω), avec ω = A";#sub[#"s";];#" f";#sub[#"yd";];#" / (A";#sub[#"c";];#" f";#sub[#"cd";];#") : l’aide des barres.";], [#"C = 0,7 : valeur prudente.";])
 
@@ -68,39 +59,31 @@
 
 #"Même si la charge est au milieu, la page compte un petit écart, car aucun poteau n’est parfait. Il a deux parts, additionnées.";
 
-#formule-site[#"Écart minimal";][#"e";#sub[#"0";];#" = le plus grand de h / 30 et 20 mm (6.1). Si le moment ou le décalage saisi donne davantage, c’est lui qui compte";]
-
-#formule-site[#"Défaut d’aplomb";][#"e";#sub[#"i";];#" = l";#sub[#"0";];#" / 400 (5.2)";]
-
-#formule-site[#"Écart hors flambement";][#"e";#sub[#"0";];#" + e";#sub[#"i";];]
-
-#astuce-exemple[#"20 + 7,4 = 27,4 mm.";]
+#calculs-site((([#"Écart minimal";], [#"e";#sub[#"0";];#" = le plus grand de h / 30 et 20 mm (6.1). Si le moment ou le décalage saisi donne davantage, c’est lui qui compte";], [#"h = 30 cm";#linebreak();#"décalage saisi = 0 cm";], [#"max(300 / 30 ; 20)";], [#strong[#"= 20 mm";];]),
+  ([#"Défaut d’aplomb";], [#"e";#sub[#"i";];#" = l";#sub[#"0";];#" / 400 (5.2)";], [#"l";#sub[#"0";];#" = 2,94 m";], [#"2 940 / 400";], [#strong[#"= 7,4 mm";];]),
+  ([#"Écart hors flambement";], [#"e";#sub[#"0";];#" + e";#sub[#"i";];], [#"les deux lignes précédentes";], [#"20 + 7,4";], [#strong[#"= 27,4 mm";];]),))
 
 #"Si le poteau est élancé, on ajoute ce dont il se courberait juste avant la rupture.";
 
-#formule-site[#"Écart dû au flambement";][#"e";#sub[#"2";];#" = K";#sub[#"r";];#" K";#sub[#"φ";];#" × (f";#sub[#"yd";];#" / E";#sub[#"s";];#") / (0,45 d) × l";#sub[#"0";];#"² / 10";]
+#calculs-site((([#"Écart dû au flambement";], [#"e";#sub[#"2";];#" = K";#sub[#"r";];#" K";#sub[#"φ";];#" × (f";#sub[#"yd";];#" / E";#sub[#"s";];#") / (0,45 d) × l";#sub[#"0";];#"² / 10";], [#"l";#sub[#"0";];#" = 2,94 m";#linebreak();#"f";#sub[#"yd";];#" / E";#sub[#"s";];#" = 435 / 200 000";#linebreak();#"K";#sub[#"r";];#", K";#sub[#"φ";];#" : 5.8.8.3";], [#"K";#sub[#"r";];#" = 0,97 ; K";#sub[#"φ";];#" = 1,50 ; d = 261 mm";], [#strong[#"= 23,2 mm";];]),))
 
 #list([#"K";#sub[#"r";];#" = (1 + ω − n) / (0,6 + ω), au plus 1 : un poteau très chargé se courbe moins avant de céder.";], [#"K";#sub[#"φ";];#" = 1 + (0,35 + f";#sub[#"ck";];#" / 200 − λ / 150) φ";#sub[#"ef";];#", au moins 1 : le fluage augmente la courbure.";], [#"d : distance entre le bord comprimé et les barres tendues ; E";#sub[#"s";];#" = 200 000 MPa.";])
 
-#formule-site[#"Écart total";][#"e = écart hors flambement + e";#sub[#"2";];]
-
-#astuce-exemple[#"K";#sub[#"r";];#" = 0,97, K";#sub[#"φ";];#" = 1,50, d = 261 mm : e";#sub[#"2";];#" = 23,2 mm. e = 27,4 + 23,2 = ";#strong[#"50,6 mm";];#".";]
+#calculs-site((([#"Écart total";], [#"e = écart hors flambement + e";#sub[#"2";];], [#"écart hors flambement";#linebreak();#"e";#sub[#"2";];#" = 23,2 mm";], [#"27,4 + 23,2";], [#strong[#"= 50,6 mm";];]),))
 
 === #"6. Le poteau tient-il, charge et flambement ensemble ?";
 
 #"Une charge écartée de l’axe crée un moment. On le compare à celui que la section peut reprendre sous la même charge.";
 
-#formule-site[#"Moment à reprendre";][#"M";#sub[#"Ed";];#" = N";#sub[#"Ed";];#" × e";]
-
-#formule-site[#"Moment que la section reprend";][#"M";#sub[#"Rd";];#"(N";#sub[#"Ed";];#") : équilibre du béton comprimé et des barres, avec 3,5 ‰ de raccourcissement au plus sur le bord";]
-
-#astuce-exemple[#"M";#sub[#"Ed";];#" = 638,9 × 0,0506 = 32,3 kN·m, pour M";#sub[#"Rd";];#" = 93,8 kN·m. Taux : ";#strong[#"0,34";];#".";]
+#calculs-site((([#"Moment à reprendre";], [#"M";#sub[#"Ed";];#" = N";#sub[#"Ed";];#" × e";], [#"N";#sub[#"Ed";];#" = 638,9 kN";#linebreak();#"e = 50,6 mm";], [#"638,9 × 0,0506";], [#strong[#"= 32,3 kN·m";];]),
+  ([#"Moment que la section reprend";], [#"M";#sub[#"Rd";];#"(N";#sub[#"Ed";];#") : équilibre du béton comprimé et des barres, avec 3,5 ‰ de raccourcissement au plus sur le bord";], [#"b = 30 cm ; h = 30 cm";#linebreak();#"A";#sub[#"s";];#" = 8,04 cm²";#linebreak();#"face au centre des barres = 3,9 cm";], [#"équilibre calculé par le programme";], [#strong[#"= 93,8 kN·m";];]),
+  ([#"Effort et moment ensemble";], [#"M";#sub[#"Ed";];#" / M";#sub[#"Rd";];#"(N";#sub[#"Ed";];#")";], [#"M";#sub[#"Ed";];#" = 32,3 kN·m";#linebreak();#"M";#sub[#"Rd";];#" = 93,8 kN·m";], [#"32,3 / 93,8";], [#strong[#"= 0,34";];]),))
 
 #"Le calcul est refait dans l’autre sens, avec l’autre côté du poteau.";
 
 #"La page cherche aussi l’inverse : la section d’acier qui ramène tous les taux à 1, puis les barres du commerce juste au-dessus.";
 
-#formule-site[#"Section d’acier nécessaire";][#"la plus petite A";#sub[#"s";];#" telle que M";#sub[#"Ed";];#" ≤ M";#sub[#"Rd";];#" dans les deux sens et N";#sub[#"Ed";];#" ≤ N";#sub[#"Rd";];#", sans descendre sous le minimum";]
+#calculs-site((([#"Section d’acier nécessaire";], [#"la plus petite A";#sub[#"s";];#" telle que M";#sub[#"Ed";];#" ≤ M";#sub[#"Rd";];#" dans les deux sens et N";#sub[#"Ed";];#" ≤ N";#sub[#"Rd";];#", sans descendre sous le minimum";], [#"mêmes charges, même béton";#linebreak();#"minimum compté à part : 1,80 cm²";], [#"cherchée par le programme";], [#strong[#"= 0,00 cm²";];]),))
 
 === #"7. Le verdict";
 
@@ -112,11 +95,10 @@
 
 #"Les Recommandations professionnelles françaises donnent une formule plus rapide. Elle vaut pour un poteau articulé, chargé au milieu, avec deux lits de barres et λ ≤ 120.";
 
-#formule-site[#"Charge que le poteau peut porter";][#"N";#sub[#"Rd";];#" = k";#sub[#"h";];#" k";#sub[#"s";];#" α (A";#sub[#"c";];#" f";#sub[#"cd";];#" + A";#sub[#"s";];#" f";#sub[#"yd";];#")";]
+#calculs-site((([#"Charge que le poteau peut porter";], [#"N";#sub[#"Rd";];#" = k";#sub[#"h";];#" k";#sub[#"s";];#" α (A";#sub[#"c";];#" f";#sub[#"cd";];#" + A";#sub[#"s";];#" f";#sub[#"yd";];#")";], [#"A";#sub[#"c";];#" = 30 cm × 30 cm";#linebreak();#"A";#sub[#"s";];#" = 8,04 cm²";#linebreak();#"k";#sub[#"h";];#", k";#sub[#"s";];#", α : d’après b et λ";], [#"k";#sub[#"h";];#" = 0,89 ; k";#sub[#"s";];#" = 1,00 ; α = 0,66";], [#strong[#"= 1 094 kN";];]),
+  ([#"Taux, hors verdict";], [#"N";#sub[#"Ed";];#" / N";#sub[#"Rd";];], [#"N";#sub[#"Ed";];#" = 638,9 kN";], [#"638,9 / 1 093,7";], [#strong[#"= 0,58";];]),))
 
 #list([#"α = 0,86 / (1 + (λ / 62)²) jusqu’à λ = 60, puis (32 / λ)";#super[#"1,3";];#" : l’effet du flambement.";], [#"k";#sub[#"h";];#" = (0,75 + 0,5 h) (1 − 6 ρ δ) si h est sous 0,50 m, avec ρ = A";#sub[#"s";];#" / A";#sub[#"c";];#" et δ la distance du bord aux barres divisée par h. Sinon 1.";], [#"k";#sub[#"s";];#" = 1 jusqu’à f";#sub[#"yk";];#" = 500 MPa.";])
-
-#astuce-exemple[#"N";#sub[#"Rd";];#" = 1 094 kN, soit un taux de ";#strong[#"0,58";];#".";]
 
 #"Elle est plus sévère que l’Eurocode, surtout pour les petites sections. Elle ne change pas le verdict, mais la page vous avertit si elle le contredit.";
 
@@ -124,9 +106,8 @@
 
 #"Des barres trop fines ou des cadres trop espacés laissent les barres se tordre, même si le calcul passe.";
 
-#formule-site[#"Acier, au moins";][#"le plus grand de 0,10 N";#sub[#"Ed";];#" / f";#sub[#"yd";];#" et 0,002 A";#sub[#"c";];]
-
-#formule-site[#"Écart entre cadres";][#"au plus 20 Ø, le petit côté du poteau, ou 40 cm ; multiplié par 0,6 près des planchers et des poutres";]
+#calculs-site((([#"Acier, au moins";], [#"le plus grand de 0,10 N";#sub[#"Ed";];#" / f";#sub[#"yd";];#" et 0,002 A";#sub[#"c";];], [#"N";#sub[#"Ed";];#" = 638,9 kN";#linebreak();#"A";#sub[#"c";];#" = 30 cm × 30 cm";], [#"max(0,10 × 0,639 / 435 ; 0,002 × 0,09), en m²";], [#strong[#"= 1,80 cm²";];]),
+  ([#"Écart entre cadres";], [#"au plus 20 Ø, le petit côté du poteau, ou 40 cm ; multiplié par 0,6 près des planchers et des poutres";], [#"Ø des barres = 16 mm";#linebreak();#"petit côté = 30 cm";#linebreak();#"cadres relevés tous les 20 cm";], [#"min(20 × 1,6 ; 30 ; 40)";], [#strong[#"= 30 cm";];]),))
 
 == #"Cas particuliers";
 
@@ -169,8 +150,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Côté b";], [#"30 cm";]), ([#"Côté h";], [#"30 cm";]), ([#"Hauteur libre, du sol au dessous de la poutre";], [#"2,94 m";]), ([#"Poids permanent : planchers, poutres, toiture";], [#"300 kN";]), ([#"Ce qui vient et repart : personnes, stockage, machines";], [#"150 kN";]), ([#"Barres en haut de la coupe";], [#"2";]), ([#"Barres sur un côté de la coupe";], [#"2";]), ([#"Barres : Ø";], [#"16 mm";]), ([#"De la face au centre des barres";], [#"3,9 cm";]), ([#"Cadres : Ø";], [#"6 mm";]), ([#"Cadres : espacement";], [#"20 cm";]), ([#"Béton, fck";], [#"25 MPa";]), ([#"Acier, fyk";], [#"500 MPa";]), ([#"De combien la charge est décalée";], [#"0 cm";]), ([#"Moment apporté par la poutre, déjà majoré";], [#"0 kN·m";]), ([#"Fluage effectif φef";], [#"2";]), ([#"Barres rouillées : Ø restant";], [#"0 mm";]), ([#"Éclats : béton perdu par face";], [#"0 cm";]), ([#"Fissure la plus ouverte";], [#"0 mm";]), ([#"Béton ajouté sur chaque face";], [#"0 cm";]), ([#"Appuis du poteau";], [#"Rotule en pied et en tête (β = 1)";]),))
+
+#donnees-site((([#"Côté b";], [#"30 cm";], [#"Combe : poteaux de la mezzanine, au mètre";]), ([#"Côté h";], [#"30 cm";], [#"Combe : poteaux de la mezzanine, au mètre";]), ([#"Hauteur libre, du sol au dessous de la poutre";], [#"2,94 m";], [#"Combe : du dessus de la semelle au-dessous de la poutre";]), ([#"Poids permanent : planchers, poutres, toiture";], [#"300 kN";], [#"Exemple : deux planchers de 30 m² à 5 kN/m²";]), ([#"Ce qui vient et repart : personnes, stockage, machines";], [#"150 kN";], [#"Exemple : deux planchers de 30 m² à 2,5 kN/m²";]), ([#"Barres en haut de la coupe";], [#"2";], [#"Combe : quatre barres, au scanner";]), ([#"Barres sur un côté de la coupe";], [#"2";], [#"Combe : quatre barres, au scanner";]), ([#"Barres : Ø";], [#"16 mm";], [#"Combe : HA16, au scanner";]), ([#"De la face au centre des barres";], [#"3,9 cm";], [#"Calcul : 25 mm d’enrobage, cadre de 6 mm et un demi-diamètre de 8 mm";]), ([#"Cadres : Ø";], [#"6 mm";], [#"Combe : cadres HA6, au scanner";]), ([#"Cadres : espacement";], [#"20 cm";], [#"Exemple : à relever au scanner";]), ([#"Béton, fck";], [#"25 MPa";], [#"Combe : C25/30, d’après les carottes de la mezzanine";]), ([#"Acier, fyk";], [#"500 MPa";], [#"Combe : barres à verrous, et date de construction";]), ([#"De combien la charge est décalée";], [#"0 cm";], [#"Exemple : charge centrée";]), ([#"Moment apporté par la poutre, déjà majoré";], [#"0 kN·m";], [#"Exemple : poteau intérieur, sans moment de poutre";]), ([#"Fluage effectif φef";], [#"2";], [#"Valeur courante quand on ne sait rien ; la réduire suppose un calcul (EN 1992-1-1, 5.8.4)";]), ([#"Barres rouillées : Ø restant";], [#"0 mm";], [#"Exemple : barres supposées saines";]), ([#"Éclats : béton perdu par face";], [#"0 cm";], [#"Exemple : pas d’éclat";]), ([#"Fissure la plus ouverte";], [#"0 mm";], [#"Exemple : pas de fissure";]), ([#"Béton ajouté sur chaque face";], [#"0 cm";], [#"Exemple : pas de renfort";]), ([#"Appuis du poteau";], [#"Rotule en pied et en tête (β = 1)";], [#"Choix prudent dans un bâtiment tenu par des murs ou des croix";]),))
 
 
 #dessin-site("poteau-elev.svg", [#"Élévation et flambement";])

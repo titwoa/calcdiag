@@ -360,12 +360,21 @@
 #let formule-site(nom, corps) = block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (x: 11pt, y: 8pt), stroke: (left: 2.5pt + theme.accent), fill: luma(248), {
   text(size: 0.85em, fill: luma(90), nom); linebreak(); corps
 })
+// Formule, données et application numérique côte à côte (travail/outils/donnees_formules.mjs)
+#let calculs-site(lignes) = {
+  set text(size: 0.88em)
+  set par(justify: false)
+  show table.cell.where(y: 0): strong
+  table(columns: (1.2fr, 1.15fr, 1.15fr), inset: (x: 7pt, y: 6pt), align: left + top, stroke: (x, y) => (bottom: 0.4pt + luma(215), left: if x == 0 { 2.5pt + theme.accent }), fill: (x, y) => if y == 0 { theme.fond-entete } else if x == 0 { luma(248) },
+    table.header([Formule], [Données], [Application numérique]),
+    ..lignes.map(((nom, formule, donnees, calcul, resultat)) => (
+      table.cell(breakable: false, { text(size: 0.92em, fill: luma(90), nom); linebreak(); formule }), table.cell(breakable: false, donnees), table.cell(breakable: false, { calcul; linebreak(); resultat }))).flatten())
+}
 #let astuce-exemple = encart.with([Exemple], rgb("#8a6d1e"), rgb("#faf5e8"))
 #let dessin-site(fichier, legende) = figure(cadre-croquis(88%, layout(l => { let i = image("../images/site/" + fichier); let t = measure(i); let k = calc.min(l.width / t.width, 6.6cm / t.height); align(center, image("../images/site/" + fichier, width: t.width * k)) })), caption: legende, kind: image, supplement: [Fig.])
 #let donnees-site(lignes) = {
-  let l = if calc.odd(lignes.len()) { lignes + (([], []),) } else { lignes }
   set text(size: 0.88em)
-  tableau(colonnes: (1.5fr, 1fr, 1.5fr, 1fr), entete: ([Donnée], [Valeur], [Donnée], [Valeur]), ..l.flatten())
+  tableau(colonnes: (1.4fr, 0.9fr, 2fr), entete: ([Donnée], [Valeur], [Origine]), ..lignes.flatten())
 }
 #let calcul-site(lignes) = {
   set text(size: 0.88em)

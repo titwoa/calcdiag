@@ -20,9 +20,9 @@
 
 #"Les terres poussent d’autant plus qu’on descend. La pression dépend de leur angle de frottement : à 30°, elle vaut un tiers du poids des terres situées au-dessus.";
 
-#formule-site[#"Coefficient de poussée (Rankine)";][#"terrain plat : K";#sub[#"a";];#" = (1 − sin φ) / (1 + sin φ)";]
-
-#formule-site[#"Poussée des terres";][#"P = K";#sub[#"a";];#" γ h² / 2 + K";#sub[#"a";];#" q h";]
+#calculs-site((([#"Coefficient de poussée (Rankine)";], [#"terrain plat : K";#sub[#"a";];#" = (1 − sin φ) / (1 + sin φ)";], [#"φ = 30 °";#linebreak();#"terrain plat : β = 0 °";], [#"φ = 30,0° ; β = 0,0°";], [#strong[#"= 0,333";];]),
+  ([#"Poussée des terres";], [#"P = K";#sub[#"a";];#" γ h² / 2 + K";#sub[#"a";];#" q h";], [#"K";#sub[#"a";];#" = 0,333";#linebreak();#"γ = 19 kN/m³";#linebreak();#"h = 2,2 m";#linebreak();#"charge sur les terres q = 2,5 kN/m²";], [#"0,333 × 19,0 × 2,20² / 2";], [#strong[#"= 15,3 kN/m";];]),
+  ([#"Poussée due à la charge";], [#"K";#sub[#"a";];#" q h";], [#"mêmes données";#linebreak();#"q = 2,5 kN/m²";], [#"0,333 × 2,5 × 2,20";], [#strong[#"= 1,8 kN/m";];]),))
 
 #"Avec un mur deux fois plus haut, la poussée est quatre fois plus forte.";
 
@@ -30,21 +30,19 @@
 
 === #"2. Le glissement";
 
-#formule-site[#"Glissement";][#"H";#sub[#"d";];#" ≤ V";#sub[#"d";];#" tan δ / (1,1 × 0,9)";]
+#calculs-site((([#"Glissement";], [#"H";#sub[#"d";];#" ≤ V";#sub[#"d";];#" tan δ / (1,1 × 0,9)";], [#"mur en pierre";#linebreak();#"H";#sub[#"d";];#" = 23,4 kN/m ; V";#sub[#"d";];#" = 50,8 kN/m";#linebreak();#"δ = 30 °";], [#"23,4 / (50,8 × 0,577 / 0,99)";], [#strong[#"= 0,79";];]),
+  ([#"Glissement";], [], [#"mur en béton armé";#linebreak();#"H";#sub[#"d";];#" = 23,4 kN/m ; V";#sub[#"d";];#" = 59,6 kN/m";#linebreak();#"δ = 30 °";], [#"23,4 / (59,6 × 0,577 / 0,99)";], [#strong[#"= 0,67";];]),))
 
 #"Le poids est compté sans majoration : ici, il aide. La terre devant le mur n’est pas comptée, car on peut la creuser un jour.";
-
-#astuce-exemple[#"Mur en pierre : taux ";#strong[#"0,79";];#". Mur en béton armé : ";#strong[#"0,67";];#".";]
 
 === #"3. La bascule";
 
 #"La poussée décale la charge vers l’avant de la base. La page vérifie que cette charge reste assez loin du bord.";
 
-#formule-site[#"Charges majorées";][#"1 − 2 e / B ≥ 1/15";]
-
-#formule-site[#"Charge complète";][#"1 − 2 e / B ≥ 1/2";]
-
-#astuce-exemple[#"Mur en pierre, charge complète : taux 0,18.";]
+#calculs-site((([#"Charges majorées";], [#"1 − 2 e / B ≥ 1/15";], [#"mur en pierre";#linebreak();#"B = 1,5 m";#linebreak();#"moments autour de l’avant de la base";], [#"|0,750 − (47,9 − 18,2) / 50,8| = 0,165 m";], [#strong[#"= 0,24";];]),
+  ([#"Charges majorées";], [], [#"mur en béton armé";#linebreak();#"B = patin + voile + talon";#linebreak();#"0,3 m + 25 cm + 1 m";], [#"|0,775 − (52,0 − 18,2) / 59,6| = 0,209 m";], [#strong[#"= 0,29";];]),
+  ([#"Charge complète";], [#"1 − 2 e / B ≥ 1/2";], [#"mur en pierre";#linebreak();#"B = 1,5 m";#linebreak();#"charges réelles";], [#"|0,750 − (47,9 − 13,3) / 50,8| = 0,068 m";], [#strong[#"= 0,18";];]),
+  ([#"Charge complète";], [], [#"mur en béton armé";#linebreak();#"charges réelles";], [#"|0,775 − (52,0 − 13,3) / 59,6| = 0,126 m";], [#strong[#"= 0,32";];]),))
 
 === #"4. Le sol";
 
@@ -82,9 +80,63 @@
 
 == #"Ce qu’il faut relever avec soin";
 
-#list([#strong[#"L’épaisseur";];#", en tête et au pied, par un trou à travers le mur : c’est elle qui décide.";], [#strong[#"La profondeur et la largeur de la base";];#", par une fouille courte, jamais sur toute la longueur.";], [#strong[#"Les trous d’évacuation";];#" : coulent-ils après la pluie ? Des traces d’eau sur le mur montrent un drain bouché.";], [#strong[#"L’aplomb";];#", mesuré à plusieurs dates : un mur qui bouge encore est une urgence.";], [#strong[#"Les aciers";];#", au radar, du côté des terres : ils ne se voient pas de l’autre face si le mur est épais.";])
+#list([#strong[#"L’épaisseur";];#", en tête et au pied, par un trou à travers le mur : c’est elle qui décide.";], [#strong[#"La profondeur et la largeur de la base";];#", par une fouille courte, jamais sur toute la longueur.";], [#strong[#"Les trous d’évacuation";];#" : coulent-ils après la pluie ? Des traces d’eau sur le mur montrent un drain bouché.";], [#strong[#"L’aplomb";];#", mesuré à plusieurs dates : un mur qui bouge encore est une urgence. Voir plus bas les repères.";], [#strong[#"Les aciers";];#", au radar, du côté des terres : ils ne se voient pas de l’autre face si le mur est épais.";])
 
 #"La page ";#link("https://regrain.fr/calcdiag/mesurer/")[#"Mesurer";];#" dit à quoi sert chaque essai, et quand il est inutile.";
+
+== #"Le mur penche : quand s’inquiéter ?";
+
+#"Un mur qui retient des terres bouge toujours un peu : c’est ce petit mouvement qui réduit la poussée à la valeur calculée ici. Il se fait surtout au début, puis il s’arrête. Ce qui inquiète est un mur qui penche trop, ou qui continue.";
+
+=== #"Mesurer l’inclinaison";
+
+#enum([#"Posez une règle en tête du mur, qui dépasse du côté libre, et pendez-y un fil à plomb.";], [#"Mesurez la distance du fil au mur, en haut puis en bas, et la hauteur H entre les deux points. W est la distance du bas moins celle du haut : si W est positif, la tête surplombe le pied.";], [#"Recommencez tous les 2 ou 3 mètres, et dans une partie saine du même mur.";])
+
+#strong[#"Ne pas confondre avec le fruit.";];#" Beaucoup de murs en pierre ont été bâtis penchés vers les terres. Un tel mur peut avoir basculé sans que sa tête surplombe le pied. Comparez-le à sa partie saine : c’est l’écart entre les deux qui compte.";
+
+=== #"Les repères";
+
+#tableau(colonnes: (1fr, 1fr, 1fr, 1fr, 1fr), entete: ([#"Déplacement en tête, vers le vide";], [#"Pour 2 m";], [#"Pour 3 m";], [#"Pour 4 m";], [#"Lecture";],), [#"Jusqu’à H / 500";], [#"4 mm";], [#"6 mm";], [#"8 mm";], [#"Mouvement normal, terres bien tassées";], [#"Jusqu’à H / 200";], [#"10 mm";], [#"15 mm";], [#"20 mm";], [#"Encore normal, terres lâches";], [#"Plus de H / 100";], [#"20 mm";], [#"30 mm";], [#"40 mm";], [#"Stabilité peut-être menacée : travaux urgents";])
+
+#"Les deux premières lignes viennent de l’Eurocode 7 : c’est le mouvement qui met la poussée en jeu, quand le mur tourne autour de son pied. La dernière est le seuil du Cerema pour les murs de routes, en maçonnerie comme en béton armé. Entre les deux, ou si rien n’explique l’inclinaison, le Cerema demande déjà un entretien urgent. Ce sont des repères de visite, pas des limites de calcul.";
+
+=== #"Ce qui aggrave, même sous H / 100";
+
+#list([#strong[#"Le mouvement continue.";];#" C’est le signe le plus grave, quelle que soit l’inclinaison.";], [#strong[#"Une longue fissure dans le terrain, derrière le mur";];#", parallèle à lui, surtout si un bord est plus bas que l’autre.";], [#strong[#"Un ventre";];#", des joints vidés, des pierres tombées, ou une fracture horizontale dont les bords sont décalés.";], [#strong[#"Un mur mouillé";];#", dont les trous d’évacuation ne coulent pas.";], [#strong[#"Le pied qui se dérobe";];#" : terrain affaissé ou creusé par l’eau.";], [#strong[#"Un mur qui penche vers les terres";];#" alors qu’il a été bâti droit : le terrain glisse peut-être avec le mur entier. Le Cerema le classe toujours en travaux de réparation, urgents si le terrain est fissuré ou gonflé.";])
+
+=== #"Savoir si le mur bouge encore";
+
+#"Posez des repères fixes en tête et au pied, et une jauge sur chaque fissure. Mesurez toujours aux mêmes points, en notant la date, la température et la pluie récente. Suivez le mur sur une année au moins : il bouge aussi avec les saisons.";
+
+#"Un suivi ne protège personne. Un mur en béton armé peut rompre d’un coup, sans que la mesure prévienne. Si la stabilité est en doute, éloignez d’abord les personnes et les charges.";
+
+=== #"Dans le calcul";
+
+#"La page ne prend pas de mur penché, et l’effet direct est faible : à H / 100, le poids d’un mur de 2 m se décale de 1 cm environ. L’inclinaison est surtout un symptôme. Choisissez « Bombé, penché, fissuré ou déplacé », puis cherchez la cause : essayez de l’eau derrière le mur, une base moins large, un sol moins bon.";
+
+== #"Les investigations complémentaires";
+
+#"Chaque essai doit répondre à une question. S’il ne peut pas changer le conseil, il est inutile. Commencez par ce qui ne coûte rien : regarder après la pluie, mesurer l’aplomb, chercher les plans.";
+
+#"Sur un mur qui bouge, pas de fouille ni de perçage sans l’avis d’un ingénieur : creuser au pied retire un appui.";
+
+=== #"Sur place";
+
+#tableau(colonnes: (1fr, 1fr, 1fr), entete: ([#"Essai";], [#"Ce qu’il donne";], [#"Case de la page";],), [#strong[#"Fil à plomb, relevé de géomètre";];], [#"Inclinaison, ventre, mouvement entre deux dates";], [#"État du mur";], [#strong[#"Jauge de fissure";];], [#"L’ouverture, et si elle évolue";], [#"État du mur";], [#strong[#"Carottage à travers le mur";];], [#"Épaisseur, vides, état du mortier ; des échantillons pour le laboratoire";], [#"Épaisseur en tête, largeur à la base";], [#strong[#"Fouille étroite au pied";];#", perpendiculaire au mur";], [#"Profondeur et largeur de la base, patin, sol au contact";], [#"Largeur à la base, patin, terre devant le mur";], [#strong[#"Radar, détecteur d’aciers";];], [#"Aciers et épaisseur du voile. Mesure depuis la face libre : dans un voile épais ou très armé, les aciers côté terres peuvent échapper";], [#"Aciers, épaisseur du voile";], [#strong[#"Ouverture locale du béton";];], [#"Diamètre réel, rouille : cale le radar";], [#"Aciers";], [#strong[#"Piézomètre";];#" : tube crépiné dans le terrain, derrière le mur";], [#"Le niveau de l’eau, à suivre sur plusieurs saisons";], [#"Eau derrière le mur";], [#strong[#"Pénétromètre, pressiomètre";];], [#"Résistance du sol sous la base";], [#"Sol sous la base";], [#strong[#"Inclinomètre";];#" : tube vertical dans le terrain";], [#"La profondeur à laquelle le terrain glisse";], [#"Aucune : la page ne calcule pas ce glissement";])
+
+=== #"Au laboratoire";
+
+#tableau(colonnes: (1fr, 1fr, 1fr), entete: ([#"Prélèvement";], [#"Essai";], [#"Ce qu’il donne";],), [#strong[#"Terres";];#" derrière le mur, sol sous la base";], [#"Identification : grains, argile, teneur en eau";], [#"La nature du sol ; s’il draine ou s’il gonfle";], [#strong[#"Terres";];#", échantillon intact";], [#"Cisaillement à la boîte, ou essai triaxial";], [#"L’angle de frottement φ et la cohésion : la donnée qui pèse le plus sur la poussée";], [#strong[#"Pierres ou briques";];], [#"Écrasement";], [#"La résistance f";#sub[#"b";];], [#strong[#"Mortier";];], [#"Analyse chimique, microscope";], [#"Le liant, son dosage, son altération, les sels";], [#strong[#"Béton";];], [#"Écrasement, carbonatation, chlorures";], [#"La résistance f";#sub[#"ck";];#" ; le risque de rouille";], [#strong[#"Acier";];], [#"Traction";], [#"La limite f";#sub[#"yk";];], [#strong[#"Eau";];#" du terrain";], [#"Analyse chimique";], [#"Si elle attaque le mortier, le béton ou l’acier";])
+
+#"Les terres d’un remblai sans cohésion se prélèvent rarement intactes. L’angle φ est alors estimé par un géotechnicien, d’après l’identification et les essais sur place.";
+
+=== #"Combiner selon ce que l’on voit";
+
+#"Un essai seul prouve rarement une cause. Chaque ligne réunit ceux qui, ensemble, permettent de trancher.";
+
+#tableau(colonnes: (1fr, 1fr, 1fr, 1fr), entete: ([#"Ce que l’on voit";], [#"Causes à départager";], [#"Investigations à combiner";], [#"Ce qu’on en déduit";],), [#strong[#"Mur qui penche vers le vide";];], [#"Poussée trop forte, eau ; sol qui cède sous l’avant de la base ; pied creusé";], [#"Suivi de l’aplomb ; niveau d’eau ; fouille au pied ; pénétromètre ou pressiomètre ; φ des terres";], [#"Eau haute : drainer d’abord. Eau absente et sol faible : la base est en cause. Ni l’un ni l’autre : mur trop mince, ou charge trop proche";], [#strong[#"Ventre, joints ouverts";];], [#"Eau ; mortier disparu ; mur fait de deux parements décollés";], [#"Observation après la pluie ; carottage à travers le mur ; analyse du mortier";], [#"Vide au milieu : les deux parements ne travaillent plus ensemble, et l’épaisseur calculée est fausse";], [#strong[#"Mur déplacé vers l’avant";];#", sans pencher";], [#"Glissement sur la base ; glissement du terrain entier";], [#"Relevé de géomètre, mur et terrain ; fouille ; niveau d’eau ; inclinomètre devant ou derrière le mur";], [#"Le terrain bouge sous la base : le mur n’est pas seul en cause, une étude de sol s’impose";], [#strong[#"Fissure verticale ou en biais";];#", plus ouverte en haut ou en bas";], [#"Base qui s’enfonce plus d’un côté ; pied creusé par l’eau";], [#"Jauge ; relevé de niveau de la tête ; fouille aux deux bouts ; pénétromètre";], [#"Un écart de sol ou de profondeur entre les deux fouilles désigne la base";], [#strong[#"Mur mouillé, traces blanches, végétation";];], [#"Drain absent ou bouché ; fuite d’une canalisation";], [#"Test des trous d’évacuation ; recherche de fuite ; piézomètre ; analyse de l’eau";], [#"L’eau suit la pluie : drain. Elle coule par temps sec : canalisation ou nappe";], [#strong[#"Béton armé : voile courbé vers le vide, ou rouille";];#". La fissure du pied s’ouvre côté terres : elle ne se voit pas";], [#"Aciers trop faibles ou rouillés côté terres ; poussée trop forte";], [#"Radar et ouverture locale ; carbonatation, chlorures ; carotte ; niveau d’eau";], [#"Acier restant à saisir dans la page. Pour voir les aciers tendus, il faut ouvrir côté terres : déblai par petites longueurs, conduit par un ingénieur";], [#strong[#"Terrain fissuré ou affaissé derrière le mur";];], [#"Mur qui avance ; terres emportées par l’eau ; glissement du terrain entier";], [#"Relevé de géomètre ; état des trous d’évacuation et des canalisations ; inclinomètre ; sondages";], [#"Boue à la sortie des trous : l’eau emporte les terres. Mouvement en profondeur : glissement du terrain";])
+
+#"Relevez au moins trois coupes : au plus haut, là où le mur a bougé, et dans une partie saine. La comparaison apprend souvent plus qu’un essai de plus.";
 
 == #"Que faire si la limite est dépassée ?";
 
@@ -97,11 +149,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Mur poids en pierre";
 
 
-#donnees-site((([#"Charge sur les terres";], [#"2,5 kN/m²";]), ([#"Part de longue durée ψ₂";], [#"0,3";]), ([#"Hauteur, du dessous de la base à la tête";], [#"2,2 m";]), ([#"Épaisseur en tête";], [#"60 cm";]), ([#"Largeur à la base";], [#"1,5 m";]), ([#"Angle de frottement des terres φ";], [#"30 °";]), ([#"Poids des terres";], [#"19 kN/m³";]), ([#"Pente du terrain au-dessus";], [#"0 °";]), ([#"Hauteur de terre devant le mur";], [#"0,4 m";]), ([#"Eau derrière le mur, au-dessus de la base";], [#"0 m";]), ([#"Poids de la maçonnerie";], [#"22 kN/m³";]), ([#"Résistance des pierres fb";], [#"20 MPa";]), ([#"Résistance du mortier fm";], [#"1 MPa";]), ([#"Coefficient de sécurité γM";], [#"3";]), ([#"Adhérence du mortier fvk0";], [#"0,1 MPa";]), ([#"Frottement du sol sous la base";], [#"30 °";]), ([#"Pression limite pl*";], [#"0,6 MPa";]), ([#"Face inclinée";], [#"Devant ; l’arrière est vertical";]), ([#"État du mur";], [#"Droit, sans ventre ni fissure ouverte";]), ([#"Maçonnerie";], [#"Pierres de taille";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";]), ([#"Nature du sol";], [#"Argile ou limon";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";]),))
+#donnees-site((([#"Charge sur les terres";], [#"2,5 kN/m²";], [#"Exemple : piétons ou jardin";]), ([#"Part de longue durée ψ₂";], [#"0,3";], [#"EN 1990, tableau A1.1 : même valeur que pour l’habitation ou les bureaux";]), ([#"Hauteur, du dessous de la base à la tête";], [#"2,2 m";], [#"Exemple : à mesurer par une fouille au pied";]), ([#"Épaisseur en tête";], [#"60 cm";], [#"Exemple : à mesurer en tête";]), ([#"Largeur à la base";], [#"1,5 m";], [#"Exemple : à mesurer par une fouille au pied";]), ([#"Angle de frottement des terres φ";], [#"30 °";], [#"Exemple : à remplacer par la valeur de l’étude de sol";]), ([#"Poids des terres";], [#"19 kN/m³";], [#"Exemple : ordre de grandeur d’un remblai ; à remplacer par l’étude de sol";]), ([#"Pente du terrain au-dessus";], [#"0 °";], [#"Exemple : terrain plat";]), ([#"Hauteur de terre devant le mur";], [#"0,4 m";], [#"Exemple : la seule terre qui restera toujours devant le mur";]), ([#"Eau derrière le mur, au-dessus de la base";], [#"0 m";], [#"Exemple : mur drainé ; à vérifier sur place, l’eau change tout";]), ([#"Poids de la maçonnerie";], [#"22 kN/m³";], [#"Exemple : ordre de grandeur d’une maçonnerie de pierre";]), ([#"Résistance des pierres fb";], [#"20 MPa";], [#"Exemple : à remplacer par un essai sur les pierres";]), ([#"Résistance du mortier fm";], [#"1 MPa";], [#"Exemple : mortier faible, plus bas que les mortiers anciens mesurés (1,4 à 2,9 MPa)";]), ([#"Coefficient de sécurité γM";], [#"3";], [#"EN 1996-1-1, 2.4.3 : la valeur la plus prudente pour des blocs ordinaires";]), ([#"Adhérence du mortier fvk0";], [#"0,1 MPa";], [#"EN 1996-1-1, 3.6.2 : pierres taillées et mortier faible";]), ([#"Frottement du sol sous la base";], [#"30 °";], [#"Calcul : égal à φ, pour une base coulée en place";]), ([#"Pression limite pl*";], [#"0,6 MPa";], [#"Exemple : à remplacer par un essai";]), ([#"Face inclinée";], [#"Devant ; l’arrière est vertical";], [#"Exemple : à relever au fil à plomb";]), ([#"État du mur";], [#"Droit, sans ventre ni fissure ouverte";], [#"Exemple : à constater sur place";]), ([#"Maçonnerie";], [#"Pierres de taille";], [#"Exemple : à constater sur place";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";], [#"Exemple : sol supposé connu par un pressiomètre";]), ([#"Nature du sol";], [#"Argile ou limon";], [#"Exemple : à remplacer par l’étude de sol";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";], [#"Choix prudent : une tranchée peut enlever la terre";]),))
 
 
 #dessin-site("soutenement-poids-coupe.svg", [#"Le mur, les terres et l’eau";])
@@ -156,7 +210,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Épaisseur du voile";], [#"25 cm";]), ([#"Épaisseur de la semelle";], [#"30 cm";]), ([#"Patin, devant le voile";], [#"0,3 m";]), ([#"Talon, sous les terres";], [#"1 m";]), ([#"Béton fck";], [#"25 MPa";]), ([#"Acier fyk";], [#"500 MPa";]), ([#"Du parement à l’axe des barres";], [#"5 cm";]), ([#"Voile, face aux terres : Ø";], [#"12 mm";]), ([#"Voile : tous les";], [#"15 cm";]), ([#"Talon, dessus : Ø";], [#"12 mm";]), ([#"Talon : tous les";], [#"15 cm";]), ([#"Patin, dessous : Ø";], [#"12 mm";]), ([#"Patin : tous les";], [#"15 cm";]), ([#"Surface des barres";], [#"À reliefs (crantées, nervurées)";]),))
+#donnees-site((([#"Épaisseur du voile";], [#"25 cm";], [#"Exemple : à mesurer en tête ou par un percement";]), ([#"Épaisseur de la semelle";], [#"30 cm";], [#"Exemple : à mesurer par une fouille";]), ([#"Patin, devant le voile";], [#"0,3 m";], [#"Exemple : à mesurer par une fouille";]), ([#"Talon, sous les terres";], [#"1 m";], [#"Exemple : à trouver par un sondage derrière le mur";]), ([#"Béton fck";], [#"25 MPa";], [#"Exemple : C25/30, à confirmer par des carottes";]), ([#"Acier fyk";], [#"500 MPa";], [#"Exemple : barres à reliefs récentes";]), ([#"Du parement à l’axe des barres";], [#"5 cm";], [#"Calcul : 4,4 cm d’enrobage et un demi-diamètre de 6 mm";]), ([#"Voile, face aux terres : Ø";], [#"12 mm";], [#"Exemple : plan, ou sondage côté terres";]), ([#"Voile : tous les";], [#"15 cm";], [#"Exemple : plan, ou sondage côté terres";]), ([#"Talon, dessus : Ø";], [#"12 mm";], [#"Exemple : plan, ou sondage sur la semelle";]), ([#"Talon : tous les";], [#"15 cm";], [#"Exemple : plan, ou sondage sur la semelle";]), ([#"Patin, dessous : Ø";], [#"12 mm";], [#"Exemple : plan ; ces barres sont sous la semelle";]), ([#"Patin : tous les";], [#"15 cm";], [#"Exemple : plan ; ces barres sont sous la semelle";]), ([#"Surface des barres";], [#"À reliefs (crantées, nervurées)";], [#"Exemple : à voir dans un sondage";]),))
 
 
 #dessin-site("soutenement-console-coupe.svg", [#"Le mur, les terres et l’eau";])
@@ -208,11 +262,13 @@ Ce qui change dans les données :
 
 == #"Ce que cette page ne vérifie pas";
 
-#list([#"Le glissement général du terrain avec le mur, surtout sur une pente ou un sol mou.";], [#"Les charges concentrées, les véhicules, les bâtiments voisins et les chocs.";], [#"Les terres gonflantes, tassées à l’engin ou gelées, qui poussent plus fort.";], [#"L’eau qui circule sous le mur, et le ravinement au pied.";], [#"Le tassement et l’inclinaison du mur dans le temps.";], [#"L’ancrage des barres, l’ouverture des fissures et la rouille du béton armé.";], [#"Les murs ancrés, cloués, à contreforts, en gabions, et les parois enterrées.";], [#"Le mur encastré dans un plancher ou tenu en tête, comme un mur de cave : il est poussé plus fort.";], [#"Le séisme.";])
+#list([#"Le glissement général du terrain avec le mur, surtout sur une pente ou un sol mou.";], [#"Les charges concentrées, les véhicules, les bâtiments voisins et les chocs.";], [#"Les terres gonflantes, tassées à l’engin ou gelées, qui poussent plus fort.";], [#"L’eau qui circule sous le mur, et le ravinement au pied.";], [#"Le tassement du mur, et l’effet d’un mur déjà penché : la page donne des repères, pas un calcul.";], [#"L’ancrage des barres, l’ouverture des fissures et la rouille du béton armé.";], [#"Les murs ancrés, cloués, à contreforts, en gabions, et les parois enterrées.";], [#"Le mur encastré dans un plancher ou tenu en tête, comme un mur de cave : il est poussé plus fort.";], [#"Le séisme.";])
 
 #"Hypothèses : terres sans cohésion ; mur libre de bouger un peu, ce qui suffit à réduire la poussée ; poussée de Rankine sur le plan vertical à l’arrière de la base, sans frottement contre le mur ; eau immobile, au même niveau que la base devant le mur ; pression de l’eau sous la base qui diminue de l’arrière vers l’avant ; semelle rigide ; mur long, étudié par mètre.";
 
 #"Sources : poussée, théorie classique de Rankine. Base du mur : règles de la NF P94-281 et de la NF P94-261, lues dans les guides du Cerema de mai 2017 et décembre 2015. La NF EN 1997-1 n’a pas été lue. Ces limites sont propres aux murs de soutènement : celles d’une semelle de bâtiment sont plus sévères. Pierre et béton armé : EN 1996-1-1 et EN 1992-1-1, lues en anglais avec leurs valeurs conseillées. Annexes nationales non lues.";
+
+#"Inclinaison et désordres : ";#link("https://piles.cerema.fr/IMG/pdf/iqoa_catalogue_desordres_et_pv_de_visite_murs_poids_maconnerie_types1et2_avril2018_cle74acf4.pdf")[#"catalogue IQOA des murs poids en maçonnerie";];#", Cerema, 2018 (défauts 4110 et 4111) ; ";#link("https://piles.cerema.fr/IMG/pdf/cerema_guide_methodologique_analyse_des_risques_appliquee_aux_murs_en_beton_arme_sur_semelle_juin_2018__cle0f57ea.pdf")[#"analyse des risques des murs en béton armé sur semelle";];#", Cerema, 2018 (5.2.1, tableaux 15 et 16). Mouvement normal : NF EN 1997-1, tableau C.1, lu dans le guide du Cerema de 2017. Essais sur la maçonnerie : ";#link("https://piles.cerema.fr/IMG/pdf/rroa_2022_analyse_risques_murs_de_soutenement_en_maconnerie_methodologie_cle7c9954.pdf")[#"présentation du Cerema";];#" du 14 avril 2022. Ces documents visent les murs de routes. La comparaison à une partie saine, la durée du suivi, le nombre de coupes et le tableau qui combine les essais sont des avis de métier, pas des règles ; ils ne sont pas encore relus par un ingénieur.";
 
 == #"Comment ce calcul est contrôlé";
 

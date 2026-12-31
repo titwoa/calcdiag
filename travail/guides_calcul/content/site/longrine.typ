@@ -22,9 +22,8 @@
 
 #"Chaque poutrelle s’enfonce comme un ressort sous la longrine. Plus on est près d’un mur, plus ce ressort est raide.";
 
-#formule-site[#"Raideur d’une poutrelle, sous une longrine";][#"k = 3 E";#sub[#"cm";];#" I L / (y² (L − y)²)";]
-
-#formule-site[#"Rigidité de la longrine";][#"E I";#sub[#"y";];#" du profilé";]
+#calculs-site((([#"Raideur d’une poutrelle, sous une longrine";], [#"k = 3 E";#sub[#"cm";];#" I L / (y² (L − y)²)";], [#"E";#sub[#"cm";];#" I = 3 320 kN·m²";#linebreak();#"L = 5 m";#linebreak();#"y : distance de la longrine au mur, 2 m";], [#"3 × 3 320 kN·m² × 5,00 / (2,00² × 3,00²)";], [#strong[#"= 1 383 kN/m";];]),
+  ([#"Rigidité de la longrine";], [#"E I";#sub[#"y";];#" du profilé";], [#"HE 300 B";#linebreak();#"acier : 210 000 MPa";], [#"210 000 MPa × 25 166 cm⁴";], [#strong[#"= 52 848 kN·m²";];]),))
 
 #astuce-exemple[#"Poutrelle : E";#sub[#"cm";];#" I = 3 320 kN·m². Longrine : E I";#sub[#"y";];#" = 52 848 kN·m², soit 16 fois plus.";]
 
@@ -34,9 +33,8 @@
 
 #"La longrine est calculée comme une poutre posée sur ces ressorts, sans y être attachée. Une poutrelle dont le profilé se décolle ne compte plus.";
 
-#formule-site[#"Somme des réactions d’une longrine";][#"pieds + poids de la longrine";]
-
-#formule-site[#"Réactions de la poutrelle la plus chargée";][#"R";#sub[#"max";];#", la plus grande des réactions, la machine étant centrée sur une poutrelle ou entre deux";]
+#calculs-site((([#"Somme des réactions d’une longrine";], [#"pieds + poids de la longrine";], [#"deux pieds de 20 kN";#linebreak();#"poids : 1,15 kN/m";#linebreak();#"longueur = 6,6 m";], [#"20,0 + 20,0 + 1,15 × 6,60";], [#strong[#"= 47,6 kN";];]),
+  ([#"Réactions de la poutrelle la plus chargée";], [#"R";#sub[#"max";];#", la plus grande des réactions, la machine étant centrée sur une poutrelle ou entre deux";], [#"k = 1 383 kN/m";#linebreak();#"E I";#sub[#"y";];#" = 52 848 kN·m²";#linebreak();#"écart des poutrelles = 59,5 cm";], [#"machine centrée sur une poutrelle ; une valeur par longrine";], [#strong[#"= 4,6 ; 4,6 kN";];]),))
 
 #astuce-exemple[#"Une longrine porte 2 × 20 kN et son poids, 7,6 kN. 11 poutrelles travaillent ; la plus chargée reçoit ";#strong[#"4,6 kN";];#" par longrine, au lieu de 20.";]
 
@@ -44,19 +42,16 @@
 
 #"Elle porte sa bande de plancher, le stockage autour, et une réaction sous chaque longrine. Les vérifications sont celles de l’onglet Plancher poutrelles-hourdis.";
 
-#formule-site[#"Flexion de la poutrelle";][#"M";#sub[#"Ed";];#" / M";#sub[#"Rd,u";];#", avec 1,35 g et 1,5 R";]
-
-#formule-site[#"Service, longue durée";][#"M";#sub[#"qp";];#" / M";#sub[#"fi,qp";];#", la machine comptée entière";]
-
-#formule-site[#"Retrait à venir de la dalle";][#"courbure ε";#sub[#"reste";];#" χ h";#sub[#"f";];#" e / I, puis flèche = courbure × L² / 8";]
+#calculs-site((([#"Flexion de la poutrelle";], [#"M";#sub[#"Ed";];#" / M";#sub[#"Rd,u";];#", avec 1,35 g et 1,5 R";], [#"g = (2,94 kN/m² + 1 kN/m²) × 59,5 cm";#linebreak();#"R = 4,6 ; 4,6 kN";#linebreak();#"M";#sub[#"Rd,u";];#" = 16,77 kN·m";], [#"3,16 kN/m sur 5,00 m, et 7,0 kN à 2,00 m, 7,0 kN à 3,00 m : 23,8 / 16,77 kN·m";], [#strong[#"= 1,42";];]),
+  ([#"Service, longue durée";], [#"M";#sub[#"qp";];#" / M";#sub[#"fi,qp";];#", la machine comptée entière";], [#"charges non majorées";#linebreak();#"M";#sub[#"fi,qp";];#" = 10,96 kN·m";], [#"16,6 / 10,96 kN·m";], [#strong[#"= 1,52";];]),
+  ([#"Retrait à venir de la dalle";], [#"courbure ε";#sub[#"reste";];#" χ h";#sub[#"f";];#" e / I, puis flèche = courbure × L² / 8";], [#"plancher de 25 ans";#linebreak();#"h";#sub[#"f";];#" = 4 cm";#linebreak();#"I = 10 549 cm⁴";], [#"0,002 ‰ ; e = 3,3 cm";], [#strong[#"= 0,05 mm";];]),))
 
 #astuce-exemple[#"Flexion : 23,8 / 16,8 = ";#strong[#"1,42";];#". Longue durée : 16,6 / 11,0 = ";#strong[#"1,52";];#". Sans longrine, le taux serait de 5,82.";]
 
 === #"4. La longrine";
 
-#formule-site[#"Flexion et déversement du profilé";][#"1,5 M / (χ";#sub[#"LT";];#" W f";#sub[#"y";];#"), sur toute la longueur du profilé";]
-
-#formule-site[#"Âme sous un pied";][#"1,5 Q / (χ";#sub[#"F";];#" l";#sub[#"y";];#" t";#sub[#"w";];#" f";#sub[#"y";];#")";]
+#calculs-site((([#"Flexion et déversement du profilé";], [#"1,5 M / (χ";#sub[#"LT";];#" W f";#sub[#"y";];#"), sur toute la longueur du profilé";], [#"HE 300 B, S235";#linebreak();#"longueur non tenue = 6,6 m";], [#"classe 1 ; χ";#sub[#"LT";];#" = 0,86 ; 26,2 / 378,1 kN·m";], [#strong[#"= 0,07";];]),
+  ([#"Âme sous un pied";], [#"1,5 Q / (χ";#sub[#"F";];#" l";#sub[#"y";];#" t";#sub[#"w";];#" f";#sub[#"y";];#")";], [#"Q = 20 kN";#linebreak();#"platine = 20 cm";#linebreak();#"t";#sub[#"w";];#" = 11 mm";], [#"l";#sub[#"y";];#" = 436 mm ; χ";#sub[#"F";];#" = 1,00 ; 30,0 / 1 128,2 kN";], [#strong[#"= 0,03";];]),))
 
 #astuce-exemple[#"Flexion du profilé : ";#strong[#"0,07";];#". Il est choisi pour sa raideur, pas pour sa résistance.";]
 
@@ -93,11 +88,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Machine à 4 pieds, 2 longrines";
 
 
-#donnees-site((([#"Longueur des longrines";], [#"6,6 m";]), ([#"Hauteur h";], [#"300 mm";]), ([#"Largeur b";], [#"300 mm";]), ([#"Âme tw";], [#"11 mm";]), ([#"Semelle tf";], [#"19 mm";]), ([#"Congé r";], [#"27 mm";]), ([#"Épaisseur perdue par la rouille, par face";], [#"0 mm";]), ([#"Portée des poutrelles";], [#"5 m";]), ([#"Entraxe des poutrelles";], [#"59,5 cm";]), ([#"Hauteur totale";], [#"20 cm";]), ([#"Dalle de compression";], [#"4 cm";]), ([#"Poids du plancher nu";], [#"2,94 kN/m²";]), ([#"Poids du revêtement";], [#"1 kN/m²";]), ([#"Béton coulé sur place, fck";], [#"25 MPa";]), ([#"Âge du plancher";], [#"25 ans";]), ([#"MRd,u";], [#"16,77 kN·m";]), ([#"Mfi,c";], [#"12,53 kN·m";]), ([#"Mfi,qp";], [#"10,96 kN·m";]), ([#"Inertie I";], [#"10549 cm⁴";]), ([#"Vwu";], [#"18,75 kN";]), ([#"Vcu";], [#"19,44 kN";]), ([#"Vpu";], [#"14,41 kN";]), ([#"Charge répartie";], [#"0 kN/m²";]), ([#"Charge par pied";], [#"20 kN";]), ([#"Côté de la platine";], [#"20 cm";]), ([#"Écart entre les deux longrines";], [#"1 m";]), ([#"Écart entre les pieds d’une longrine";], [#"1,6 m";]), ([#"Centre de la charge, depuis le mur gauche";], [#"2,5 m";]), ([#"Part de longue durée ψ₂";], [#"0,8";]), ([#"Talon des poutrelles";], [#"Sain";]), ([#"Nuance d’acier";], [#"S235";]),))
+#donnees-site((([#"Longueur des longrines";], [#"6,6 m";], [#"Combe : projet de renfort";]), ([#"Hauteur h";], [#"300 mm";], [#"Catalogue ArcelorMittal : HE 300 B, profilé du projet de renfort";]), ([#"Largeur b";], [#"300 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Âme tw";], [#"11 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Semelle tf";], [#"19 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Congé r";], [#"27 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Épaisseur perdue par la rouille, par face";], [#"0 mm";], [#"Projet : profilé neuf";]), ([#"Portée des poutrelles";], [#"5 m";], [#"Combe : portée du plancher des bureaux, au mètre laser";]), ([#"Entraxe des poutrelles";], [#"59,5 cm";], [#"Combe : scanner et radar, et DTA KP1";]), ([#"Hauteur totale";], [#"20 cm";], [#"DTA KP1 : entrevous de 16 cm et dalle de 4 cm";]), ([#"Dalle de compression";], [#"4 cm";], [#"Combe : mesurée dans quatre percements";]), ([#"Poids du plancher nu";], [#"2,94 kN/m²";], [#"DTA KP1, tableau 3";]), ([#"Poids du revêtement";], [#"1 kN/m²";], [#"Combe : revêtement vu en sondage";]), ([#"Béton coulé sur place, fck";], [#"25 MPa";], [#"DTA KP1 : minimum demandé ; les carottes donnent davantage";]), ([#"Âge du plancher";], [#"25 ans";], [#"Combe : âge du bâtiment, d’après la date de construction";]), ([#"MRd,u";], [#"16,77 kN·m";], [#"DTA KP1, tableau 3";]), ([#"Mfi,c";], [#"12,53 kN·m";], [#"DTA KP1, tableau 3";]), ([#"Mfi,qp";], [#"10,96 kN·m";], [#"DTA KP1, tableau 3";]), ([#"Inertie I";], [#"10549 cm⁴";], [#"DTA KP1, tableau 3";]), ([#"Vwu";], [#"18,75 kN";], [#"DTA KP1, tableau 3";]), ([#"Vcu";], [#"19,44 kN";], [#"DTA KP1, tableau 3";]), ([#"Vpu";], [#"14,41 kN";], [#"DTA KP1, tableau 3";]), ([#"Charge répartie";], [#"0 kN/m²";], [#"Exemple : plancher vide autour de la machine";]), ([#"Charge par pied";], [#"20 kN";], [#"Combe : presse de 80 kN sur quatre pieds, fiche du constructeur";]), ([#"Côté de la platine";], [#"20 cm";], [#"Combe : platine relevée sur une machine identique";]), ([#"Écart entre les deux longrines";], [#"1 m";], [#"Combe : écart entre les pieds de la presse, plan d’implantation";]), ([#"Écart entre les pieds d’une longrine";], [#"1,6 m";], [#"Combe : écart entre les pieds de la presse, plan d’implantation";]), ([#"Centre de la charge, depuis le mur gauche";], [#"2,5 m";], [#"Calcul : le milieu de la portée";]), ([#"Part de longue durée ψ₂";], [#"0,8";], [#"EN 1990, tableau A1.1 : stockage, retenu pour une machine qui reste en place";]), ([#"Talon des poutrelles";], [#"Sain";], [#"Exemple : à constater en sous-face";]), ([#"Nuance d’acier";], [#"S235";], [#"Choix prudent : la plus basse des nuances courantes";]),))
 
 
 #dessin-site("longrine-machine-plan.svg", [#"Vue en plan";])
@@ -115,7 +112,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 #calcul-site(((titre: [#"1. Raideurs";]),
   (nom: [#"Raideur d’une poutrelle, sous une longrine";], formule: [#"k = 3 E";#sub[#"cm";];#" I L / (y² (L − y)²)";], valeurs: [#"3 × 3 320 kN·m² × 5,00 / (2,00² × 3,00²)";], resultat: [#"1 383 kN/m";]),
   (nom: [#"Rigidité de la longrine";], formule: [#"E I";#sub[#"y";];], valeurs: [#"210 000 MPa × 25 166 cm⁴";], resultat: [#"52 848 kN·m²";]),
-  (nom: [#"Poids de la longrine";], formule: [#"77 A";], valeurs: [#"77,0 × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
+  (nom: [#"Poids de la longrine";], formule: [#"γ A";], valeurs: [#"77,0 kN/m³ × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
   (titre: [#"2. Partage entre les poutrelles";]),
   (nom: [#"Somme des réactions d’une longrine";], formule: [#"Σ R = pieds + poids de la longrine";], valeurs: [#"20,0 + 20,0 + 1,15 × 6,60";], resultat: [#"47,6 kN";]),
   (nom: [#"Réactions de la poutrelle la plus chargée";], formule: [#"R";#sub[#"max";];#", poutre sur appuis élastiques, sans soulèvement";], valeurs: [#"le plus défavorable : machine centrée sur une poutrelle";], resultat: [#"4,6 ; 4,6 kN";]),
@@ -157,7 +154,7 @@ Avec les mêmes données.
 #calcul-site(((titre: [#"1. Raideurs";]),
   (nom: [#"Raideur d’une poutrelle, sous une longrine";], formule: [#"k = 3 E";#sub[#"cm";];#" I L / (y² (L − y)²)";], valeurs: [#"3 × 3 320 kN·m² × 5,00 / (2,50² × 2,50²)";], resultat: [#"1 275 kN/m";]),
   (nom: [#"Rigidité de la longrine";], formule: [#"E I";#sub[#"y";];], valeurs: [#"210 000 MPa × 25 166 cm⁴";], resultat: [#"52 848 kN·m²";]),
-  (nom: [#"Poids de la longrine";], formule: [#"77 A";], valeurs: [#"77,0 × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
+  (nom: [#"Poids de la longrine";], formule: [#"γ A";], valeurs: [#"77,0 kN/m³ × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
   (titre: [#"2. Partage entre les poutrelles";]),
   (nom: [#"Somme des réactions d’une longrine";], formule: [#"Σ R = pieds + poids de la longrine";], valeurs: [#"20,0 + 20,0 + 1,15 × 6,60";], resultat: [#"47,6 kN";]),
   (nom: [#"Réactions de la poutrelle la plus chargée";], formule: [#"R";#sub[#"max";];#", poutre sur appuis élastiques, sans soulèvement";], valeurs: [#"le plus défavorable : machine centrée sur une poutrelle";], resultat: [#"4,9 kN";]),
@@ -199,7 +196,7 @@ Avec les mêmes données.
 #calcul-site(((titre: [#"1. Raideurs";]),
   (nom: [#"Raideur d’une poutrelle, sous une longrine";], formule: [#"k = 3 E";#sub[#"cm";];#" I L / (y² (L − y)²)";], valeurs: [#"3 × 3 320 kN·m² × 5,00 / (2,50² × 2,50²)";], resultat: [#"1 275 kN/m";]),
   (nom: [#"Rigidité de la longrine";], formule: [#"E I";#sub[#"y";];], valeurs: [#"210 000 MPa × 25 166 cm⁴";], resultat: [#"52 848 kN·m²";]),
-  (nom: [#"Poids de la longrine";], formule: [#"77 A";], valeurs: [#"77,0 × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
+  (nom: [#"Poids de la longrine";], formule: [#"γ A";], valeurs: [#"77,0 kN/m³ × 149,1 cm²";], resultat: [#"1,15 kN/m";]),
   (titre: [#"2. Partage entre les poutrelles";]),
   (nom: [#"Somme des réactions d’une longrine";], formule: [#"Σ R = pieds + poids de la longrine";], valeurs: [#"20,0 + 1,15 × 6,60";], resultat: [#"27,6 kN";]),
   (nom: [#"Réactions de la poutrelle la plus chargée";], formule: [#"R";#sub[#"max";];#", poutre sur appuis élastiques, sans soulèvement";], valeurs: [#"le plus défavorable : machine centrée sur une poutrelle";], resultat: [#"2,9 kN";]),

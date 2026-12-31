@@ -1,16 +1,18 @@
 ---
-// Les guides PDF et les classeurs Excel à télécharger : fichiers de public/guides et public/classeurs, textes dans textes/0-livrables.md. Pour le fichier unique, les PDF sont posés à côté, les classeurs dans un dossier « classeurs ».
-import { existsSync, statSync } from 'node:fs';
+// Les guides PDF et les classeurs Excel : des imagettes, puis la description de chaque document et son téléchargement. Fichiers de public/guides et public/classeurs, images de public/captures (« just captures »), textes dans textes/0-livrables.md. Pour le fichier unique, les PDF sont posés à côté, les classeurs dans un dossier « classeurs », et les images sont dans la page.
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { documents, seul } from '../elements';
 import { lire } from '../textes';
 const m = lire('0-livrables').meta, base = seul ? '' : import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const liste = m.classeurs.map((c: any) => { const f = `public/classeurs/${c.fichier}`; if (!existsSync(f)) throw new Error(`Classeur absent : web/${f}. Lancer « just classeurs-site ».`); return { ...c, version: m.version.replace('{poids}', `${Math.round(statSync(f).size / 1000)}\u00a0ko`) }; });
+const image = (fichier: string, n: 1 | 2) => { const f = `captures/${fichier.replace(/\.\w+$/, '')}_${n}.webp`; if (!existsSync(`public/${f}`)) throw new Error(`Image absente : web/public/${f}. Lancer « just captures ».`); return seul ? `data:image/webp;base64,${readFileSync(`public/${f}`).toString('base64')}` : base + f; };
+const guides = documents.map((d) => { const g = m.guides[d.guide]; return { ...d, cle: d.guide, mention: m.mention_pdf.replace('{poids}', d.poids), version: m.guides_version.replace('{poids}', d.poids), listes: [['guides_pour_titre', g.pour], ['guides_limites_titre', g.limites]] }; });
+const classeurs = m.classeurs.map((c: any) => { const f = `public/classeurs/${c.fichier}`; if (!existsSync(f)) throw new Error(`Classeur absent : web/${f}. Lancer « just classeurs-site ».`); const poids = `${Math.round(statSync(f).size / 1000)}\u00a0ko`; return { ...c, cle: c.fichier.replace(/^calcdiag_|\.xlsx$/g, ''), lien: `${base}classeurs/${c.fichier}`, mention: m.mention_excel.replace('{poids}', poids), version: m.version.replace('{poids}', poids), listes: [['pour_titre', c.pour], ['limites_titre', c.limites], ['corrections_titre', c.corrections]] }; });
+const groupes = [{ titre: m.guides_titre, texte: m.guides_texte, liste: guides, excel: false }, { titre: m.classeurs_titre, texte: m.classeurs_texte, liste: classeurs, excel: true }];
 ---
-<h2>{m.guides_titre}</h2><p>{m.guides_texte}</p>
-<div class="classeurs guides">{documents.map((d) => { const g = m.guides[d.guide]; return <section class="classeur"><h3 class="nom">{d.titre}</h3><p>{d.texte}</p>
-  <p class="appels"><a class="appel pdf" href={d.lien} target="_blank" rel="noopener">{m.ouvrir}</a></p><p class="mot">{m.guides_version.replace('{poids}', d.poids)}</p>
-  {[['guides_pour_titre', g.pour], ['guides_limites_titre', g.limites]].map(([t, l]) => <><h4>{m[t]}</h4><ul>{l.map((x: string) => <li>{x}</li>)}</ul></>)}</section>; })}</div>
-<h2>{m.classeurs_titre}</h2><p>{m.classeurs_texte}</p>
-<div class="classeurs">{liste.map((c: any) => <section class="classeur"><h3 class="nom">{c.titre}</h3><p>{c.texte}</p>
-  <p class="appels"><a class="appel" href={`${base}classeurs/${c.fichier}`} download>{m.telecharger}</a></p><p class="mot">{c.version}</p>
-  {[['pour_titre', c.pour], ['limites_titre', c.limites], ['corrections_titre', c.corrections]].map(([t, l]) => <><h4>{m[t]}</h4><ul>{l.map((x: string) => <li>{x}</li>)}</ul></>)}</section>)}</div>
+<span id="livrables-images"></span>
+{groupes.map((g) => <h2>{g.titre}</h2><p>{g.texte}</p>
+<div class:list={['imagettes', { excel: g.excel }]}>{g.liste.map((d: any) => <a class="imagette" href={`#livrables-${d.cle}`}><img src={image(d.fichier, 1)} alt="" loading="lazy"><strong>{d.titre}</strong><span>{d.texte}</span><small>{d.mention}</small></a>)}</div>)}
+<h2>{m.detail_titre}</h2>
+{groupes.map((g) => <div class:list={['classeurs', { guides: !g.excel }]}>{g.liste.map((d: any) => <section class="classeur" id={`livrables-${d.cle}`}><img src={image(d.fichier, 2)} alt={m.image.replace('{titre}', d.titre)} loading="lazy"><div><h3 class="nom">{d.titre}</h3><p>{d.texte}</p>
+  <p class="appels">{g.excel ? <a class="appel" href={d.lien} download>{m.telecharger}</a> : <a class="appel pdf" href={d.lien} target="_blank" rel="noopener">{m.ouvrir}</a>}{!g.excel && <a href={d.lien} download>{m.telecharger_pdf}</a>}<a href="#livrables-images">{m.retour}</a></p><p class="mot">{d.version}</p>
+  {d.listes.map(([t, l]: [string, string[]]) => <><h4>{m[t]}</h4><ul>{l.map((x) => <li>{x}</li>)}</ul></>)}</div></section>)}</div>)}

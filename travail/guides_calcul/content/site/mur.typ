@@ -22,11 +22,8 @@
 
 #"Un mur est plus faible que ses briques, et plus fort que son mortier.";
 
-#formule-site[#"Résistance de la maçonnerie";][#"f";#sub[#"k";];#" = K f";#sub[#"b";];#super[#"0,7";];#" f";#sub[#"m";];#super[#"0,3";];#", avec K = 0,55 pour la brique pleine et 0,45 pour la pierre de taille";]
-
-#formule-site[#"Résistance de calcul";][#"f";#sub[#"d";];#" = f";#sub[#"k";];#" / γ";#sub[#"M";];]
-
-#astuce-exemple[#"f";#sub[#"k";];#" = 3,08 MPa ; f";#sub[#"d";];#" = ";#strong[#"1,03 MPa";];#".";]
+#calculs-site((([#"Résistance de la maçonnerie";], [#"f";#sub[#"k";];#" = K f";#sub[#"b";];#super[#"0,7";];#" f";#sub[#"m";];#super[#"0,3";];#", avec K = 0,55 pour la brique pleine et 0,45 pour la pierre de taille";], [#"f";#sub[#"b";];#" = 12 MPa";#linebreak();#"f";#sub[#"m";];#" = 2 MPa";#linebreak();#"brique pleine : K = 0,55, moins 20 % pour le joint dans l’épaisseur";], [#"0,44 × 12,0";#super[#"0,7";];#" × 2,0";#super[#"0,3";];], [#strong[#"= 3,08 MPa";];]),
+  ([#"Résistance de calcul";], [#"f";#sub[#"d";];#" = f";#sub[#"k";];#" / γ";#sub[#"M";];], [#"f";#sub[#"k";];#" = 3,08 MPa";#linebreak();#"γ";#sub[#"M";];#" = 3";], [#"3,08 / 3,0";], [#strong[#"= 1,028 MPa";];]),))
 
 #"K baisse de 20 % quand un joint de mortier court dans l’épaisseur du mur : c’est le cas dès qu’il y a plus d’une brique dans l’épaisseur.";
 
@@ -34,43 +31,28 @@
 
 #"Le plancher ne s’appuie que sur un bord du mur. La page place sa charge au tiers de l’appui, du côté du vide.";
 
-#formule-site[#"Écart de la charge du plancher";][#"e";#sub[#"f";];#" = t / 2 − a / 3";]
-
-#formule-site[#"Défaut de construction";][#"e";#sub[#"init";];#" = h";#sub[#"ef";];#" / 450, ou le défaut mesuré s’il est plus grand";]
-
-#astuce-exemple[#"La charge du plancher tombe à ";#strong[#"18,3 cm";];#" de l’axe du mur.";]
+#calculs-site((([#"Écart de la charge du plancher";], [#"e";#sub[#"f";];#" = t / 2 − a / 3";], [#"t = 50 cm";#linebreak();#"appui a = 20 cm";], [#"50,0 / 2 − 20,0 / 3";], [#strong[#"= 18,3 cm";];]),
+  ([#"Défaut de construction";], [#"e";#sub[#"init";];#" = h";#sub[#"ef";];#" / 450, ou le défaut mesuré s’il est plus grand";], [#"h";#sub[#"ef";];#" = 3,50 m";#linebreak();#"défaut mesuré = 0 mm";], [#"max(1000 × 3,50 / 450 ; 0)";], [#strong[#"= 7,8 mm";];]),))
 
 === #"3. Le mur tient-il sous le plancher ?";
 
-#formule-site[#"Réduction en tête";][#"Φ";#sub[#"i";];#" = 1 − 2 e";#sub[#"i";];#" / t";]
-
-#formule-site[#"Mur en tête";][#"N";#sub[#"Ed";];#" / (Φ";#sub[#"i";];#" t f";#sub[#"d";];#")";]
-
-#astuce-exemple[#"Φ";#sub[#"i";];#" = 0,80. Taux : ";#strong[#"0,20";];#".";]
+#calculs-site((([#"Réduction en tête";], [#"Φ";#sub[#"i";];#" = 1 − 2 e";#sub[#"i";];#" / t";], [#"e";#sub[#"i";];#" = 5,1 cm";#linebreak();#"t = 50 cm";], [#"1 − 2 × 5,1 / 50,0";], [#strong[#"= 0,795";];]),
+  ([#"Mur en tête";], [#"N";#sub[#"Ed";];#" / (Φ";#sub[#"i";];#" t f";#sub[#"d";];#")";], [#"dessus G = 40 kN/m ; Q = 5 kN/m";#linebreak();#"plancher G = 3 kN/m ; Q = 10 kN/m";#linebreak();#"Φ";#sub[#"i";];#" = 0,795 ; f";#sub[#"d";];#" = 1,028 MPa";], [#"80,6 / (0,795 × 0,50 m × 1,028 MPa)";], [#strong[#"= 0,20";];]),))
 
 === #"4. Et à mi-hauteur, là où il plie ?";
 
-#formule-site[#"Élancement";][#"h";#sub[#"ef";];#" / t, au plus 27";]
+#calculs-site((([#"Élancement";], [#"h";#sub[#"ef";];#" / t, au plus 27";], [#"h";#sub[#"ef";];#" = 3,50 m";#linebreak();#"t = 50 cm";], [#"3,50 / 0,50 = 7,0";], [#strong[#"= 0,26";];]),
+  ([#"Réduction à mi-hauteur";], [#"Φ";#sub[#"m";];#", d’après l’élancement et l’écart à l’axe";], [#"e";#sub[#"mk";];#" = 2,5 cm";#linebreak();#"t = 50 cm";], [#"λ = 0,221 ; u = 0,236";], [#strong[#"= 0,875";];]),
+  ([#"Mur à mi-hauteur";], [#"N";#sub[#"md";];#" / (Φ";#sub[#"m";];#" t f";#sub[#"d";];#")";], [#"N";#sub[#"md";];#" = 104,2 kN/m";#linebreak();#"Φ";#sub[#"m";];#" = 0,875";#linebreak();#"f";#sub[#"d";];#" = 1,028 MPa";], [#"104,2 / (0,875 × 0,50 m × 1,028 MPa)";], [#strong[#"= 0,23";];]),))
 
-#formule-site[#"Réduction à mi-hauteur";][#"Φ";#sub[#"m";];#", d’après l’élancement et l’écart à l’axe";]
-
-#formule-site[#"Mur à mi-hauteur";][#"N";#sub[#"md";];#" / (Φ";#sub[#"m";];#" t f";#sub[#"d";];#")";]
-
-#astuce-exemple[#"Élancement : 7,0. Φ";#sub[#"m";];#" = 0,88. Taux : ";#strong[#"0,23";];#".";]
-
-#formule-site[#"Mur au pied";][#"le même calcul, avec tout le poids du mur";]
-
-#astuce-exemple[#"Au pied : ";#strong[#"0,28";];#".";]
+#calculs-site((([#"Mur au pied";], [#"le même calcul, avec tout le poids du mur";], [#"tout le poids du mur :";#linebreak();#"20 kN/m³ × 50 cm × 3,5 m";#linebreak();#"f";#sub[#"d";];#" = 1,028 MPa";], [#"127,8 / (0,900 × 0,50 m × 1,028 MPa)";], [#strong[#"= 0,28";];]),))
 
 === #"5. La poutre écrase-t-elle son appui ?";
 
 #"Sous une petite surface, la maçonnerie voisine aide : l’Eurocode permet jusqu’à 50 % de plus. La page ne compte pas cette aide pour des moellons.";
 
-#formule-site[#"Appui de la poutre";][#"N";#sub[#"Edc";];#" / (β A";#sub[#"b";];#" f";#sub[#"d";];#")";]
-
-#formule-site[#"Écart de la poutre à l’axe";][#"e";#sub[#"c";];#" = (t − p";#sub[#"b";];#") / 2, au plus t / 4";]
-
-#astuce-exemple[#"Avec une poutre qui apporte 10 kN permanents et 30 kN d’exploitation, sur 20 × 25 cm : β = 1,50 ; taux ";#strong[#"0,76";];#".";]
+#calculs-site((([#"Appui de la poutre";], [#"N";#sub[#"Edc";];#" / (β A";#sub[#"b";];#" f";#sub[#"d";];#")";], [#"P";#sub[#"G";];#" = 10 kN ; P";#sub[#"Q";];#" = 30 kN";#linebreak();#"A";#sub[#"b";];#" = 20 cm × 25 cm";#linebreak();#"β = 1,50 ; f";#sub[#"d";];#" = 1,028 MPa";], [#"58,5 / (1,50 × 500 cm² × 1,028 MPa)";], [#strong[#"= 0,76";];]),
+  ([#"Écart de la poutre à l’axe";], [#"e";#sub[#"c";];#" = (t − p";#sub[#"b";];#") / 2, au plus t / 4";], [#"t = 50 cm";#linebreak();#"p";#sub[#"b";];#" = 25 cm";], [#"(50,0 − 25,0) / 2";], [#strong[#"= 12,5 cm";];]),))
 
 #"L’appui doit donc entrer d’au moins la moitié du mur. Sinon, la règle de l’Eurocode ne s’applique plus, et la page répond « hors domaine ».";
 
@@ -105,11 +87,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Plancher";
 
 
-#donnees-site((([#"Épaisseur du mur, sans l’enduit";], [#"50 cm";]), ([#"Hauteur entre sol et plancher";], [#"3,5 m";]), ([#"Longueur du mur, ou du trumeau";], [#"5 m";]), ([#"Faux aplomb ou bombement mesuré";], [#"0 mm";]), ([#"Résistance des briques ou des pierres fb";], [#"12 MPa";]), ([#"Résistance du mortier fm";], [#"2 MPa";]), ([#"Poids du mur";], [#"20 kN/m³";]), ([#"Coefficient de sécurité γM";], [#"3";]), ([#"Blocs : la plus petite hauteur";], [#"0 cm";]), ([#"Blocs : la plus grande hauteur";], [#"0 cm";]), ([#"Joints : le plus mince";], [#"0 mm";]), ([#"Joints : le plus épais";], [#"0 mm";]), ([#"Charge permanente : murs, planchers, toit";], [#"40 kN/m";]), ([#"Charge variable : planchers, neige";], [#"5 kN/m";]), ([#"Plancher : charge permanente";], [#"3 kN/m";]), ([#"Plancher : charge d’exploitation";], [#"10 kN/m";]), ([#"Profondeur d’appui du plancher";], [#"20 cm";]), ([#"Maçonnerie";], [#"Briques pleines";]), ([#"Joint de mortier dans l’épaisseur";], [#"Oui : plusieurs briques ou pierres dans l’épaisseur";]), ([#"Plancher qui tient le mur";], [#"En bois";]), ([#"État du mur";], [#"Sain : ni fissure, ni ventre, ni vide";]),))
+#donnees-site((([#"Épaisseur du mur, sans l’enduit";], [#"50 cm";], [#"Exemple : à mesurer dans une ouverture, sans l’enduit";]), ([#"Hauteur entre sol et plancher";], [#"3,5 m";], [#"Exemple : à mesurer sur place";]), ([#"Longueur du mur, ou du trumeau";], [#"5 m";], [#"Exemple : à mesurer sur place";]), ([#"Faux aplomb ou bombement mesuré";], [#"0 mm";], [#"Exemple : mur d’aplomb ; à contrôler au fil";]), ([#"Résistance des briques ou des pierres fb";], [#"12 MPa";], [#"Exemple : à remplacer par un essai sur des briques prélevées";]), ([#"Résistance du mortier fm";], [#"2 MPa";], [#"Mortiers anciens mesurés : 1,4 à 2,9 MPa (Łątka et Matysek, 2020)";]), ([#"Poids du mur";], [#"20 kN/m³";], [#"Exemple : ordre de grandeur d’une maçonnerie de briques pleines enduite";]), ([#"Coefficient de sécurité γM";], [#"3";], [#"EN 1996-1-1, 2.4.3 : la valeur la plus prudente pour des blocs ordinaires";]), ([#"Blocs : la plus petite hauteur";], [#"0 cm";], [#"Non relevé : ne sert qu’au dessin";]), ([#"Blocs : la plus grande hauteur";], [#"0 cm";], [#"Non relevé : ne sert qu’au dessin";]), ([#"Joints : le plus mince";], [#"0 mm";], [#"Non relevé : ne sert qu’au dessin et à un avertissement";]), ([#"Joints : le plus épais";], [#"0 mm";], [#"Non relevé : ne sert qu’au dessin et à un avertissement";]), ([#"Charge permanente : murs, planchers, toit";], [#"40 kN/m";], [#"Exemple : un étage de mur 0,50 × 3,5 × 20 = 35, plancher et toit 5";]), ([#"Charge variable : planchers, neige";], [#"5 kN/m";], [#"Exemple : 2 kN/m² (étage et toit) sur 2,5 m";]), ([#"Plancher : charge permanente";], [#"3 kN/m";], [#"Exemple : 1,2 kN/m² sur 2,5 m, la moitié d’une portée de 5 m";]), ([#"Plancher : charge d’exploitation";], [#"10 kN/m";], [#"Exemple : salle de réunion, 4 kN/m² sur 2,5 m (EN 1991-1-1, tableau 6.2)";]), ([#"Profondeur d’appui du plancher";], [#"20 cm";], [#"Exemple : à mesurer par un sondage à l’appui";]), ([#"Maçonnerie";], [#"Briques pleines";], [#"Exemple : à constater sous l’enduit";]), ([#"Joint de mortier dans l’épaisseur";], [#"Oui : plusieurs briques ou pierres dans l’épaisseur";], [#"Exemple : mur de 50 cm, fait de plusieurs briques";]), ([#"Plancher qui tient le mur";], [#"En bois";], [#"Exemple : à constater sur place";]), ([#"État du mur";], [#"Sain : ni fissure, ni ventre, ni vide";], [#"Exemple : à constater sur place";]),))
 
 
 #dessin-site("mur-plancher-coupe.svg", [#"Où la charge appuie";])
@@ -148,7 +132,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Poutre : réaction permanente";], [#"10 kN";]), ([#"Poutre : réaction d’exploitation";], [#"30 kN";]), ([#"Appui de la poutre, le long du mur";], [#"20 cm";]), ([#"Appui de la poutre, dans l’épaisseur";], [#"25 cm";]), ([#"De l’appui au bout du mur le plus proche";], [#"2 m";]), ([#"Écart entre deux poutres";], [#"4 m";]),))
+#donnees-site((([#"Poutre : réaction permanente";], [#"10 kN";], [#"Exemple : 12 m² de plancher en bois à 0,8 kN/m² environ";]), ([#"Poutre : réaction d’exploitation";], [#"30 kN";], [#"Exemple : 12 m² à 2,5 kN/m²";]), ([#"Appui de la poutre, le long du mur";], [#"20 cm";], [#"Exemple : largeur de la poutre, à mesurer";]), ([#"Appui de la poutre, dans l’épaisseur";], [#"25 cm";], [#"Exemple : à mesurer par un sondage à l’appui";]), ([#"De l’appui au bout du mur le plus proche";], [#"2 m";], [#"Exemple : à mesurer sur place";]), ([#"Écart entre deux poutres";], [#"4 m";], [#"Exemple : à mesurer sur place";]),))
 
 
 #dessin-site("mur-poutre-coupe.svg", [#"Où la charge appuie";])

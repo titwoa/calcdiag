@@ -20,11 +20,10 @@
 
 #"Un acier chauffé perd sa résistance : l’Eurocode ne compte plus que 60 % à 500 °C, dans ses tableaux. L’Eurocode donne, pour chaque durée, la distance qui garde les barres sous cette température.";
 
-#formule-site[#"Distance demandée";][#"celle du tableau, plus Δa = 0,1 (500 − θ";#sub[#"cr";];#")";]
+#calculs-site((([#"Distance demandée";], [#"celle du tableau, plus Δa = 0,1 (500 − θ";#sub[#"cr";];#")";], [#"dalle de 150 mm, 1 heure";#linebreak();#"θ";#sub[#"cr";];#" = 497 °C";#linebreak();#"barres à 30 mm";], [#"20 + 0,3";], [#strong[#"= 20,3 mm ; 0,68";];]),
+  ([#"Distance demandée";], [], [#"poutre de 250 mm de large, 1 heure";#linebreak();#"barres à 30 mm";], [#"max(10 ; 27,5 + 0,3)";], [#strong[#"= 27,8 mm ; 0,93";];]),))
 
 #"Des barres peu tendues supportent plus de 500 °C : la distance diminue, pour une poutre. Pour une dalle, la page ne prend pas cet avantage.";
-
-#astuce-exemple[#"Dalle de 15 cm, barres à 30 mm, pour 1 heure : 20,3 mm demandés. Taux : ";#strong[#"0,68";];#".";]
 
 === #"2. Un poteau";
 
@@ -36,9 +35,8 @@
 
 #"Le bois brûle à vitesse connue. Sous le charbon, une couche chaude ne porte plus rien : on retire 7 mm de plus.";
 
-#formule-site[#"Épaisseur perdue pour le calcul";][#"d";#sub[#"ef";];#" = β";#sub[#"n";];#" t + 7 mm";]
-
-#formule-site[#"Flexion";][#"M";#sub[#"fi";];#" / W";#sub[#"ef";];#" ≤ k";#sub[#"fi";];#" f";#sub[#"m,k";];]
+#calculs-site((([#"Épaisseur perdue pour le calcul";], [#"d";#sub[#"ef";];#" = β";#sub[#"n";];#" t + 7 mm";], [#"β";#sub[#"n";];#" = 0,8 mm/min, résineux massif";#linebreak();#"t = 60 min";], [#"48,0 + 1,00 × 7";], [#strong[#"= 55,0 mm";];]),
+  ([#"Flexion";], [#"M";#sub[#"fi";];#" / W";#sub[#"ef";];#" ≤ k";#sub[#"fi";];#" f";#sub[#"m,k";];], [#"b = 20 cm ; h = 30 cm";#linebreak();#"reste : 90 × 245 mm";#linebreak();#"portée = 4 m ; g = 1 kN/m ; q = 2 kN/m";#linebreak();#"ψ = 0,5";], [#"4,50 kN·m / 900,4 cm³ / 30,0 MPa";], [#strong[#"= 0,17";];]),))
 
 #astuce-exemple[#"Poutre de 20 × 30 cm, 1 heure : 55,0 mm perdus par face, taux ";#strong[#"0,17";];#". Elle tient 103 minutes.";]
 
@@ -67,11 +65,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Dalle";
 
 
-#donnees-site((([#"Taux de flexion à froid, sur la page Poutre ou Plancher";], [#"1";]), ([#"Part de la charge présente pendant le feu ηfi";], [#"0,7";]), ([#"Épaisseur de la dalle";], [#"150 mm";]), ([#"De l’axe des barres à la face la plus proche a";], [#"30 mm";]), ([#"Durée exigée";], [#"1 heure";]), ([#"La dalle porte";], [#"Dans un seul sens";]), ([#"Continuité";], [#"Sur deux appuis";]), ([#"Rôle de la dalle";], [#"Porter et séparer deux étages (REI)";]),))
+#donnees-site((([#"Taux de flexion à froid, sur la page Poutre ou Plancher";], [#"1";], [#"Choix prudent : pièce employée à 100 % à froid";]), ([#"Part de la charge présente pendant le feu ηfi";], [#"0,7";], [#"EN 1992-1-2, 2.4.2 : valeur conseillée faute de mieux";]), ([#"Épaisseur de la dalle";], [#"150 mm";], [#"Exemple : à mesurer dans un percement";]), ([#"De l’axe des barres à la face la plus proche a";], [#"30 mm";], [#"Exemple : à relever au détecteur, puis à vérifier par un sondage";]), ([#"Durée exigée";], [#"1 heure";], [#"Exemple : la durée exigée vient du règlement de sécurité du bâtiment";]), ([#"La dalle porte";], [#"Dans un seul sens";], [#"Exemple : à constater d’après les appuis et les aciers";]), ([#"Continuité";], [#"Sur deux appuis";], [#"Choix prudent : la continuité aide au feu";]), ([#"Rôle de la dalle";], [#"Porter et séparer deux étages (REI)";], [#"Exemple : plancher entre deux étages";]),))
 
 
 #dessin-site("feu-dalle-coupe.svg", [#"La section dans le feu";])
@@ -95,7 +95,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Largeur b";], [#"250 mm";]), ([#"Hauteur h";], [#"400 mm";]), ([#"De l’axe des barres d’angle au côté";], [#"40 mm";]),))
+#donnees-site((([#"Largeur b";], [#"250 mm";], [#"Exemple : à mesurer sur place";]), ([#"Hauteur h";], [#"400 mm";], [#"Exemple : à mesurer sur place";]), ([#"De l’axe des barres d’angle au côté";], [#"40 mm";], [#"Exemple : à relever au détecteur";]),))
 
 
 #dessin-site("feu-poutre-coupe.svg", [#"La section dans le feu";])
@@ -120,7 +120,7 @@ Ce qui change dans les données :
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Nombre de barres";], [#"8";]), ([#"Aciers, en part de la section";], [#"1 %";]), ([#"Longueur de flambement pendant le feu";], [#"2,5 m";]), ([#"Écart de la charge à l’axe du poteau";], [#"20 mm";]), ([#"Taux de charge du poteau pendant le feu μfi";], [#"0,5";]), ([#"Faces du poteau exposées";], [#"Plusieurs";]),))
+#donnees-site((([#"Nombre de barres";], [#"8";], [#"Exemple : à relever au détecteur";]), ([#"Aciers, en part de la section";], [#"1 %";], [#"Exemple : ordre de grandeur ; à calculer d’après les barres relevées";]), ([#"Longueur de flambement pendant le feu";], [#"2,5 m";], [#"Exemple : étage de 2,50 m, sans réduction, ce qui est prudent";]), ([#"Écart de la charge à l’axe du poteau";], [#"20 mm";], [#"Exemple : à déduire de la position de la charge";]), ([#"Taux de charge du poteau pendant le feu μfi";], [#"0,5";], [#"Exemple : poteau chargé à moitié";]), ([#"Faces du poteau exposées";], [#"Plusieurs";], [#"Exemple : poteau au milieu d’une pièce";]),))
 
 
 #dessin-site("feu-poteau-coupe.svg", [#"La section dans le feu";])
@@ -141,7 +141,7 @@ Ce qui change dans les données :
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Portée";], [#"4 m";]), ([#"Charge permanente, hors poids de la poutre";], [#"1 kN/m";]), ([#"Charge d’exploitation";], [#"2 kN/m";]), ([#"Part de l’exploitation présente pendant le feu ψfi";], [#"0,5";]), ([#"Largeur b";], [#"20 cm";]), ([#"Hauteur h";], [#"30 cm";]), ([#"Poids du bois";], [#"4,2 kN/m³";]), ([#"Bois";], [#"C24, résineux massif";]), ([#"Faces exposées";], [#"Trois : plancher au-dessus";]),))
+#donnees-site((([#"Portée";], [#"4 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Charge permanente, hors poids de la poutre";], [#"1 kN/m";], [#"Exemple : 0,75 kN/m² sur 1,33 m de plancher";]), ([#"Charge d’exploitation";], [#"2 kN/m";], [#"Exemple : habitation, 1,5 kN/m² sur 1,33 m de plancher";]), ([#"Part de l’exploitation présente pendant le feu ψfi";], [#"0,5";], [#"EN 1990, tableau A1.1 : ψ₁, habitation ou bureaux";]), ([#"Largeur b";], [#"20 cm";], [#"Exemple : à mesurer sur place";]), ([#"Hauteur h";], [#"30 cm";], [#"Exemple : à mesurer sur place";]), ([#"Poids du bois";], [#"4,2 kN/m³";], [#"Classe C24 : 420 kg/m³ en moyenne (EN 338)";]), ([#"Bois";], [#"C24, résineux massif";], [#"Exemple : à confirmer par un classement";]), ([#"Faces exposées";], [#"Trois : plancher au-dessus";], [#"Exemple : le plancher protège la face du haut";]),))
 
 
 #dessin-site("feu-bois-coupe.svg", [#"La section dans le feu";])

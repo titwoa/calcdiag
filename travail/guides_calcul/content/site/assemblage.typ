@@ -16,9 +16,8 @@
 
 === #"1. Des plats qu’on tire";
 
-#formule-site[#"Résistance d’un boulon coupé";][#"F";#sub[#"v,Rd";];#" = α";#sub[#"v";];#" f";#sub[#"ub";];#" A";#sub[#"s";];#" / 1,25";]
-
-#formule-site[#"Pression dans les trous";][#"F";#sub[#"b,Rd";];#" = k";#sub[#"1";];#" α";#sub[#"b";];#" f";#sub[#"u";];#" d t / 1,25";]
+#calculs-site((([#"Résistance d’un boulon coupé";], [#"F";#sub[#"v,Rd";];#" = α";#sub[#"v";];#" f";#sub[#"ub";];#" A";#sub[#"s";];#" / 1,25";], [#"M16 : A";#sub[#"s";];#" = 157 mm²";#linebreak();#"classe 8.8 : f";#sub[#"ub";];#" = 800 MPa, α";#sub[#"v";];#" = 0,6";], [#"0,6 × 800 × 157 / 1,25";], [#strong[#"= 60,3 kN";];]),
+  ([#"Pression dans les trous";], [#"F";#sub[#"b,Rd";];#" = k";#sub[#"1";];#" α";#sub[#"b";];#" f";#sub[#"u";];#" d t / 1,25";], [#"N = 1,35 × 30 kN + 1,5 × 40 kN";#linebreak();#"3 boulons ; t = 10 mm";#linebreak();#"e";#sub[#"1";];#" = 45 mm ; p";#sub[#"1";];#" = 70 mm";], [#"100,5 / 3 / 96,0";], [#strong[#"= 0,35";];]),))
 
 #astuce-exemple[#"Trois boulons M16 de classe 8.8, 100 kN environ : boulon à 0,56, trou à 0,35, plat au droit des trous à ";#strong[#"0,47";];#".";]
 
@@ -26,9 +25,8 @@
 
 #"Un plat est soudé sur la pièce qui porte. L’âme de la poutre y est boulonnée. L’effort est décalé de la soudure : les boulons ne portent pas tous autant.";
 
-#formule-site[#"Boulon le plus chargé";][#"F = √(F";#sub[#"x";];#"² + (V / n + F";#sub[#"z";];#")²)";]
-
-#formule-site[#"Pression dans les trous";][#"√((F";#sub[#"x";];#" / F";#sub[#"b,x";];#")² + (F";#sub[#"z";];#" / F";#sub[#"b,z";];#")²) ≤ 1";]
+#calculs-site((([#"Boulon le plus chargé";], [#"F = √(F";#sub[#"x";];#"² + (V / n + F";#sub[#"z";];#")²)";], [#"V = 100,5 kN";#linebreak();#"décalage z = 60 mm";#linebreak();#"3 boulons, écart = 70 mm";], [#"√(43,1² + 33,5²)";], [#strong[#"= 54,6 kN";];]),
+  ([#"Pression dans les trous";], [#"√((F";#sub[#"x";];#" / F";#sub[#"b,x";];#")² + (F";#sub[#"z";];#" / F";#sub[#"b,z";];#")²) ≤ 1";], [#"âme = 7,1 mm ; plat = 10 mm";#linebreak();#"e";#sub[#"2";];#" = 40 mm";#linebreak();#"F = 54,6 kN";], [#"âme : √((43,1 / 75,7)² + (33,5 / 68,2)²)";], [#strong[#"= 0,75";];]),))
 
 #"Les deux directions se combinent. Le plat et l’âme de la poutre sont vérifiés tous les deux.";
 
@@ -40,9 +38,7 @@
 
 #"La page prend la méthode simple de l’Eurocode : la même résistance dans toutes les directions. Elle est prudente.";
 
-#formule-site[#"Résistance de la gorge";][#"f";#sub[#"vw,d";];#" = f";#sub[#"u";];#" / (√3 β";#sub[#"w";];#" × 1,25)";]
-
-#astuce-exemple[#"Acier S235 : 207,8 MPa sur la gorge.";]
+#calculs-site((([#"Résistance de la gorge";], [#"f";#sub[#"vw,d";];#" = f";#sub[#"u";];#" / (√3 β";#sub[#"w";];#" × 1,25)";], [#"S235 : f";#sub[#"u";];#" = 360 MPa, β";#sub[#"w";];#" = 0,8";#linebreak();#"1,25 : EN 1993-1-8, 2.2";], [#"360 / (√3 × 0,8 × 1,25)";], [#strong[#"= 207,8 MPa";];]),))
 
 == #"Cas particuliers";
 
@@ -81,11 +77,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Plats tendus";
 
 
-#donnees-site((([#"Effort permanent";], [#"30 kN";]), ([#"Effort d’exploitation";], [#"40 kN";]), ([#"Boulons dans le sens de l’effort";], [#"3";]), ([#"Files de boulons, 1 ou 2";], [#"1";]), ([#"Du bord au premier trou, dans le sens de l’effort e₁";], [#"45 mm";]), ([#"Entre trous, dans le sens de l’effort p₁";], [#"70 mm";]), ([#"Du bord au trou, en travers e₂";], [#"40 mm";]), ([#"Largeur des plats";], [#"100 mm";]), ([#"Épaisseur du plat";], [#"10 mm";]), ([#"Épaisseur de l’autre plat, ou des deux couvre-joints ensemble";], [#"10 mm";]), ([#"Diamètre";], [#"M16";]), ([#"Classe";], [#"8.8";]), ([#"Acier des plats";], [#"S235";]), ([#"Le boulon est coupé";], [#"Une fois : deux plats l’un sur l’autre";]),))
+#donnees-site((([#"Effort permanent";], [#"30 kN";], [#"Exemple : à remplacer par la réaction donnée par la page de la poutre";]), ([#"Effort d’exploitation";], [#"40 kN";], [#"Exemple : à remplacer par la réaction donnée par la page de la poutre";]), ([#"Boulons dans le sens de l’effort";], [#"3";], [#"Exemple : à compter sur place";]), ([#"Files de boulons, 1 ou 2";], [#"1";], [#"Exemple : à compter sur place";]), ([#"Du bord au premier trou, dans le sens de l’effort e₁";], [#"45 mm";], [#"Exemple : à mesurer ; 22 mm au moins pour un M16 (EN 1993-1-8, tableau 3.3)";]), ([#"Entre trous, dans le sens de l’effort p₁";], [#"70 mm";], [#"Exemple : à mesurer ; 40 mm au moins pour un M16 (EN 1993-1-8, tableau 3.3)";]), ([#"Du bord au trou, en travers e₂";], [#"40 mm";], [#"Exemple : à mesurer ; 22 mm au moins pour un M16 (EN 1993-1-8, tableau 3.3)";]), ([#"Largeur des plats";], [#"100 mm";], [#"Exemple : à mesurer sur place";]), ([#"Épaisseur du plat";], [#"10 mm";], [#"Exemple : à mesurer au pied à coulisse";]), ([#"Épaisseur de l’autre plat, ou des deux couvre-joints ensemble";], [#"10 mm";], [#"Exemple : à mesurer au pied à coulisse";]), ([#"Diamètre";], [#"M16";], [#"Exemple : à mesurer au pied à coulisse";]), ([#"Classe";], [#"8.8";], [#"Exemple : à lire sur la tête du boulon ; sans marque, prendre 4.6";]), ([#"Acier des plats";], [#"S235";], [#"Choix prudent : la plus basse des nuances courantes";]), ([#"Le boulon est coupé";], [#"Une fois : deux plats l’un sur l’autre";], [#"Exemple : deux plats l’un sur l’autre";]),))
 
 
 #dessin-site("assemblage-traction-elev.svg", [#"L’assemblage";])
@@ -115,7 +113,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Hauteur du plat";], [#"230 mm";]), ([#"Épaisseur de l’âme de la poutre";], [#"7,1 mm";]), ([#"Hauteur de la poutre";], [#"300 mm";]), ([#"Jeu entre le bout de la poutre et son support";], [#"10 mm";]), ([#"De la soudure au centre des boulons";], [#"60 mm";]), ([#"Gorge de la soudure a";], [#"5 mm";]),))
+#donnees-site((([#"Hauteur du plat";], [#"230 mm";], [#"Calcul : 45 + 2 × 70 + 45 mm";]), ([#"Épaisseur de l’âme de la poutre";], [#"7,1 mm";], [#"Catalogue ArcelorMittal : IPE 300, poutre choisie pour l’exemple";]), ([#"Hauteur de la poutre";], [#"300 mm";], [#"Catalogue ArcelorMittal : IPE 300";]), ([#"Jeu entre le bout de la poutre et son support";], [#"10 mm";], [#"Exemple : à mesurer sur place";]), ([#"De la soudure au centre des boulons";], [#"60 mm";], [#"Exemple : jeu de 10 mm, puis 50 mm jusqu’aux boulons";]), ([#"Gorge de la soudure a";], [#"5 mm";], [#"Exemple : à mesurer avec un calibre";]),))
 
 
 #dessin-site("assemblage-about-elev.svg", [#"L’assemblage";])
@@ -152,7 +150,7 @@ Ce qui change dans les données :
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Longueur d’un cordon";], [#"120 mm";]), ([#"Nombre de cordons";], [#"2";]),))
+#donnees-site((([#"Longueur d’un cordon";], [#"120 mm";], [#"Exemple : à mesurer sur place";]), ([#"Nombre de cordons";], [#"2";], [#"Exemple : un cordon de chaque côté";]),))
 
 
 #dessin-site("assemblage-soudure-elev.svg", [#"L’assemblage";])

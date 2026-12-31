@@ -1,12 +1,18 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et une note à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion."
+chapeau: "Six guides et une note à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+mention_pdf: "PDF, {poids}"
+mention_excel: "Excel, {poids}"
+detail_titre: "Le détail de chaque document"
+retour: "Retour aux images"
+image: "Une page du document : {titre}"
 guides_titre: "Les guides et la note, en PDF"
 guides_texte: "Un guide par famille. Les pages du site y renvoient, à la bonne page."
 guides_pour_titre: "Ce qu'on y trouve"
 guides_limites_titre: "Ce qu'il ne fait pas"
 ouvrir: "Ouvrir le document"
+telecharger_pdf: "Télécharger"
 guides_version: "PDF, {poids}. Pas encore relu par un ingénieur extérieur."
 # Un bloc par guide, dans l'ordre de « documents » (0-site.md), qui donne le fichier, le titre et la phrase d'introduction
 guides:

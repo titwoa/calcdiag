@@ -22,7 +22,7 @@
 
 #"Chaque solive porte la bande de plancher qui l’entoure.";
 
-#formule-site[#"Moment maximal";][#"M";#sub[#"Ed";];#" = (1,35 g + 1,5 q) L² / 8";]
+#calculs-site((([#"Moment maximal";], [#"M";#sub[#"Ed";];#" = (1,35 g + 1,5 q) L² / 8";], [#"L = 4 m ; écart = 45 cm";#linebreak();#"g = 0,281 kN/m";#linebreak();#"q = 1,5 kN/m² × 45 cm";], [#"1,392 × 4,00² / 8";], [#strong[#"= 2,78 kN·m";];]),))
 
 #astuce-exemple[#"M";#sub[#"Ed";];#" = 2,78 kN·m. Taux en flexion : ";#strong[#"0,50";];#" ; flèche finale : 0,46.";]
 
@@ -30,13 +30,13 @@
 
 #"Pour loger une solive, on la coupe parfois en bas, au bout. Le bois travaille alors en traction en travers des fibres, et se fend.";
 
-#formule-site[#"Cisaillement dans l’entaille";][#"τ";#sub[#"d";];#" ≤ k";#sub[#"v";];#" f";#sub[#"v,d";];#", avec k";#sub[#"v";];#" = 5 / (√h (√(α (1 − α)) + 0,8 (x / h) √(1 / α − α²))) et α = h";#sub[#"ef";];#" / h";]
+#calculs-site((([#"Cisaillement dans l’entaille";], [#"τ";#sub[#"d";];#" ≤ k";#sub[#"v";];#" f";#sub[#"v,d";];#", avec k";#sub[#"v";];#" = 5 / (√h (√(α (1 − α)) + 0,8 (x / h) √(1 / α − α²))) et α = h";#sub[#"ef";];#" / h";], [#"hauteur gardée : 14 cm, pour montrer l’effet";#linebreak();#"h = 20 cm ; x = 5 cm";], [#"k";#sub[#"v";];#" = 0,54";], [#strong[#"= 0,52";];]),))
 
 #astuce-exemple[#"En gardant 14 cm sur 20 : k";#sub[#"v";];#" = 0,54. Le taux de cisaillement passe de 0,20 à ";#strong[#"0,52";];#".";]
 
 === #"3. La poutre";
 
-#formule-site[#"Largeur de plancher portée";][#"la moitié de la portée des solives, de chaque côté";]
+#calculs-site((([#"Largeur de plancher portée";], [#"la moitié de la portée des solives, de chaque côté";], [#"portée des solives = 4 m";#linebreak();#"solives des deux côtés";], [#"2 × 4,00 / 2";], [#strong[#"= 4,00 m";];]),))
 
 #astuce-exemple[#"Bande de 4,00 m. Taux en flexion : ";#strong[#"0,77";];#" ; flèche finale : 0,50.";]
 
@@ -46,15 +46,13 @@
 
 #"Le bois est tendre en travers de ses fibres. On vérifie les deux pièces : la solive qui s’écrase sur la poutre, et la poutre qui s’écrase sous la solive.";
 
-#formule-site[#"Mur sous la poutre";][#"V";#sub[#"Ed";];#" / (b";#sub[#"p";];#" a";#sub[#"p";];#") ≤ f";#sub[#"k";];#" / γ";#sub[#"M";];]
-
-#astuce-exemple[#"Mur : taux ";#strong[#"0,98";];#".";]
+#calculs-site((([#"Mur sous la poutre";], [#"V";#sub[#"Ed";];#" / (b";#sub[#"p";];#" a";#sub[#"p";];#") ≤ f";#sub[#"k";];#" / γ";#sub[#"M";];], [#"b";#sub[#"p";];#" = 22 cm ; a";#sub[#"p";];#" = 20 cm";#linebreak();#"f";#sub[#"k";];#" = 2 MPa ; γ";#sub[#"M";];#" = 3";], [#"28,6 kN / (22,0 cm × 20,0 cm) ; 0,651 / 0,667 MPa";], [#strong[#"= 0,98";];]),))
 
 === #"5. Les vibrations";
 
 #"Un plancher assez solide peut rester désagréable. L’Eurocode 5 demande trois choses, plancher vide : une fréquence de plus de 8 Hz, une petite flèche sous 1 kN, et une vitesse limitée après un choc.";
 
-#formule-site[#"Première fréquence";][#"f";#sub[#"1";];#" = π / (2 L²) √((EI)";#sub[#"ℓ";];#" / m)";]
+#calculs-site((([#"Première fréquence";], [#"f";#sub[#"1";];#" = π / (2 L²) √((EI)";#sub[#"ℓ";];#" / m)";], [#"L = 4 m";#linebreak();#"(EI)";#sub[#"ℓ";];#" : solives, par mètre de largeur";#linebreak();#"m : plancher sans personne, en kg/m²";], [#"π / (2 × 4,00²) × √(1 000 000 / 63,6)";], [#strong[#"= 12,3 Hz";];]),))
 
 #astuce-exemple[#"f";#sub[#"1";];#" = 12,3 Hz ; flèche sous 1 kN : 1,28 mm, pour 2 admis.";]
 
@@ -87,8 +85,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Portée des solives";], [#"4 m";]), ([#"Écart entre solives, d’axe en axe";], [#"45 cm";]), ([#"Largeur des solives";], [#"7,5 cm";]), ([#"Hauteur des solives";], [#"20 cm";]), ([#"Appui des solives sur le mur";], [#"10 cm";]), ([#"Solives entaillées à l’appui : hauteur gardée, ou 0";], [#"0 cm";]), ([#"Portée de la poutre";], [#"4,5 m";]), ([#"Largeur de la poutre";], [#"22 cm";]), ([#"Hauteur de la poutre";], [#"32 cm";]), ([#"Appui de la poutre sur le mur";], [#"20 cm";]), ([#"Résistance de la maçonnerie fk";], [#"2 MPa";]), ([#"Coefficient de sécurité γM";], [#"3";]), ([#"Charge permanente, hors poids du bois porteur";], [#"0,5 kN/m²";]), ([#"Charge d’exploitation";], [#"1,5 kN/m²";]), ([#"Part de longue durée ψ₂";], [#"0,3";]), ([#"Épaisseur des planches ou du panneau";], [#"22 mm";]), ([#"Module E des planches, en travers des solives";], [#"9000 MPa";]), ([#"Largeur du plancher";], [#"4,5 m";]), ([#"Souplesse admise a";], [#"2 mm/kN";]), ([#"Bois attaqué, par face";], [#"0 mm";]), ([#"Flèche instantanée : portée divisée par";], [#"300";]), ([#"Flèche finale : portée divisée par";], [#"200";]), ([#"Une poutre porte-t-elle les solives ?";], [#"Oui";]), ([#"Solives posées sur la poutre";], [#"Des deux côtés";]), ([#"Solives au-dessus de la poutre";], [#"Coupées : deux pièces";]), ([#"Bois des solives";], [#"C18, résineux courant";]), ([#"Bois de la poutre";], [#"C18, résineux courant";]), ([#"Milieu";], [#"Local chauffé (classe 1)";]), ([#"Usage du plancher";], [#"Logement, bureau (moyen terme)";]), ([#"Appui de la poutre";], [#"Un mur en maçonnerie";]), ([#"Vérifier les vibrations";], [#"Oui : logement ou bureau";]),))
+
+#donnees-site((([#"Portée des solives";], [#"4 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Écart entre solives, d’axe en axe";], [#"45 cm";], [#"Exemple : à mesurer d’axe en axe, garder le plus grand écart";]), ([#"Largeur des solives";], [#"7,5 cm";], [#"Exemple : à mesurer, garder la solive la plus faible";]), ([#"Hauteur des solives";], [#"20 cm";], [#"Exemple : à mesurer, garder la solive la plus faible";]), ([#"Appui des solives sur le mur";], [#"10 cm";], [#"Exemple : à mesurer par un sondage à l’appui";]), ([#"Solives entaillées à l’appui : hauteur gardée, ou 0";], [#"0 cm";], [#"Exemple : solives sans entaille";]), ([#"Portée de la poutre";], [#"4,5 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Largeur de la poutre";], [#"22 cm";], [#"Exemple : à mesurer, bois sain seulement";]), ([#"Hauteur de la poutre";], [#"32 cm";], [#"Exemple : à mesurer, bois sain seulement";]), ([#"Appui de la poutre sur le mur";], [#"20 cm";], [#"Exemple : à mesurer par un sondage à l’appui";]), ([#"Résistance de la maçonnerie fk";], [#"2 MPa";], [#"Exemple : à calculer dans la page Mur";]), ([#"Coefficient de sécurité γM";], [#"3";], [#"EN 1996-1-1, 2.4.3 : la valeur la plus prudente pour des blocs ordinaires";]), ([#"Charge permanente, hors poids du bois porteur";], [#"0,5 kN/m²";], [#"Exemple : planches 0,1 kN/m², plafond et sol 0,4";]), ([#"Charge d’exploitation";], [#"1,5 kN/m²";], [#"Habitation (EN 1991-1-1, tableau 6.2 : 1,5 à 2 kN/m²)";]), ([#"Part de longue durée ψ₂";], [#"0,3";], [#"EN 1990, tableau A1.1 : habitation";]), ([#"Épaisseur des planches ou du panneau";], [#"22 mm";], [#"Exemple : à mesurer dans un percement";]), ([#"Module E des planches, en travers des solives";], [#"9000 MPa";], [#"Classe C18 (EN 338) : planches en résineux courant";]), ([#"Largeur du plancher";], [#"4,5 m";], [#"Exemple : largeur de la pièce, égale à la portée de la poutre";]), ([#"Souplesse admise a";], [#"2 mm/kN";], [#"EN 1995-1-1, 7.3.3 : de 0,5 à 4 mm par kN ; valeur du milieu";]), ([#"Bois attaqué, par face";], [#"0 mm";], [#"Exemple : bois supposé sain";]), ([#"Flèche instantanée : portée divisée par";], [#"300";], [#"EN 1995-1-1, tableau 7.2 : de 300 à 500";]), ([#"Flèche finale : portée divisée par";], [#"200";], [#"EN 1995-1-1, tableau 7.2 : de 150 à 300";]), ([#"Une poutre porte-t-elle les solives ?";], [#"Oui";], [#"Exemple : à constater sur place";]), ([#"Solives posées sur la poutre";], [#"Des deux côtés";], [#"Exemple : à constater sur place";]), ([#"Solives au-dessus de la poutre";], [#"Coupées : deux pièces";], [#"Exemple : à constater au-dessus de la poutre";]), ([#"Bois des solives";], [#"C18, résineux courant";], [#"Choix prudent pour un résineux non classé";]), ([#"Bois de la poutre";], [#"C18, résineux courant";], [#"Choix prudent pour un résineux non classé";]), ([#"Milieu";], [#"Local chauffé (classe 1)";], [#"Exemple : logement chauffé";]), ([#"Usage du plancher";], [#"Logement, bureau (moyen terme)";], [#"EN 1995-1-1, 2.3.1.2 : charge d’exploitation d’un plancher";]), ([#"Appui de la poutre";], [#"Un mur en maçonnerie";], [#"Exemple : à constater sur place";]), ([#"Vérifier les vibrations";], [#"Oui : logement ou bureau";], [#"Exemple : logement, où les vibrations gênent";]),))
 
 
 #dessin-site("plancherbois-ouvrage.svg", [#"L’ouvrage étudié";])

@@ -20,15 +20,13 @@
 
 #"Charger tout le plancher n’est pas toujours le pire. Une travée chargée à côté d’une travée vide plie davantage. La page essaie toutes les combinaisons.";
 
-#formule-site[#"Équation des trois moments";][#"M";#sub[#"i−1";];#" L";#sub[#"i";];#" + 2 M";#sub[#"i";];#" (L";#sub[#"i";];#" + L";#sub[#"i+1";];#") + M";#sub[#"i+1";];#" L";#sub[#"i+1";];#" = −(p";#sub[#"i";];#" L";#sub[#"i";];#"³ + p";#sub[#"i+1";];#" L";#sub[#"i+1";];#"³) / 4";]
+#calculs-site((([#"Équation des trois moments";], [#"M";#sub[#"i−1";];#" L";#sub[#"i";];#" + 2 M";#sub[#"i";];#" (L";#sub[#"i";];#" + L";#sub[#"i+1";];#") + M";#sub[#"i+1";];#" L";#sub[#"i+1";];#" = −(p";#sub[#"i";];#" L";#sub[#"i";];#"³ + p";#sub[#"i+1";];#" L";#sub[#"i+1";];#"³) / 4";], [#"deux travées de 5 m";#linebreak();#"permanente : 9,15 kN/m";#linebreak();#"q = 15 kN/m";#linebreak();#"exploitation sur une travée, l’autre, ou les deux";], [#"8 combinaisons ; la pire charge les deux travées";], [#strong[#"= 108,9 kN·m sur l’appui";];]),))
 
 #astuce-exemple[#"En travée : 75,2 kN·m ; sur l’appui : ";#strong[#"108,9 kN·m";];#".";]
 
 === #"2. La section résiste-t-elle ?";
 
-#formule-site[#"Flexion, avec le tranchant au même endroit";][#"M";#sub[#"Ed";];#" ≤ W";#sub[#"pl";];#" f";#sub[#"y";];#", résistance réduite si l’effort tranchant dépasse la moitié de sa limite";]
-
-#astuce-exemple[#"Taux : ";#strong[#"0,25";];#".";]
+#calculs-site((([#"Flexion, avec le tranchant au même endroit";], [#"M";#sub[#"Ed";];#" ≤ W";#sub[#"pl";];#" f";#sub[#"y";];#", résistance réduite si l’effort tranchant dépasse la moitié de sa limite";], [#"M";#sub[#"Ed";];#" = 108,9 kN·m";#linebreak();#"HE 300 B, S235 : 439,1 kN·m";], [#"108,9 / 439,1";], [#strong[#"= 0,25";];]),))
 
 === #"3. Se tord-elle sur le côté ?";
 
@@ -77,8 +75,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Travée 1";], [#"5 m";]), ([#"Travée 2";], [#"5 m";]), ([#"Hauteur h";], [#"300 mm";]), ([#"Largeur b";], [#"300 mm";]), ([#"Âme tw";], [#"11 mm";]), ([#"Semelle tf";], [#"19 mm";]), ([#"Congé r";], [#"27 mm";]), ([#"Épaisseur perdue par la rouille, par face";], [#"0 mm";]), ([#"Longueur d’appui aux deux bouts";], [#"15 cm";]), ([#"Longueur d’appui au milieu";], [#"20 cm";]), ([#"Semelle du bas : écart entre points tenus, ou 0";], [#"0 m";]), ([#"Charge permanente, hors poids du profilé";], [#"8 kN/m";]), ([#"Charge d’exploitation";], [#"15 kN/m";]), ([#"Flèche totale : portée divisée par";], [#"250";]), ([#"Flèche ajoutée : portée divisée par";], [#"500";]), ([#"Nombre de travées";], [#"Deux";]), ([#"Nuance d’acier";], [#"S235";]), ([#"Semelle du haut tenue sur le côté";], [#"Oui, par le plancher, partout";]),))
+
+#donnees-site((([#"Travée 1";], [#"5 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Travée 2";], [#"5 m";], [#"Exemple : à mesurer entre appuis";]), ([#"Hauteur h";], [#"300 mm";], [#"Catalogue ArcelorMittal : HE 300 B, profilé choisi pour l’exemple";]), ([#"Largeur b";], [#"300 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Âme tw";], [#"11 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Semelle tf";], [#"19 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Congé r";], [#"27 mm";], [#"Catalogue ArcelorMittal : HE 300 B";]), ([#"Épaisseur perdue par la rouille, par face";], [#"0 mm";], [#"Exemple : acier sain";]), ([#"Longueur d’appui aux deux bouts";], [#"15 cm";], [#"Exemple : à mesurer aux deux bouts";]), ([#"Longueur d’appui au milieu";], [#"20 cm";], [#"Exemple : à mesurer sur l’appui du milieu";]), ([#"Semelle du bas : écart entre points tenus, ou 0";], [#"0 m";], [#"Choix prudent : semelle du bas tenue aux appuis seulement";]), ([#"Charge permanente, hors poids du profilé";], [#"8 kN/m";], [#"Exemple : dalle nue de 16 cm sur 2 m, 2 × 0,16 × 25";]), ([#"Charge d’exploitation";], [#"15 kN/m";], [#"Exemple : stockage, 7,5 kN/m² sur 2 m (EN 1991-1-1, tableau 6.4)";]), ([#"Flèche totale : portée divisée par";], [#"250";], [#"Reprise du béton armé (EN 1992-1-1, 7.4.1) ; l’Eurocode 3 laisse ce choix au projet";]), ([#"Flèche ajoutée : portée divisée par";], [#"500";], [#"Reprise du béton armé (EN 1992-1-1, 7.4.1) ; l’Eurocode 3 laisse ce choix au projet";]), ([#"Nombre de travées";], [#"Deux";], [#"Exemple : à constater sur place";]), ([#"Nuance d’acier";], [#"S235";], [#"Choix prudent : la plus basse des nuances courantes";]), ([#"Semelle du haut tenue sur le côté";], [#"Oui, par le plancher, partout";], [#"Exemple : dalle supposée attachée ; à vérifier sur place";]),))
 
 
 #dessin-site("continue-ouvrage.svg", [#"L’ouvrage étudié";])
@@ -94,7 +94,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 
 
 #calcul-site(((titre: [#"1. Efforts";]),
-  (nom: [#"Charge permanente";], formule: [#"g = 77 A + g";#sub[#"saisi";];], valeurs: [#"1,148 + 8,00";], resultat: [#"9,15 kN/m";]),
+  (nom: [#"Charge permanente";], formule: [#"g = γ A + g";#sub[#"saisi";];#", γ = 77 kN/m³";], valeurs: [#"1,148 + 8,00";], resultat: [#"9,15 kN/m";]),
   (nom: [#"Équation des trois moments";], formule: [#"M";#sub[#"i−1";];#" L";#sub[#"i";];#" + 2 M";#sub[#"i";];#" (L";#sub[#"i";];#" + L";#sub[#"i+1";];#") + M";#sub[#"i+1";];#" L";#sub[#"i+1";];#" = −(p";#sub[#"i";];#" L";#sub[#"i";];#"³ + p";#sub[#"i+1";];#" L";#sub[#"i+1";];#"³) / 4";], valeurs: [#"8 combinaisons";], resultat: []),
   (nom: [#"Moment en travée";], formule: [#"le plus grand de toutes les combinaisons";], valeurs: [#"travées chargées : 2 ; permanentes × 1,35";], resultat: [#"75,2 kN·m";]),
   (nom: [#"Moment sur appui";], formule: [#"le plus grand de toutes les combinaisons";], valeurs: [#"B ; travées chargées : 1, 2 ; permanentes × 1,35";], resultat: [#"108,9 kN·m";]),

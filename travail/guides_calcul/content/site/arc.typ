@@ -22,13 +22,13 @@
 
 #"L’arc porte son poids, celui du remblai et celui du sol. Un arc aime être chargé régulièrement.";
 
-#formule-site[#"Rayon du dessous de l’arc";][#"R";#sub[#"i";];#" = (L";#sub[#"0";];#"² / 4 + f";#sub[#"0";];#"²) / (2 f";#sub[#"0";];#")";]
+#calculs-site((([#"Rayon du dessous de l’arc";], [#"R";#sub[#"i";];#" = (L";#sub[#"0";];#"² / 4 + f";#sub[#"0";];#"²) / (2 f";#sub[#"0";];#")";], [#"L";#sub[#"0";];#" = 3 m";#linebreak();#"f";#sub[#"0";];#" = 0,9 m";], [#"(3,00² / 4 + 0,90²) / (2 × 0,90)";], [#strong[#"= 1,700 m";];]),))
 
 === #"2. Chercher la ligne de poussée";
 
 #"Il en existe une infinité. Il suffit d’en trouver une qui tient dans l’épaisseur : c’est le théorème statique du calcul à la rupture. La page cherche celle qui demande la plus petite épaisseur.";
 
-#formule-site[#"Demi-épaisseur nécessaire";][#"|e";#sub[#"i";];#"| + N";#sub[#"i";];#" / (2 b f";#sub[#"d";];#"), au joint le plus défavorable";]
+#calculs-site((([#"Demi-épaisseur nécessaire";], [#"|e";#sub[#"i";];#"| + N";#sub[#"i";];#" / (2 b f";#sub[#"d";];#"), au joint le plus défavorable";], [#"épaisseur e = 33 cm";#linebreak();#"f";#sub[#"d";];#" = 1,044 MPa";#linebreak();#"poids : 67,3 kN";#linebreak();#"q = 2,5 kN/m²";], [#"4,30 / 16,50";], [#strong[#"= 0,26";];]),))
 
 #"Le second terme compte la maçonnerie qui s’écrase : la poussée ne peut pas passer juste sur le bord.";
 
@@ -42,7 +42,7 @@
 
 #"La poussée cherche à faire basculer et glisser le mur. Son poids, et ce qu’il porte, le retiennent.";
 
-#formule-site[#"Glissement";][#"H ≤ (f";#sub[#"v0";];#" l";#sub[#"c";];#" b + 0,4 N) / γ";#sub[#"M";];]
+#calculs-site((([#"Glissement";], [#"H ≤ (f";#sub[#"v0";];#" l";#sub[#"c";];#" b + 0,4 N) / γ";#sub[#"M";];], [#"f";#sub[#"v0";];#" = 0,1 MPa";#linebreak();#"γ";#sub[#"M";];#" = 3";#linebreak();#"poids du mur : 64,0 kN";#linebreak();#"charge au-dessus = 60 kN/m";], [#"36,0 / 70,2";], [#strong[#"= 0,51";];]),))
 
 #astuce-exemple[#"Pied du mur : taux 0,36 ; glissement : ";#strong[#"0,51";];#".";]
 
@@ -77,11 +77,13 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
+
 
 === #"Charge répartie";
 
 
-#donnees-site((([#"Ouverture";], [#"3 m";]), ([#"Hauteur sous clé, au-dessus des naissances";], [#"0,9 m";]), ([#"Épaisseur de l’arc";], [#"33 cm";]), ([#"Largeur étudiée";], [#"1 m";]), ([#"Remblai au-dessus de la clé";], [#"0,3 m";]), ([#"Poids de la maçonnerie";], [#"20 kN/m³";]), ([#"Poids du remblai";], [#"17 kN/m³";]), ([#"Résistance des briques ou des pierres fb";], [#"12 MPa";]), ([#"Résistance du mortier fm";], [#"1 MPa";]), ([#"Coefficient de sécurité γM";], [#"3";]), ([#"Épaisseur du mur ou de la culée";], [#"1,6 m";]), ([#"Hauteur du mur, du pied aux naissances";], [#"2 m";]), ([#"Charge permanente posée sur le mur, dans son axe";], [#"60 kN/m";]), ([#"Adhérence du mortier fvk0";], [#"0,1 MPa";]), ([#"Sol, revêtement";], [#"1 kN/m²";]), ([#"Charge d’exploitation";], [#"2,5 kN/m²";]), ([#"Maçonnerie";], [#"Briques pleines";]), ([#"La poussée est reprise par";], [#"Un mur ou une culée";]), ([#"État de l’arc";], [#"Régulier, joints pleins, sans fissure ouverte";]),))
+#donnees-site((([#"Ouverture";], [#"3 m";], [#"Exemple : à mesurer aux naissances";]), ([#"Hauteur sous clé, au-dessus des naissances";], [#"0,9 m";], [#"Exemple : à mesurer sous la clé";]), ([#"Épaisseur de l’arc";], [#"33 cm";], [#"Exemple : à mesurer par un percement à la clé";]), ([#"Largeur étudiée";], [#"1 m";], [#"Choix de calcul : une bande de 1 m de voûte";]), ([#"Remblai au-dessus de la clé";], [#"0,3 m";], [#"Exemple : à mesurer par le même percement";]), ([#"Poids de la maçonnerie";], [#"20 kN/m³";], [#"Exemple : ordre de grandeur d’une maçonnerie de briques pleines";]), ([#"Poids du remblai";], [#"17 kN/m³";], [#"Exemple : ordre de grandeur d’un remblai de gravats";]), ([#"Résistance des briques ou des pierres fb";], [#"12 MPa";], [#"Exemple : à remplacer par un essai sur des briques prélevées";]), ([#"Résistance du mortier fm";], [#"1 MPa";], [#"Exemple : mortier faible, plus bas que les mortiers anciens mesurés (1,4 à 2,9 MPa)";]), ([#"Coefficient de sécurité γM";], [#"3";], [#"EN 1996-1-1, 2.4.3 : la valeur la plus prudente pour des blocs ordinaires";]), ([#"Épaisseur du mur ou de la culée";], [#"1,6 m";], [#"Exemple : à mesurer sur place";]), ([#"Hauteur du mur, du pied aux naissances";], [#"2 m";], [#"Exemple : à mesurer sur place";]), ([#"Charge permanente posée sur le mur, dans son axe";], [#"60 kN/m";], [#"Exemple : près de 1,90 m de ce mur au-dessus des naissances, 1,6 × 20 × 1,9";]), ([#"Adhérence du mortier fvk0";], [#"0,1 MPa";], [#"EN 1996-1-1, 3.6.2 : mortier faible";]), ([#"Sol, revêtement";], [#"1 kN/m²";], [#"Exemple : à calculer d’après les couches trouvées";]), ([#"Charge d’exploitation";], [#"2,5 kN/m²";], [#"Exemple : bureaux (EN 1991-1-1, tableau 6.2 : 2 à 3 kN/m²)";]), ([#"Maçonnerie";], [#"Briques pleines";], [#"Exemple : à constater sur place";]), ([#"La poussée est reprise par";], [#"Un mur ou une culée";], [#"Exemple : pas de tirant";]), ([#"État de l’arc";], [#"Régulier, joints pleins, sans fissure ouverte";], [#"Exemple : à constater sur place";]),))
 
 
 #dessin-site("arc-repartie-elev.svg", [#"La ligne de poussée";])
@@ -114,7 +116,7 @@ Ce sont les données affichées à l'ouverture de la page ; le calcul est celui 
 Ce qui change dans les données :
 
 
-#donnees-site((([#"Charge concentrée";], [#"15 kN";]), ([#"De la naissance de gauche à cette charge";], [#"0,8 m";]),))
+#donnees-site((([#"Charge concentrée";], [#"15 kN";], [#"Exemple : à remplacer par la charge réelle";]), ([#"De la naissance de gauche à cette charge";], [#"0,8 m";], [#"Exemple : près du quart de l’ouverture, mauvaise place pour un arc";]),))
 
 
 #dessin-site("arc-ponctuelle-elev.svg", [#"La ligne de poussée";])

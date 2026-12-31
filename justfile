@@ -46,7 +46,7 @@ controle: controle-web correspondance
 
 # Le site complet et sa version hors ligne, livrables/calcdiag.html, après contrôle
 [group("1. Chaque jour")]
-web: controle-web guides-site
+web: controle-web guides-site captures
     if (-not (Test-Path web/node_modules)) { npm --prefix web ci }
     npm --prefix web run build; if ($LASTEXITCODE) { exit 1 }
     $env:SEUL = '1'; npm --prefix web run build; if ($LASTEXITCODE) { exit 1 }
@@ -124,6 +124,11 @@ web-essai:
 [group("3. Site")]
 classeurs-site:
     & '{{python}}' travail/outils/classeurs_site.py
+
+# Images de la page Livrables, pour les PDF et les classeurs changés depuis (25 s si tous le sont)
+[group("3. Site")]
+captures:
+    & '{{python}}' travail/outils/captures_livrables.py
 
 # Copie les guides et la note dans le site ; ses renvois ouvrent les guides à la bonne page
 [group("3. Site")]

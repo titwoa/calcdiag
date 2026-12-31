@@ -112,7 +112,7 @@ alertes:
 calcul_note: "Charges pondérées par 1,35 et 1,5 (Eurocode 0). γM0 = γM1 = 1,0. Entre parenthèses, l'article de l'EN 1993-1-1."
 calcul:
   t1: "1. Charges et efforts"
-  poids: "Poids du profilé"
+  poids: "Poids du profilé par mètre"
   moment: "Moment demandé"
   tranchant: "Tranchant demandé"
   t2: "2. Classe de la section (tableau 5.2)"
@@ -154,13 +154,17 @@ Chaque formule porte le nom affiché plus haut, dans les schémas, la note de ca
 
 ### 1. Les efforts
 
-[formule] Poids du profilé | 77 × A, soit 7 850 kg/m³
+[formule] Charge permanente, hors poids du profilé | g = e h γ<sub>béton</sub>, e étant la largeur de plancher portée et h l'épaisseur de la dalle
+
+[formule] Charge répartie | q = e × charge d'exploitation du plancher, en kN/m²
+
+[formule] Poids du profilé par mètre | g<sub>profilé</sub> = γ A, avec γ = 77 kN/m³, le poids volumique de l'acier
 
 [formule] Moment demandé | M<sub>Ed</sub> = (1,35 g + 1,5 q) L² / 8
 
 [formule] Tranchant demandé | V<sub>Ed</sub> = (1,35 g + 1,5 q) L / 2
 
-[exemple] Le profilé pèse {exemple:ac_g} kN/m. M<sub>Ed</sub> = **{exemple:ac_M} kN·m** ; V<sub>Ed</sub> = **{exemple:ac_V} kN**.
+[exemple] Les charges sont celles d'une mezzanine, poutres tous les 3 m. Dalle nue de 16 cm : g = 3 × 0,16 × 25 = **12 kN/m**. Cartons stockés, pesés à 2,5 kN/m² : q = 3 × 2,5 = **7,5 kN/m**. Chape et revêtement ne sont pas comptés ici : ajoutez les vôtres à g. Le profilé pèse {exemple:ac_g} kN/m. M<sub>Ed</sub> = **{exemple:ac_M} kN·m** ; V<sub>Ed</sub> = **{exemple:ac_V} kN**.
 
 ### 2. La section peut-elle se plastifier ?
 
@@ -222,7 +226,7 @@ Sous un pied et sur les appuis, la charge passe dans l'âme sur une courte longu
 
 On garde le taux le plus élevé.
 
-[exemple] Taux de **{exemple:ac_t}** ; le profilé accepterait **{exemple:ac_adm} kN/m** au lieu de 7,5.
+[exemple] HE 300 B de 7,20 m : **taux de travail de {exemple:ac_tp} %** ({exemple:ac_t}), par le déversement ; le profilé accepterait **{exemple:ac_adm} kN/m** au lieu de 7,5.
 
 [voir] Au centre : « Profilés qui conviennent ».
 

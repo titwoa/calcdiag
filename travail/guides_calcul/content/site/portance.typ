@@ -22,47 +22,32 @@
 
 #"La charge se répartit sur toute la surface. On la calcule deux fois : telle qu’elle est (ELS), puis majorée (ELU).";
 
-#formule-site[#"Pression réelle";][#"p = (N";#sub[#"G";];#" + N";#sub[#"Q";];#") / (B L)";]
-
-#formule-site[#"Pression majorée";][#"p";#sub[#"u";];#" = (1,35 N";#sub[#"G";];#" + 1,5 N";#sub[#"Q";];#") / (B L)";]
-
-#astuce-exemple[#"p = (87 + 27) / (1,20 × 1,20) = ";#strong[#"79,2 kPa";];#" ; p";#sub[#"u";];#" = 109,7 kPa.";]
+#calculs-site((([#"Pression réelle";], [#"p = (N";#sub[#"G";];#" + N";#sub[#"Q";];#") / (B L)";], [#"N";#sub[#"G";];#" = 87 kN";#linebreak();#"N";#sub[#"Q";];#" = 27 kN";#linebreak();#"B = 1,2 m ; L = 1,2 m";], [#"(87,0 + 27,0) / (1,20 × 1,20)";], [#strong[#"= 79,2 kPa";];]),
+  ([#"Pression majorée";], [#"p";#sub[#"u";];#" = (1,35 N";#sub[#"G";];#" + 1,5 N";#sub[#"Q";];#") / (B L)";], [#"mêmes charges, même semelle";#linebreak();#"ELU : 1,35 et 1,5 (EN 1990)";], [#"(1,35 × 87,0 + 1,5 × 27,0) / (1,20 × 1,20)";], [#strong[#"= 109,7 kPa";];]),))
 
 === #"2. Ce que le sol accepte";
 
 #"Le pressiomètre gonfle une sonde dans un forage et donne la pression limite pl*. On en déduit la pression qui ferait rompre le sol sous la semelle, puis on applique une sécurité.";
 
-#formule-site[#"Facteur de portance (tableau 11)";][#"k";#sub[#"p";];#", selon la nature du sol, la forme de la semelle et sa profondeur";]
+#calculs-site((([#"Facteur de portance (tableau 11)";], [#"k";#sub[#"p";];#", selon la nature du sol, la forme de la semelle et sa profondeur";], [#"argile ou limon, semelle carrée";#linebreak();#"terre voisine non comptée : D";#sub[#"e";];#" = 0";], [#"D";#sub[#"e";];#" / B = 0,00";], [#strong[#"= 0,80";];]),
+  ([#"Pression de rupture";], [#"q";#sub[#"net";];#" = k";#sub[#"p";];#" × pl*";], [#"k";#sub[#"p";];#" = 0,80";#linebreak();#"pl* = 0,3 MPa";], [#"0,80 × 300";], [#strong[#"= 240 kPa";];]),
+  ([#"Poids des terres à côté de la semelle";], [#"q";#sub[#"0";];#" = 18 × profondeur";], [#"terres : 18 kN/m³";#linebreak();#"profondeur D = 0,54 m";], [#"18 × 0,54";], [#strong[#"= 9,7 kPa";];]),
+  ([#"Pression admissible, avec le poids des terres";], [#"q";#sub[#"net";];#" / (1,2 × 2,3) + q";#sub[#"0";];], [#"q";#sub[#"net";];#" = 240 kPa";#linebreak();#"q";#sub[#"0";];#" = 9,7 kPa";#linebreak();#"1,2 × 2,3 = 2,76 (NF P94-261)";], [#"240 / 2,76 + 9,7";], [#strong[#"= 96,7 kPa";];]),))
 
-#formule-site[#"Pression de rupture";][#"q";#sub[#"net";];#" = k";#sub[#"p";];#" × pl*";]
-
-#formule-site[#"Poids des terres à côté de la semelle";][#"q";#sub[#"0";];#" = 18 × profondeur";]
-
-#formule-site[#"Pression admissible, avec le poids des terres";][#"q";#sub[#"net";];#" / (1,2 × 2,3) + q";#sub[#"0";];]
-
-#astuce-exemple[#"q";#sub[#"net";];#" = 0,80 × 300 = 240 kPa ; pression admissible : 240 / 2,76 + 9,7 = ";#strong[#"96,7 kPa";];#".";]
-
-#formule-site[#"Sol, charges réelles (ELS)";][#"(p − q";#sub[#"0";];#") / (q";#sub[#"net";];#" / 2,76)";]
-
-#formule-site[#"Sol, charges majorées (ELU)";][#"(p";#sub[#"u";];#" − q";#sub[#"0";];#") / (q";#sub[#"net";];#" / 1,68)";]
-
-#astuce-exemple[#"Taux de ";#strong[#"0,80";];#" sous charges réelles et de ";#strong[#"0,70";];#" sous charges majorées.";]
+#calculs-site((([#"Sol, charges réelles (ELS)";], [#"(p − q";#sub[#"0";];#") / (q";#sub[#"net";];#" / 2,76)";], [#"p = 79,2 kPa";#linebreak();#"q";#sub[#"0";];#" = 9,7 kPa";#linebreak();#"q";#sub[#"net";];#" = 240 kPa";], [#"(79,2 − 9,7) / (1,00 × 87,0)";], [#strong[#"= 0,80";];]),
+  ([#"Sol, charges majorées (ELU)";], [#"(p";#sub[#"u";];#" − q";#sub[#"0";];#") / (q";#sub[#"net";];#" / 1,68)";], [#"p";#sub[#"u";];#" = 109,7 kPa";#linebreak();#"1,2 × 1,4 = 1,68 (NF P94-261)";], [#"(109,7 − 9,7) / (1,00 × 142,9)";], [#strong[#"= 0,70";];]),))
 
 === #"3. De combien s’enfonce-t-il ?";
 
 #"Un sol peut tenir sans rompre et s’enfoncer trop. Seule compte ici la charge qui reste longtemps. La formule de Ménard emploie le module E";#sub[#"M";];#", mesuré par le même essai, et un coefficient α : 2/3 dans une argile ordinaire, 1/2 dans un limon, 1/3 dans un sable, 1/4 dans une grave.";
 
-#formule-site[#"Enfoncement (Ménard, annexe H)";][#"s = α λ";#sub[#"c";];#" B q / (9 E";#sub[#"M";];#") + 2 B";#sub[#"0";];#" q (λ";#sub[#"d";];#" B / B";#sub[#"0";];#")";#super[#"α";];#" / (9 E";#sub[#"M";];#"), avec q = (N";#sub[#"G";];#" + ψ";#sub[#"2";];#" N";#sub[#"Q";];#") / (B L) − q";#sub[#"0";];#" et B";#sub[#"0";];#" = 0,60 m";]
-
-#astuce-exemple[#"Enfoncement calculé : ";#strong[#"6 mm";];#", à long terme.";]
+#calculs-site((([#"Enfoncement (Ménard, annexe H)";], [#"s = α λ";#sub[#"c";];#" B q / (9 E";#sub[#"M";];#") + 2 B";#sub[#"0";];#" q (λ";#sub[#"d";];#" B / B";#sub[#"0";];#")";#super[#"α";];#" / (9 E";#sub[#"M";];#"), avec q = (N";#sub[#"G";];#" + ψ";#sub[#"2";];#" N";#sub[#"Q";];#") / (B L) − q";#sub[#"0";];#" et B";#sub[#"0";];#" = 0,60 m";], [#"E";#sub[#"M";];#" = 3 MPa";#linebreak();#"α = 0,5";#linebreak();#"ψ";#sub[#"2";];#" = 0,8";#linebreak();#"B = L = 1,2 m";], [#"q = 75,4 − 9,7 kPa ; E";#sub[#"M";];#" = 3,0 MPa ; α = 0,50";], [#strong[#"= 6,0 mm";];]),))
 
 #"La page signale plus de 10 mm. C’est un repère : ce qui casse un bâtiment, c’est surtout la différence entre deux appuis voisins.";
 
 === #"4. Quelle largeur faudrait-il ?";
 
-#formule-site[#"Largeur minimale";][#"la plus petite largeur B, à mêmes proportions, dont les deux taux restent sous 1";]
-
-#astuce-exemple[#"1,09 m suffiraient, pour 1,20 m relevés.";]
+#calculs-site((([#"Largeur minimale";], [#"la plus petite largeur B, à mêmes proportions, dont les deux taux restent sous 1";], [#"largeur relevée = 1,2 m";#linebreak();#"mêmes charges, même sol";], [#"cherchée par le programme";], [#strong[#"= 1,09 m";];]),))
 
 == #"Cas particuliers";
 
@@ -97,8 +82,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Largeur B";], [#"1,2 m";]), ([#"Longueur L";], [#"1,2 m";]), ([#"Profondeur sous le sol fini";], [#"0,54 m";]), ([#"Pression limite pl*";], [#"0,3 MPa";]), ([#"Module EM";], [#"3 MPa";]), ([#"Coefficient α";], [#"0,5";]), ([#"Effort permanent, semelle et terres comprises";], [#"87 kN";]), ([#"Effort d’exploitation";], [#"27 kN";]), ([#"Part de longue durée ψ₂, pour l’enfoncement";], [#"0,8";]), ([#"Forme";], [#"Semelle isolée, carrée ou rectangulaire";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";]), ([#"Nature du sol";], [#"Argile ou limon";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";]),))
+
+#donnees-site((([#"Largeur B";], [#"1,2 m";], [#"Combe : semelles des poteaux de la mezzanine, mesurées en fouille";]), ([#"Longueur L";], [#"1,2 m";], [#"Combe : même fouille, semelle carrée";]), ([#"Profondeur sous le sol fini";], [#"0,54 m";], [#"Combe : 35 cm de semelle et 19 cm de terre et dallage au-dessus";]), ([#"Pression limite pl*";], [#"0,3 MPa";], [#"Combe : pénétromètre, q";#sub[#"d";];#" = 2,2 MPa, divisé par β = 7,5, calé sur un pressiomètre";]), ([#"Module EM";], [#"3 MPa";], [#"Combe : dix fois pl*, rapport mesuré au pressiomètre (4 MPa pour 0,4)";]), ([#"Coefficient α";], [#"0,5";], [#"Limon : α = 1/2 (Ménard)";]), ([#"Effort permanent, semelle et terres comprises";], [#"87 kN";], [#"Page Semelle : 70 kN en pied de poteau, plus 17 kN de semelle et de terre";]), ([#"Effort d’exploitation";], [#"27 kN";], [#"Combe : 2,5 kN/m² × 3 m × 3,6 m";]), ([#"Part de longue durée ψ₂, pour l’enfoncement";], [#"0,8";], [#"EN 1990, tableau A1.1 : stockage";]), ([#"Forme";], [#"Semelle isolée, carrée ou rectangulaire";], [#"Combe : semelles isolées";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";], [#"Combe : un pressiomètre dehors, pour caler le pénétromètre";]), ([#"Nature du sol";], [#"Argile ou limon";], [#"Combe : limon sous le dallage";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";], [#"Choix prudent : une tranchée peut enlever la terre";]),))
 
 
 #dessin-site("portance-coupe.svg", [#"Coupe";])

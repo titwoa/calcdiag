@@ -103,8 +103,8 @@ La limite se choisit avec le maître d'ouvrage. L'Eurocode propose $L slash 150$
   ([Section], [#n(b.b * 100, d: 0) × #n(b.h * 100, d: 0) cm], [relevée]),
   ([Portée $L$, entraxe $e$], [#u(b.L, "m") ; #u(b.e, "m")], [relevés]),
   ([Appui dans le mur $l_a$], [#u(b.la * 100, "cm", d: 0)], [relevé]),
-  ([Bois], [#b.classe, local chauffé], [supposé]),
-  ([Permanent $g$, usage $q$], [#u(b.g, "kN/m²", d: 1) ; #u(b.q, "kN/m²", d: 1)], [plancher et cloisons ; logement]),
+  ([Bois], [#b.classe, local chauffé], [supposé ; à confirmer par un classement]),
+  ([Permanent $g$, usage $q$], [#u(b.g, "kN/m²", d: 1) ; #u(b.q, "kN/m²", d: 1)], [$g$ : plancher et cloisons, choisi pour l'exemple ; $q$ : logement, EN 1991-1-1, tableau 6.2]),
 )
 
 #calcul-developpe($M_"Ed"$, $p_"Ed" L^2 / 8$, $(#n(x.pEd) times #n(b.L)^2) / 8$, $#u(x.MEd, "kN·m", d: 1)$)

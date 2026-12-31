@@ -53,7 +53,7 @@ export default ({ $, t, C, recalculer }) => {
   function deroule(I, r) {
     const { h3, li, html } = tableau(t), f1 = v => fr(v, 1), f2 = v => fr(v), f0 = v => fr(v, 0), c = k => t("calcul." + k), tx = id => pct(r.V.find(v => v.id === id).taux), P = r.pieds.length, cl = r.C.classe, S = r.S;
     h3(c("t1"));
-    li("poids", "77 A", `77,0 × ${fr(S.A * 1e4, 1)} cm²`, `${f2(S.g)} kN/m`);
+    li("poids", "γ A", `77,0 kN/m³ × ${fr(S.A * 1e4, 1)} cm²`, `${f2(S.g)} kN/m`);
     li("moment", P ? "M<sub>Ed</sub>, avec 1,35 g + 1,5 q et 1,5 Q" : "M<sub>Ed</sub> = (1,35 g + 1,5 q) L² / 8", P ? `${f1(r.elu.u)} kN/m sur ${f2(I.L)} m, et ${r.pieds.map(x => `${f1(r.F)} kN à ${f2(x)} m`).join(", ")}` : `${f1(r.elu.u)} × ${f2(I.L)}² / 8`, `${f1(r.MEd)} kN·m`);
     li("tranchant", "V<sub>Ed</sub>, à l'appui le plus chargé", "", `${f1(r.VEd)} kN`);
     h3(c("t2"));

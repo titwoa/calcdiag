@@ -20,31 +20,22 @@
 
 #"Chaque poteau porte la moitié de la travée, de chaque côté : un rectangle entier au milieu du bâtiment, la moitié en rive, le quart dans un angle.";
 
-#formule-site[#"Surface de plancher portée";][#"S = part × e × L";#sub[#"p";];#", e étant l’écart entre poutres et L";#sub[#"p";];#" leur portée";]
-
-#astuce-exemple[#"S = 1 × 3 × 7,2 = ";#strong[#"21,60 m²";];#".";]
+#calculs-site((([#"Surface de plancher portée";], [#"S = part × e × L";#sub[#"p";];#", e étant l’écart entre poutres et L";#sub[#"p";];#" leur portée";], [#"poteau intérieur : part = 1";#linebreak();#"e = 3,00 m";#linebreak();#"L";#sub[#"p";];#" = 7,20 m";], [#"1,00 × 3,00 × 1,00 × 7,20";], [#strong[#"= 21,60 m²";];]),))
 
 === #"2. Les charges permanentes";
 
 #"Ce sont les charges qui pèsent toujours. On les additionne sur les n planchers portés, sans les majorer.";
 
-#formule-site[#"Planchers";][#"n × g × S";]
-
-#formule-site[#"Poutres, sous la dalle";][#"n × 25 b (h";#sub[#"p";];#" − h) × L";#sub[#"p";];]
-
-#formule-site[#"Total permanent, autres charges comprises";][#"N";#sub[#"G";];#" = planchers + poutres + toiture + poteaux au-dessus + autres charges";]
-
-#astuce-exemple[#"Planchers 108,0 kN, poutres 17,6 kN : N";#sub[#"G";];#" = ";#strong[#"125,6 kN";];#".";]
+#calculs-site((([#"Planchers";], [#"n × g × S";], [#"n = 1 plancher";#linebreak();#"g = 5,00 kN/m² : dalle de 16 cm, 4,00, et revêtement, 1,00";#linebreak();#"S = 21,60 m²";], [#"1 × 5,00 × 21,60 × 1,00";], [#strong[#"= 108,0 kN";];]),
+  ([#"Poutres, sous la dalle";], [#"n × 25 b (h";#sub[#"p";];#" − h) × L";#sub[#"p";];], [#"poutre 25 × 55 cm, dalle de 16 cm : 25 × 0,25 × 0,39 = 2,44 kN/m";#linebreak();#"L";#sub[#"p";];#" = 7,20 m";], [#"1 × 2,44 × 7,20 × 1,00 × 1,00";], [#strong[#"= 17,6 kN";];]),
+  ([#"Total permanent, autres charges comprises";], [#"N";#sub[#"G";];#" = planchers + poutres + toiture + poteaux au-dessus + autres charges";], [#"planchers : 108,0 kN";#linebreak();#"poutres : 17,6 kN";#linebreak();#"ni toiture, ni autre charge";], [#"108,0 kN + 17,6 kN";], [#strong[#"= 125,6 kN";];]),))
 
 === #"3. Les charges d’exploitation";
 
 #"Ce sont celles qui viennent et repartent : personnes, stockage, neige.";
 
-#formule-site[#"Charge répartie";][#"n × q × S";]
-
-#formule-site[#"Total d’exploitation";][#"N";#sub[#"Q";];#" = charge répartie + neige ou entretien + machine";]
-
-#astuce-exemple[#"N";#sub[#"Q";];#" = 1 × 2,5 × 21,60 = ";#strong[#"54,0 kN";];#".";]
+#calculs-site((([#"Charge répartie";], [#"n × q × S";], [#"n = 1 plancher";#linebreak();#"q = 2,50 kN/m² : cartons pesés à la Combe";#linebreak();#"S = 21,60 m²";], [#"1 × 2,50 × 21,60 × 1,00";], [#strong[#"= 54,0 kN";];]),
+  ([#"Total d’exploitation";], [#"N";#sub[#"Q";];#" = charge répartie + neige ou entretien + machine";], [#"charge répartie : 54,0 kN";#linebreak();#"ni neige, ni machine";], [#"charge répartie seule";], [#strong[#"= 54,0 kN";];]),))
 
 === #"4. Du poteau à la semelle";
 
@@ -102,8 +93,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Planchers portés, tous semblables";], [#"1";]), ([#"Majoration de continuité";], [#"1";]), ([#"Toiture : poids";], [#"0 kN/m²";]), ([#"Toiture : neige ou entretien";], [#"0 kN/m²";]), ([#"Autre charge permanente sur le poteau";], [#"0 kN";]), ([#"ψ₀ des planchers";], [#"0,7";]), ([#"ψ₀ de la toiture";], [#"0,5";]), ([#"Planchers et toiture chargés en même temps";], [#"Tout en entier (prudent)";]), ([#"Par où descend la charge ?";], [#"Dalle, poutre, poteau, semelle isolée";]), ([#"Place du poteau";], [#"À l’intérieur";]), ([#"Moment transmis par la poutre au poteau";], [#"Seulement en rive de poutre ou dans un angle";]),))
+
+#donnees-site((([#"Planchers portés, tous semblables";], [#"1";], [#"Combe : la mezzanine est le seul plancher porté";]), ([#"Majoration de continuité";], [#"1";], [#"Exemple : poutres supposées coupées sur le poteau";]), ([#"Toiture : poids";], [#"0 kN/m²";], [#"Combe : les poteaux de la mezzanine ne portent pas la toiture";]), ([#"Toiture : neige ou entretien";], [#"0 kN/m²";], [#"Combe : les poteaux de la mezzanine ne portent pas la toiture";]), ([#"Autre charge permanente sur le poteau";], [#"0 kN";], [#"Exemple : pas d’autre charge";]), ([#"ψ₀ des planchers";], [#"0,7";], [#"EN 1990, tableau A1.1 : habitation, bureaux, commerces";]), ([#"ψ₀ de la toiture";], [#"0,5";], [#"EN 1990, tableau A1.1 : neige, sous 1 000 m d’altitude";]), ([#"Planchers et toiture chargés en même temps";], [#"Tout en entier (prudent)";], [#"Choix prudent";]), ([#"Par où descend la charge ?";], [#"Dalle, poutre, poteau, semelle isolée";], [#"Combe : dalle, poutres, poteaux et semelles isolées";]), ([#"Place du poteau";], [#"À l’intérieur";], [#"Exemple : poteau au milieu du bâtiment";]), ([#"Moment transmis par la poutre au poteau";], [#"Seulement en rive de poutre ou dans un angle";], [#"Choix courant : les moments s’équilibrent presque sur un poteau intérieur";]),))
 
 
 #dessin-site("descente-chaine.svg", [#"Du plancher au sol";])

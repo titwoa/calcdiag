@@ -55,7 +55,7 @@ export default ({ $, t, C, recalculer }) => {
     h3(c("t1"));
     li("raideur", "k = 3 E<sub>cm</sub> I L / (y² (L − y)²)", `3 × ${f0(EIp)} kN·m² × ${f2(I.L)} / (${f2(y)}² × ${f2(b)}²)`, `${f0(k1)} kN/m`);
     li("rigidite", "E I<sub>y</sub>", `${f0(MODULE)} MPa × ${f0(S.Iy * 1e8)} cm⁴`, `${f0(MODULE * 1000 * S.Iy)} kN·m²`);
-    li("poids", "77 A", `77,0 × ${f1(S.A * 1e4)} cm²`, `${f2(S.g)} kN/m`);
+    li("poids", "γ A", `77,0 kN/m³ × ${f1(S.A * 1e4)} cm²`, `${f2(S.g)} kN/m`);
     h3(c("t2"));
     li("equilibre", "Σ R = pieds + poids de la longrine", `${r.pieds.map(p => f1(p[0])).join(" + ")} + ${f2(S.g)} × ${f2(I.Lr)}`, `${f1(r.G.R[0].reduce((a, b) => a + b, 0))} kN`);
     li("reaction", "R<sub>max</sub>, poutre sur appuis élastiques, sans soulèvement", c(r.dec ? "entre" : "dessus"), `${r.R.map(f1).join(" ; ")} kN`);

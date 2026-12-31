@@ -617,12 +617,12 @@
 "s-descente": {
 "guide": "sol",
 "numero": "6",
-"page": 58
+"page": 59
 },
 "s-soutenement": {
 "guide": "sol",
 "numero": "7",
-"page": 64
+"page": 65
 },
 "eq-alpha": {
 "guide": "sol",
@@ -952,7 +952,7 @@
 "s-feu": {
 "guide": "beton",
 "numero": "6",
-"page": 66
+"page": 67
 },
 "eq-mrd": {
 "guide": "beton",
@@ -1102,12 +1102,12 @@
 "s-linteau": {
 "guide": "maconnerie",
 "numero": "2",
-"page": 12
+"page": 13
 },
 "s-arc": {
 "guide": "maconnerie",
 "numero": "3",
-"page": 23
+"page": 24
 },
 "p-bois": {
 "guide": "bois",
@@ -1207,16 +1207,16 @@
 "s-continue": {
 "guide": "metal",
 "numero": "2",
-"page": 15
+"page": 16
 },
 "s-assemblage": {
 "guide": "metal",
 "numero": "3",
-"page": 22
+"page": 23
 },
 "s-longrine": {
 "guide": "metal",
 "numero": "4",
-"page": 31
+"page": 32
 }
 }

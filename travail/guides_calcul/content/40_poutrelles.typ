@@ -269,11 +269,11 @@ Effort tranchant : $V_"Ed"$ = #u(H3.sur_murs.VEd, "kN", d: 1) pour $V_"pl,Rd" = 
 
 #donnees(
   [Mur porteur], [blocs de béton creux, #u(Mh.t * 100, "cm", d: 0), hauteur #u(Mh.h, "m", d: 2) sous plancher], [épaisseur : maquette ; blocs : sondage (fictif)],
-  [Blocs, mortier], [$f_b$ = #u(Mh.fb, "MPa", d: 0), $f_m$ = #u(Mh.fm, "MPa", d: 0)], [fictif],
+  [Blocs, mortier], [$f_b$ = #u(Mh.fb, "MPa", d: 0), $f_m$ = #u(Mh.fm, "MPa", d: 0)], [choisis pour l'exemple : blocs creux et mortier courants ; à confirmer sur des prélèvements],
   [$K$, $gamma_M$], [#n(Mh.K), #n(Mh.gM, d: 1)], [EN 1996-1-1, tableau 3.3 (béton, groupe 3) ; valeur recommandée, classe 4],
-  [Poids du mur, mur au-dessus], [#u(Mh.poids, "kN/m²", d: 1), #u(Mh.h_haut, "m", d: 2)], [fictif],
-  [Toiture, neige], [#u(Mh.toit, "kN/m²", d: 1), #u(Mh.neige, "kN/m²", d: 1)], [fictif],
-  [Fondation], [semelle filante de #u(Mh.semelle, "m", d: 2), sur le même limon que le hall], [fictif],
+  [Poids du mur, mur au-dessus], [#u(Mh.poids, "kN/m²", d: 1), #u(Mh.h_haut, "m", d: 2)], [poids : ordre de grandeur, blocs creux enduits ; hauteur : maquette],
+  [Toiture, neige], [#u(Mh.toit, "kN/m²", d: 1), #u(Mh.neige, "kN/m²", d: 1)], [choisis pour l'exemple ; à calculer d'après la couverture vue sur place et la neige du lieu],
+  [Fondation], [semelle filante de #u(Mh.semelle, "m", d: 2), sur le même limon que le hall], [largeur choisie pour l'exemple, à mesurer en fouille ; sol : pénétromètre du hall],
 )
 
 #croquis("c_descente", [Descente de la charge de la presse par le mur : cale et sommier, diffusion à 60° dans la maçonnerie, semelle filante.], largeur: 72%)

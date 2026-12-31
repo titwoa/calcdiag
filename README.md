@@ -82,7 +82,7 @@ just publier       # les six guides, comme ils sont publiés
 just pdf           # tous les PDF : guides, note, mode d'emploi, dossiers
 ```
 
-Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guides_calcul/textes/` (Markdown), la mise en page et les tableaux dans `travail/guides_calcul/content/` (Typst), les nombres dans `travail/guides_calcul/donnees/`, écrits par les programmes. Les chapitres de `content/site/` sont écrits par `travail/outils/chapitres_site.mjs`, d'après les pages du site. Les croquis et les courbes sont versionnés ; `just croquis` les redessine.
+Les PDF sont écrits dans `livrables/`. Les textes sont dans `travail/guides_calcul/textes/` (Markdown), la mise en page et les tableaux dans `travail/guides_calcul/content/` (Typst), les nombres dans `travail/guides_calcul/donnees/`, écrits par les programmes. Les chapitres de `content/site/` sont écrits par `travail/outils/chapitres_site.mjs`, d'après les pages du site. Les croquis et les courbes sont versionnés ; `just croquis` les redessine. Dans un chapitre tiré du site, les formules du calcul pas à pas se présentent en tableau (formule, données, application numérique) : les données de chacune sont dans `travail/outils/donnees_formules.mjs`. Chaque donnée d'entrée des exemples porte son origine, écrite dans `travail/guides_calcul/donnees/origines.yml` : `just publier` s'arrête si une origine manque ou si la valeur a changé.
 
 ### Garder le site et les guides d'accord
 

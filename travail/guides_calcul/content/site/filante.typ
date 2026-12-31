@@ -22,27 +22,20 @@
 
 #"Pour le sol, on prend les charges réelles, par mètre de mur, avec le poids de la semelle et de la terre posée dessus.";
 
-#formule-site[#"Poids de la semelle";][#"25 × B × h";]
-
-#formule-site[#"Poids des terres";][#"18 × (B − t) × h";#sub[#"t";];#", t étant l’épaisseur du mur";]
-
-#formule-site[#"Pression moyenne";][#"p = (N";#sub[#"G";];#" + N";#sub[#"Q";];#" + poids) / B";]
-
-#astuce-exemple[#"p = (40 + 5,8) / 0,60 = ";#strong[#"76,4 kPa";];#".";]
+#calculs-site((([#"Poids de la semelle";], [#"25 × B × h";], [#"béton armé : 25 kN/m³";#linebreak();#"B = 0,6 m ; h = 25 cm";], [#"25 × 0,60 × 0,25";], [#strong[#"= 3,8 kN/m";];]),
+  ([#"Poids des terres";], [#"18 × (B − t) × h";#sub[#"t";];#", t étant l’épaisseur du mur";], [#"terres : 18 kN/m³";#linebreak();#"B = 0,6 m ; t = 20 cm";#linebreak();#"h";#sub[#"t";];#" = 29 cm";], [#"18 × 0,40 × 0,29";], [#strong[#"= 2,1 kN/m";];]),
+  ([#"Pression moyenne";], [#"p = (N";#sub[#"G";];#" + N";#sub[#"Q";];#" + poids) / B";], [#"N";#sub[#"G";];#" = 30 kN/m";#linebreak();#"N";#sub[#"Q";];#" = 10 kN/m";#linebreak();#"poids : 3,8 kN/m et 2,1 kN/m";], [#"(40,0 + 5,8) / 0,60";], [#strong[#"= 76,4 kPa";];]),))
 
 === #"2. Le sol tient-il ?";
 
 #"La portance se déduit d’un essai fait sur place, jamais d’un tableau par nature de sol. Ici, un pressiomètre a donné la pression limite pl*, dans un limon. On la multiplie par le facteur de portance k";#sub[#"p";];#", puis on divise par une sécurité, et on ajoute le poids de la terre que le sol portait déjà.";
 
-#formule-site[#"Rupture sous la semelle";][#"k";#sub[#"p";];#" × pl*";]
-
-#formule-site[#"Après sécurité (÷ 2,76)";][#"k";#sub[#"p";];#" × pl* / 2,76, soit 1,2 × 2,3";]
-
-#formule-site[#"Pression admissible, avec le poids des terres";][#"k";#sub[#"p";];#" × pl* / 2,76 + 18 × profondeur";]
+#calculs-site((([#"Rupture sous la semelle";], [#"k";#sub[#"p";];#" × pl*";], [#"k";#sub[#"p";];#" = 0,80, sans encastrement";#linebreak();#"pl* = 0,3 MPa";], [#"0,80 × 300";], [#strong[#"= 240 kPa";];]),
+  ([#"Après sécurité (÷ 2,76)";], [#"k";#sub[#"p";];#" × pl* / 2,76, soit 1,2 × 2,3";], [#"rupture : 240 kPa";#linebreak();#"1,2 × 2,3 = 2,76 (NF P94-261)";], [#"240 / 2,76";], [#strong[#"= 87,0 kPa";];]),
+  ([#"Pression admissible, avec le poids des terres";], [#"k";#sub[#"p";];#" × pl* / 2,76 + 18 × profondeur";], [#"pression après sécurité";#linebreak();#"terres : 18 × 0,54";], [#"240 / 2,76 + 9,7";], [#strong[#"= 96,7 kPa";];]),
+  ([#"Sol, charges réelles (ELS)";], [#"(p − q";#sub[#"0";];#") / (i";#sub[#"e";];#" q";#sub[#"net";];#" / (1,2 × 2,3))";], [#"p = 76,4 kPa";#linebreak();#"terres : 9,7 kPa";], [#"(76,4 − 9,7) / (1,00 × 87,0)";], [#strong[#"= 0,77";];]),))
 
 #"k";#sub[#"p";];#" vaut 0,8 pour une argile ou un limon et 1 pour un sable, en surface. Il augmente si la semelle est enterrée dans un sol qui restera en place.";
-
-#astuce-exemple[#"Admissible : 0,80 × 300 / 2,76 + 9,7 = ";#strong[#"96,7 kPa";];#". Taux, hors poids des terres : ";#strong[#"0,77";];#".";]
 
 #"La page refait la vérification avec les charges majorées et une sécurité de 1,68.";
 
@@ -56,23 +49,17 @@
 
 #"Si la semelle est assez épaisse, la charge descend en biais du mur vers les bords. Les aciers retiennent les pieds de ces bielles. Pour le béton et l’acier, on majore les charges.";
 
-#formule-site[#"Charge majorée";][#"N";#sub[#"Ed";];#" = 1,35 N";#sub[#"G";];#" + 1,5 N";#sub[#"Q";];]
-
-#formule-site[#"Semelle assez épaisse";][#"d ≥ (B − t) / 4";]
-
-#formule-site[#"Traction en travers";][#"T = N";#sub[#"Ed";];#" (B − t) / (8 d)";]
-
-#formule-site[#"Aciers en travers";][#"T / (A";#sub[#"s";];#" f";#sub[#"yd";];#")";]
-
-#astuce-exemple[#"T = 55,5 × 0,40 / (8 × 0,20) = 13,9 kN/m, pour 109,3 kN/m admis. Taux : ";#strong[#"0,13";];#".";]
+#calculs-site((([#"Charge majorée";], [#"N";#sub[#"Ed";];#" = 1,35 N";#sub[#"G";];#" + 1,5 N";#sub[#"Q";];], [#"N";#sub[#"G";];#" = 30 kN/m";#linebreak();#"N";#sub[#"Q";];#" = 10 kN/m";#linebreak();#"ELU : 1,35 et 1,5 (EN 1990)";], [#"1,35 × 30,0 + 1,5 × 10,0 ; sous la semelle : 92,5 kPa";], [#strong[#"= 55,5 kN/m";];]),
+  ([#"Semelle assez épaisse";], [#"d ≥ (B − t) / 4";], [#"d = 20 cm";#linebreak();#"B = 0,6 m ; t = 20 cm";], [#"20,0 ≥ 10,0 cm";], [#strong[#"oui";];]),
+  ([#"Traction en travers";], [#"T = N";#sub[#"Ed";];#" (B − t) / (8 d)";], [#"N";#sub[#"Ed";];#" = 55,5 kN/m, soit p";#sub[#"d";];#" × B";#linebreak();#"B = 0,6 m ; t = 20 cm";#linebreak();#"d = 20 cm";], [#"92,5 × 0,60 × 0,40 / (8 × 0,20)";], [#strong[#"= 13,9 kN/m";];]),
+  ([#"Aciers en travers";], [#"T / (A";#sub[#"s";];#" f";#sub[#"yd";];#")";], [#"T = 13,9 kN/m";#linebreak();#"HA 8 mm tous les 20 cm";#linebreak();#"f";#sub[#"yd";];#" = 500 MPa / 1,15";], [#"2,51 cm²/m × 435 MPa = 109,3 kN/m";], [#strong[#"= 0,13";];]),))
 
 === #"5. Quelle semelle faudrait-il ?";
 
 #"La page cherche aussi l’inverse : la largeur que demanderait le sol sous la charge étudiée, puis les aciers.";
 
-#formule-site[#"Largeur nécessaire pour le sol";][#"la plus petite largeur B telle que la pression, poids compris, reste admissible ; arrondie aux 5 cm supérieurs";]
-
-#formule-site[#"Section d’acier nécessaire";][#"le plus grand de T / f";#sub[#"yd";];#" et de la section minimale, max(0,26 f";#sub[#"ctm";];#" / f";#sub[#"yk";];#" ; 0,0013) × d";]
+#calculs-site((([#"Largeur nécessaire pour le sol";], [#"la plus petite largeur B telle que la pression, poids compris, reste admissible ; arrondie aux 5 cm supérieurs";], [#"mêmes charges, même sol";#linebreak();#"largeur relevée = 0,6 m";], [#"0,46 m";], [#strong[#"= 0,50 m";];]),
+  ([#"Section d’acier nécessaire";], [#"le plus grand de T / f";#sub[#"yd";];#" et de la section minimale, max(0,26 f";#sub[#"ctm";];#" / f";#sub[#"yk";];#" ; 0,0013) × d";], [#"T = 13,9 kN/m";#linebreak();#"f";#sub[#"ck";];#" = 25 MPa";#linebreak();#"d = 20 cm";], [#"HA 8 tous les 17,5 cm : 2,87 cm²/m";], [#strong[#"= 2,67 cm²/m";];]),))
 
 #astuce-exemple[#"Largeur nécessaire : 0,46 m, arrondie à ";#strong[#"0,50 m";];#". Aciers en travers : 2,67 cm²/m au moins, pour 2,51 relevés.";]
 
@@ -149,8 +136,10 @@
 
 Ce sont les données affichées à l'ouverture de la page ; le calcul est celui du site, refait à chaque publication de ce guide.
 
+Chaque donnée porte son origine. « Combe » : relevé, fictif, de l'atelier de la Combe, le bâtiment d'exemple des guides. « Exemple » : valeur choisie pour montrer le calcul, à mesurer ou à calculer sur votre ouvrage. Les autres origines citent un document, un calcul ou un choix.
 
-#donnees-site((([#"Largeur B";], [#"0,6 m";]), ([#"Épaisseur";], [#"25 cm";]), ([#"Épaisseur du mur";], [#"20 cm";]), ([#"Terre au-dessus";], [#"29 cm";]), ([#"Longueur du mur";], [#"10 m";]), ([#"Décalage du mur, depuis le milieu";], [#"0 cm";]), ([#"Aciers en travers : Ø";], [#"8 mm";]), ([#"Aciers en travers : espacement";], [#"20 cm";]), ([#"Hauteur utile d";], [#"20 cm";]), ([#"Béton, fck";], [#"25 MPa";]), ([#"Acier, fyk";], [#"500 MPa";]), ([#"Pression limite pl*";], [#"0,3 MPa";]), ([#"Module EM";], [#"3 MPa";]), ([#"Coefficient α";], [#"0,5";]), ([#"Aciers rouillés : Ø restant";], [#"0 mm";]), ([#"Charge déjà portée sans désordre";], [#"0 kN/m";]), ([#"Charge permanente";], [#"30 kN/m";]), ([#"Charge d’exploitation";], [#"10 kN/m";]), ([#"Part de longue durée ψ₂, pour l’enfoncement";], [#"0,8";]), ([#"Charge concentrée permanente";], [#"0 kN";]), ([#"Charge concentrée d’exploitation";], [#"0 kN";]), ([#"Largeur d’appui, le long du mur";], [#"20 cm";]), ([#"Hauteur, de l’appui à la semelle";], [#"2,5 m";]), ([#"Distance au bout de mur le plus proche";], [#"5 m";]), ([#"Surface des barres";], [#"À reliefs (crantées, nervurées)";]), ([#"Aciers en travers";], [#"Relevés sur place";]), ([#"Le mur";], [#"Béton armé : diffusion à 30°";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";]), ([#"Nature du sol";], [#"Argile ou limon";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";]),))
+
+#donnees-site((([#"Largeur B";], [#"0,6 m";], [#"Exemple : à mesurer en fouille";]), ([#"Épaisseur";], [#"25 cm";], [#"Exemple : à mesurer en fouille";]), ([#"Épaisseur du mur";], [#"20 cm";], [#"Exemple : à mesurer dans une ouverture";]), ([#"Terre au-dessus";], [#"29 cm";], [#"Calcul : assise à 54 cm de profondeur, comme à la Combe, moins 25 cm";]), ([#"Longueur du mur";], [#"10 m";], [#"Exemple : à mesurer sur place";]), ([#"Décalage du mur, depuis le milieu";], [#"0 cm";], [#"Exemple : mur au milieu de sa semelle";]), ([#"Aciers en travers : Ø";], [#"8 mm";], [#"Exemple : à relever par un sondage";]), ([#"Aciers en travers : espacement";], [#"20 cm";], [#"Exemple : à relever par un sondage";]), ([#"Hauteur utile d";], [#"20 cm";], [#"Calcul : 25 cm, moins 4,6 cm d’enrobage et un demi-diamètre";]), ([#"Béton, fck";], [#"25 MPa";], [#"Exemple : C25/30, à confirmer par des carottes";]), ([#"Acier, fyk";], [#"500 MPa";], [#"Exemple : barres à reliefs récentes";]), ([#"Pression limite pl*";], [#"0,3 MPa";], [#"Combe : pénétromètre, q";#sub[#"d";];#" = 2,2 MPa, divisé par β = 7,5";]), ([#"Module EM";], [#"3 MPa";], [#"Combe : dix fois pl*, rapport mesuré au pressiomètre";]), ([#"Coefficient α";], [#"0,5";], [#"Limon : α = 1/2 (Ménard)";]), ([#"Aciers rouillés : Ø restant";], [#"0 mm";], [#"Exemple : acier supposé sain";]), ([#"Charge déjà portée sans désordre";], [#"0 kN/m";], [#"Exemple : passé de l’ouvrage supposé inconnu, ce qui est prudent";]), ([#"Charge permanente";], [#"30 kN/m";], [#"Exemple : mur 0,20 × 3 m × 25 = 15, et dalle nue de 15 cm sur 4 m = 15";]), ([#"Charge d’exploitation";], [#"10 kN/m";], [#"Exemple : 2,5 kN/m² sur 4 m de plancher";]), ([#"Part de longue durée ψ₂, pour l’enfoncement";], [#"0,8";], [#"EN 1990, tableau A1.1 : stockage, prudent pour un autre usage";]), ([#"Charge concentrée permanente";], [#"0 kN";], [#"Exemple : pas de poutre posée sur le mur";]), ([#"Charge concentrée d’exploitation";], [#"0 kN";], [#"Exemple : pas de poutre posée sur le mur";]), ([#"Largeur d’appui, le long du mur";], [#"20 cm";], [#"Sans effet ici : aucune charge concentrée";]), ([#"Hauteur, de l’appui à la semelle";], [#"2,5 m";], [#"Sans effet ici : aucune charge concentrée";]), ([#"Distance au bout de mur le plus proche";], [#"5 m";], [#"Sans effet ici : aucune charge concentrée";]), ([#"Surface des barres";], [#"À reliefs (crantées, nervurées)";], [#"Exemple : à voir dans le sondage";]), ([#"Aciers en travers";], [#"Relevés sur place";], [#"Exemple : aciers supposés vus dans la fouille";]), ([#"Le mur";], [#"Béton armé : diffusion à 30°";], [#"Exemple : à reconnaître au détecteur d’armatures";]), ([#"Ce que l’on sait du sol";], [#"Essai au pressiomètre";], [#"Combe : un pressiomètre dehors, pour caler le pénétromètre";]), ([#"Nature du sol";], [#"Argile ou limon";], [#"Combe : limon sous le dallage";]), ([#"Terre autour de la semelle";], [#"peut être enlevée, ou a été remuée";], [#"Choix prudent : une tranchée peut enlever la terre";]),))
 
 
 #dessin-site("filante-long.svg", [#"Élévation, semelle coupée dans son débord";])
