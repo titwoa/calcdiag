@@ -49,4 +49,4 @@ Elles ont été réduites. Les photos du site ont leur auteur et leur licence da
 
 ## Valeurs de catalogues
 
-Les cotes de profilés viennent du programme de vente ArcelorMittal V2026-3, et les résistances de la poutrelle d'exemple d'un document technique d'application. Seules les valeurs utiles aux calculs sont reprises, avec leur page. Les documents sont dans `DE/`, avec les normes et guides consultés : ils restent la propriété de leurs auteurs, et la licence du projet ne les couvre pas.
+Les cotes de profilés viennent du programme de vente ArcelorMittal V2026-3, et les résistances de la poutrelle d'exemple d'un document technique d'application. Seules les valeurs utiles aux calculs sont reprises, avec leur page. Les documents et les normes consultés sont dans un dépôt privé et ne sont pas diffusés : ils restent la propriété de leurs auteurs, et la licence du projet ne les couvre pas.

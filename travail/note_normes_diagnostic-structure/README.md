@@ -16,7 +16,7 @@ Rapport de synthèse : quels textes suivre pour évaluer une structure existante
 | `images/rhino/` | Plan, coupes, élévation, perspectives, et la maquette `batiment.3dm` | Écrit par `just dessins` |
 | `images/couverture.svg` | Lignes de niveau des moments dans une dalle | Écrit par `just couverture` |
 | `references.yml`, `francais.csl` | Sources citées et leur présentation | Bibliographie |
-| `DE/` | Présentation d'origine et liens vers le DTU 13.3 | Archive |
+| `../../DE/note_normes_diagnostic-structure/` | Présentation d'origine et liens vers le DTU 13.3 | Archive, dépôt privé |
 
 ## Recettes
 

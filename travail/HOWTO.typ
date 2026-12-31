@@ -37,12 +37,14 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `calcdiag`. `ju
 
 *Objectif* : retrouver le même dossier, puis pouvoir tout refaire.
 
-*Résultat attendu* : le dossier `calcdiag`, avec ses documents consultés (`DE/`).
+*Résultat attendu* : le dossier `calcdiag`, avec ses documents de référence (`DE/`), qui viennent du dépôt privé.
 
-+ `git clone https://github.com/titwoa/calcdiag.git`, puis `cd calcdiag`.
++ `gh auth login` : se connecter à GitHub avec le compte `titwoa`, ou un compte invité au dépôt privé.
++ `git clone --recurse-submodules https://github.com/titwoa/calcdiag.git`, puis `cd calcdiag`.
++ `just documents` : règle la mise à jour de `DE/`, ou le télécharge s'il est vide.
 + `just outils` : la liste des programmes, et à quoi sert chacun. Installer ceux qui manquent et dont vous avez besoin.
 + `just installer` : les bibliothèques.
-+ Au retour sur un ordinateur déjà prêt : `git pull`.
++ Au retour sur un ordinateur déjà prêt : `git pull`. `DE/` suit.
 
 *Contrôle* : `just outils` ne signale plus de manque utile, puis `just controle` se termine sans erreur.
 

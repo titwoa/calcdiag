@@ -49,7 +49,7 @@ lignes += [
     ("Police Satoshi", polices("Satoshi-Regular"), "", "mise en page des guides : fontshare.com/fonts/satoshi, à installer dans Windows"),
     ("Police Black Han Sans", polices("BlackHanSans"), "", "just logo : fonts.google.com"),
     ("Bibliothèques du site", (PROJET / "web/node_modules").exists(), "", "lancer « just installer »"),
-    ("Documents (DE/)", (PROJET / "DE/catalogues").exists(), "", "normes et catalogues, relus par certains contrôles"),
+    ("Documents (DE/)", (PROJET / "DE/catalogues").exists(), "", "dépôt privé, normes et catalogues relus par certains contrôles : just documents"),
 ]
 for nom, present, detail, sert in lignes:
     print(f"{'présent' if present else 'ABSENT ':<8} {nom:<24} {detail[:48] if present else 'sert à : ' + sert}")

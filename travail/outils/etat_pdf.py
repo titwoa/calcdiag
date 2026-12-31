@@ -39,6 +39,7 @@ PDF = {
     "note_methodes": ("Note, IRP et IQOA+", "livrables/note_methodes_irp-iqoa-plus.pdf", [METHODES + "note_*.typ", METHODES + "references.yml", METHODES + "donnees/*", METHODES + "images/*.svg", NOTE + "report-theme.typ"], "note-methodes"),
     "howto_methodes": ("Mode d'emploi, IRP et IQOA+", "livrables/HOWTO_note-methodes.pdf", [METHODES + "HOWTO.typ", *MODELES], "note-methodes"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
+    "architecture": ("Présentation des deux dépôts", "livrables/ARCHITECTURE.pdf", ["travail/ARCHITECTURE.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),
     "relecture": ("Dossiers de relecture", "livrables/relecture/relecture_*.pdf", ["travail/outils/relecture.py", "web/textes/*.md", "web/src/calcul/*.js"], "relecture"),
     "notes": ("Notes d'exemple du site", "livrables/exemples-notes/*.pdf", ["web/textes/*.md", "web/src/calcul/*.js", "web/src/note/**/*"], "web-notes"),

@@ -101,7 +101,7 @@ Quand il s'arrête sur une règle : relire l'autre côté, le corriger s'il le f
 
 Dix-neuf photos et captures d'écran des guides appartiennent à des fabricants et à des éditeurs, et ne sont pas couvertes par la licence du projet. Liste et sources : [LICENCES-TIERS.md](LICENCES-TIERS.md).
 
-Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consultés ; ils ne sont pas couverts non plus par la licence du projet. Ceux qui manquent encore sont dans [DE/DOCUMENTS_A_OBTENIR.md](DE/DOCUMENTS_A_OBTENIR.md).
+Le dossier `DE/` est vide pour le public : c'est un dépôt privé, avec les normes, catalogues et guides consultés, que leurs auteurs n'autorisent pas à rediffuser. Rien n'en dépend pour construire le site ni les guides. Les références de chaque document sont dans les guides, avec leur adresse quand ils sont en ligne. Présentation des deux dépôts : [livrables/ARCHITECTURE.pdf](livrables/ARCHITECTURE.pdf).
 
 ## Ce que contient le dépôt
 
@@ -114,7 +114,7 @@ Le dossier [DE/](DE/README.md) contient les normes, catalogues et guides consult
 | `web/public/` | Les classeurs Excel, les six guides et les cinq notes en PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
 | `travail/guides_calcul/` | Les sources des six guides : un par famille de calcul, et un pour les investigations. Nom d'un document : `guide_calcul_<famille>` ou `note_<sujet>_<précision>` |
-| `DE/` | Les normes, catalogues et guides consultés, et la liste de ceux qui manquent |
+| `DE/` | Les normes, catalogues et guides consultés : dépôt privé, vide pour le public |
 | `travail/note_normes_diagnostic-structure/` | La note « Normes applicables au diagnostic structurel », avec son propre `justfile` |
 | `travail/note_diagnostic_bati-ancien/` | La note « Diagnostic des bâtiments anciens » : bâti ancien et monuments historiques. Même thème et même couverture, autre couleur |
 | `travail/note_pronostic_ouvrages-existants/` | La note « Calculer un pronostic » : quatre ouvrages d'exemple, des capteurs, des tableaux de bord. Ses simulations sont en Python |

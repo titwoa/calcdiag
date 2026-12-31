@@ -118,10 +118,10 @@ relecture *pages:
 web-notes:
     if (-not (Test-Path web/dist)) { 'Notes d''exemple : sautées, lancer d''abord « just web ».'; exit 0 }; $d = Join-Path ([IO.Path]::GetTempPath()) 'essai-calcdiag'; node travail/outils/essai_site.mjs $d; if ($LASTEXITCODE) { exit 1 }; New-Item -ItemType Directory -Force livrables/exemples-notes | Out-Null; Copy-Item "$d/calcdiag_exemple-*.pdf" livrables/exemples-notes/; Copy-Item "$d/calcdiag_exemple-solive.pdf" web/public/exemples/; $n = [int](& '{{python}}' -c 'import pymupdf, sys; print(len(pymupdf.open(sys.argv[1])) - 1)' "$d/calcdiag_exemple-solive.pdf"); foreach ($x in @(1, 0), @(2, $n)) { magick -density 100 "$d/calcdiag_exemple-solive.pdf[$($x[1])]" -background white -alpha remove -resize 800x -quality 82 "web/src/images/note-$($x[0]).webp" }; & '{{python}}' travail/outils/etat_pdf.py --fait notes
 
-# Mode d'emploi du projet -> livrables/HOWTO.pdf
+# Mode d'emploi du projet -> livrables/HOWTO.pdf, et présentation des dépôts -> livrables/ARCHITECTURE.pdf
 [group("2. PDF")]
 howto:
-    typst compile --root {{racine}} --font-path {{polices}} travail/HOWTO.typ livrables/HOWTO.pdf; if ($LASTEXITCODE) { exit 1 }; & '{{python}}' travail/outils/etat_pdf.py --fait howto
+    typst compile --root {{racine}} --font-path {{polices}} travail/HOWTO.typ livrables/HOWTO.pdf; if ($LASTEXITCODE) { exit 1 }; typst compile --root {{racine}} --font-path {{polices}} travail/ARCHITECTURE.typ livrables/ARCHITECTURE.pdf; if ($LASTEXITCODE) { exit 1 }; & '{{python}}' travail/outils/etat_pdf.py --fait howto architecture
 
 # Guides sans compression ni protection, pour relire vite ; tous, ou un seul : just compiler metal
 [group("2. PDF")]
@@ -239,6 +239,12 @@ installer:
     if (-not (Test-Path .venv)) { py -3.13 -m venv .venv }
     $s = '.venv/.installe-calcdiag'; if ((Test-Path $s) -and (Get-Item $s).LastWriteTime -ge (Get-Item requirements.txt).LastWriteTime) { 'Bibliothèques Python : à jour.' } else { & '{{python}}' -m pip install --upgrade pip -q; & '{{python}}' -m pip install -q -r requirements.txt; if ($LASTEXITCODE) { exit 1 }; New-Item $s -Force | Out-Null; 'Bibliothèques Python : installées.' }
     if (-not (Test-Path web/node_modules)) { npm --prefix web ci }
+    if (-not (Test-Path DE/README.md)) { 'Documents de référence (DE/) absents : dépôt privé, tout le reste fonctionne. Avec un accès : just documents.' }
+
+# Documents de référence, dans le dépôt privé calcdiag-documents (il faut y être invité) ; ensuite git pull les suit
+[group("6. Installation")]
+documents:
+    git submodule update --init DE; if ($LASTEXITCODE) { exit 1 }; git config submodule.recurse true; git config push.recurseSubmodules check; 'Documents de référence : ' + (Get-ChildItem DE -Recurse -File).Count + ' fichiers dans DE/.'
 
 # Chapitres tirés du site (travail/guides_calcul/content/site/), puis numéros et pages de chaque étiquette, pour les renvois d'un guide à l'autre (donnees/renvois.json)
 [private]
