@@ -1,4 +1,4 @@
-"""calculs.py — capteur de fissure, parc et vieillissement simulés de la note « Calculer un pronostic ».
+"""calculs.py — capteur de fissure, mur, parc et vieillissement simulés de la note « Calculer un pronostic ».
 
 Lit donnees/exemple.json, écrit donnees/resultats.json et les courbes images/*.svg.
 """
@@ -194,6 +194,46 @@ ax.plot(h, [100 * proba(d, x) for x in h], color=BLEU, lw=2); ax.plot(h, 100 * (
 for x, q, n in zip(d, (10, 50, 90), ("P10", "P50", "P90")): ax.plot(x, q, "o", color=BLEU, ms=8, mec="white", mew=1.5); ax.annotate(n, (x, q), xytext=(-7, 5), textcoords="offset points", ha="right", color=ENCRE)
 ax.text(8.6, 74, "fissure : progressif", color=ENCRE, ha="left"); ax.text(8.6, 22, "crue : déclenché", color=ENCRE, ha="left"); ax.set_xlim(0, 12); ax.set_ylim(0, 100); ax.set_xlabel("années"); ax.set_ylabel("probabilité (%)"); ax.set_xticks([0, 1, 5, 10])
 ecrire(fig, "probabilite")
+
+# ---- Mur de soutènement : stabilité selon la hauteur d'eau, par mètre, sans coefficient de sécurité ---------------------------
+M = E["mur"]; tan = np.tan(np.radians(M["phi"])); ka = np.tan(np.radians(45 - M["phi"] / 2)) ** 2
+
+
+def stabilite(w):
+    """Arrière vertical, devant en pente ; sous-pression en triangle sous la base."""
+    H, B, d, s = M["H"], M["base"], M["base"] - M["tete"], M["H"] - w
+    poids = [(M["gamma_mur"] * M["tete"] * H, B - M["tete"] / 2), (M["gamma_mur"] * d * H / 2, d * 2 / 3)]
+    pousse = [(ka * M["q"] * H, H / 2), (ka * M["gamma_terre"] * s * s / 2, w + s / 3), (ka * M["gamma_terre"] * s * w, w / 2), (ka * (M["gamma_sature"] - 9.81) * w * w / 2, w / 3), (9.81 * w * w / 2, w / 3)]
+    U = 9.81 * w * B / 2; N = sum(p for p, _ in poids) - U
+    return (sum(p * x for p, x in poids) - U * B * 2 / 3) / sum(p * z for p, z in pousse), N * tan / sum(p for p, _ in pousse)
+
+
+bas, haut = 0., M["H"]
+for _ in range(50):
+    m = (bas + haut) / 2; bas, haut = (m, haut) if min(stabilite(m)) > 1 else (bas, m)
+R["mur"] = {"eau_critique": bas, "niveaux": [{"eau": w, "renversement": stabilite(w)[0], "glissement": stabilite(w)[1]} for w in (0, .5, 1, 1.5, 2)]}
+w = np.linspace(0, 2.4, 100); fig, ax = plt.subplots(figsize=(5.3, 2.7), layout="constrained"); S = np.array([stabilite(x) for x in w])
+ax.plot(w, S[:, 0], color=OCRE, lw=2); ax.plot(w, S[:, 1], color=BLEU, lw=2); ax.axhline(1, color=ENCRE, lw=1, ls=(0, (4, 3))); ax.plot(bas, 1, "o", color=ROUGE, ms=8, mec="white", mew=1.5)
+ax.text(.05, S[0, 0] + .07, "il bascule", color=ENCRE); ax.text(.05, S[0, 1] - .2, "il glisse", color=ENCRE); ax.text(1.75, 1.03, "1 : le mur part", color=ENCRE, ha="right"); ax.annotate(f"{bas:.2f} m d'eau".replace(".", ","), (bas, 1), xytext=(-6, -14), textcoords="offset points", ha="right", color=ENCRE)
+ax.set_xlim(0, 2.4); ax.set_ylim(.4, 2.2); ax.set_xlabel("hauteur d'eau derrière le mur (m)"); ax.set_ylabel("résistance ÷ poussée"); virgule(ax, x=True)
+ecrire(fig, "mur")
+
+# ---- Carbonatation : la racine du temps, et la droite qui trompe --------------------------------------------------------------
+K = E["recent"]["carbonatation"]; age = 2026 - E["recent"]["annee"]; t = np.linspace(0, 110, 300); fig, ax = plt.subplots(figsize=(5.3, 2.7), layout="constrained")
+ax.fill_between(t, K["front_min_mm"] * np.sqrt(t / age), K["front_max_mm"] * np.sqrt(t / age), color=BLEU, alpha=.15, lw=0); ax.plot(t, K["front_mm"] * np.sqrt(t / age), color=BLEU, lw=2); ax.plot(t, K["front_mm"] * t / age, color=OCRE, lw=1.5, ls=(0, (4, 3)))
+ax.axhline(K["enrobage_mm"], color=ENCRE, lw=1); ax.text(1, K["enrobage_mm"] + .8, "les aciers", color=ENCRE); ax.plot(age, K["front_mm"], "o", color=ROUGE, ms=8, mec="white", mew=1.5); ax.text(age + 2, K["front_mm"] - 2.6, "mesure de 2026", color=ENCRE)
+ax.text(76, 37, "en ligne droite : faux", color=ENCRE, ha="right"); ax.text(109, 20.5, "en racine du temps", color=ENCRE, ha="right")
+ax.set_xlim(0, 110); ax.set_ylim(0, 40); ax.set_xlabel("âge du béton (ans)"); ax.set_ylabel("béton carbonaté (mm)"); ecrire(fig, "carbonatation")
+
+# ---- Un désordre par type d'ouvrage, sur la même échelle ----------------------------------------------------------------------
+P_, F_ = E["ancien"]["poutre"], E["doute"]; ans = (P_["sain_2026_cm"] - P_["minimum_cm"]) / ((P_["sain_2022_cm"] - P_["sain_2026_cm"]) / 4); da = [ans / F_["B"], ans, ans * F_["B"]]
+Q = E["recent"]["poteau"]; ans = (Q["mesure_mm"] - Q["diametre_mm"] * np.sqrt(1 - Q["perte_section"])) / (2 * Q["vitesse_rayon_um"] / 1000); dr = [ans / F_["B"], ans, ans * F_["B"]]
+R["delais_poutre"], R["delais_poteau"] = da, dr; h = np.linspace(0, 10, 300); S = E["seuils"]
+fig, axs = plt.subplots(1, 4, figsize=(6.9, 2.1), sharey=True, layout="constrained")
+for ax, titre, f, seuil in zip(axs, ("Ancien : poutre", "Récent : poteau", "Pont : fissure", "Mur : eau"), (lambda x: proba(da, x), lambda x: proba(dr, x), lambda x: proba(d, x), lambda x: 1 - (1 - 1 / M["retour"]) ** x), (S["importante"], S["importante"], S["importante"], S["majeure"])):
+    y = np.array([f(x) for x in h]); ax.plot(h, 100 * y, color=BLEU, lw=2); ax.axhline(100 * seuil, color=ROUGE, lw=1, ls=(0, (4, 3))); i = np.argmax(y >= seuil); ax.plot(h[i], 100 * seuil, "o", color=ROUGE, ms=7, mec="white", mew=1.3)
+    ax.set_title(titre, loc="left", fontsize=8.5, color=ENCRE); ax.set_xlim(0, 10); ax.set_ylim(0, 100); ax.set_xticks([0, 1, 5, 10]); ax.set_xlabel("années")
+axs[0].set_ylabel("probabilité (%)"); ecrire(fig, "types")
 
 arrondi = lambda x: {k: arrondi(w) for k, w in x.items()} if isinstance(x, dict) else [arrondi(w) for w in x] if isinstance(x, list) else round(float(x), 5) if isinstance(x, (float, np.floating)) else x
 (ICI / "donnees/resultats.json").write_text(json.dumps(arrondi(R), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

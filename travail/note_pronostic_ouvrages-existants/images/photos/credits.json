@@ -1,0 +1,56 @@
+{
+ "bois_cubes": {
+  "auteur": "holzbaukontor-hamburg.de",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:09-Wuerfelbruch-holzwerkhamburg.jpg",
+  "titre": "09-Wuerfelbruch-holzwerkhamburg.jpg"
+ },
+ "mur_baie": {
+  "auteur": "Achim Hering",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Willowbank_crack_1.jpg",
+  "titre": "Willowbank crack 1.jpg"
+ },
+ "pierre_balustre": {
+  "auteur": "Architect of the Capitol",
+  "licence": "domaine public",
+  "page": "https://commons.wikimedia.org/wiki/File:Stone_Damage_at_Cannon_(16653625472).jpg",
+  "titre": "Stone Damage at Cannon (16653625472).jpg"
+ },
+ "beton_eclat": {
+  "auteur": "Achim Hering",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qew_bruecke_nf_beton_kaputt_25_von_46.jpg",
+  "titre": "Qew bruecke nf beton kaputt 25 von 46.jpg"
+ },
+ "beton_barre": {
+  "auteur": "OregonDOT",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Exposed_rebar.jpg",
+  "titre": "Exposed rebar.jpg"
+ },
+ "beton_aciers": {
+  "auteur": "Achim Hering",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qew_bruecke_nf_beton_kaputt_23_von_46.jpg",
+  "titre": "Qew bruecke nf beton kaputt 23 von 46.jpg"
+ },
+ "mac_vegetation": {
+  "auteur": "Lucas Destrem",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pont_de_la_Berg%C3%A8re,_Ch%C3%A2teauponsac.jpg",
+  "titre": "Pont de la Bergère, Châteauponsac.jpg"
+ },
+ "mac_arche": {
+  "auteur": "Père Igor",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarn_Le_Rozier_pont_ruin%C3%A9_D996_amont.jpg",
+  "titre": "Tarn Le Rozier pont ruiné D996 amont.jpg"
+ },
+ "appui_fosse": {
+  "auteur": "Caltrans District 1",
+  "licence": "domaine public",
+  "page": "https://commons.wikimedia.org/wiki/File:Fernbridge_031317_pier_scouring_Caltrans.jpg",
+  "titre": "Fernbridge 031317 pier scouring Caltrans.jpg"
+ }
+}

@@ -88,7 +88,7 @@ documents:
   - { guide: "metal", fichier: "guide_calcul_metal.pdf", titre: "Guide Métal", texte: "Poutre, poutre continue, assemblages, longrine.", pages: "profile continue assemblage longrine" }
   - { guide: "diagnostic", fichier: "note_normes_diagnostic-structure.pdf", titre: "Note, les normes du diagnostic", texte: "Quels textes suivre pour un bâtiment existant, et un exemple jusqu'aux travaux." }
   - { guide: "ancien", fichier: "note_diagnostic_bati-ancien.pdf", titre: "Note, les bâtiments anciens", texte: "Bâti ancien et monuments historiques : démarches, altérations en photos, sondages, pronostic." }
-  - { guide: "pronostic", fichier: "note_pronostic_ouvrages-existants.pdf", titre: "Note, calculer un pronostic", texte: "Probabilité et échéance d'un désordre, capteur de fissure, comparaison des méthodes, parc d'ouvrages." }
+  - { guide: "pronostic", fichier: "note_pronostic_ouvrages-existants.pdf", titre: "Note, calculer un pronostic", texte: "Quatre exemples : immeuble ancien, bâtiment récent, pont, mur de soutènement. Capteur de fissure, méthodes comparées, parc." }
   - { guide: "ponts", fichier: "note_diagnostic_ponts.pdf", titre: "Note, les ponts", texte: "Ponts, ponceaux et buses : désordres en photos, cotation IQOA, affouillement, sécurité, pronostic." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:

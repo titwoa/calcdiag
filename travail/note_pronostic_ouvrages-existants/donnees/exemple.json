@@ -9,6 +9,27 @@
   "fond_scenarios": 2,
   "apres": { "fissure": [15, 30, 50], "retour": 300 }
  },
+ "doute": { "A": 1.5, "B": 2, "C": 3 },
+ "ancien": {
+  "poutre": { "sain_2022_cm": 10, "sain_2026_cm": 8, "minimum_cm": 5 },
+  "facade": { "epaisseur_cm": 50, "joints_vides_cm": 5, "aplomb_1998_mm": 45, "aplomb_2026_mm": 59 },
+  "corniche": { "nombre": 2, "delais": [0.5, 2, 6] },
+  "apres": { "poutre": [40, 60, 100] }
+ },
+ "recent": {
+  "annee": 1976,
+  "carbonatation": { "front_mm": 20, "front_min_mm": 17, "front_max_mm": 23, "enrobage_mm": 25 },
+  "poteau": { "diametre_mm": 14, "mesure_mm": 13.7, "perte_section": 0.10, "vitesse_rayon_um": 30 },
+  "eclats": { "nombre": 3, "delais": [0.5, 2, 6] },
+  "balcon": { "portee": 1.4, "epaisseur_cm": 14, "chape": 1.0, "garde_corps": 0.5, "q": 3.5, "fyk": 400, "barre_mm": 8, "espacement_cm": 15, "axe_plan_cm": 2.4, "axe_mesure_cm": 4.5 },
+  "apres": { "poteau": [15, 30, 50] }
+ },
+ "mur": {
+  "H": 3.0, "tete": 0.6, "base": 1.4, "gamma_mur": 22, "gamma_terre": 19, "gamma_sature": 20, "phi": 30, "q": 2.5,
+  "retour": 25, "retour_court": 10, "retour_long": 60,
+  "devers": { "mm_2020": 14, "mm_2026": 18 },
+  "apres": { "retour": 500, "devers": [30, 60, 100] }
+ },
  "capteur": {
   "graine": 42, "ouverture_pose_mm": 4, "vitesse_mm_an": 1.2, "thermique_mm_C": -0.03,
   "temperature": { "moyenne": 12, "annuelle": 9, "journaliere": 4, "journaliere_ecart": 1.5, "meteo": 3 },

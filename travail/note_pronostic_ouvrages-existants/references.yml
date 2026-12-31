@@ -41,3 +41,29 @@ ref_vatanpour:
   author: ["Vatanpour, Shabnam", "Hrudey, Steve", "Dinu, Irina"]
   date: 2015-08-14
   url: "https://doi.org/10.3390/ijerph120809575"
+ref_afgc:
+  type: Report
+  title: "Réhabilitation du béton armé dégradé par la corrosion"
+  author: "AFGC"
+  date: 2003
+ref_socotec:
+  type: Report
+  title: "Recommandations pour les diagnostics structurels de bâtiments"
+  author: "Socotec"
+ref_iqoa_murs:
+  type: Report
+  title: "IQOA, murs poids en maçonnerie, catalogue des désordres"
+  author: "Cerema"
+  date: 2018
+ref_note_ponts:
+  type: Web
+  title: "Diagnostic des ponts"
+  author: "Olivier Turlier"
+  date: 2026-12-31
+  url: "https://regrain.fr/calcdiag/guides/note_diagnostic_ponts.pdf"
+ref_carbo:
+  type: Web
+  title: "Cahier interactif sur l’auscultation des ouvrages d’art, fiche D1-1 : Diagnostic de corrosion du béton armé"
+  author: ["Université Gustave Eiffel", "Cerema"]
+  date: 2017
+  url: "https://cahier-interactif-auscultation-ouvrages-art.univ-gustave-eiffel.fr/fileadmin//contributeurs/Auscultation_ouvrages_art/FicheD1-1-cahier_interactif_auscultation_ouvrages_art.pdf"

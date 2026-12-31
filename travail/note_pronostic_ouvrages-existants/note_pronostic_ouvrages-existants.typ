@@ -4,7 +4,7 @@
   title: "Calculer un pronostic",
   subtitle: "De l'ouvrage seul au parc d'ouvrages",
   document-id: "CalcDiag-NOTE-PRONOSTIC",
-  version: "1.0",
+  version: "2.0",
   version-date: "31/12/2026",
   status: "Document de travail",
   author: "Olivier Turlier",
@@ -16,7 +16,7 @@
 #metadata((
   titre: meta.title, auteur: meta.author, editeur: meta.editor, droits: meta.copyright, version: meta.version,
   sujet: meta.subtitle + ". Probabilité, échéance, capteur de fissure, comparaison des méthodes, tableau de bord. " + meta.document-id + ", " + lower(meta.status) + ".",
-  mots_cles: ("pronostic", "indice de risque prévisionnel", "ouvrages d'art", "capteur de fissure", "tableau de bord", "IQOA", "VSC", "calibration"),
+  mots_cles: ("pronostic", "indice de risque prévisionnel", "ouvrages d'art", "capteur de fissure", "tableau de bord", "IQOA", "VSC", "calibration", "bâtiment", "pont", "mur de soutènement"),
 )) <pdfmeta>
 #let meta-date = meta.issue-date.display("[day].[month].[year]")
 
@@ -60,7 +60,64 @@
 #let marge3 = f.seuil_mm - r.alertes.ouverture_3ans
 #let d-fis3 = d-fis.map(d => d * marge3 / marge)
 
-// Les trois ponts du chapitre 5
+// ---- Immeuble ancien, bâtiment récent, mur de soutènement -----------------------------------------------------------------------
+#let fd = e.doute
+#let trois(ans, note) = (ans / fd.at(note), ans, ans * fd.at(note))
+#let an = e.ancien
+#let v-poutre = (an.poutre.sain_2022_cm - an.poutre.sain_2026_cm) / 4
+#let d-poutre = trois((an.poutre.sain_2026_cm - an.poutre.minimum_cm) / v-poutre, "B")
+#let fa = an.facade
+#let ep-utile = fa.epaisseur_cm - 2 * fa.joints_vides_cm
+#let aplomb-max = 10 * ep-utile / 3
+#let v-facade = (fa.aplomb_2026_mm - fa.aplomb_1998_mm) / 28
+#let d-facade = trois((aplomb-max - fa.aplomb_2026_mm) / v-facade, "B")
+#let plusieurs(o, h) = 1 - calc.pow(1 - proba(o.delais, h), o.nombre)
+#let cas-ancien = (
+  (nom: "Corniche, deux pierres", consequence: "Modérée", seuil: s.moderee, p: h => plusieurs(an.corniche, h)),
+  (nom: "About de la poutre", consequence: "Importante", seuil: s.importante, p: h => proba(d-poutre, h)),
+  (nom: "Façade qui penche", consequence: "Majeure", seuil: s.majeure, p: h => proba(d-facade, h)),
+)
+#let irp-ancien = irp((proba(d-poutre, 1), proba(d-facade, 1), e.fond))
+#let irp-ancien2 = irp((proba(an.apres.poutre, 1), proba(d-facade, 1), e.fond))
+
+#let re = e.recent
+#let ca = re.carbonatation
+#let age = 2026 - re.annee
+#let reste(front) = age * calc.pow(ca.enrobage_mm / front, 2) - age
+#let d-carbo = (reste(ca.front_max_mm), reste(ca.front_mm), reste(ca.front_min_mm))
+#let po = re.poteau
+#let d-limite = po.diametre_mm * calc.sqrt(1 - po.perte_section)
+#let v-poteau = 2 * po.vitesse_rayon_um / 1000
+#let d-poteau = trois((po.mesure_mm - d-limite) / v-poteau, "B")
+#let cas-recent = (
+  (nom: "Éclats au-dessus de l'entrée", consequence: "Modérée", seuil: s.moderee, p: h => plusieurs(re.eclats, h)),
+  (nom: "Poteau du parking", consequence: "Importante", seuil: s.importante, p: h => proba(d-poteau, h)),
+  (nom: "Aciers de façade sans protection", consequence: "Modérée", seuil: s.moderee, p: h => proba(d-carbo, h)),
+)
+#let irp-recent = irp((proba(d-poteau, 1),) + (e.fond,) * 2)
+#let irp-recent2 = irp((proba(re.apres.poteau, 1),) + (e.fond,) * 2)
+#let ba = re.balcon
+#let ba-M = 1.35 * ((25 * ba.epaisseur_cm / 100 + ba.chape) * calc.pow(ba.portee, 2) / 2 + ba.garde_corps * ba.portee) + 1.5 * ba.q * calc.pow(ba.portee, 2) / 2
+#let ba-As = calc.pi * calc.pow(ba.barre_mm / 10, 2) / 4 * 100 / ba.espacement_cm
+#let ba-R(axe) = ba-As / 10 * ba.fyk / 1.15 * 0.9 * (ba.epaisseur_cm - axe) / 100
+#let (ba-plan, ba-reel) = (ba-M / ba-R(ba.axe_plan_cm), ba-M / ba-R(ba.axe_mesure_cm))
+
+#let mu = e.mur
+#let v-devers = (mu.devers.mm_2026 - mu.devers.mm_2020) / 6
+#let devers-max = 10 * mu.H
+#let d-devers = trois((devers-max - mu.devers.mm_2026) / v-devers, "B")
+#let cas-mur = (
+  (nom: "Glissement, terres pleines d'eau", consequence: "Majeure", seuil: s.majeure, p: h => crue(mu.retour, h)),
+  (nom: "Dévers qui atteint la classe 3U", consequence: "Importante", seuil: s.importante, p: h => proba(d-devers, h)),
+)
+#let irp-mur = irp((crue(mu.retour, 1), proba(d-devers, 1), e.fond))
+#let irp-mur2 = irp((crue(mu.apres.retour, 1), proba(mu.apres.devers, 1), e.fond))
+#assert(cas-ancien.map(echeance) == ("Court", "Moyen", "Surveiller"), message: "immeuble ancien : une échéance a changé, relire le chapitre 5")
+#assert(cas-recent.map(echeance) == ("Court", "Moyen", "Surveiller") and ba-plan <= 1 and ba-reel > 1, message: "bâtiment récent : une conclusion a changé, relire le chapitre 6")
+#assert(cas-mur.map(echeance) == ("Moyen", "Long") and r.mur.eau_critique < 1.2, message: "mur : une conclusion a changé, relire le chapitre 8")
+#assert((irp-ancien, irp-recent, irp-mur).map(irp-nom) == ("modéré",) * 3 and (irp-ancien2, irp-recent2, irp-mur2).map(irp-nom) == ("faible",) * 3, message: "un niveau d'IRP a changé, relire les chapitres 5, 6, 8 et 9")
+
+// Les trois ponts du chapitre 10
 #let icr(c) = (c.robustesse + c.etat + c.contexte.sum() / c.contexte.len()) / 3
 #let icr-classe(v) = if v < 0.625 { "C4" } else if v < 0.75 { "C3" } else if v < 0.875 { "C2" } else { "C1" }
 #let gpc(c) = c.gpc.product()
@@ -69,18 +126,35 @@
 #let irp3 = (irp((e.fond,) * 4), irp-avant, irp((e.fond,) * 3 + (crue(T, 1),)))
 
 // Le texte suppose ces résultats : s'ils changent, la compilation s'arrête et le chapitre est à relire
-#assert(cas.map(echeance) == ("Moyen", "Moyen", "Court"), message: "pont : une échéance a changé, relire le chapitre 4")
-#assert(irp-nom(irp-avant) == "modéré" and irp-nom(irp-apres) == "faible", message: "pont : le niveau de l'IRP a changé, relire le chapitre 4")
-#assert((cA, cB, cC).map(c => icr-classe(icr(c))) == ("C2", "C2", "C2") and (cA, cB, cC).map(gpc) == (9, 27, 27), message: "comparaison : relire le chapitre 5")
-#assert(r.alertes.corrige_faux == 0 and r.alertes.brut_faux > 20, message: "capteur : les alertes ont changé, relire le chapitre 3")
-#assert(r.priorites.at(3).tous > r.priorites.at(0).tous and r.priorites.at(3).vital > r.priorites.at(2).vital and r.priorites.at(1).vital > r.priorites.at(3).vital, message: "parc : l'ordre des méthodes a changé, relire le chapitre 6")
-#assert(r.vieillissement.at(2).depense < r.vieillissement.at(1).depense, message: "vieillissement : relire le chapitre 8")
+#assert(cas.map(echeance) == ("Moyen", "Moyen", "Court"), message: "pont : une échéance a changé, relire le chapitre 7")
+#assert(irp-nom(irp-avant) == "modéré" and irp-nom(irp-apres) == "faible", message: "pont : le niveau de l'IRP a changé, relire le chapitre 7")
+#assert((cA, cB, cC).map(c => icr-classe(icr(c))) == ("C2", "C2", "C2") and (cA, cB, cC).map(gpc) == (9, 27, 27), message: "comparaison : relire le chapitre 10")
+#assert(r.alertes.corrige_faux == 0 and r.alertes.brut_faux > 20, message: "capteur : les alertes ont changé, relire le chapitre 4")
+#assert(r.priorites.at(3).tous > r.priorites.at(0).tous and r.priorites.at(3).vital > r.priorites.at(2).vital and r.priorites.at(1).vital > r.priorites.at(3).vital, message: "parc : l'ordre des méthodes a changé, relire le chapitre 11")
+#assert(r.vieillissement.at(2).depense < r.vieillissement.at(1).depense, message: "vieillissement : relire le chapitre 13")
 
 #let courbe(nom, legende, larg: 13.4cm, large: false) = { let g = figure(image("images/" + nom + ".svg", width: if large { 100% } else { larg }), caption: legende, supplement: [Figure])
   block(width: 100%, breakable: false, above: 1.2em, below: 1.5em, if large { pad(left: -retrait, g) } else { g }) }
+// Probabilités d'un ouvrage : seuil atteint en rouge
+#let pronostic(l) = tableau((2fr, 1.1fr, 0.7fr, 0.75fr, 0.75fr, 0.75fr, 1fr), ([Désordre], [Conséquence], [Seuil], [1 an], [5 ans], [10 ans], [Terme]), alignement: (left, left, right, right, right, right, right), large: true,
+  ..l.map(c => (c.nom, c.consequence, pc(c.seuil, d: 0), ..(1, 5, 10).map(h => { let v = (c.p)(h); if v >= c.seuil { text(weight: "bold", fill: report-non, pc(v)) } else { pc(v) } }), echeance(c))).flatten())
+// Cent ouvrages identiques, ceux qui connaissent le désordre en rouge
+#let cent(nb, legende) = align(center, { grid(columns: (0.22cm,) * 10, rows: 0.22cm, gutter: 0.06cm, ..range(100).map(i => rect(width: 100%, height: 100%, radius: 1pt, fill: if i < nb { report-non } else { report-line })))
+  v(0.1cm); text(size: 8.6pt, legende) })
+#let credits = json("images/photos/credits.json")
+#let _numero = counter("photo")
+#let planche(..l) = block(above: 1.1em, below: 1.5em, width: 100%, pad(left: -retrait, grid(columns: (1fr,) * 3, column-gutter: 0.35cm,
+  ..l.pos().map(((nom, legende)) => block(width: 100%, breakable: false, {
+    _numero.step()
+    [#metadata(nom) <photo>]
+    block(radius: 3pt, clip: true, below: 0.45em, image("images/photos/" + nom + ".jpg", width: 100%, height: 3.6cm, fit: "cover"))
+    set text(size: 8.6pt); set par(leading: 0.5em)
+    [#text(weight: "bold", fill: report-accent, context _numero.display()) #legende]
+  })))))
 #let source(c) = text(size: 8.5pt, fill: report-muted, c)
 
 #show: report-theme.with(title: meta.title, author: meta.author, footer-label: [#meta.document-id · v#meta.version])
+#show table: it => block(breakable: false, it)
 
 // ---- Couverture : motif commun des notes, sur la couleur « fond » du justfile (just couverture) -----------------------------
 #page(margin: 0pt, footer: none, background: image("images/couverture.svg", width: 100%, height: 100%))[
@@ -110,18 +184,67 @@
   + *Un pronostic se vérifie.* On compare, chaque année, ce qui était annoncé et ce qui est arrivé.
 ])
 
-#repere([Exemple], [Un pont en maçonnerie imaginaire. Risque de désordre grave à un an, sans travaux : #pc(irp-avant). Après travaux : #pc(irp-apres).])
-#tableau((1.8fr, 1.2fr, 0.8fr, 0.8fr, 1.1fr), ([Désordre], [Conséquence], [À 1 an], [À 5 ans], [Échéance]), alignement: (left, left, right, right, left),
-  ..cas.map(c => (c.nom, c.consequence, pc((c.p)(1), d: 0), pc((c.p)(5), d: 0), [#echeance(c) terme])).flatten(),
+#repere([Quatre exemples], [Imaginaires, calculés de bout en bout. Le risque est celui d'un désordre important ou majeur dans l'année.])
+#tableau((1.25fr, 2.1fr, 0.95fr, 0.95fr, 0.55fr), ([Ouvrage], [Ce qui commande], [Sans travaux], [Après travaux], [Page]), alignement: (left, left, right, right, right),
+  [Immeuble ancien], [Un about de poutre caché dans le mur], pc(irp-ancien), pc(irp-ancien2), context counter(page).at(<c-ancien>).first(),
+  [Bâtiment récent], [Un poteau rongé par le sel ; un balcon à étayer], pc(irp-recent), pc(irp-recent2), context counter(page).at(<c-recent>).first(),
+  [Pont], [Une culée qui s'ouvre, une pile en crue], pc(irp-avant), pc(irp-apres), context counter(page).at(<c-pont>).first(),
+  [Mur de soutènement], [L'eau, derrière des barbacanes bouchées], pc(irp-mur), pc(irp-mur2), context counter(page).at(<c-mur>).first(),
 )
 
 #repere([Parc], [Sur mille ponts simulés, #pa.caches ponts bien cotés portent un risque qui n'est pas faible, et #pa.calmes ponts mal cotés un risque faible. La cote d'état seule ne les montre pas.])
 
 #repere([Sommaire], { set text(size: 9.3pt); set par(leading: 0.5em); outline(depth: 1, title: none) })
 
-#repere([Limites], [Note non relue par un ingénieur extérieur. Pont, capteur et parc sont *imaginaires* : les résultats montrent comment calculer, pas ce que vaut un ouvrage réel. La sécurité immédiate des personnes ne se calcule pas : elle se traite le jour même.])
+#repere([Limites], [Note non relue par un ingénieur extérieur. Ouvrages, capteur et parc sont *imaginaires* : les résultats montrent comment calculer, pas ce que vaut un ouvrage réel. La sécurité immédiate des personnes ne se calcule pas : elle se traite le jour même.])
 
 #pagebreak()
+= Comprendre un pronostic
+
+Un diagnostic dit ce qui est. Un pronostic dit ce qui peut arriver, et avant quand. Personne ne connaît l'avenir d'un ouvrage : on donne donc une *chance*, pas une certitude.
+
+== Trois façons de céder
+
+Tout le reste de la note découle de cette question : comment l'ouvrage peut-il céder ?
+
+#tableau((1fr, 1.5fr, 1.7fr, 1.7fr), ([Façon], [Dans la vie courante], [Sur un ouvrage], [Ce qu'on calcule]), large: true,
+  [Il s'use], [Un pneu. On mesure la gomme qui reste, on connaît l'usure par an.], [Acier qui rouille, bois qui pourrit, fissure qui s'ouvre], [Un délai : ce qui reste, divisé par ce qui part chaque année],
+  [Il attend], [Un arbre malade. Il tient jusqu'au prochain grand vent.], [Pile dans une rivière, mur dont les terres se gorgent d'eau], [La fréquence de l'évènement qui suffit],
+  [Il casse sans prévenir], [Une corde usée. Rien ne bouge, puis elle lâche.], [Câble, balcon, acier fissuré], [*Rien.* On protège, puis on vérifie],
+)
+
+== Ce que veut dire « 10 % »
+
+Imaginons cent ouvrages identiques au vôtre, dans le même état, laissés sans travaux. « 10 % à cinq ans » veut dire : dans cinq ans, une dizaine auront connu le désordre. On ne sait pas lesquels.
+
+#block(above: 1.3em, below: 1.3em, breakable: false, grid(columns: (1fr,) * 4, column-gutter: 0.5cm, cent(2, [2 % : deux sur cent]), cent(10, [10 % : un sur dix]), cent(37, [37 % : plus d'un sur trois]), cent(50, [50 % : pile ou face])))
+
+#repere([Deux erreurs], [« 10 %, donc il ne se passera rien » : si, une fois sur dix. « 50 %, donc il va céder » : une fois sur deux, non. Le pourcentage ne prédit pas ; il aide à *choisir par quoi commencer*.])
+
+== Un premier calcul
+
+Une bougie mesure 12 cm. Elle brûle de 2 cm par heure. Combien de temps reste-t-il ?
+
+#calcul(
+  ([Marge], [la cire qui reste], u(12, "cm", d: 0)),
+  ([Vitesse], [la cire brûlée en une heure], u(2, "cm/h", d: 0)),
+  ([Délai], $"marge" / "vitesse" = 12 / 2$, u(6, "heures", d: 0)),
+)
+
+Pour un ouvrage, le calcul est le même. Deux choses changent. La fin n'est pas la ruine, mais une limite que l'on choisit avant : ici, disons, un centimètre de cire. Et la vitesse est mal connue : un courant d'air, et la bougie brûle deux fois plus vite. *C'est pourquoi on donne trois délais, et pas un.*
+
+== Les mots
+
+#tableau((0.95fr, 3.6fr), ([Mot], [Sens dans cette note]),
+  [Désordre], [Un évènement précis, que l'on pourra constater : « l'appui passe sous 5 cm »],
+  [Marge], [Ce qui reste avant la limite : des millimètres, des centimètres, une part d'acier],
+  [Vitesse], [Ce que l'on perd de marge par an],
+  [P10, P50, P90], [Les trois délais : une chance sur dix, une sur deux, neuf sur dix que le désordre soit arrivé avant],
+  [Période de retour], [Une crue « de cinquante ans » a une chance sur cinquante, chaque année],
+  [Seuil d'action], [La probabilité à partir de laquelle on ne veut plus attendre],
+  [IRP], [Indice de risque prévisionnel : la chance qu'au moins un désordre important ou majeur arrive dans l'année],
+)
+
 = Ce que disent les méthodes existantes
 
 Aucune n'est à jeter. Chacune répond à une question ; peu répondent à « quand ? ».
@@ -162,6 +285,17 @@ Aucune n'est à jeter. Chacune répond à une question ; peu répondent à « qu
 
 #repere([En clair], [P10 : une chance sur dix que ce soit encore plus tôt. P50 : une chance sur deux. P90 : neuf chances sur dix que ce soit arrivé.])
 
+== Le doute raccourcit le délai court
+
+La vitesse vient parfois d'une mesure, parfois d'une impression. On le dit par une note, et la note écarte les trois délais.
+
+#tableau((0.5fr, 2.5fr, 1.3fr, 1.4fr, 0.8fr, 0.8fr), ([Note], [D'où vient la vitesse], [Écart], [Délais si le probable est 6 ans], [À 1 an], [À 5 ans]), alignement: (left, left, left, left, right, right), large: true,
+  ..(("A", [Mesurée en continu, un an au moins, température retirée]), ("B", [Deux mesures datées, même méthode, même saison]), ("C", [Avis de l'ingénieur, comparaison avec d'autres ouvrages])).map(((k, t)) => { let d = trois(6, k); (k, t, [÷ et × #n(fd.at(k), d: if calc.fract(fd.at(k)) == 0 { 0 } else { 1 })], [#d.map(v => n(v, d: 0)).join(" / ") ans], pc(proba(d, 1)), pc(proba(d, 5), d: 0)) }).flatten(),
+)
+#source[Écarts proposés par l'auteur, à corriger avec l'expérience (chapitre 12). Quand la mesure donne elle-même une fourchette, on prend la sienne.]
+
+#repere([À lire], [Moins on en sait, plus le risque *de cette année* monte, à délai probable égal. Une mesure ne répare rien, mais elle peut enlever une urgence, ou en montrer une.])
+
 == Ce qui attend un déclencheur
 
 #calcul(
@@ -173,7 +307,7 @@ $T$ est la période de retour de l'évènement qui suffit, en années. $c$ est l
 
 #repere([Piège], [Une crue « de cinquante ans » n'attend pas cinquante ans. Elle a une chance sur cinquante chaque année, y compris l'année qui suit la précédente.])
 
-#courbe("probabilite", [Les deux désordres du pont du chapitre 4. Le premier part de presque rien et s'accélère ; le second monte d'un pas régulier.], larg: 13.4cm)
+#courbe("probabilite", [Les deux désordres du pont du chapitre 7. Le premier part de presque rien et s'accélère ; le second monte d'un pas régulier.], larg: 13.4cm)
 
 == Le seuil d'action
 
@@ -268,15 +402,136 @@ La vitesse change. On compare celle des six derniers mois à la précédente, *t
 
 #repere([L'inverse de la vitesse], [Avant certaines ruptures, $1 "/" v$ descend presque en ligne droite vers zéro. On prolonge la droite. Exemple : 2 mm par jour, puis 4 mm par jour dix jours après. $1 "/" v$ passe de 0,50 à 0,25 ; il atteindrait zéro *dix jours plus tard*. Méthode née pour les glissements de terrain ; elle a aussi été testée, après coup, sur l'effondrement d'un mur d'enceinte ancien. Elle ne vaut que pour un mouvement qui accélère, sur des mesures lissées, et pas pour une rupture brusque @ref_carla.])
 
-#pagebreak(weak: true)
-= Exemple : un pont en maçonnerie
+= Exemple : un immeuble ancien <c-ancien>
+
+Un immeuble de ville, vers 1880. Murs en moellons de #fa.epaisseur_cm cm, planchers sur poutres de chêne. Une salle de bains a fui pendant des années contre la façade.
+
+#planche(
+  ("bois_cubes", [*Bois qui se casse en cubes* : une pourriture. Il ne porte plus.]),
+  ("mur_baie", [*Fissure à côté d'une fenêtre* : le mur bouge, ou a bougé.]),
+  ("pierre_balustre", [*Pierre ouverte en hauteur*, au-dessus du passage.]),
+)
+
+== Ce qu'on sait
+
+#tableau((1.1fr, 2.2fr, 0.5fr, 2.1fr), ([Désordre], [Mesures], [Note], [Limite, et pourquoi]), large: true,
+  [Corniche], [#an.corniche.nombre pierres bougent à la main], [C], [La chute. Une pierre qui bouge ne tient plus que par frottement : #n(an.corniche.delais.at(0), d: 1) / #an.corniche.delais.at(1) / #an.corniche.delais.at(2) ans @ref_irp],
+  [About de la poutre], [Bois sain sur l'appui, à la tarière : #an.poutre.sain_2022_cm cm en 2022, #an.poutre.sain_2026_cm cm en 2026], [B], [#an.poutre.minimum_cm cm. Hypothèse : en dessous, le bois s'écrase ou la poutre glisse. À calculer avec la vraie charge],
+  [Façade qui penche], [Tête du mur en avant de #fa.aplomb_1998_mm mm en 1998, #fa.aplomb_2026_mm mm en 2026], [B], [#n(aplomb-max, d: 0) mm : au-delà, le pied du mur commence à s'ouvrir du côté intérieur],
+)
+#source[Mesures imaginaires. Sur un vrai chantier : même outil, même point, même saison.]
+
+== Le calcul
+
+#calcul(
+  ([Poutre, vitesse], [(#an.poutre.sain_2022_cm − #an.poutre.sain_2026_cm) ÷ 4 ans], u(v-poutre, "cm/an", d: 1)),
+  ([Poutre, délai], [(#an.poutre.sain_2026_cm − #an.poutre.minimum_cm) ÷ #n(v-poutre, d: 1)], u(d-poutre.at(1), "ans", d: 0)),
+  ([Trois délais], [note B : ÷ 2 et × 2], [#d-poutre.map(v => n(v, d: 0)).join(" / ") ans]),
+  ([Façade, limite], [épaisseur utile ÷ 3 : (#fa.epaisseur_cm − 2 × #fa.joints_vides_cm) ÷ 3], u(aplomb-max, "mm", d: 0)),
+  ([Façade, vitesse], [(#fa.aplomb_2026_mm − #fa.aplomb_1998_mm) ÷ 28 ans], u(v-facade, "mm/an", d: 1)),
+  ([Façade, délai], [(#n(aplomb-max, d: 0) − #fa.aplomb_2026_mm) ÷ #n(v-facade, d: 1)], u(d-facade.at(1), "ans", d: 0)),
+)
+
+#repere([D'où vient « ÷ 3 » ?], [Un mur penché de $d$ en tête a son poids décalé de $d "/" 2$ au pied. Tant que ce décalage reste sous le sixième de l'épaisseur, toute la base est serrée. Donc $d$ ne doit pas dépasser le tiers. Les joints vides ne portent pas : on les retire. Calcul simplifié : poids du mur seul, sans la poussée des planchers ni le vent.])
+
+== Le pronostic
+
+#pronostic(cas-ancien)
+#donnees((pc(irp-ancien), [IRP, #irp-nom(irp-ancien)]), (pc(irp-ancien2), [après réparation de la poutre, #irp-nom(irp-ancien2)]))
+#source[IRP : poutre, façade, et #pc(e.fond) pour les fondations, examinées sans signe. Poutre réparée : #an.apres.poutre.map(str).join(" / ") ans, hypothèse.]
+
+#tableau((0.9fr, 3.4fr, 2.1fr), ([Terme], [Préconisation], [Pourquoi]), large: true,
+  [Très court], [Barrer le trottoir sous la corniche. Arrêter la fuite.], [Des gens passent. L'eau est la cause],
+  [Court], [Resceller ou déposer les deux pierres.], [#pc((cas-ancien.at(0).p)(1), d: 0) à 1 an, seuil #pc(s.moderee, d: 0)],
+  [Moyen], [Étayer, couper le bois pourri, refaire l'appui et l'accrocher au mur. Sonder les poutres voisines.], [#pc((cas-ancien.at(1).p)(5), d: 0) à 5 ans, seuil #pc(s.importante, d: 0)],
+  [Long], [Mesurer l'aplomb tous les deux ans, au même point.], [Façade : #pc((cas-ancien.at(2).p)(10)) à 10 ans, sous le seuil],
+)
+
+#repere([Ce qui trompe], [La façade penchée inquiète tout le monde ; elle avance d'un demi-millimètre par an. La poutre, cachée par un plafond, passe avant elle. Attention : *cette poutre retient aussi la façade.* Si son appui cède, la vitesse de la façade ne vaut plus rien. On refait alors le calcul.])
+
+#repere([À dire au propriétaire], [« Deux pierres peuvent tomber cet hiver : on barre le trottoir aujourd'hui. La poutre sous la salle de bains a plus d'une chance sur trois de perdre son appui avant #(2026 + 5) : prévoyez les travaux d'ici là. La façade penche, mais lentement : on la mesure. »])
+
+= Exemple : un bâtiment récent <c-recent>
+
+Des logements de #re.annee, en béton armé, avec balcons et parking en sous-sol. En hiver, les voitures y apportent le sel de la route.
+
+#planche(
+  ("beton_eclat", [*Éclat de béton*, acier rouillé au fond.]),
+  ("beton_barre", [*Barre à nu* : l'enrobage a disparu.]),
+  ("beton_aciers", [*Aciers trop près du bord*, qui font sauter le béton.]),
+)
+#source[Photos prises sur des ponts : le béton s'y abîme de la même façon.]
+
+== D'abord le balcon, sans pourcentage
+
+Les aciers d'un balcon sont en *haut* de la dalle, là où elle s'étire. Sur le chantier, on marche dessus et ils descendent. Rien ne se voit de dessous. L'Agence qualité construction relève une dizaine de chutes de balcons par an, dit le guide de Socotec @ref_socotec.
+
+#calcul(
+  ([Ce que la charge demande], [portée #n(ba.portee, d: 1) m, dalle de #ba.epaisseur_cm cm, #n(ba.q, d: 1) kN/m² de personnes], u(ba-M, "kN·m/m", d: 1)),
+  ([Aciers], [Ø #ba.barre_mm tous les #ba.espacement_cm cm, 400 MPa], u(ba-As, "cm²/m")),
+  ([Ce que tient le plan], [aciers à #n(ba.axe_plan_cm, d: 1) cm du dessus], u(ba-R(ba.axe_plan_cm), "kN·m/m", d: 1)),
+  ([Ce que tient le balcon réel], [aciers mesurés à #n(ba.axe_mesure_cm, d: 1) cm du dessus], u(ba-R(ba.axe_mesure_cm), "kN·m/m", d: 1)),
+  ([Taux de travail], [demandé ÷ tenu : #n(ba-plan) sur le plan], [#taux(ba-reel) en vrai]),
+)
+#source[Chape #n(ba.chape, d: 1) kN/m², garde-corps #n(ba.garde_corps, d: 1) kN/m en bout ; poids × 1,35, personnes × 1,5, acier ÷ 1,15, bras de levier 0,9 $d$. 3,5 kN/m² : valeur courante pour un balcon, à confirmer dans l'annexe nationale. 400 MPa : acier Fe E 40, courant en #re.annee, à confirmer par un essai. Position des aciers : pachomètre et un sondage.]
+
+#decide[On interdit les balcons et on les étaie. Un balcon casse d'un coup : aucune vitesse à mesurer, donc aucun pronostic à attendre.]
+
+== Ensuite la façade : le temps n'avance pas droit
+
+L'air pénètre dans le béton et lui retire ce qui protège l'acier : c'est la *carbonatation*. On la mesure en pulvérisant un produit qui vire au rose sur le béton sain. Trois carottes donnent #ca.front_mm mm, de #ca.front_min_mm à #ca.front_max_mm. Les aciers courants sont à #ca.enrobage_mm mm.
+
+#calcul(
+  ([En ligne droite, faux], [(#ca.enrobage_mm − #ca.front_mm) ÷ (#ca.front_mm ÷ #age)], u((ca.enrobage_mm - ca.front_mm) / (ca.front_mm / age), "ans", d: 0)),
+  ([Loi physique], $"front" = k sqrt("âge")$, [ralentit]),
+  ([Âge où l'acier est atteint], $#age times (#ca.enrobage_mm "/" #ca.front_mm)^2$, u(age + reste(ca.front_mm), "ans", d: 0)),
+  ([Délai probable], [#n(age + reste(ca.front_mm), d: 0) − #age], u(reste(ca.front_mm), "ans", d: 0)),
+  ([Trois délais], [avec #ca.front_max_mm, #ca.front_mm et #ca.front_min_mm mm], [#d-carbo.map(v => n(v, d: 0)).join(" / ") ans]),
+)
+
+#courbe("carbonatation", [Le même point mesuré, deux façons de le prolonger. Bande : les trois carottes. La droite ferait refaire la façade bien trop tôt.])
+
+#repere([Racine du temps], [Plus le front s'enfonce, plus l'air a de chemin à faire. Pour doubler la profondeur, il faut *quatre fois* plus de temps @ref_carbo. Et le front n'est pas la rouille : il dit seulement que l'acier n'est plus protégé. S'il reste au sec, il rouille peu.])
+
+== Enfin le poteau du parking
+
+#calcul(
+  ([Limite], [10 % d'acier perdu : #po.diametre_mm × √0,90], u(d-limite, "mm")),
+  ([Marge], [#n(po.mesure_mm, d: 1) mm mesurés − #n(d-limite)], u(po.mesure_mm - d-limite, "mm")),
+  ([Vitesse], [#po.vitesse_rayon_um µm par an sur le rayon, donc × 2 sur le diamètre], u(v-poteau, "mm/an")),
+  ([Trois délais], [note B : ÷ 2 et × 2], [#d-poteau.map(v => n(v, d: 1)).join(" / ") ans]),
+)
+#source[Limite : au-delà de 10 % de section perdue, il convient de renforcer @ref_afgc (p. 32 du fichier). Vitesse : supposée mesurée au corrosimètre deux hivers de suite, au milieu de la plage « modérée » du manuel @ref_irp, de 5 à 50 µm par an. Diamètre : au pied à coulisse, après brossage, sur la barre la plus rongée.]
+
+== Le pronostic
+
+#pronostic(cas-recent)
+#donnees((pc(irp-recent), [IRP, #irp-nom(irp-recent), *balcons étayés*]), (pc(irp-recent2), [après réparation du poteau, #irp-nom(irp-recent2)]))
+#source[Éclats : #re.eclats.nombre morceaux qui sonnent creux, délais estimés comme pour une pierre qui bouge, note C. IRP : poteau, et #pc(e.fond) pour chacun des deux scénarios examinés sans signe, fondations et planchers. Poteau réparé : #re.apres.poteau.map(str).join(" / ") ans, hypothèse.]
+
+#tableau((0.9fr, 3.4fr, 2.1fr), ([Terme], [Préconisation], [Pourquoi]), large: true,
+  [Très court], [Interdire et étayer les balcons. Faire tomber les éclats au marteau, sous protection.], [Rupture sans prévenir ; des gens passent],
+  [Court], [Renforcer ou refaire les balcons. Réparer les éclats.], [Un étai n'est pas une réparation],
+  [Moyen], [Poteau : enlever le béton chargé de sel, compléter les aciers, protéger le pied.], [#pc((cas-recent.at(1).p)(5), d: 0) à 5 ans, seuil #pc(s.importante, d: 0)],
+  [Long], [Façade : reprendre la mesure dans dix ans ; peinture qui freine l'air au prochain ravalement.], [#pc((cas-recent.at(2).p)(10), d: 0) à 10 ans, sous le seuil],
+)
+
+#repere([À dire au syndic], [« Les balcons sont fermés dès aujourd'hui : le calcul montre qu'ils ne tiennent pas la charge qu'on leur demande. Le poteau du parking a une chance sur quatre de devoir être renforcé avant #(2026 + 5) : votez les travaux maintenant, ils coûteront moins cher. La façade peut attendre le prochain ravalement. »])
+
+= Exemple : un pont en maçonnerie <c-pont>
 
 Un pont routier en pierre d'avant 1900, une pile dans l'eau. Trois désordres, et deux scénarios examinés sans signe : la voûte et les murs de tête.
+
+#planche(
+  ("mac_vegetation", [*Végétation* : les racines ouvrent les joints, et cachent la voûte.]),
+  ("mac_arche", [*Arches perdues* : il reste une pile et une voûte sur le Tarn.]),
+  ("appui_fosse", [*Appui déchaussé* par le courant : la berge est partie.]),
+)
 
 == Les données
 
 #tableau((1.15fr, 1.6fr, 2.6fr), ([Désordre], [Ce qu'on sait], [D'où vient le chiffre]), large: true,
-  [Fissure de la culée], [#n(cap.ouverture_2ans, d: 1) mm aujourd'hui, #n(cap.vitesse) mm par an. Seuil : #f.seuil_mm mm.], [Capteur du chapitre 3. Le seuil est une hypothèse : au-delà, les pierres des deux bords ne s'emboîtent plus. L'ingénieur le fixe sur place.],
+  [Fissure de la culée], [#n(cap.ouverture_2ans, d: 1) mm aujourd'hui, #n(cap.vitesse) mm par an. Seuil : #f.seuil_mm mm.], [Capteur du chapitre 4. Le seuil est une hypothèse : au-delà, les pierres des deux bords ne s'emboîtent plus. L'ingénieur le fixe sur place.],
   [Crue qui déchausse la pile], [Semelle peu profonde. Une crue de #T ans creuserait jusqu'à sa base (de #pt.affouillement.retour_court à #pt.affouillement.retour_long ans).], [Étude hydraulique et relevé du lit, ici supposés],
   [Moellons descellés], [#nb pierres bougent à la main au-dessus de la rivière. Délais : #n(pt.moellons.delais.at(0), d: 1) / #pt.moellons.delais.at(1) / #pt.moellons.delais.at(2) ans.], [Estimation : quelques hivers @ref_irp],
 )
@@ -314,18 +569,101 @@ Un pont routier en pierre d'avant 1900, une pile dans l'eau. Trois désordres, e
 
 == Un an après
 
-La crue du chapitre 3 est passée. La fissure est à #n(r.alertes.ouverture_3ans, d: 1) mm ; il reste #n(marge3, d: 1) mm de marge au lieu de #n(marge, d: 1).
+La crue du chapitre 4 est passée. La fissure est à #n(r.alertes.ouverture_3ans, d: 1) mm ; il reste #n(marge3, d: 1) mm de marge au lieu de #n(marge, d: 1).
 
 #donnees((delais-txt(d-fis3), [délais de la fissure, ans]), (pc(proba(d-fis3, 1)), [à 1 an, au lieu de #pc(proba(d-fis, 1))]), (pc(proba(d-fis3, 5), d: 0), [à 5 ans, au lieu de #pc(proba(d-fis, 5), d: 0)]))
 
 #decide[Les travaux de la culée passent avant ceux de la pile. Un pronostic porte une date : après un évènement, il se refait.]
+
+#repere([À dire au maire], [« Des pierres bougent : on les rescelle cette année. La culée s'ouvre un peu plus chaque année : une chance sur deux qu'il faille la reprendre avant #(2026 + 5). Et une forte crue peut toucher la pile dès cet hiver : une chance sur cinquante, chaque année. »])
+
+= Exemple : un mur de soutènement <c-mur>
+
+Un mur en moellons de #n(mu.H, d: 0) m de haut, au bord d'une route. Il a #n(mu.tete, d: 1) m d'épaisseur en tête, #n(mu.base, d: 1) m à la base. Il tient les terres par son seul poids. Ses *barbacanes*, les trous qui laissent sortir l'eau, sont bouchées ; le pied du mur est humide.
+
+== Ce que l'eau change
+
+Une terre pleine d'eau pousse beaucoup plus. L'eau pousse elle-même, et soulève le mur par-dessous : il pèse moins sur le sol, donc il glisse plus facilement. On compare ce qui retient le mur à ce qui le pousse. En dessous de 1, il part.
+
+#tableau((2fr, ..(1fr,) * r.mur.niveaux.len()), ([Eau derrière le mur], ..r.mur.niveaux.map(l => [#n(l.eau, d: 1) m])), alignement: (left,) + (right,) * r.mur.niveaux.len(), large: true,
+  [Il bascule], ..r.mur.niveaux.map(l => if l.renversement < 1 { text(weight: "bold", fill: report-non, n(l.renversement)) } else { n(l.renversement) }),
+  [Il glisse], ..r.mur.niveaux.map(l => if l.glissement < 1 { text(weight: "bold", fill: report-non, n(l.glissement)) } else { n(l.glissement) }),
+)
+#source[Mur #mu.gamma_mur kN/m³ ; terres #mu.gamma_terre kN/m³, #mu.gamma_sature sous l'eau ; frottement #mu.phi° dans les terres et sous la base ; véhicules #n(mu.q, d: 1) kN/m². Valeurs supposées, à remplacer par une étude de sol. Poussée de Rankine, sans coefficient de sécurité, terre devant le mur non comptée. Résultats retrouvés avec le calculateur de CalcDiag. Vérifier un mur selon les normes demande d'autres marges.]
+
+#courbe("mur", [Le même mur, de sec à gorgé d'eau. Il glisse avant de basculer.])
+
+#decide[Sec, le mur tient. Il part quand l'eau dépasse #n(r.mur.eau_critique, d: 2) m, le tiers de sa hauteur. Le désordre redouté n'est donc pas « le mur est vieux », mais « l'eau monte d'un mètre ».]
+
+== Ce qu'on sait
+
+#tableau((1.2fr, 2.2fr, 0.5fr, 2.1fr), ([Désordre], [Mesures], [Note], [Limite, et pourquoi]), large: true,
+  [Glissement], [Barbacanes bouchées, pied humide. Aucune mesure du niveau de l'eau], [C], [#n(r.mur.eau_critique, d: 1) m d'eau : une fois tous les #mu.retour ans, entre #mu.retour_court et #mu.retour_long. Avis : une fonte rapide, avec de la pluie. Le manuel @ref_irp prend 25 ans pour un mur voisin et 1,6 m d'eau ; un mètre peut venir plus souvent],
+  [Dévers], [Tête en avant de #mu.devers.mm_2020 mm en 2020, #mu.devers.mm_2026 mm en 2026], [B], [#n(devers-max, d: 0) mm, soit H ÷ 100 : au-delà, le catalogue IQOA passe de 2E à 3U @ref_iqoa_murs (p. 64 du fichier)],
+)
+
+#calcul(
+  ([Eau, chaque année], [1 ÷ #mu.retour], pc(crue(mu.retour, 1), d: 0)),
+  ([Eau, en cinq ans], $1 - (1 - 1 "/" #mu.retour)^5$, pc(crue(mu.retour, 5), d: 0)),
+  ([Dévers, vitesse], [(#mu.devers.mm_2026 − #mu.devers.mm_2020) ÷ 6 ans], u(v-devers, "mm/an")),
+  ([Dévers, délais], [(#n(devers-max, d: 0) − #mu.devers.mm_2026) ÷ #n(v-devers), puis note B], [#d-devers.map(v => n(v, d: 0)).join(" / ") ans]),
+)
+
+== Le pronostic
+
+#pronostic(cas-mur)
+#donnees((pc(irp-mur), [IRP, #irp-nom(irp-mur)]), (pc(irp-mur2), [barbacanes débouchées, #irp-nom(irp-mur2)]))
+#source[IRP : glissement, dévers, et #pc(e.fond) pour le sol de fondation, examiné sans signe. Après travaux, hypothèses : l'eau ne monte à cette hauteur qu'une fois tous les #mu.apres.retour ans ; dévers à #mu.apres.devers.map(str).join(" / ") ans.]
+
+#repere([La fourchette], [À cinq ans : de #pc(crue(mu.retour_long, 5), d: 0) à #pc(crue(mu.retour_court, 5), d: 0). Elle est large, parce que personne n'a mesuré l'eau. Un tube percé posé derrière le mur, un *piézomètre*, la resserre en un ou deux hivers. S'il montre déjà 80 cm après une pluie ordinaire, on n'attend plus rien : on débouche le jour même.])
+
+#tableau((0.9fr, 3.4fr, 2.1fr), ([Terme], [Préconisation], [Pourquoi]), large: true,
+  [Très court], [Déboucher les barbacanes. Écarter les véhicules lourds de la tête du mur.], [Travail simple, qui supprime la cause],
+  [Court], [Poser un piézomètre et des repères de dévers.], [Remplacer un avis par une mesure],
+  [Moyen], [Si l'eau monte encore : drain derrière le mur, fossé en tête.], [#pc((cas-mur.at(0).p)(5), d: 0) à 5 ans, seuil #pc(s.majeure, d: 0)],
+  [Long], [Remesurer le dévers tous les deux ans.], [#pc((cas-mur.at(1).p)(10), d: 0) à 10 ans, seuil #pc(s.importante, d: 0)],
+)
+
+#repere([Ce que l'exemple apprend], [L'échéance calculée est à cinq ans. On débouche pourtant tout de suite. *Le calcul donne la date limite ; il n'interdit pas d'agir avant*, surtout quand c'est facile.])
+
+#repere([À dire au gestionnaire], [« Le mur est solide quand il est sec. Ses trous sont bouchés : s'il pleut assez pour que l'eau monte d'un mètre derrière lui, il part. C'est une chance sur vingt-cinq chaque année. Une journée de travail la rend très faible. »])
+
+= Les quatre ouvrages côte à côte
+
+Faut-il un pronostic différent pour chaque type d'ouvrage ? *Non : un seul calcul, mais des entrées propres à chacun.* Avec quatre indices, on ne pourrait plus comparer une école, un pont et un mur dans le même budget.
+
+#tableau((1fr, 1.55fr, 1.55fr, 1.6fr), ([Ouvrage], [Ce qui s'use], [Ce qui attend], [Ce qui casse sans prévenir]), large: true,
+  [Bâtiment ancien], [Bois mouillé, joints, aplomb], [Fuite, gel, travaux chez le voisin], [Colonne en fonte, plancher surchargé],
+  [Bâtiment récent], [Aciers, enrobage, étanchéité], [Sécheresse sur sol argileux, choc], [Balcon, précontrainte, poinçonnement],
+  [Pont], [Fissures, aciers, appuis], [Crue, choc de camion], [Câble, acier fissuré],
+  [Mur de soutènement], [Dévers, joints], [Pluie, fonte, surcharge en tête], [Tirant rouillé],
+)
+
+#courbe("types", [Le désordre qui commande, dans chaque exemple. Trait rouge : seuil d'action. Point : le jour où il est atteint. La courbe de l'eau part tout de suite ; les autres prennent leur temps.], large: true)
+
+== Dans quel ordre ?
+
+#let cote = (([Pont, fissure], cas.at(0)), ([Immeuble, poutre], cas-ancien.at(1)), ([Mur, eau], cas-mur.at(0)), ([Bâtiment récent, poteau], cas-recent.at(1)), ([Pont, crue], cas.at(1)))
+#let date-seuil(c) = { let h = 0.0; while (c.p)(h) < c.seuil { h += 0.05 }; h }
+#tableau((1.7fr, 1fr, 1fr, 1.2fr, 1.6fr), ([Désordre], [À 5 ans], [Seuil], [Seuil atteint dans], [Attendre cinq ans coûte plus si l'accident coûte]), alignement: (left, right, right, right, right), large: true,
+  ..cote.sorted(key: ((t, c)) => date-seuil(c)).map(((t, c)) => (t, pc((c.p)(5), d: 0), pc(c.seuil, d: 0), u(date-seuil(c), "ans", d: 1), [plus de #n(1 / (c.p)(5), d: 0) fois les travaux])).flatten(),
+)
+
+#repere([Le coût d'attendre], [Multiplier la probabilité par le coût de l'accident donne ce qu'on perd en moyenne. Pour la poutre, #pc((cas-ancien.at(1).p)(5), d: 0) à cinq ans : attendre est un mauvais calcul dès que l'accident coûte #n(1 / (cas-ancien.at(1).p)(5), d: 0) fois la réparation. *C'est au maître d'ouvrage de dire si c'est le cas.* Compter aussi la route coupée et les locaux vides. Les blessés ne se comptent pas en argent : ils imposent la mise en sécurité.])
+
+#repere([Rendre le chiffre plus sûr], [
+  - *Noter chaque donnée* A, B ou C, et le dire dans le rapport.
+  - *Mesurer d'abord ce qui est noté C* : ici, l'eau derrière le mur.
+  - *Donner la fourchette* avec le chiffre, jamais le chiffre seul.
+  - *Revenir voir*, et compter ce qui est arrivé (chapitre 12).
+])
 
 = Le même pont, vu par chaque méthode
 
 Trois ponts en pierre d'avant 1900, tous cotés *3* : « structure altérée, réparation sans urgence ».
 
 - *Pont A* : même fissure, mais immobile depuis vingt ans. Aucun appui dans l'eau.
-- *Pont B* : le pont du chapitre 4.
+- *Pont B* : le pont du chapitre 7.
 - *Pont C* : fissure immobile, mais la pile déchaussée du pont B.
 
 #let ligne(nom, g) = (nom, ..(cA, cB, cC).map(g))
@@ -492,6 +830,17 @@ Tous les #e.vieillissement.periode ans, une part des ponts de chaque classe pass
 
 = Dire le chiffre
 
+Celui qui décide n'a pas à refaire le calcul. Il a besoin de quatre lignes, dans cet ordre.
+
+#etapes(
+  ([Le danger], [Quelqu'un risque-t-il quelque chose aujourd'hui ? Si oui, ce qui est déjà fait.]),
+  ([Le fait], [Ce qui peut arriver, en mots simples : « la poutre peut perdre son appui ».]),
+  ([La date], [Avant quand agir, et pourquoi pas plus tard.]),
+  ([Le choix], [Les travaux, leur prix, et ce qu'on risque à attendre.]),
+)
+
+Le pourcentage vient après, avec sa fourchette. Le détail du calcul va en annexe.
+
 #tableau((1fr, 1fr), ([À éviter], [À écrire]),
   [Le risque est de #n(100 * irp-avant, d: 2) %.], [Environ #n(100 * irp-avant, d: 0) chances sur 100 qu'un désordre grave survienne dans l'année, si rien n'est fait.],
   [La culée cédera en #(2026 + 5).], [Une chance sur deux que la fissure atteigne #f.seuil_mm mm d'ici #calc.floor(d-fis.at(1)) à #calc.ceil(d-fis.at(1)) ans ; une sur dix d'ici #n(d-fis.at(0), d: 0) ans.],
@@ -511,16 +860,28 @@ Tous les #e.vieillissement.periode ans, une part des ponts de chaque classe pass
 
 #repere([Ne jamais chiffrer], [Une pierre qui bouge au-dessus d'un passage, un bruit nouveau, une porte qui se bloque, une fissure qui accélère. *On protège, on évacue s'il le faut, on calcule après.*], couleur: report-non)
 
-#repere([Voir aussi], [Pour les bâtiments, les faciès d'altération et huit scénarios sont dans la note « Diagnostic des bâtiments anciens » @ref_note_ancien.])
+#repere([Voir aussi], [Pour les bâtiments, les faciès d'altération et huit scénarios sont dans la note « Diagnostic des bâtiments anciens » @ref_note_ancien ; pour les ponts, dans la note « Diagnostic des ponts » @ref_note_ponts.])
 
 #heading(numbering: none)[Références]
 
 #set text(size: 8.4pt)
 #bibliography("references.yml", style: "francais.csl", title: none, full: true)
 
-#repere([Simulations], [Les mesures du capteur, le parc et son vieillissement sont produits par `python/calculs.py`, à partir de `donnees/exemple.json`, dans le dépôt public de CalcDiag. Tirages fixés : le programme redonne les mêmes chiffres.])
+#repere([Simulations], [Le capteur, la stabilité du mur, le parc et son vieillissement sont calculés par `python/calculs.py`, à partir de `donnees/exemple.json`, dans le dépôt public de CalcDiag. Tirages fixés : le programme redonne les mêmes chiffres.])
+
+#heading(numbering: none)[Crédits des photos]
+
+#set text(size: 8pt)
+Photos de Wikimedia Commons, recadrées et réduites. Celles sous licence Creative Commons gardent leur licence ; la licence de la note ne s'y applique pas. Textes des licences : #link("https://creativecommons.org/licenses/")[creativecommons.org/licenses]. Elles illustrent un aspect, pas l'état actuel des ouvrages montrés, ni ceux des exemples.
+
+#context pad(left: -retrait, { set par(leading: 0.45em, spacing: 0.6em)
+  let l = query(<photo>).enumerate().map(((i, m)) => { let c = credits.at(m.value)
+    [*#(i + 1)* #c.auteur, #c.licence#if c.page != "" [, #link(c.page)[page]].] })
+  grid(columns: (1fr,) * 3, column-gutter: 0.5cm, ..l.chunks(calc.ceil(l.len() / 3)).map(c => c.join(parbreak())))
+})
 
 #set text(size: 9pt)
+#repere([Versions], [*2.0* du 31/12/2026 : chapitre pour débuter, quatre exemples complets par type d'ouvrage, note de qualité des données, coût d'attendre. *1.0* du 31/12/2026 : première édition.])
 #repere([Colophon])[
   *Olivier Turlier* : choix du sujet et de la forme, méthode IRP, essais de tableaux de bord et de capteurs. Pour toute suggestion de modification : #link("mailto:contact@regrain.fr")[contact\@regrain.fr].
 

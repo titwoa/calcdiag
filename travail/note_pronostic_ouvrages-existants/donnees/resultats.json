@@ -187,5 +187,45 @@
   4.55933,
   7.03879
  ],
- "marge": 5.55561
+ "marge": 5.55561,
+ "mur": {
+  "eau_critique": 0.97243,
+  "niveaux": [
+   {
+    "eau": 0,
+    "renversement": 1.78729,
+    "glissement": 1.2292
+   },
+   {
+    "eau": 0.5,
+    "renversement": 1.68046,
+    "glissement": 1.13383
+   },
+   {
+    "eau": 1,
+    "renversement": 1.53406,
+    "glissement": 0.9914
+   },
+   {
+    "eau": 1.5,
+    "renversement": 1.32977,
+    "glissement": 0.83026
+   },
+   {
+    "eau": 2,
+    "renversement": 1.08227,
+    "glissement": 0.67437
+   }
+  ]
+ },
+ "delais_poutre": [
+  3.0,
+  6.0,
+  12.0
+ ],
+ "delais_poteau": [
+  3.48695,
+  6.9739,
+  13.94779
+ ]
 }

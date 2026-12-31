@@ -424,13 +424,13 @@ Le guide Codifab demande de regarder @ref_codifab_guide_bois (p. 80) :
 
 = Investiguer utilement
 
-Pour chaque investigation autre qu'un constat visuel, évaluer la méthode envisagée, ce qu'elle apporte comme réponse, et ce que chaque réponse change. Si rien ne change, on ne sonde pas.
+Pour chaque investigation autre qu'un constat visuel, évaluer la méthode envisagée, ce que l'investigation apporte comme réponse, et si cette donnée influe sur la poursuite du diagnostic. Dans le cas contraire, on n'investigue pas.
 
 #tableau((1.75fr, 2.3fr, 1.9fr, 0.95fr), ([Moyen], [Question], [Limite], [Trace]), large: true, pas: 5.5pt,
   [Relevé 3D, théodolite, fil à plomb], [Le mur penche-t-il, le plancher est-il creux ?], [Ne voit que la surface], [Aucune],
   [Détecteur de métaux], [Y a-t-il des fers, des tirants, à quel entraxe ?], [Ne donne pas la section], [Aucune],
   [Caméra thermique], [Où sont les pans de bois, les baies bouchées, l'eau ?], [Demande un écart de température], [Aucune],
-  [Jauge, fissuromètre], [La fissure bouge-t-elle ?], [6 à 12 mois], [Deux points de colle],
+  [Jauge, fissuromètre], [La fissure bouge-t-elle ?], [6 à 12 mois], [Deux points de fixation],
   [Poinçon, tournevis], [Combien de bois sain, sur quatre faces ?], [Bois accessible], [Piqûres],
   [Résistographe], [Le cœur ou l'appui caché est-il creux ?], [Un point à la fois], [Trou fin],
   [Endoscope], [Comment est fait l'intérieur ?], [Prouve un défaut absent là où l'on regarde, pas ailleurs], [Petit trou],

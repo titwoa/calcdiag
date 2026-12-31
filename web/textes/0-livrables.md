@@ -79,13 +79,15 @@ guides:
       - "Il ne traite ni le séisme, ni le feu. Pour un bâtiment protégé, l'avis de la DRAC passe avant."
   pronostic:
     pour:
+      - "Pour débuter, sans calcul : ce que veut dire « 10 % », et les trois façons de céder."
+      - "Quatre exemples complets : immeuble ancien, bâtiment récent, pont, mur de soutènement."
       - "Chiffrer ce qui risque d'arriver sans travaux : trois délais, une probabilité, une échéance."
       - "Tirer une vitesse d'un capteur de fissure, sans se laisser tromper par la température."
       - "Le même pont coté par l'IQOA, la méthode VSC, l'indicateur de criticité et l'IRP."
       - "Le tableau de bord d'un parc : quelles questions, quelle liste, qui traiter d'abord."
       - "Vérifier ses pronostics, et comparer trois politiques d'entretien sur trente ans."
     limites:
-      - "Le pont, le capteur et le parc sont imaginaires. Il montre comment calculer ; il ne donne pas de vitesse à reprendre telle quelle."
+      - "Les ouvrages, le capteur et le parc sont imaginaires. Il montre comment calculer ; il ne donne pas de vitesse à reprendre telle quelle."
   ponts:
     pour:
       - "Le point faible de chaque famille : voûte, dalle, poutres précontraintes, acier, buse."
