@@ -1,0 +1,19 @@
+# Dalle en béton armé, bande de 1 m. Unités : m, kN, kPa
+[objet]
+repere = "D1"
+designation = "dalle du 1er étage, couloir"
+
+[element]
+type = "dalle"
+portee = 3.60        # entre appuis, dans le sens porteur
+b = 1.00             # la bande calculée
+h = 0.15
+d = 0.12             # du haut aux aciers
+
+[charges]            # sur 1 m de large : kN/m² = kN/m
+g = 5.25             # dalle 3,75 et revêtement 1,5
+q = 1.5              # logement
+
+[materiau]
+fck = 25_000         # supposé
+fyk = 500_000        # supposé

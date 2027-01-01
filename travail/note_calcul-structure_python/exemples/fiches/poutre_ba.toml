@@ -1,0 +1,20 @@
+# Poutre en béton armé. Unités : m, kN, kPa
+[objet]
+repere = "P2"
+designation = "poutre du garage"
+
+[element]
+type = "beton"
+portee = 5.00        # mesurée
+b = 0.30
+h = 0.50
+d = 0.45             # du haut aux aciers, au radar
+As = 9.42e-4         # 3 HA20, après sondage
+
+[charges]            # par mètre de poutre
+g = 18.0             # poids de la poutre compris
+q = 12.0
+
+[materiau]
+fck = 25_000         # supposé, à carotter
+fyk = 500_000        # supposé

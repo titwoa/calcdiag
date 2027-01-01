@@ -1,0 +1,20 @@
+# Plancher en bois. Unités : m, kN/m²
+[objet]
+repere = "PL1"
+designation = "plancher du 1er étage"
+
+[couches]            # épaisseur, de haut en bas
+"chene D30" = 0.014
+"panneau de particules" = 0.022
+"laine minerale" = 0.10
+"plaque de platre" = 0.013
+
+[solives]
+bois = "bois C24"
+b = 0.05
+h = 0.20
+entraxe = 0.50
+
+[usage]
+q = 1.5              # logement
+cloisons = 0.5       # cloisons légères, déplaçables

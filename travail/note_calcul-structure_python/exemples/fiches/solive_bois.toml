@@ -1,0 +1,18 @@
+# Solive à choisir. Unités : m, kN, kPa
+[objet]
+repere = "S1"
+designation = "solive neuve, chambre"
+
+[element]
+type = "solive"
+portee = 4.00        # entre appuis
+entraxe = 0.50       # d'une solive à l'autre
+
+[charges]            # par m² de plancher, kN/m²
+g = 0.5              # plancher et solives
+q = 1.5              # logement
+
+[materiau]           # bois C24, neuf
+fm = 24_000
+fv = 4_000
+E = 11_000_000

@@ -3,16 +3,6 @@ python:
   title: "Le tutoriel Python, en français"
   author: "Python Software Foundation"
   url: "https://docs.python.org/fr/3/tutorial/"
-pynite:
-  type: Web
-  title: "Pynite, calcul de structures en trois dimensions"
-  author: "Brock, D. Craig"
-  url: "https://github.com/JWock82/Pynite"
-scipy:
-  type: Web
-  title: "SciPy, documentation"
-  author: "SciPy"
-  url: "https://docs.scipy.org/doc/scipy/"
 pytest:
   type: Web
   title: "pytest, documentation"
@@ -63,3 +53,8 @@ calculix:
   title: "CalculiX, logiciel libre d'éléments finis"
   author: "Dhondt, Guido"
   url: "https://dhondt.de/"
+ec1:
+  type: Report
+  title: "NF EN 1991-1-1 : Eurocode 1, poids volumiques, poids propres, charges d'exploitation des bâtiments"
+  author: "AFNOR"
+  date: 2003

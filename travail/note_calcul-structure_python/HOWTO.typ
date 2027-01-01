@@ -25,7 +25,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 *Résultat attendu* : trois taux dans le terminal.
 
 + Aller dans le dossier : `cd exemples`.
-+ Lancer `..\..\..\.venv\Scripts\python.exe calcul.py poutre_bois.toml`.
++ Lancer `..\..\..\.venv\Scripts\python.exe verifier.py fiches/poutre_bois.toml`.
 
 *Contrôle* : on lit « Flexion 0.92 OK », « Cisaillement 0.36 OK », « Flèche, L/250 1.10 NON ».
 
@@ -35,9 +35,9 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 
 *Résultat attendu* : la liste des profilés essayés, avec la cause de chaque refus, et le premier qui passe.
 
-+ Dans `exemples`, copier `renfort.toml` sous un autre nom, par exemple `mon_renfort.toml`, et changer les valeurs. `hauteur_max` est le passage dont on dispose sous la poutre.
-+ Lancer `..\..\..\.venv\Scripts\python.exe renfort.py mon_renfort.toml`.
-+ Pour d'autres profilés, ajouter des lignes à `catalogue_acier.csv`.
++ Dans `exemples/fiches`, copier `renfort.toml` sous un autre nom, par exemple `mon_renfort.toml`, et changer les valeurs. `hauteur_max` est le passage dont on dispose sous la poutre.
++ Lancer `..\..\..\.venv\Scripts\python.exe choisir_renfort_bois.py fiches/mon_renfort.toml`.
++ Pour d'autres profilés, ajouter des lignes à `catalogues/profiles_acier.csv`.
 
 *Contrôle* : avec le modèle non modifié, la dernière ligne est « HE 140 A 0.75 Flèche, L/250 OK ». C'est un point de départ : éclisse, boulons, appuis et étaiement restent à calculer.
 
@@ -48,25 +48,61 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 *Résultat attendu* : ses taux dans le terminal.
 
 + Aller dans le dossier : `cd exemples`.
-+ Copier le modèle : `Copy-Item poutre_bois.toml ma_poutre.toml`. Pour du béton armé, partir de `poutre_ba.toml` ; pour une poutrelle métallique continue, de `continue.toml`.
++ Copier le modèle : `Copy-Item fiches/poutre_bois.toml fiches/ma_poutre.toml`. Pour du béton armé, partir de `poutre_ba.toml`.
 + Ouvrir `ma_poutre.toml` et changer les valeurs, en m, kN et kPa, avec un point décimal. Noter après `#` d'où vient chacune.
-+ Lancer `..\..\..\.venv\Scripts\python.exe calcul.py ma_poutre.toml`.
-+ Pour taper soi-même les calculs : `..\..\..\.venv\Scripts\python.exe -i donnees.py ma_poutre.toml`, puis par exemple `1.35 * d.charges.g`. `quit()` pour sortir.
++ Lancer `..\..\..\.venv\Scripts\python.exe verifier.py fiches/ma_poutre.toml`.
++ Pour taper soi-même les calculs : `..\..\..\.venv\Scripts\python.exe -i donnees.py fiches/ma_poutre.toml`, puis par exemple `1.35 * d.charges.g`. `quit()` pour sortir.
 
 *Contrôle* : avec le modèle non modifié, on lit « Flexion 0.92 OK », « Cisaillement 0.36 OK », « Flèche, L/250 1.10 NON ». Un message `has no attribute` donne le nom de la valeur qui manque ; `TOMLDecodeError`, la ligne mal écrite, souvent une virgule à la place d'un point.
 
-= Trouver les aciers d'une poutre, sur un téléphone
+= Imprimer la fiche d'un calcul
 
-*Objectif* : connaître la section d'acier qu'il faut en flexion, et les barres possibles.
+*Objectif* : garder ou transmettre la trace d'un calcul.
 
-*Résultat attendu* : le moment, la section en cm², deux à quatre choix de barres.
+*Résultat attendu* : dans `exemples/resultats`, un fichier par calcul, par exemple `2027-01-01_poutre_bois_verifier.md`. Il donne le projet, l'objet, les données et leur origine, les résultats, ce qui n'est pas vérifié, et la place du relecteur.
 
-+ Installer une application Python : par exemple Pydroid 3 sur Android, a-Shell sur iPhone.
-+ Copier dans un même dossier du téléphone `aciers.py`, `donnees.py` et `poutre_ba.toml`, pris dans `exemples/`.
-+ Changer les valeurs de `poutre_ba.toml` : portée, `b`, `h`, `d`, charges, béton. `As` n'est pas lu.
-+ Dans le terminal de l'application, aller dans ce dossier et lancer `python aciers.py poutre_ba.toml`. Sur l'ordinateur, depuis `exemples` : `..\..\..\.venv\Scripts\python.exe aciers.py poutre_ba.toml`.
++ Remplir une fois `exemples/projet.toml` : nom du projet, lieu, auteur.
++ Dans la fiche de données, remplir `[objet]` : `repere = "P1"`, `designation = "poutre du 1er étage, séjour"`.
++ Lancer le calcul. Le dernier mot affiché est le nom de la fiche écrite.
++ L'ouvrir avec le Bloc-notes et l'imprimer. Pour Word : `pandoc resultats/2027-01-01_poutre_bois_verifier.md -o P1.docx`.
 
-*Contrôle* : avec le modèle non modifié, on lit « Moment 132.2 kN·m », « Acier, mini 7.27 cm² », « 3 HA20 9.42 cm² ». Le programme a été lancé sur ordinateur, pas encore sur un téléphone.
+*Contrôle* : la fiche tient sur une page. Les valeurs et les remarques sont celles de la fiche de données. Le même calcul, relancé le même jour, remplace la fiche ; un autre jour, il en écrit une nouvelle.
+
+= Trouver les armatures d'une poutre ou d'une dalle
+
+*Objectif* : connaître la section d'acier qu'il faut en flexion, et les barres ou les treillis possibles. Sur l'ordinateur ou sur un téléphone.
+
+*Résultat attendu* : le moment, la section en cm², quelques choix.
+
++ Sur un téléphone : installer une application Python, par exemple Pydroid 3 sur Android, a-Shell sur iPhone, et y copier le dossier `exemples` entier.
++ Dans `fiches`, copier `poutre_ba.toml` ou `dalle_ba.toml` sous un autre nom, par exemple `poutre_P1.toml`, et changer les valeurs. Pour la poutre, `As` n'est pas lu. Pour la dalle, garder `b = 1.00` : les charges en kN/m² s'écrivent telles quelles.
++ Dans le terminal, depuis `exemples`, lancer `python choisir_armatures_poutre.py fiches/poutre_P1.toml`, ou `python choisir_treillis_dalle.py fiches/dalle_ba.toml`. Sur cet ordinateur, remplacer `python` par `..\..\..\.venv\Scripts\python.exe`.
++ Pour une barre ou un panneau de plus, ajouter une ligne à `catalogues/barres_ha.csv` ou `catalogues/treillis_soudes.csv`.
+
+*Contrôle* : avec `poutre_ba.toml` non modifié, on lit « Moment 132.2 kN·m », « Acier, mini 7.27 cm² », « 3 HA20 9.42 cm² ». Avec `dalle_ba.toml`, « Acier, mini 3.00 cm² par m », puis « ST 35 3.85 ». Les programmes ont été lancés sur ordinateur, pas encore sur un téléphone.
+
+= Calculer les charges d'un plancher
+
+*Objectif* : trouver les charges au m² d'un plancher dont on connaît les couches.
+
+*Résultat attendu* : le poids de chaque couche, puis `g` et `q` en kN/m².
+
++ Dans `exemples/fiches`, copier `plancher.toml` sous un autre nom, par exemple `plancher_R1.toml`. Écrire l'épaisseur de chaque couche en m ; son nom doit être celui de `catalogues/poids_volumiques.csv`.
++ Depuis `exemples`, lancer `..\..\..\.venv\Scripts\python.exe calculer_charges_plancher.py fiches/plancher_R1.toml`.
++ Recopier `g` et `q` dans la fiche de la solive.
+
+*Contrôle* : avec la fiche non modifiée, on lit « g, permanente 0.53 » et « q, exploitation 2.00 ». Un matériau absent du catalogue arrête le calcul avec son nom : `KeyError`.
+
+= Choisir une section de bois
+
+*Objectif* : trouver la section du commerce qui convient à une solive ou une poutre neuve.
+
+*Résultat attendu* : les trois sections qui passent avec le moins de bois.
+
++ Dans `exemples/fiches`, copier `solive_bois.toml` sous un autre nom, par exemple `solive_S1.toml`, et changer la portée, l'entraxe, les charges en kN/m², le bois.
++ Depuis `exemples`, lancer `..\..\..\.venv\Scripts\python.exe choisir_section_bois.py fiches/solive_S1.toml`.
+
+*Contrôle* : avec la fiche non modifiée, la première ligne est « 50 × 200 mm 0.73 Flèche, L/250 ». Les vibrations ne sont pas vérifiées.
 
 = Changer un programme
 
@@ -78,7 +114,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 + Lancer `just tests`.
 + Lancer `just calculs`, puis `just rapport`.
 
-*Contrôle* : `just tests` finit par « 13 passed ». Relire ensuite les nombres écrits dans le texte : ceux des captures changent seuls, pas tous ceux des phrases.
+*Contrôle* : `just tests` finit par « 12 passed ». Relire ensuite les nombres écrits dans le texte : ceux des captures changent seuls, pas tous ceux des phrases.
 
 = Refaire les croquis
 
@@ -99,13 +135,25 @@ Les formes sont dans `travail/outils/croquis_theorie.py`, les cotes et les diagr
 
 *Résultat attendu* : une image dans `images/captures/`.
 
-+ Dans `python/captures.py`, ajouter une ligne à la liste `CAPTURES`, sur le modèle de `"section": ["python section_ba.py"],`.
++ Dans `python/captures.py`, ajouter une ligne à la liste `CAPTURES`, sur le modèle de `"lot": ["python trouver_portee_bois.py"],`.
 + Lancer `just calculs`.
-+ Dans la note, écrire par exemple `#ecran("section", [Ma légende.])`.
++ Dans la note, écrire par exemple `#ecran("lot", [Ma légende.])`.
 
 Pour montrer des lignes tapées dans Python ouvert, ajouter plutôt une entrée à `SESSIONS`, sur le modèle de `"session"`.
 
 *Contrôle* : ouvrir l'image. Elle ne doit montrer ni nom de client, ni mot de passe, ni dossier personnel : le dépôt est public.
+
+= Refaire les images de CalcDiag
+
+*Objectif* : remettre à jour les quatre écrans du chapitre 10, quand la page Solive du site a changé.
+
+*Résultat attendu* : `images/captures/calcdiag_saisie.png`, `_verdict`, `_renfort` et `_boulons`.
+
++ À la racine de CalcDiag, lancer `just web`.
++ Dans le dossier de la note, lancer `just calcdiag`. Le programme remplit la page et la photographie, sans ouvrir de fenêtre.
++ Lancer `just rapport`.
+
+*Contrôle* : la commande affiche « 1,10 Dépassé : flèche », puis « 0,80 Vérifié ». Si un nombre change, corriger aussi le chapitre 10, où ils sont écrits à la main.
 
 #metadata((
   titre: "Mode d'emploi de la note « Calculer une structure avec Python »", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2027 Olivier Turlier, sous licence EUPL 1.2", version: "1.0",

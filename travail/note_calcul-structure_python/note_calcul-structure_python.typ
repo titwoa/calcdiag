@@ -18,41 +18,44 @@
   let bloc = (if j == none { reste } else { reste.slice(0, j + 1) }).join("\n").trim(at: end)
   { show raw: set text(font: "Victor Mono", size: 6.1pt); block(breakable: bloc.split("\n").len() > 26, width: 100%, raw(bloc, lang: "python", block: true)) }
 }
-#let fichier(nom) = { show raw: set text(font: "Victor Mono", size: 6.1pt); block(breakable: false, width: 100%, raw(read("exemples/" + nom).replace("\r", "").trim(), lang: "toml", block: true)) }
+// Un fichier d'exemples/, légendé par son nom ; extrait : les lignes à garder
+#let fichier(nom, legende, extrait: l => l) = {
+  let l = extrait(read(if nom.starts-with("donnees/") { nom } else { "exemples/" + nom }).replace("\r", "").trim().split("\n"))
+  figure({ show raw: set text(font: "Victor Mono", size: 6.1pt); set align(left); block(breakable: false, width: 100%, raw(l.join("\n"), lang: if nom.ends-with(".toml") { "toml" } else if nom.ends-with(".md") { "md" }, block: true)) }, kind: image, caption: [Fichier #text(style: "normal", raw(nom.split("/").last())) : #legende])
+}
 #let croquis(nom, legende) = _fig-large(image("images/croquis_" + nom + ".svg", width: 100%), legende, inset: 5pt)
 #let ecran(nom, legende) = _fig(image("images/captures/" + nom + ".png", width: 100%), legende, inset: 0pt)
 
 #let auteur = "OLT"
 #let versions = (
-  (version: "A", date: "01-01-2027", auteur: auteur, modifications: "Première édition. Du principe à la pratique : faire calculer une machine par écrit, ce que font ces programmes, sept exemples de difficulté croissante avec leurs croquis Rhino, lesquels confier à un programme, puis l'installation, les données, les calculs, les recherches et les contrôles. Programmes lancés et captures prises avec Python 3.13, numpy 2.5.5, scipy 1.18.1, Pynite 3.3.0, pytest 9 et CalculiX 2.21."),
+  (version: "A", date: "01-01-2027", auteur: auteur, modifications: "Première édition. Chercher une portée, une section, des barres ou un renfort par essais successifs : principe, cinq exemples avec leurs croquis Rhino, dossier de calcul type (fiches, catalogues, programmes, fiches de calcul à imprimer), contrôles, puis passage au site CalcDiag. Programmes lancés et captures prises avec Python 3.13, pytest 9, CalculiX 2.21 et le site CalcDiag."),
 )
 
 #show: doc => note_technique_mdl(
   titre: "Calculer une structure avec Python",
-  sous-titre: "Commander un calcul par écrit : à quoi cela sert, sept exemples, puis la pratique pas à pas, sans être informaticien",
+  sous-titre: "Chercher une portée, une section ou un renfort par essais successifs, sans être informaticien ; puis passer à CalcDiag",
   axe: "Calcul et programmes", ref: "CD-T-02", revision: versions.last().version, date: versions.last().date, auteur: auteur,
-  mots-cles: ("Python", "ligne de commande", "recherche par itération", "renfort", "béton armé", "flambement", "tests"),
-  keywords: ("Python", "command line", "iterative search", "strengthening", "reinforced concrete", "buckling", "testing"),
+  mots-cles: ("Python", "ligne de commande", "recherche par itération", "prédimensionnement", "renfort", "béton armé", "bois"),
+  keywords: ("Python", "command line", "iterative search", "preliminary sizing", "strengthening", "reinforced concrete", "timber"),
   resume: [
-    Les grands logiciels de structure se commandent par écrit : un fichier de données, une ligne de commande, un résultat. Cette note reprend le même principe en petit, avec Python, *pour des lecteurs qui n'ont jamais programmé*. Elle explique d'abord à quoi cela sert, puis montre sept exemples, du plus simple au plus difficile : une poutre en bois, vingt poutres, les aciers d'une poutre en béton, une poutre continue, un poteau rouillé, le choix d'un profilé de renfort, un calcul avec des doutes. Elle dit *lesquels méritent un programme*, et lesquels non. L'installation, les fichiers et les programmes ne viennent qu'ensuite. Tout est dans le dossier `exemples/`.
+    Quelle section pour cette solive ? Quel profilé sous cette poutre ? Souvent, aucune formule ne répond : on essaie, on vérifie, on recommence. *C'est ce qu'un petit programme fait le mieux.* Cette note montre comment l'écrire avec Python, pour des lecteurs qui n'ont jamais programmé. Elle part des grands logiciels, qui se commandent eux aussi par écrit, puis donne cinq exemples, un dossier de calcul prêt à copier et les contrôles à faire. Les programmes restent courts : des vérifications simples et rapides. *L'étape suivante est le site CalcDiag*, qui vérifie aussi les appuis, les boulons et l'éclisse, et s'ouvre sur un téléphone.
   ],
-  abstract: [Major structural software is driven by text files and a command line. This note applies the same principle on a small scale with Python, for readers who have never programmed: what it is good for, seven worked examples of increasing difficulty, which ones deserve a program, and then the practical steps. Every screenshot comes from an actual run.],
+  abstract: [Which joist, which steel section under this beam? There is often no direct formula: try, check, start again. This note shows readers who have never programmed how short Python programs carry out such iterative searches, with five examples, a ready-made calculation folder and the checks to run. The next step is the CalcDiag website, which also checks supports, bolts and splices. Every screenshot comes from an actual run.],
   hypotheses: [
-    - Calcul *élastique*, petits déplacements, sauf les sections en béton armé.
+    - Éléments simples : *deux appuis*, charge répartie.
     - Unités : *kN, m, kPa* partout. 1 MPa = 1 000 kPa.
     - Programmes d'apprentissage : ils *ne remplacent pas* une vérification complète à l'Eurocode.
   ],
   notations: (
     ([$E I$], [raideur en flexion, kN·m²]),
-    ([$K$, $u$, $F$], [raideurs, déplacements et charges de toute la structure]),
-    ([$G$], [raideur que retire un effort de compression]),
+    ([$M$, $A_s$], [moment ; section d'acier tendu]),
+    ([$d$], [hauteur utile : du haut aux aciers]),
     ([taux], [effort divisé par résistance : 1,00 est la limite]),
   ),
   definitions: [
     - *Terminal* : fenêtre où l'on tape des commandes.
     - *Programme* : fichier texte que Python lit de haut en bas.
-    - *Bibliothèque* : programmes écrits par d'autres, que l'on appelle depuis les siens.
-    - *Boucle* : calcul que le programme recommence, en changeant une valeur.
+    - *Itération*, ou boucle : calcul que le programme recommence, en changeant une valeur.
   ],
   versions: versions,
   doc,
@@ -61,10 +64,10 @@
 #show table: block.with(breakable: false)
 
 #_points-cles[
-  - Commander un calcul *par écrit* n'a rien d'exotique : les grands logiciels de structure le font depuis toujours.
-  - Deux usages : *vérifier* une valeur connue, ou *chercher* celle qui convient. C'est pour chercher qu'un programme fait gagner du temps.
-  - Une fiche par élément (TOML), un tableau pour une liste (CSV). Les formules sont ailleurs.
+  - Python sert ici à *chercher une dimension* : il essaie, vérifie, recommence.
+  - Une fiche par élément (TOML), un tableau pour une liste (CSV). Chaque calcul donne une *fiche à imprimer*.
   - Un programme vaut par ses *contrôles*, pas par sa longueur.
+  - Dès qu'il y a des boulons, des appuis ou un doute, *passer à CalcDiag*.
 ]
 
 = Faire calculer une machine
@@ -87,7 +90,7 @@ Derrière leurs fenêtres, les logiciels de calcul lisent un *fichier texte*. On
   [Nastran], [`etude.bdf`], [`nastran etude.bdf`],
   [Abaqus @abaqus], [`etude.inp`], [`abaqus job=etude`],
   [MATLAB @matlab], [`etude.m`], [`matlab -batch etude`],
-  [*Cette note*], [`poutre_bois.toml`], [`python calcul.py poutre_bois.toml`],
+  [*Cette note*], [`poutre.toml`], [`python verifier.py poutre.toml`],
 )
 
 Le fichier de Code_aster est même écrit *en Python*. Et Nastran, né à la NASA, appelle encore « cartes » les lignes de ses fichiers : à ses débuts, chaque ligne était une carte en carton (@fig-photos). Le carton a disparu, l'écrit est resté.
@@ -110,7 +113,7 @@ Pourquoi garder ce vieil usage, quand il existe des fenêtres ? Pour quatre rais
 
 CalculiX est gratuit, et ses fichiers ressemblent à ceux d'Abaqus @calculix. Décrivons-lui une poutre en bois de 4,50 m, sous 4,5 kN/m. Voici la fin du fichier :
 
-#{ show raw: set text(font: "Victor Mono", size: 6.1pt); let l = read("exemples/poutre.inp").replace("\r", "").trim().split("\n"); block(breakable: false, width: 100%, raw(l.slice(l.position(x => x.starts-with("*MATERIAL"))).join("\n"), block: true)) }
+#fichier("fiches/poutre.inp", extrait: l => l.slice(l.position(x => x.starts-with("*MATERIAL"))), [la poutre décrite pour CalculiX, fin du fichier. Les lignes qui commencent par `*` sont des ordres, les autres des valeurs.])
 
 Le bois, la section, les appuis, la charge : tout se reconnaît, même sans connaître le logiciel. Une ligne lance le calcul.
 
@@ -124,9 +127,7 @@ Le bois, la section, les appuis, la charge : tout se reconnaît, même sans conn
 
 *Python* est un langage de programmation gratuit, très enseigné @python. Un programme Python est un fichier texte, que Python lit de haut en bas.
 
-Une *bibliothèque* est un ensemble de programmes déjà écrits, que l'on appelle depuis les siens. `numpy` sait additionner des tableaux de nombres, `scipy` sait chercher une inconnue @scipy. Comme un catalogue de profilés : on ne le refait pas, on s'en sert.
-
-Cette note fournit une petite *boîte à outils* : des fiches de données, et des programmes courts pour une poutre, une section en béton, un poteau, un renfort. Ce n'est pas un logiciel du commerce. Chacun peut la lire en entier, et la corriger.
+Cette note fournit une petite *boîte à outils* : des fiches de données, des catalogues, et des programmes courts pour une poutre, une dalle, un renfort. Ils n'emploient que Python, sans rien d'autre à installer. Chacun peut les lire en entier, et les corriger.
 
 = Ce que font ces programmes
 
@@ -143,17 +144,15 @@ Cette note fournit une petite *boîte à outils* : des fiches de données, et de
 
 À la main, quatre essais lassent. Un programme en fait cent, au centimètre près, sans se tromper.
 
-#note[*Trois mots à ne pas confondre.* Recommencer un calcul jusqu'au bon résultat s'appelle une _itération_, ou une boucle. Un calcul _récursif_ est une forme particulière de boucle : un programme qui s'appelle lui-même ; nous n'en avons pas besoin. Une _régression_ cherche la courbe qui passe au plus près de mesures, par exemple l'ouverture d'une fissure relevée chaque mois ; c'est l'affaire de la note « Calculer un pronostic ».]
+#note[*Le mot juste.* Recommencer un calcul jusqu'au bon résultat s'appelle une _itération_. Pour un câble ou une voûte, les ingénieurs cherchent ainsi une forme entière ; ils disent _form finding_. Ici, la même démarche sert à trouver *une dimension* : une portée, une section, un profilé.]
 
 == Ce qui est calculé, et ce qui ne l'est pas
 
-*La flèche*, c'est-à-dire de combien l'élément plie, n'est pas calculée partout. Pour le bois, elle l'est : c'est souvent elle qui décide. Pour le béton armé, non : il se fissure, sa raideur change le long de la poutre, et le calcul devient long. Le programme n'affiche qu'un repère.
+*La flèche*, c'est-à-dire de combien l'élément plie, n'est pas calculée partout. Pour le bois, elle l'est : c'est souvent elle qui décide. Pour le béton armé, non : il se fissure, sa raideur change le long de la poutre, et le calcul devient long. Pour la poutre, le programme affiche un repère, portée / $d$.
 
 #_tab(([Élément], [Résistance], [Flèche]), titre: [Ce que les programmes calculent], cols: (1fr, 1.25fr, 1.15fr),
   [Poutre en bois], [Flexion, cisaillement], [*Oui*, avec le fluage],
-  [Poutre en béton], [Flexion seule], [*Non* : un repère, portée / $d$],
-  [Poutrelle continue], [Flexion seule], [*Non*],
-  [Poteau], [Charge de flambement], [Sans objet],
+  [Poutre ou dalle en béton], [Flexion seule], [*Non*],
   [Poutre en bois renforcée], [Flexion du bois et de l'acier, cisaillement du bois], [*Oui*, avec le fluage],
 )
 
@@ -161,15 +160,14 @@ Ne sont jamais calculés : les assemblages, les appuis, l'effort tranchant du b�
 
 == Ce que cela permet, concrètement
 
-- *Trier* : calculer toutes les poutres d'un relevé, et garder les sondages pour les deux ou trois qui ne passent pas.
-- *Choisir* : le profilé le plus léger, les barres qui tiennent dans la largeur.
+- *Choisir* : la section de bois la plus économe, le profilé le plus léger, les barres qui tiennent dans la largeur.
+- *Trier* : calculer toutes les poutres d'un relevé, et garder les sondages pour celles qui ne passent pas.
+- *Essayer* : et si la portée tombait à 4 m ?
 - *Contrôler* un logiciel, avec un second calcul qui n'en dépend pas.
-- *Essayer* sur place : et si la portée tombait à 4 m ?
-- *Mesurer un doute* : que devient le taux si le bois est moins bon que prévu ?
 
-= Sept exemples, du plus simple au plus difficile
+= Cinq exemples, du plus simple au plus difficile
 
-Aucun programme dans ce chapitre : seulement la question, le croquis, et ce que l'on ferait à la main. Les méthodes sont au chapitre 13.
+Aucun programme dans ce chapitre : seulement la question, le croquis, et ce que l'on ferait à la main. Les formules sont au chapitre 13.
 
 == Une poutre en bois tient-elle ?
 
@@ -205,37 +203,21 @@ Aucun programme dans ce chapitre : seulement la question, le croquis, et ce que 
 
 *Difficulté* : moyenne. Le choix des barres est une recherche dans une table.
 
-== Une poutre sur quatre appuis
+== Quelle section pour une solive ?
 
-*Données* : trois travées de 4, 5 et 4 m, 10 kN/m. Les travées s'aident : aucune formule simple ne donne les moments.
+*Données* : une portée de 4 m, une solive tous les 50 cm, un plancher de logement. *On cherche la section.*
 
-#croquis("continue", [Exemple 4. Chaque réaction est le saut de l'effort tranchant à l'appui.]) <fig-continue>
+*À la main* : trois vérifications par section, flexion, cisaillement et flèche. Et trente-huit sections dans le commerce.
 
-*À la main* : plusieurs équations à résoudre ensemble. Une heure, avec l'habitude.
+*Résultat* : 50 × 200 mm, en C24. C'est celle qui passe avec le moins de bois.
 
-*Résultat* : 20,5 kN·m sur les appuis, 10,7 au milieu de la travée centrale.
-
-*Ce qu'il dit en diagnostic.* Sur les appuis, le *dessus* est tendu. Si les aciers du haut manquent, la poutre s'y fissure et se comporte comme trois poutres séparées : le moment au milieu passe de 10,7 à 31,3 kN·m.
-
-*Difficulté* : forte à la main, nulle pour une machine.
-
-== Un poteau rouillé au milieu
-
-*Données* : un poteau de 3 m, articulé aux deux bouts. La rouille a divisé sa raideur par quatre, sur 30 cm. Sous quelle charge flambe-t-il ?
-
-#_fig(image("images/croquis_poteau.svg", width: 100%), [Exemple 5. Droit, puis flambé. Flèche exagérée : 20 cm.], inset: 4pt) <fig-poteau>
-
-*À la main* : la formule d'Euler ne connaît que les poteaux réguliers. Celui-ci n'en est pas un.
-
-*Résultat* : une zone d'un dixième de la hauteur fait perdre #pct(1 - R.flambement.at(1) / R.flambement.at(0)) de la charge critique. Au milieu, c'est le pire endroit.
-
-*Difficulté* : hors de portée à la main.
+*Difficulté* : moyenne. Chaque essai est facile ; c'est leur nombre qui lasse.
 
 == Quel profilé pour soulager une poutre ?
 
 *Données* : la même poutre en bois, mais sur 5,50 m. Elle plie deux fois trop (#n(R.renfort.seule.at("Flèche, L/250"))) et ne résiste plus (#n(R.renfort.seule.Flexion)). On glisse dessous un profilé en acier, d'un appui à l'autre. Il reste 15 cm de passage.
 
-#croquis("renfort", [Exemple 6. Élévation à l'échelle ; la coupe est cinq fois plus grande.]) <fig-renfort>
+#croquis("renfort", [Exemple 5. Élévation à l'échelle ; la coupe est cinq fois plus grande.]) <fig-renfort>
 
 *L'idée.* Bois et acier plient ensemble. Chacun porte donc selon sa raideur $E I$ : le plus raide prend le plus. Et cela change avec le temps. Le bois flue, il s'assouplit, et il *se décharge sur l'acier* : de #pct(R.renfort.part_acier), la part de l'acier passe à #pct(R.renfort.part_acier_fluage).
 
@@ -247,40 +229,26 @@ Aucun programme dans ce chapitre : seulement la question, le croquis, et ce que 
 
 *Difficulté* : forte. Une recherche dans une table, avec plusieurs critères à la fois.
 
-== Et si l'on connaît mal le bois ?
-
-*Données* : une poutre de 4,20 m, mais sa hauteur, sa charge et sa résistance ne sont connues qu'à peu près. On tire *vingt mille* poutres possibles, et l'on compte celles qui ne passent pas.
-
-#_fig(image("images/histogramme.svg", width: 100%), [Exemple 7. Taux de travail des vingt mille tirages.], inset: 5pt) <fig-histo>
-
-*À la main* : impossible.
-
-*Résultat* : avec les valeurs moyennes, le taux est de #n(R.doutes.moyen). Mais #pct(R.doutes.trop) des tirages dépassent 1. Et la hauteur, *que l'on croyait bien connue*, explique à elle seule #pct(R.doutes.r2.h) de l'écart. Le prochain geste utile n'est pas un essai de bois : c'est un mètre, en dix points.
-
-#warn[Ces #pct(R.doutes.trop) *ne sont pas une probabilité de ruine*. Les charges sont déjà majorées et les résistances réduites. Les écarts choisis sont des hypothèses : 5 mm sur la hauteur, 10~% sur la charge, 15~% sur la résistance.]
-
 = Lesquels confier à un programme ?
 
-Écrire un programme prend du temps, et le contrôler aussi. Reprenons les sept exemples.
+Écrire un programme prend du temps, et le contrôler aussi. Reprenons les cinq exemples.
 
 #_tab(([Exemple], [Ce qui est difficile], [Mieux vaut]), cols: (1.05fr, 1.3fr, 1fr),
   [1. Une poutre], [Rien], [le *papier*, ou le site CalcDiag],
   [2. Vingt poutres, portée à trouver], [Répéter, puis *chercher*], [un *programme*],
   [3. Aciers], [*Chercher* dans une table de barres], [un *programme*, même sur téléphone],
-  [4. Quatre appuis], [Résoudre des équations], [un *programme*, ou un logiciel],
-  [5. Poteau rouillé], [Aucune formule], [un *programme*],
-  [6. Renfort], [*Chercher* dans un catalogue, avec quatre critères], [un *programme*, pour dégrossir],
-  [7. Doutes], [Vingt mille calculs], [un *programme*],
+  [4. Section de solive], [*Essayer* chaque section du commerce], [un *programme*],
+  [5. Renfort], [*Chercher* dans un catalogue, avec quatre critères], [un *programme* pour dégrossir, puis CalcDiag],
 )
 
-*À réserver aux programmes* : les calculs où l'on *cherche*. Une boucle qui avance pas à pas (la portée, 2), un choix dans une table (les barres, 3 ; le profilé, 6), une inconnue à l'intérieur d'une équation (le béton, 13.2).
+*À réserver aux programmes* : les calculs où l'on *cherche par essais*. Une boucle qui avance pas à pas (la portée, 2), ou un choix dans une table (les barres, 3 ; la section, 4 ; le profilé, 5).
 
-*À ne pas leur confier :*
+Ces programmes restent des *vérifications simples et rapides* : une poutre, une question, une réponse. Pour le reste, autre chose convient mieux :
 
 #_tab(([Cas], [Mieux vaut]), cols: (1.3fr, 1fr),
   [Un tableau que l'autre modifiera], [un tableur],
   [Un bâtiment entier, le séisme, des plans], [un logiciel du commerce, contrôlé par un programme],
-  [Un assemblage, une éclisse], [la norme ou un logiciel spécialisé : trop de cas],
+  [Un assemblage, une éclisse, un poteau, une poutre continue], [le site *CalcDiag* (chapitre 10)],
   [Une section ou un matériau inconnu], [une mesure : aucun calcul ne la remplace],
   [Personne pour relire], [un outil déjà contrôlé],
 )
@@ -295,8 +263,7 @@ Le *terminal* est la fenêtre où l'on tape des commandes. Sous Windows : clic d
 
 + Installer Python depuis #link("https://www.python.org")[python.org]. Cocher « Add python.exe to PATH ».
 + Copier le dossier `exemples` de la note, et y ouvrir un terminal.
-+ Installer les bibliothèques : `pip install numpy scipy pytest`.
-+ Vérifier :
++ Vérifier que Python répond :
 
 #ecran("installation", [Contrôle de l'installation. Le signe `>` attend une commande ; la ligne suivante est la réponse.])
 
@@ -304,35 +271,33 @@ Puis lancer le premier calcul, celui de l'exemple 1 :
 
 #ecran("poutre", [On tape trois mots : le langage, le programme, la fiche de données.])
 
-#note[Pour une affaire, noter les versions des bibliothèques (`pip freeze > versions.txt`). Elles changent ; le calcul doit pouvoir être refait dans cinq ans.]
+Rien d'autre à installer. Seuls les tests du 9.2 demandent un outil de plus : `pip install pytest`.
 
 == Sur un téléphone
 
-Deux programmes n'emploient que Python lui-même, sans bibliothèque : `aciers.py` et `renfort.py`. Ils sont faits pour un téléphone, *sans réseau* une fois l'application installée.
+*Sur place, le site CalcDiag est plus commode* (chapitre 10) : il s'ouvre dans le navigateur, sans rien installer ni taper de commande. Python garde un intérêt *sans réseau*, ou avec ses propres fiches. Les programmes de la note n'ont pas encore été essayés sur un vrai téléphone.
 
 + Installer une application : Pydroid~3 sur Android @pydroid, a-Shell sur iPhone @ashell. Il faut Python 3.11 ou plus récent.
-+ Copier dans un même dossier le programme, `donnees.py`, sa fiche, et `catalogue_acier.csv` pour le renfort.
++ Copier le dossier `exemples` entier dans le téléphone.
 + Ouvrir la fiche, changer les valeurs.
-+ Dans le terminal de l'application, aller dans ce dossier et lancer, par exemple, `python aciers.py poutre_ba.toml`.
-
-L'avantage sur un tableur, debout devant la poutre : on change un nombre dans un texte au lieu de viser des cases au doigt, et l'on n'écrase pas une formule sans le voir.
++ Dans le terminal de l'application, aller dans ce dossier et lancer, par exemple, `python choisir_armatures_poutre.py fiches/poutre_ba.toml`.
 
 = Écrire les données
 
 *Une règle, pour toute la note :*
 
 #_tab(([Ce que l'on décrit], [Format], [Fichiers]), cols: (1.25fr, .95fr, 1.3fr),
-  [*Un* élément : sa fiche], [TOML], [`poutre_bois.toml`, `poutre_ba.toml`, `continue.toml`, `renfort.toml`],
-  [*Une liste* d'éléments semblables, un catalogue], [CSV, un tableau], [`poutres.csv`, `catalogue_acier.csv`],
+  [*Un* élément : sa fiche], [TOML], [`poutre_bois.toml`, `dalle_ba.toml`…],
+  [*Une liste* d'éléments semblables, un catalogue], [CSV, un tableau], [`poutres.csv`, `barres_ha.csv`…],
 )
 
 Les deux sont des fichiers texte. Un CSV s'ouvre aussi dans Excel, pratique pour saisir un relevé. Une fiche TOML accepte des remarques, pratique pour dire *d'où vient* chaque valeur.
 
 == La fiche d'un élément
 
-#fichier("poutre_bois.toml")
+#fichier("fiches/poutre_bois.toml", [la poutre en bois, exemple 1.])
 
-- Entre crochets, *un titre*, qui range les valeurs.
+- Entre crochets, *un titre*, qui range les valeurs. `[objet]` dit de quelle pièce il s'agit.
 - Après `#`, *une remarque*, que le programme ignore : mesuré, ou supposé ?
 - La virgule décimale est un *point*. Les `_` aident à lire les grands nombres.
 - *Tout est en m, kN et kPa.* Un bois C18 résiste à 18 MPa : on écrit `18_000`.
@@ -343,12 +308,64 @@ Une valeur oubliée ou mal orthographiée *arrête* le calcul, avec son nom dans
 
 Première ligne : les titres. Ensuite, une ligne par poutre, les valeurs séparées par des virgules.
 
-#fichier("poutres.csv")
+#fichier("fiches/poutres.csv", [un relevé, une ligne par poutre : repère, portée, largeur, hauteur, charge permanente, charge d'exploitation.])
 
 Le catalogue a la même forme. Il garde les unités des fabricants, écrites dans les titres ; le programme les convertit, une seule fois, en le lisant.
 
-#{ show raw: set text(font: "Victor Mono", size: 6.1pt); block(breakable: false, width: 100%, raw(read("exemples/catalogue_acier.csv").replace("\r", "").split("\n").slice(0, 5).join("\n") + "\n...", block: true)) }
+#fichier("catalogues/profiles_acier.csv", extrait: l => l.slice(0, 5) + ("...",), [le début du catalogue. Une ligne par profilé : hauteur, poids, inertie, module de flexion.])
 
+== Le dossier de calcul
+
+Le dossier `exemples` fourni avec la note est un dossier prêt à l'emploi : des fiches, des catalogues, des résultats, et de petits programmes *nommés d'après ce que l'on cherche*.
+
+#let _arbre(..l) = {
+  show raw: set text(font: "Victor Mono", size: 6.3pt)
+  set text(size: 7.2pt)
+  set par(justify: false, first-line-indent: 0pt)
+  block(breakable: false, width: 100%, stroke: .5pt + luma(200), radius: 2pt, inset: 6pt, align(left, grid(columns: (auto, 1fr), column-gutter: 7pt, row-gutter: 4.6pt, ..l.pos().map(x => (raw(x.at(0)), x.at(1))).flatten())))
+}
+#let _bleu(x) = text(rgb("#1171b0"), x)
+#let _rouge(x) = text(rgb("#b5502e"), x)
+#figure(_arbre(
+  ("exemples/", [*le dossier de calcul*]),
+  ("├── projet.toml", _bleu[nom, lieu, auteur]),
+  ("├── fiches/", _bleu[*à remplir, une par élément*]),
+  ("│   ├── poutre_bois.toml", _bleu[poutre en bois]),
+  ("│   ├── solive_bois.toml", _bleu[solive à choisir]),
+  ("│   ├── plancher.toml", _bleu[couches d'un plancher]),
+  ("│   ├── renfort.toml", _bleu[poutre en bois à soulager]),
+  ("│   ├── poutre_ba.toml", _bleu[poutre en béton armé]),
+  ("│   ├── dalle_ba.toml", _bleu[dalle, bande de 1 m]),
+  ("│   ├── poutre.inp", _bleu[poutre en bois, pour CalculiX]),
+  ("│   └── poutres.csv", _bleu[relevé de plusieurs poutres]),
+  ("├── catalogues/", _bleu[*les produits du commerce*]),
+  ("│   ├── poids_volumiques.csv", _bleu[poids des matériaux]),
+  ("│   ├── profiles_acier.csv", _bleu[IPE, HEA et HEB]),
+  ("│   ├── barres_ha.csv", _bleu[barres HA, de 8 à 25 mm]),
+  ("│   ├── treillis_soudes.csv", _bleu[panneaux de treillis soudés]),
+  ("│   └── sections_bois.csv", _bleu[bois scié]),
+  ("├── resultats/", _rouge[*fiches de calcul à imprimer*]),
+  ("│   └── <date>_poutre_P1_….md", _rouge[une par calcul]),
+  ("├── verifier.py", [*un élément tient-il ?*]),
+  ("├── calculer_charges_plancher.py", [charges au m²]),
+  ("├── trouver_portee_bois.py", [portée qui respecte la flèche]),
+  ("├── choisir_section_bois.py", [section de bois]),
+  ("├── choisir_renfort_bois.py", [profilé sous une poutre]),
+  ("├── choisir_armatures_poutre.py", [barres HA d'une poutre]),
+  ("├── choisir_treillis_dalle.py", [treillis ou barres d'une dalle]),
+  ("└── donnees.py, poutre.py…", [outils communs, et tests]),
+), kind: image, caption: [Le dossier de calcul. En bleu, les données ; en rouge, les résultats ; en noir, les programmes.]) <fig-dossier>
+
+Pour une affaire :
+
++ Copier tout le dossier, et lui donner le nom de l'affaire. Remplir `projet.toml`, une seule fois.
++ Dans `fiches`, copier la fiche type, par exemple `poutre_ba.toml`, sous le nom de la poutre : `poutre_P1.toml`. Y écrire le repère et les valeurs relevées.
++ Ouvrir un terminal dans le dossier, et lancer `python choisir_armatures_poutre.py fiches/poutre_P1.toml`. La fiche de calcul s'écrit dans `resultats` (7.5).
++ Ajouter un dossier `releve` avec les photos, les croquis et les mesures : ils disent d'où viennent les valeurs.
+
+*Une poutre de plus, une fiche de plus ; un diamètre de plus, une ligne du catalogue.* Les programmes ne changent pas. Python ajoute parfois un dossier `__pycache__` : on peut l'effacer.
+
+#colbreak(weak: true)
 = Écrire les calculs
 
 == Lire un programme, sans être programmeur
@@ -390,27 +407,55 @@ La ligne de commande *ne laisse pas de trace*. Un calcul à garder s'écrit dans
 
 Chaque ligne se relit à voix haute : le moment vaut charge × portée² / 8 ; la contrainte, moment sur module de flexion.
 
-`calcul.py` fait le lien : il lit la fiche, regarde le type de l'élément, et appelle la bonne vérification.
+`verifier.py` fait le lien : il lit la fiche, regarde le type de l'élément, et appelle la bonne vérification.
 
-#ecran("calcul", [Trois éléments, trois fiches, un seul programme. Chacun n'affiche que ce qu'il vérifie (2.2).])
+#ecran("calcul", [Un autre élément, une autre fiche, le même programme. Il n'affiche que ce qu'il vérifie (2.2).])
 
-#fichier("poutre_ba.toml")
+#fichier("fiches/poutre_ba.toml", [la poutre en béton armé, exemple 3.])
 
-#fichier("continue.toml")
+== Additionner les charges d'un plancher
+
+Avant de vérifier une poutre, il faut ses charges. La fiche donne *l'épaisseur de chaque couche* ; un catalogue donne *le poids de chaque matériau*.
+
+#fichier("fiches/plancher.toml", [les couches relevées au sondage, les solives, l'usage.])
+
+#fichier("catalogues/poids_volumiques.csv", extrait: l => l.slice(0, 5) + ("...",), [poids volumiques en kN/m³, avec leur source @ec1.])
+
+Le calcul est une multiplication par couche, puis une somme :
+
+#code("calculer_charges_plancher.py", "def charges", "if __name__")
+
+#ecran("charges", [Le poids de chaque couche, puis les deux charges à recopier dans la fiche de la solive.])
+
+Le catalogue garde la valeur *la plus lourde* de la norme : c'est prudent pour une poutre, pas pour un poids qui stabilise. Les cloisons déplaçables comptent avec l'exploitation. Le carrelage, la plaque de plâtre et la laine ne viennent pas de la norme : prendre la valeur du fabricant. Et une épaisseur se mesure, par un sondage.
+
+== Garder le résultat
+
+Un résultat affiché disparaît avec la fenêtre. Chaque programme écrit donc aussi une *fiche de calcul*, à imprimer ou à joindre au rapport. Elle rappelle le projet, l'objet, les données, les résultats, et *ce qui n'est pas vérifié*.
+
+#fichier("donnees/fiche_poutre_bois.md", [la fiche de calcul de l'exemple 1, telle que le programme l'écrit.])
+
+Le format `.md`, ou Markdown, est du texte : il s'ouvre et s'imprime avec le Bloc-notes. Les signes `#`, `*` et `|` deviennent des titres, du gras et des tableaux dans un éditeur comme VS Code. Et `pandoc` le convertit pour Word.
+
+La colonne « Origine » reprend les remarques de la fiche de données : *mesuré ou supposé*, le relecteur le voit.
+
+Un relevé donne en plus un CSV complété, pour trier dans Excel.
+
+#warn[Le nom du fichier porte la *date*. Refait un autre jour, le calcul ne touche pas à la fiche déjà transmise ; le même jour, il la remplace. Ne jamais corriger un résultat à la main : corriger les données, puis relancer.]
 
 = Écrire les recherches
 
-C'est ici que les programmes se remboursent. Trois recherches, de la plus simple à la plus complète.
+C'est le cœur de la note, et c'est ici que les programmes se remboursent. Cinq recherches, de la plus simple à la plus complète.
 
 == Pas à pas : la portée
 
 Réduire la portée d'un centimètre, *tant que* la poutre ne passe pas. Toute la recherche tient dans deux lignes :
 
-#code("lot.py", "def portee_maximale", "if __name__")
+#code("trouver_portee_bois.py", "def portee_maximale", "if __name__")
 
 Le reste du programme lit `poutres.csv` et trie les poutres, de la pire à la meilleure.
 
-#ecran("lot", [Exemple 2. La cause, et la portée à laquelle il faudrait ramener la poutre.])
+#ecran("lot", [Exemple 2. La cause, et la portée à viser.])
 
 == Dans une table : les barres
 
@@ -418,9 +463,13 @@ L'acier nécessaire se calcule directement. $mu$ dit si le béton est assez gros
 
 $ mu = M / (b d^2 f_"cd") quad z = d / 2 (1 + sqrt(1 - 2 mu)) quad A_s = M / (z f_"yd") $ <eq-as>
 
-Puis le programme essaie *chaque diamètre*, et garde ceux qui tiennent dans la largeur.
+Les barres viennent d'un catalogue :
 
-#code("aciers.py", "def section_acier", "if __name__")
+#fichier("catalogues/barres_ha.csv", [les barres HA : diamètre, et section d'une barre.])
+
+Le programme essaie *chaque ligne*, et garde les barres qui tiennent dans la largeur.
+
+#code("choisir_armatures_poutre.py", "def section_acier", "if __name__")
 
 #ecran("aciers", [Exemple 3. Quatre façons de ferrailler la même poutre.])
 
@@ -428,23 +477,49 @@ Puis le programme essaie *chaque diamètre*, et garde ceux qui tiennent dans la 
 
 #warn[*La flexion seule ne fait pas un ferraillage.* Restent les cadres, l'ancrage aux appuis, l'enrobage, la fissuration, et la flèche. Le programme affiche un repère, portée / $d$ de 14 au plus pour une poutre simple très chargée ; au-delà, il faut la calculer.]
 
+== Une dalle : la même poutre, large de 1 m
+
+Une dalle qui porte dans un sens se calcule comme une poutre. On en découpe, par la pensée, *une bande de 1 m*. Les charges en kN/m² deviennent des kN/m, sans rien convertir. La fiche dit `b = 1.00`, et le calcul d'acier est celui du 8.2. Seul le catalogue change : des treillis soudés, dont la section est donnée par mètre.
+
+#ecran("dalle", [Une dalle de 15 cm, portée de 3,60 m. Les trois treillis les plus légers qui suffisent, puis trois façons de poser des barres.])
+
+Le treillis se pose *fils porteurs dans le sens de la portée*. Les treillis et les barres se placent en bas de la dalle. Comme pour la poutre, la flexion seule est calculée : ni la flèche, ni les appuis.
+
+== À l'envers : quelle section de bois ?
+
+Au 8.1, on connaît la poutre et l'on cherche la portée. Ici, c'est l'inverse : on connaît *la portée, l'entraxe et les charges*, et l'on cherche la section.
+
+#fichier("fiches/solive_bois.toml", [ce que l'on connaît. Ni largeur ni hauteur.])
+
+Il n'y a pas de formule directe, car trois vérifications se disputent la réponse. On essaie donc chaque section du commerce :
+
+#code("choisir_section_bois.py", "def convenables", "if __name__")
+
++ *La charge d'une solive* : la charge au m², multipliée par l'entraxe.
++ *La vérification* : la même recette `verifier` qu'au 7.3, pour chaque section de la liste.
++ *Le tri* : la liste va de celle qui a le moins de bois à celle qui en a le plus. La première qui passe est la plus économe.
+
+#ecran("section_bois", [Exemple 4. Portée 4 m, entraxe 50 cm. Les trois premières sections qui passent, leur taux, et la vérification qui décide.])
+
+La flèche décide. Une section haute et mince gagne, mais elle peut se coucher sur le côté : il faut la tenir, par le plancher ou des entretoises. Les vibrations ne sont pas vérifiées ; dans un logement, elles demandent souvent plus.
+
 == Dans un catalogue, avec plusieurs critères : le renfort
 
 La fiche dit ce que l'on veut soulager, et la place dont on dispose :
 
-#fichier("renfort.toml")
+#fichier("fiches/renfort.toml", [la poutre à soulager, et la place disponible dessous, exemple 5.])
 
 Une première recette partage la charge entre le bois et l'acier, et rend quatre taux :
 
-#code("renfort.py", "def partager", "def chercher")
+#code("choisir_renfort_bois.py", "def partager", "def chercher")
 
 Une seconde parcourt le catalogue, *du plus léger au plus lourd*. Trop haut : au suivant. Dès que le pire des quatre taux passe sous 1, elle s'arrête.
 
-#code("renfort.py", "def chercher", "if __name__")
+#code("choisir_renfort_bois.py", "def chercher", "if __name__")
 
-#ecran("renfort", [Exemple 6. Le premier qui passe est le plus léger possible. À chaque essai, la cause du refus.])
+#ecran("renfort", [Exemple 5. Le premier qui passe est le plus léger possible. À chaque essai, la cause du refus.])
 
-*Ce que la liste apprend.* C'est toujours la flèche qui refuse, jamais la résistance de l'acier. Un acier plus résistant ne changerait donc rien : il faut de la *raideur*. À l'avant-dernier essai, il ne manque que 2~% : en parler avant de commander plus lourd.
+*Ce que la liste apprend.* C'est toujours la flèche qui refuse, jamais la résistance de l'acier. Un acier plus résistant ne changerait donc rien : il faut de la *raideur*. Avec le HE 120 A, il ne manque que 2~% : en parler avant de commander plus lourd.
 
 Pour un autre catalogue, on ajoute des lignes au fichier CSV. Le programme ne change pas.
 
@@ -453,9 +528,9 @@ Pour un autre catalogue, on ajoute des lignes au fichier CSV. Le programme ne ch
 Un programme qui tourne n'est pas un programme juste. Quatre contrôles, du plus rapide au plus lent.
 
 + *L'ordre de grandeur*, à la main, avant de lancer.
-+ *L'équilibre* : la somme des réactions égale les charges.
++ *Le sens* : une portée plus longue doit donner un taux plus grand.
 + *Un cas connu* : sans acier, le programme de renfort doit redonner la poutre en bois seule.
-+ *Un second chemin* : une autre méthode, un autre logiciel.
++ *Un second chemin* : une autre méthode, un logiciel, ou CalcDiag.
 
 == Contrôler un logiciel en une minute
 
@@ -480,23 +555,63 @@ Si les deux calculs s'accordent, *les données restent à vérifier* : une port�
 
 Un *test* compare un résultat à une valeur connue autrement. Avec pytest @pytest, les tests se relancent en une seconde.
 
-#code("test_poutres.py", "def test_deux", "def test_raideur")
+#code("test_poutres.py", "def test_renfort_sans", "def test_renfort_choisi")
 
 #ecran("tests", [Un point par test réussi.])
 
-Changeons un seul signe dans `continue_.py` : le dernier `-L / 6` de la ligne des charges devient #box[`L / 6`].
+Changeons un seul signe dans `choisir_renfort_bois.py` : le bois vieilli devient `bois * 1.6`, au lieu de `bois / 1.6`.
 
-#ecran("tests_erreur", [Deux tests tombent : ceux qui comparent un moment à un cas connu. Les autres, équilibre compris, ne voient rien.])
+#ecran("tests_erreur", [Un seul test tombe : celui du cas connu.])
 
-*L'équilibre reste parfait alors que le moment sur appui est faux* : nul, au lieu de −31,25 kN·m. Seuls les cas connus l'ont montré.
+*Le programme faux tourne sans rien dire*, et propose un profilé plausible, un *IPE 120*, au lieu du HE 140 A. Seul le cas connu l'a dénoncé.
 
 #_a-retenir[Écrire le test *avant* de faire confiance au programme. Le jour où l'on change une ligne, il dit si l'on a cassé autre chose.]
 
+= L'étape suivante : CalcDiag
+
+Le programme a trouvé *une dimension*. Il ne dit rien des boulons, de l'éclisse, ni des appuis. Le site #link("https://regrain.fr/calcdiag/solive/")[regrain.fr/calcdiag] prend la suite. On y remplit des cases, sans rien écrire (@fig-calcdiag).
+
+#let _tel(f, l) = [#block(stroke: .5pt + luma(190), radius: 5pt, clip: true, image("images/captures/calcdiag_" + f + ".png", width: 100%)) #text(size: 7.5pt)[#l]]
+#_fig-large(grid(columns: (1fr, 1fr, 1fr, 1fr), gutter: 7pt,
+  _tel("saisie", [*a.* La poutre de l'exemple 1, saisie.]),
+  _tel("verdict", [*b.* Elle plie trop : 1,10, comme avec Python.]),
+  _tel("renfort", [*c.* Sur 5,50 m, avec un U de chaque côté.]),
+  _tel("boulons", [*d.* Ce que Python ne calculait pas : boulons, éclisse.]),
+), [La page « Poutre ou solive en bois » de CalcDiag, affichée à la largeur d'un téléphone.], inset: 5pt) <fig-calcdiag>
+
+== D'abord, retrouver le même résultat
+
+La poutre de l'exemple 1, dans les deux outils :
+
+#_tab(([Vérification], [Python], [CalcDiag]), cols: (1.4fr, 1fr, 1fr), align-corps: center,
+  [Flexion], [#n(R.bois.taux.Flexion)], [0,92],
+  [Cisaillement], [#n(R.bois.taux.Cisaillement)], [0,36],
+  [Flèche finale], [#n(R.bois.taux.at("Flèche, L/250"))], [1,10],
+)
+
+Les deux codes sont distincts, mais suivent les mêmes formules. L'accord écarte donc une faute de frappe ou de saisie, *pas une mauvaise hypothèse*. CalcDiag vérifie en plus l'appui sur le mur, et la flèche au début.
+
+CalcDiag ajoute lui-même le poids de la poutre. On lui donne donc 0,67 kN/m² de plancher, sur 2 m de large, pour retrouver les 1,5 kN/m de la fiche.
+
+== Ensuite, calculer ce qui manquait
+
+Sur 5,50 m, Python a proposé un profilé *sous* la poutre (3.5). CalcDiag étudie les *moises* : deux U boulonnés sur les côtés, ici des UPE 160, coupés en morceaux de 33 kg pour passer par l'escalier.
+
+Le résultat change de nature. La flèche ne décide plus (0,58). *Ce sont les boulons*, ici ceux que le site propose en exemple : 0,80, pour leur distance au bord du bois. Puis la place des boulons dans l'éclisse, 0,72. C'est ce que l'encadré du 3.5 annonçait : les fixations décident souvent plus que le profilé.
+
+#_a-retenir(titre: "Trois temps")[*Python* pour chercher, sur un ou cent éléments. *CalcDiag* pour vérifier l'élément choisi, avec ses fixations. *Un ingénieur structure* pour décider : aucun des deux ne remplace sa note.]
+
+== Et au-delà
+
+- *Poteaux, poutres continues, murs, arcs, fondations* : chacun a sa page sur CalcDiag.
+- *Un bâtiment entier* : un logiciel du commerce, que l'on contrôle comme au 9.1.
+- *Garder une trace* : avec la note de calcul, conserver la fiche de calcul, le programme, ses tests, et la note PDF que donne CalcDiag.
+
 = Du calcul au rapport
 
-Recopier un résultat à la main, c'est se tromper un jour. Le programme écrit ses résultats dans un fichier, et le document les lit. Cette note est faite ainsi : les extraits de programme et presque tous les résultats viennent des fichiers.
+Recopier un résultat à la main, c'est se tromper un jour. Mieux vaut *joindre la fiche de calcul* (7.5) en annexe, et ne citer dans le texte que le taux qui décide.
 
-#{ show raw: set text(font: "Victor Mono", size: 6.1pt); set block(breakable: false); raw("# ecrire.py\nimport json\nfrom calcul import taux\nfrom donnees import charger\nt = taux(charger(\"poutre_bois.toml\"))\nwith open(\"resultats.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(t, f, ensure_ascii=False)", lang: "python", block: true); raw("// rapport.typ\n#let r = json(\"resultats.json\")\nTaux en flexion : #calc.round(r.Flexion, digits: 2)", lang: "typst", block: true) }
+On peut aller plus loin : le rapport lit lui-même les résultats. Cette note est faite ainsi, avec Typst, un logiciel de mise en page qui se commande aussi par écrit. Les extraits de programme et presque tous les nombres viennent des fichiers.
 
 = Erreurs courantes
 
@@ -505,17 +620,10 @@ Recopier un résultat à la main, c'est se tromper un jour. Le programme écrit 
   [`TOMLDecodeError`], [Souvent, une virgule décimale], [Écrire `4.50`],
   [`has no attribute 'portee'`], [Valeur oubliée ou mal écrite dans la fiche], [Corriger le nom],
   [« No module named… »], [Bibliothèque absente], [`pip install`, puis son nom],
-  [`Singular matrix`], [Structure mal tenue], [Compter les appuis],
-  [Résultat qui change avec le découpage], [Trop peu de tronçons (13.4)], [Doubler jusqu'à ce qu'il se stabilise],
+  [`KeyError`], [Nom absent du catalogue], [Ajouter la ligne, ou corriger le nom],
 )
 
-= Et après
-
-- *Portiques, plaques* : la bibliothèque Pynite @pynite, gratuite, calcule en trois dimensions. L'essayer d'abord sur un cas connu : le signe de ses moments est l'inverse du nôtre. `avec_pynite.py` refait l'exemple 4 et trouve les mêmes valeurs.
-- *Arcs, voûtes, cheminées* : la note « Théorie de la maçonnerie », dont les calculs sont aussi en Python.
-- *Signer* : un programme n'a pas de responsabilité. Garder avec la note de calcul le programme, ses données, ses tests et les versions.
-
-= Pour aller plus loin : les méthodes
+= Pour aller plus loin : les formules
 
 Ce chapitre explique ce que les programmes ont dans le ventre. On peut s'en servir sans l'avoir lu ; pas les modifier.
 
@@ -535,58 +643,6 @@ $ f = 5 / 384 (p L^4) / (E I) $ <eq-f>
 
 Elle se calcule avec les charges *réelles*, non majorées : elle gêne, elle ne fait pas tomber. Le fluage l'augmente ensuite de 60~% sous la charge permanente.
 
-== Le béton : couper en tranches
-
-Les formules du 8.2 supposent une section rectangulaire. Couper la section en tranches évite cette supposition.
-
-*L'idée tient en trois phrases.* Une section plane reste plane : les déformations varient en ligne droite. Chaque matériau répond à sa déformation par une contrainte. La compression du béton et la traction de l'acier doivent se valoir.
-
-+ Supposer la hauteur comprimée $x$.
-+ En déduire le raccourcissement de chaque tranche, puis sa contrainte.
-+ Additionner. Si la somme n'est pas nulle, changer $x$ : c'est encore une *recherche*. La fonction `brentq` de scipy s'en charge, si on lui donne deux valeurs qui encadrent la solution.
-
-#code("section_ba.py", "def moment_resistant", "if __name__")
-
-#_fig(image("images/section.svg", width: 100%), [Poutre de 30 × 50 cm, 9,42 cm² d'acier. Ici 25 tranches ; 400 dans le calcul.], inset: 5pt) <fig-section>
-
-#ecran("section", [Comparaison avec la formule directe : 0,3~% d'écart.])
-
-Ici, $x$ = #u10(R.section.x) cm. L'acier s'allonge cinq fois plus qu'il n'en faut pour plastifier : il s'étire, et la poutre se fissure *avant* que le béton n'éclate. C'est la rupture que l'on cherche, celle qui prévient. Pour une section en T ou un acier rouillé d'un côté, *on change une ligne*, pas de théorie.
-
-== La poutre continue : découper, assembler
-
-C'est la méthode de tous les logiciels de structure.
-
-+ *Découper* en tronçons. Chaque bout a une flèche et une rotation.
-+ *Écrire la raideur* de chaque tronçon : quels efforts pour déplacer un bout de 1 ?
-+ *Assembler* : là où deux tronçons se touchent, leurs raideurs s'ajoutent.
-+ *Appuyer* : aux appuis, la flèche est nulle ; on retire ces lignes.
-+ *Résoudre* $K u = F$, puis revenir aux efforts.
-
-#_fig(image("images/croquis_troncon.svg", width: 100%), [Un tronçon et ses quatre déplacements. Exagérés.], inset: 5pt) <fig-troncon>
-
-Un tableau de 4 × 4 nombres relie les quatre déplacements aux quatre efforts, la *matrice de raideur* :
-
-$ K = (E I) / L^3 mat(12, 6 L, -12, 6 L; 6 L, 4 L^2, -6 L, 2 L^2; -12, -6 L, 12, -6 L; 6 L, 2 L^2, -6 L, 4 L^2) $ <eq-k>
-
-*Comment la lire.* Une colonne donne les efforts à appliquer pour déplacer *un seul* bout de 1, les autres étant bloqués. Trois contrôles à l'œil : la matrice est symétrique ; les lignes 1 et 3 s'annulent, car le tronçon est en équilibre ; lever les deux bouts d'autant ne demande aucun effort.
-
-#code("continue_.py", "def element", "if __name__")
-
-#ecran("continue", [Exemple 4. La dernière ligne contrôle l'équilibre.])
-
-== Le poteau : une raideur qui s'en va
-
-La compression *retire* de la raideur. Le poteau flambe quand il n'en reste plus : on cherche le plus petit $P$ pour lequel $K - P G$ ne résiste plus à une certaine forme. C'est un problème de valeurs propres, que scipy résout en une ligne.
-
-#ecran("flambement", [Exemple 5. Poteau sain, selon le nombre de tronçons, puis rouillé.])
-
-*Le découpage compte.* Avec un seul tronçon, on se trompe de 22~%, et du mauvais côté : le poteau paraît plus fort. Avec quatre, l'erreur tombe à 0,05~%. La règle vaut partout : *doubler le nombre de tronçons, et vérifier que le résultat ne bouge plus*.
-
-#_fig(image("images/modes.svg", width: 100%), [Forme du flambement. La rouille divise la raideur par quatre sur 30 cm.], inset: 5pt) <fig-modes>
-
-#note[La charge critique n'est pas la résistance. Un vrai poteau n'est pas droit : il faut encore la courbe de flambement de l'Eurocode, comme sur les pages Poteau du site.]
-
 == Le renfort : partager selon la raideur
 
 Deux poutres l'une contre l'autre ont la même flèche. D'après l'équation de la flèche (13.1), chacune porte donc une charge proportionnelle à son $E I$ :
@@ -605,5 +661,5 @@ Le calcul suppose que les deux se touchent partout, sans être liés : ils plien
 
 #metadata((
   titre: "Calculer une structure avec Python", auteur: "Olivier Turlier", editeur: "CalcDiag", droits: "© 2027 Olivier Turlier, sous licence EUPL 1.2", version: versions.last().version,
-sujet: "Commander un calcul par écrit : à quoi cela sert, sept exemples, puis la pratique pas à pas.", mots_cles: ("Python", "calcul de structure", "Pynite", "flambement", "tests"),
+sujet: "Chercher une portée, une section ou un renfort par essais successifs, puis passer à CalcDiag.", mots_cles: ("Python", "calcul de structure", "itération", "prédimensionnement", "CalcDiag"),
 )) <pdfmeta>

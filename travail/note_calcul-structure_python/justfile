@@ -29,6 +29,10 @@ calculs: tests
     @& '{{python}}' python/figures.py; if ($LASTEXITCODE) { exit 1 }
     @& '{{python}}' python/captures.py; if ($LASTEXITCODE) { exit 1 }
 
+# Photographier la page Solive de CalcDiag à la largeur d'un téléphone (après « just web » à la racine)
+calcdiag:
+    @& '{{node}}' python/capture_calcdiag.mjs; if ($LASTEXITCODE) { exit 1 }
+
 # Lancer les tests des programmes d'exemple
 tests:
     @Set-Location exemples; & '{{python}}' -m pytest -q -p no:cacheprovider; if ($LASTEXITCODE) { exit 1 }

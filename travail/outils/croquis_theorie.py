@@ -269,16 +269,6 @@ def renfort(s):
     return -90, 12
 
 
-def continue_(s):
-    """Poutre en béton sur quatre appuis : 4, 5 et 4 m"""
-    xs, b, h = (0, 4, 9, 13), .25, .4
-    s.add(bo(-.25, 0, 0, 13.25, b, h), BETON)
-    for i, x in enumerate(xs):
-        s.add(bo(x - .15, -.02, -1.5, x + .15, b + .02, 0), PIERRE)
-        A(**{f"a{i}": (x, 0, 0), f"h{i}": (x, 0, h), f"p{i}": (x, 0, -1.5)})
-    return -90, 10
-
-
 def ferraille(s):
     """Poutre de 30 x 50 cm coupée : trois HA20 tendus, deux HA12 de montage, cadres HA8"""
     b, h, L = .3, .5, 1.5
@@ -294,50 +284,6 @@ def ferraille(s):
         s.add(tube((x, 0, h - .045), (x, c + .01, h - .045), .006), FONTE)
     A(c00=(0, c, 0), c10=(b, c, 0), c11=(b, c, h), c01=(0, c, h), acier=(b / 2, 0, .05), fond=(b, L, 0), cadre=(b - .03, .15, h - .03), montage=(.045, 0, h - .045), a3=(b - .05, 0, .05))
     return -90 + 32, 18
-
-
-def poteau(s):
-    """Poteau en tube d'acier de 3 m, articulé aux deux bouts, rouillé sur 30 cm au milieu. À gauche droit, à droite flambé (flèche dessinée : 20 cm)"""
-    H, r = 3.0, .075
-    for d, f in ((0, 0), (1.5, .2)):
-        s.add(bo(d - .3, -.2, -.3, d + .3, .2, -.14), SOL)
-        s.add(bo(d - .3, -.2, H + .14, d + .3, .2, H + .3), BETON)
-        for z0, z1 in ((-.14, -.03), (H + .03, H + .14)):
-            s.add(bo(d - .1, -.1, z0, d + .1, .1, z1), FONTE)
-        for z in (0, H):
-            s.add(tube((d, -.12, z), (d, .12, z), .035), FONTE)
-        n = 20
-        for i in range(n):
-            z0, z1 = H * i / n, H * (i + 1) / n
-            w = lambda z: d + f * math.sin(math.pi * z / H)
-            s.add(tube((w(z0), 0, z0), (w(z1), 0, z1), r * (.86 if i in (9, 10) else 1)), ROUILLE if i in (9, 10) else ACIER)
-        A(**{f"p{d and 1}": (d, 0, 0), f"t{d and 1}": (d, 0, H), f"h{d and 1}": (d, 0, H + .3), f"m{d and 1}": (d + f, 0, H / 2), f"b{d and 1}": (d, 0, -.3)})
-    A(r0=(r, 0, 1.35), r1=(r, 0, 1.65))
-    return -90, 7
-
-
-def troncon(s):
-    """Un tronçon de poutre, déformé par des déplacements connus à ses deux bouts (amplifiés)"""
-    L, h, b, n = 2.0, .18, .18, 40
-    v1, t1, v2, t2 = .10, .22, .30, -.18
-    N = lambda u: (1 - 3 * u ** 2 + 2 * u ** 3, L * (u - 2 * u ** 2 + u ** 3), 3 * u ** 2 - 2 * u ** 3, L * (u ** 3 - u ** 2))
-    def axe(x):
-        q = N(x / L)
-        e = 1e-5
-        p = N((x + e) / L)
-        y = lambda c: c[0] * v1 + c[1] * t1 + c[2] * v2 + c[3] * t2
-        return y(q), (y(p) - y(q)) / e
-    haut, bas = [], []
-    for i in range(n + 1):
-        x = L * i / n
-        z, p = axe(x)
-        u = 1 / math.hypot(1, p)
-        haut.append((x - h / 2 * p * u, 0, z + h / 2 * u))
-        bas.append((x + h / 2 * p * u, 0, z - h / 2 * u))
-    for i in range(n):
-        s.add(prisme([bas[i], bas[i + 1], haut[i + 1], haut[i]], (0, b, 0)), ACIER)
-    A(a=(0, 0, 0), b=(L, 0, 0), a1=(0, 0, v1), b1=(L, 0, v2), ta=(.55, 0, v1 + .55 * t1), tb=(L - .55, 0, v2 - .55 * t2), bt=(L + .45, 0, v2 + .45 * t2))
-    return -90, 7
 
 
 def tassement(s):
@@ -637,7 +583,7 @@ def peau(s):
     return -90, 48
 
 
-VUES = dict(peau=peau, chutes=chutes, appui=appui, arete=arete, flambe=flambe, contrevent=contrevent, voute=voute, arc=arc, double=double, poutre=poutre, renfort=renfort, ferraille=ferraille, poteau=poteau, troncon=troncon, tassement=tassement, facade=facade, poids=poids, cheminee=cheminee, anneau=anneau, appareils=appareils, boutisses=boutisses, harpage=harpage, croix=croix, **{"continue": continue_})
+VUES = dict(peau=peau, chutes=chutes, appui=appui, arete=arete, flambe=flambe, contrevent=contrevent, voute=voute, arc=arc, double=double, poutre=poutre, renfort=renfort, ferraille=ferraille, tassement=tassement, facade=facade, poids=poids, cheminee=cheminee, anneau=anneau, appareils=appareils, boutisses=boutisses, harpage=harpage, croix=croix)
 
 
 def vue(doc, v, nom, az, ht, larg=1800):

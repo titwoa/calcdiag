@@ -17,7 +17,6 @@ PROJET = Path(__file__).resolve().parents[2]
 VUES, MUR, PY = PROJET / "travail/croquis_theorie", PROJET / "travail/note_theorie_maconnerie", PROJET / "travail/note_calcul-structure_python"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(PY / "exemples"))
-from continue_ import poutre_continue
 from poutre import Poutre, verifier
 
 for f in (PROJET / "travail/assets/fonts").glob("SourceSans3-*.ttf"): fm.fontManager.addfont(f)
@@ -163,21 +162,6 @@ def renfort():
     d.t(x, Y + .11 * z, f"le bois porte {pc(1 - K['part_acier'])},\npuis {pc(1 - K['part_acier_fluage'])} avec le temps", ha="left", fontsize=7.5); d.t(x, Y - H / 2, f"l'acier porte {pc(K['part_acier'])},\npuis {pc(K['part_acier_fluage'])}", ha="left", fontsize=7.5, color=BLEU); d.fin(PY)
 
 
-def continue_():
-    T, q = [4, 5, 4], 10; M, Re = poutre_continue(T, [q] * 3, 8_000); d = Dessin("continue", LARGE, (1.5, .4, 1.3, 4.9)); A = [d.p(f"a{i}") for i in range(4)]; h = d.p("h0"); xs, V, m, iso, x0 = [], [], [], [], 0
-    for i, l in enumerate(T): x = np.linspace(0, l, 80); v0 = q * l / 2 + (M[i + 1] - M[i]) / l; xs += list(A[0][0] + x0 + x); V += list(v0 - q * x); m += list(M[i] + v0 * x - q * x * x / 2); x0 += l
-    for u in np.linspace(0, 13, 40): d.fl(A[0][0] + u, h[1] + .75, A[0][0] + u, h[1] + .15, ROUGE, .8)
-    d.li([A[0][0], A[3][0]], [h[1] + .75] * 2, ROUGE, .8); d.t((A[0][0] + A[3][0]) / 2, h[1] + 1.02, "10 kN/m", color=ROUGE)
-    for i, u in enumerate(A): d.li([u[0]] * 2, [-d.K, d.y0 + .15], GRIS, .5, ls=(0, (3, 3)), z=1); d.fl(u[0], u[1] - 1.3, u[0], u[1] - .1, BLEU, 1.8); d.t(u[0] + (.22 if i < 3 else -.22), u[1] - .95, f"{n(Re[i])} kN", ha="left" if i < 3 else "right", color=BLEU, fond=True)
-    for i, l in enumerate(T): d.cote((A[i][0], A[i][1]), (A[i + 1][0], A[i][1]), (0, -8), f"{l},00 m", (0, -6.5), fond=True)
-    y = -d.K - 1.15; e = .85 / max(np.abs(V)); d.diagramme(xs, V, y, e, BLEU, "Effort\ntranchant, kN", A[0][0] - .2)
-    for i in range(3): a, b = V[80 * i], V[80 * i + 79]; d.t(A[i][0] + .1, y + a * e + .2, n(a), ha="left"); d.t(A[i + 1][0] - .1, y + b * e - .2, n(b), ha="right")
-    y -= 2.25; e = -1 / max(np.abs(m)); d.diagramme(xs, m, y, e, ROUGE, "Moment,\nkN·m", A[0][0] - .2)
-    for i in (1, 2): d.t(A[i][0] + .15, y + M[i] * e + .05, n(M[i]), ha="left", fond=True)
-    for i in range(3): k = 80 * i + int(np.argmax(m[80 * i:80 * i + 80])); d.t(xs[k], y + m[k] * e - .22, n(m[k]))
-    d.fin(PY)
-
-
 def ferraille():
     M, x, h, b = P["section"]["M"], P["section"]["x"], .5, .3; fcd, fyd, F = 25 / 1.5, 500 / 1.15, 9.42e-4 * 500e3 / 1.15; z = M / F; d = Dessin("ferraille", LARGE, (.42, 1.7, .2, .16)); c = [d.p(k) for k in ("c00", "c10", "c11", "c01")]; k = (c[3][1] - c[0][1]) / h
     d.cote(c[3], c[2], (0, 36), "30 cm", (0, 6)); p = d.p("fond"); q = p + (0, (c[2] - c[1])[1]); d.cote(p, q, (14, 0), "50 cm", (6, 0), rotation=90)
@@ -187,18 +171,6 @@ def ferraille():
     d.li([X, X], [Y(0), Y(h)], ENCRE, .8); et = .0035 * (.45 - x) / x; e = .2 / et; d.a.add_patch(Polygon([(X, Y(0)), (X + .0035 * e, Y(0)), (X, Y(x))], fc=BLEU, alpha=.3, lw=0)); d.a.add_patch(Polygon([(X, Y(x)), (X - et * e, Y(.45)), (X, Y(.45))], fc=ROUGE, alpha=.2, lw=0)); d.li([X + .0035 * e, X - et * e], [Y(0), Y(.45)], ENCRE, 1.2); d.t(X + .0035 * e + .02, Y(.005), "3,5 mm/m", ha="left"); d.t(X - .015, Y(.49), f"{n(et * 1000)} mm/m", ha="right"); d.t(X + .02, Y(x + .02), f"x = {n(100 * x)} cm", ha="left", color=GRIS)
     X += .62; d.li([X, X], [Y(0), Y(h)], ENCRE, .8); v = np.linspace(0, x, 60); s = fcd * (1 - (1 - np.clip(.0035 * (1 - v / x), 0, .002) / .002) ** 2); d.a.fill_betweenx(Y(v), X, X + s / fcd * .2, color=BLEU, alpha=.3, lw=0); d.li(X + s / fcd * .2, Y(v), BLEU, 1.6); yc = .45 - z
     d.t(X + .22, Y(.012), f"{n(fcd)} MPa", ha="left"); d.fl(X + .34, Y(yc + .0), X + .02, Y(yc), BLEU, 1.8); d.fl(X + .02, Y(.45), X + .34, Y(.45), ROUGE, 1.8); d.t(X + .2, Y(.485), f"{n(F, 0)} kN, acier à {n(fyd, 0)} MPa", color=ROUGE); d.t(X + .36, Y(yc + .01), f"{n(F, 0)} kN", ha="left", color=BLEU); d.cote((X + .4, Y(yc + .03)), (X + .4, Y(.45)), (2, 0), f"bras de levier {n(100 * z)} cm", (7, 0), rotation=90); d.t(X + .1, Y(.56), f"M = {n(F, 0)} × {n(z, 3)} = {n(M, 0)} kN·m", fontweight="bold"); d.fin(PY)
-
-
-def poteau():
-    d = Dessin("poteau", COL, (.75, .55, .55, .15)); A_, B_, r0, r1, h1, m = (d.p(k) for k in ("p0", "t0", "r0", "r1", "h1", "m1")); d.cote(A_, B_, (-24, 0), "3,00 m, d'axe en axe", (-6, 0), rotation=90); d.cote(r0, r1, (7, 0), "30 cm\nrouillés", (6, 0), ha="left"); d.fl(h1[0], h1[1] + .45, h1[0], h1[1] + .03); d.t(h1[0] + .08, h1[1] + .3, f"{n(P['flambement'][1], 0)} kN", ha="left", color=ROUGE); p, q = d.p("p1"), d.p("t1"); d.li([p[0], q[0]], [p[1], q[1]], GRIS, .7, ls=(0, (6, 3))); k = d.p("h0"); d.t(k[0], k[1] + .2, "Droit"); d.li([m[0] + .08, m[0] + .2], [m[1]] * 2, GRIS, .6); d.t(m[0] + .22, m[1], "pli", ha="left"); d.fin(PY)
-
-
-def troncon():
-    d = Dessin("troncon", COL, (.35, .65, .15, .62)); a, b, a1, b1 = (d.p(k) for k in ("a", "b", "a1", "b1")); d.li([a[0], b[0]], [a[1], b[1]], GRIS, .8, ls=(0, (5, 3))); d.t((a[0] + b[0]) / 2 + .1, a[1] - .08, "tronçon au repos", color=GRIS, va="top")
-    for p, q, s, c, dx in ((a, a1, "$v_1$", ROUGE, -.13), (b, b1, "$v_2$", ROUGE, .15)): x = p[0] + dx; d.fl(x, p[1], x, q[1]); d.li([p[0], x], [p[1]] * 2, GRIS, .5); d.li([q[0], x], [q[1]] * 2, GRIS, .5); d.t(x + math.copysign(.09, dx), (p[1] + q[1]) / 2, s, color=ROUGE, fontsize=10)
-    for p, t, s, dx in ((a1, d.p("ta"), "$θ_1$", 1), (b1, d.p("bt"), "$θ_2$", 1)):
-        d.li([p[0], t[0]], [p[1], t[1]], BLEU, 1); d.li([p[0], p[0] + .45], [p[1]] * 2, GRIS, .6, ls=(0, (3, 3))); an = math.degrees(math.atan2(t[1] - p[1], t[0] - p[0])); d.a.add_patch(Arc(p, .8, .8, theta1=min(0, an), theta2=max(0, an), color=BLEU, lw=1, zorder=5)); d.t(p[0] + .50, p[1] + (.18 if an > 0 else -.16), s, color=BLEU, fontsize=10, fond=True)
-    d.cote(a, b, (0, -26), "L", (0, -7)); d.fin(PY)
 
 
 def tassement():
@@ -302,6 +274,6 @@ def peau():
 
 
 if __name__ == "__main__":
-    voulus = sys.argv[1:] or [k for k in ("chutes", "appui", "arete", "flambe", "contrevent", "voute", "arc", "double", "poutre", "renfort", "continue", "ferraille", "poteau", "troncon", "tassement", "facade", "poids", "cheminee", "anneau", "appareils", "boutisses", "harpage", "croix", "peau")]
-    for k in voulus: globals()[k + "_" if k == "continue" else k]()
+    voulus = sys.argv[1:] or [k for k in ("chutes", "appui", "arete", "flambe", "contrevent", "voute", "arc", "double", "poutre", "renfort", "ferraille", "tassement", "facade", "poids", "cheminee", "anneau", "appareils", "boutisses", "harpage", "croix", "peau")]
+    for k in voulus: globals()[k]()
     print("Cotes posées :", ", ".join(voulus))

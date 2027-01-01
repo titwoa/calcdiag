@@ -43,7 +43,7 @@ PDF = {
     "howto_methodes": ("Mode d'emploi, IRP et IQOA+", "livrables/HOWTO_note-methodes.pdf", [METHODES + "HOWTO.typ", *MODELES], "note-methodes"),
     "note_maconnerie": ("Note, théorie de la maçonnerie", "livrables/note_theorie_maconnerie.pdf", [THEORIE + "note_*.typ", THEORIE + "references.yml", THEORIE + "donnees/*", THEORIE + "images/*.svg", "travail/croquis_theorie/ancres.json", "travail/assets/templates/note_technique_mdl.typ"], "note-maconnerie"),
     "howto_maconnerie": ("Mode d'emploi, théorie de la maçonnerie", "livrables/HOWTO_note-maconnerie.pdf", [THEORIE + "HOWTO.typ", *MODELES], "note-maconnerie"),
-    "note_python": ("Note, Python", "livrables/note_calcul-structure_python.pdf", [PYTHON + "note_*.typ", PYTHON + "references.yml", PYTHON + "donnees/*", PYTHON + "exemples/*.py", PYTHON + "exemples/*.csv", PYTHON + "exemples/*.toml", PYTHON + "images/*.svg", "travail/assets/templates/note_technique_mdl.typ"], "note-python"),
+    "note_python": ("Note, Python", "livrables/note_calcul-structure_python.pdf", [PYTHON + "note_*.typ", PYTHON + "references.yml", PYTHON + "donnees/*", PYTHON + "exemples/*.py", PYTHON + "exemples/*/*.csv", PYTHON + "exemples/*/*.toml", PYTHON + "exemples/*/*.inp", PYTHON + "images/*.svg", PYTHON + "images/captures/*.png", "travail/assets/templates/note_technique_mdl.typ"], "note-python"),
     "howto_python": ("Mode d'emploi, Python", "livrables/HOWTO_note-python.pdf", [PYTHON + "HOWTO.typ", *MODELES], "note-python"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "architecture": ("Présentation des deux dépôts", "livrables/ARCHITECTURE.pdf", ["travail/ARCHITECTURE.typ", *MODELES], "howto"),
