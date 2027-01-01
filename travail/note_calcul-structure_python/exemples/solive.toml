@@ -1,0 +1,15 @@
+# Solive du 1er étage. Unités : m, kN, kPa
+[element]
+type = "bois"
+portee = 4.20        # mesurée, entre appuis
+b = 0.075            # mesurée en 3 points
+h = 0.200
+
+[charges]            # par mètre de solive
+g = 0.45             # plancher, supposé
+q = 0.75             # 1,5 kN/m², tous les 50 cm
+
+[materiau]           # C24, supposé
+fm = 24_000
+fv = 4_000
+E = 11_000_000

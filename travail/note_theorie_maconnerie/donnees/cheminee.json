@@ -1,0 +1,8 @@
+{
+  "source": "Cheminée d'exemple, 37 m. Aucun relevé : proportions de la cheminée Mundet de Montijo (fût de 39,2 m, bouche de 1,75 m, fruit de 5 %, parois de 84 à 24 cm réduites de 12 cm tous les 6,50 m), ramenées à 37 m. À remplacer par un relevé.",
+  "h": 37, "bouche": 1.75, "fruit": 0.05,
+  "parois": [[0, 0.84], [4.5, 0.72], [11, 0.60], [17.5, 0.48], [24, 0.36], [30.5, 0.24]],
+  "gamma": 18, "E": 3000, "alpha": 6e-6, "nu": 0.15, "fk": 3.0, "gM": 3.0, "ft": 0.1,
+  "vent": { "vb": 26, "z0": 0.05, "kr": 0.19, "zmin": 2, "rho": 1.25, "k": 0.003, "delta": 0.03 },
+  "dT": 60, "semelle": { "B": 6.5, "h": 1.5 }
+}

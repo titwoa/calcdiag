@@ -17,14 +17,17 @@ import pymupdf
 
 PROJET = Path(__file__).resolve().parents[2]
 ETAT = PROJET / "livrables/etat-pdf.json"
-MODELES = ["travail/assets/templates/*.typ"]
+# Sans note_technique_mdl.typ, que seules les notes théoriques emploient
+MODELES = ["travail/assets/templates/[!n]*.typ"]
 # Croquis suivis par leurs programmes : le départ des hachures change un peu à chaque dessin
-GUIDES = ["travail/guides_calcul/*.typ", "travail/guides_calcul/content/**/*", "travail/guides_calcul/textes/**/*", "travail/guides_calcul/donnees/*.json", "travail/guides_calcul/images/**/*_c.*", "travail/guides_calcul/images/courbes/*.svg", "travail/ouvrages_3d/*.png", "travail/outils/croquis*.py", *MODELES]
+GUIDES = ["travail/guides_calcul/*.typ", "travail/guides_calcul/content/**/*", "travail/guides_calcul/textes/**/*", "travail/guides_calcul/donnees/*.json", "travail/guides_calcul/images/**/*_c.*", "travail/guides_calcul/images/courbes/*.svg", "travail/ouvrages_3d/*.png", "travail/outils/croquis.py", "travail/outils/croquis_[!t]*.py", *MODELES]
 NOTE = "travail/note_normes_diagnostic-structure/"
 ANCIEN = "travail/note_diagnostic_bati-ancien/"
 PRONOSTIC = "travail/note_pronostic_ouvrages-existants/"
 PONTS = "travail/note_diagnostic_ponts/"
 METHODES = "travail/note_methodes_irp-iqoa-plus/"
+THEORIE = "travail/note_theorie_maconnerie/"
+PYTHON = "travail/note_calcul-structure_python/"
 # clé : (nom, PDF, sources, recette) ; un motif de PDF en désigne plusieurs
 PDF = {
     "guides": ("Guides", "livrables/guide_*.pdf", GUIDES, "publier"),
@@ -38,6 +41,10 @@ PDF = {
     "howto_ponts": ("Mode d'emploi, ponts", "livrables/HOWTO_note-ponts.pdf", [PONTS + "HOWTO.typ", *MODELES], "note-ponts"),
     "note_methodes": ("Note, IRP et IQOA+", "livrables/note_methodes_irp-iqoa-plus.pdf", [METHODES + "note_*.typ", METHODES + "references.yml", METHODES + "donnees/*", METHODES + "images/*.svg", NOTE + "report-theme.typ"], "note-methodes"),
     "howto_methodes": ("Mode d'emploi, IRP et IQOA+", "livrables/HOWTO_note-methodes.pdf", [METHODES + "HOWTO.typ", *MODELES], "note-methodes"),
+    "note_maconnerie": ("Note, théorie de la maçonnerie", "livrables/note_theorie_maconnerie.pdf", [THEORIE + "note_*.typ", THEORIE + "references.yml", THEORIE + "donnees/*", THEORIE + "images/*.svg", "travail/croquis_theorie/ancres.json", "travail/assets/templates/note_technique_mdl.typ"], "note-maconnerie"),
+    "howto_maconnerie": ("Mode d'emploi, théorie de la maçonnerie", "livrables/HOWTO_note-maconnerie.pdf", [THEORIE + "HOWTO.typ", *MODELES], "note-maconnerie"),
+    "note_python": ("Note, Python", "livrables/note_calcul-structure_python.pdf", [PYTHON + "note_*.typ", PYTHON + "references.yml", PYTHON + "donnees/*", PYTHON + "exemples/*.py", PYTHON + "exemples/*.csv", PYTHON + "exemples/*.toml", PYTHON + "images/*.svg", "travail/assets/templates/note_technique_mdl.typ"], "note-python"),
+    "howto_python": ("Mode d'emploi, Python", "livrables/HOWTO_note-python.pdf", [PYTHON + "HOWTO.typ", *MODELES], "note-python"),
     "howto": ("Mode d'emploi du projet", "livrables/HOWTO.pdf", ["travail/HOWTO.typ", *MODELES], "howto"),
     "architecture": ("Présentation des deux dépôts", "livrables/ARCHITECTURE.pdf", ["travail/ARCHITECTURE.typ", *MODELES], "howto"),
     "note": ("Note du bâtiment d'exemple", "livrables/dossiers/Combe/Note_Combe.pdf", ["travail/note/*.typ", "releves/Releves_Combe.xlsx", "travail/outils/dossier.py", *MODELES], "dossier"),

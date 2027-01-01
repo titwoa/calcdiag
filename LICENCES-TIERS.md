@@ -44,6 +44,8 @@ Elles ont été réduites. Les photos du site ont leur auteur et leur licence da
 | Atkinson Hyperlegible | `travail/assets/fonts/AtkinsonHyperlegible-LICENSE.txt` | oui |
 | Victor Mono | `travail/assets/fonts/VictorMono-LICENSE.txt` | oui |
 | Lete Sans Math | `travail/assets/fonts/LeteSansMath-LICENSE.txt` | oui |
+| Source Sans 3 | `travail/assets/fonts/SourceSans3-LICENSE.txt` | oui |
+| Patua One | `travail/assets/fonts/PatuaOne-LICENSE.txt` | oui |
 | Polices de la note du site | `web/src/note/polices/OFL.txt` | oui |
 | Satoshi | ITF Free Font License : pas de redistribution | non, à télécharger sur [Fontshare](https://www.fontshare.com/fonts/satoshi) |
 

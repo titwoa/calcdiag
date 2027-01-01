@@ -1,0 +1,12 @@
+{
+  "source": "Dimensionner les ouvrages en maçonnerie, guide d'application (Eyrolles), chapitre 5",
+  "ex52": { "titre": "Exemple 5.2, trois murs superposés", "t": 0.2, "fd": 1.22, "murs": [
+    { "nom": "Mur 1", "hef": 2.025, "tete": { "e": 0.010, "phi": 0.90, "NRd": 218705 }, "milieu": { "e": 0.010, "phi": 0.84, "NRd": 203138 } },
+    { "nom": "Mur 2", "hef": 2.7, "tete": { "e": 0.053, "phi": 0.47, "NRd": 113966 }, "milieu": { "e": 0.020, "phi": 0.66, "NRd": 161536 } },
+    { "nom": "Mur 3", "hef": 2.7, "tete": { "e": 0.031, "phi": 0.69, "NRd": 167674 }, "milieu": { "e": 0.010, "phi": 0.78, "NRd": 188634 } } ] },
+  "ex54": { "titre": "Exemple 5.4, appuis d'un linteau", "t": 0.2, "lb": 0.18, "hc": 2.2, "fd": 1.19, "a1": 0, "appuis": [
+    { "nom": "Mur de 3,00 m", "l": 3.0, "Aef": 0.16, "beta": 1.25, "NRd": 69300 },
+    { "nom": "Mur de 0,50 m", "l": 0.5, "Aef": 0.10, "beta": 1.10, "NRd": 61206 } ] },
+  "ex55": { "titre": "Exemple 5.5, mur non armé poussé dans son plan", "VEd": 16000, "N": 60000, "l": 3.0, "zv": 2.75, "t": 0.2, "fvk0": 0.2, "gM": 2.2, "fb": 5.43, "ea": 2.23, "lc": 1.53, "sd": 0.196, "fvk": 0.28, "VRd": 38788 },
+  "ex51": { "titre": "Exemple 5.1, moment en tête d'un mur", "E_mur": 2610, "E_plancher": 25000, "h": 2.5, "t": 0.2, "hp": 0.2, "l3": 5, "l4": 2, "w": 6.3, "n": 4, "M_rigidites": 433, "M_forfaitaire": 945 }
+}

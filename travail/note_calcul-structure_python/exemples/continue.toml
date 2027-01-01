@@ -1,0 +1,14 @@
+# Poutrelle IPE 160, trois travées. Unités : m, kN, kPa
+[element]
+type = "continue"
+travees = [4.0, 5.0, 4.0]   # mesurées
+I = 8.69e-6          # catalogue
+Wpl = 1.239e-4       # catalogue, m³
+
+[charges]            # par mètre de poutrelle
+g = 4.0              # relevée au sondage
+q = 3.0
+
+[materiau]
+fy = 235_000         # supposé
+E = 210_000_000

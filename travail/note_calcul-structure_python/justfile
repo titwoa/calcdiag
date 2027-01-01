@@ -1,0 +1,44 @@
+set shell := ["pwsh", "-NoLogo", "-NonInteractive", "-Command"]
+
+typst := "typst"
+node  := "node"
+python := justfile_directory() / "../../.venv/Scripts/python.exe"
+gs := "gswin64c"
+# Dossier de Ghostscript, que son installeur n'ajoute pas toujours au PATH
+export PATH := env("PATH") + ";C:/Program Files/gs/gs10.08.1/bin"
+export PYTHONUTF8 := "1"
+export PYTHONDONTWRITEBYTECODE := "1"
+
+# Contrôle des titres et finition du PDF : ceux de la note sur les normes
+commun := "../note_normes_diagnostic-structure/scripts"
+polices := "../assets/fonts"
+nom := "note_calcul-structure_python"
+
+# Au-delà de ce poids en Mo, Ghostscript écrit aussi une copie allégée _c.pdf
+seuil_mo := "4"
+
+# Lister les recettes
+default:
+    @just --list
+
+# Tout refaire : calculs, note, mode d'emploi
+all: calculs rapport howto
+
+# Lancer les tests, refaire les courbes et les captures d'écran
+calculs: tests
+    @& '{{python}}' python/figures.py; if ($LASTEXITCODE) { exit 1 }
+    @& '{{python}}' python/captures.py; if ($LASTEXITCODE) { exit 1 }
+
+# Lancer les tests des programmes d'exemple
+tests:
+    @Set-Location exemples; & '{{python}}' -m pytest -q -p no:cacheprovider; if ($LASTEXITCODE) { exit 1 }
+
+# Compiler la note, vérifier les titres en bas de page, puis métadonnées et signets
+rapport:
+    @& "{{typst}}" compile --root .. --font-path {{polices}} {{nom}}.typ {{nom}}.pdf; if ($LASTEXITCODE) { exit 1 }; Write-Host "OK {{nom}}.pdf"
+    @& '{{python}}' {{commun}}/controle_titres.py {{nom}}.pdf; if ($LASTEXITCODE) { exit 1 }
+    @& '{{python}}' {{commun}}/publier.py {{nom}}.typ {{nom}}.pdf --typst '{{typst}}' --gs '{{gs}}' --root .. --seuil {{seuil_mo}}; if ($LASTEXITCODE) { exit 1 }
+
+# Compiler le mode d'emploi (→ HOWTO.pdf)
+howto:
+    @& "{{typst}}" compile --root .. --font-path {{polices}} HOWTO.typ HOWTO.pdf; if ($LASTEXITCODE) { exit 1 }; & '{{python}}' {{commun}}/publier.py HOWTO.typ HOWTO.pdf --typst '{{typst}}' --gs '{{gs}}' --root .. --seuil {{seuil_mo}}; if ($LASTEXITCODE) { exit 1 }

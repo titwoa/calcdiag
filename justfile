@@ -37,7 +37,7 @@ web-dev: controle-web guides-site
 
 # Tous les PDF, puis leur état : présent, à jour, nombre de pages (environ 5 min)
 [group("1. Chaque jour")]
-pdf: publier note-diagnostic note-ancien note-pronostic note-ponts note-methodes dossier relecture web-notes howto etat-pdf
+pdf: publier note-diagnostic note-ancien note-pronostic note-ponts note-methodes note-maconnerie note-python dossier relecture web-notes howto etat-pdf
 
 # Tous les contrôles rapides : second programme, cas de référence, accord du site et des guides (environ 2 min)
 [group("1. Chaque jour")]
@@ -102,6 +102,20 @@ note-methodes:
     just --justfile travail/note_methodes_irp-iqoa-plus/justfile --working-directory travail/note_methodes_irp-iqoa-plus rapport howto
     Copy-Item travail/note_methodes_irp-iqoa-plus/note_methodes_irp-iqoa-plus.pdf livrables/; Copy-Item travail/note_methodes_irp-iqoa-plus/note_methodes_irp-iqoa-plus.pdf web/public/guides/; Copy-Item travail/note_methodes_irp-iqoa-plus/HOWTO.pdf livrables/HOWTO_note-methodes.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_methodes howto_methodes
+
+# Note « Théorie de la maçonnerie », et son mode d'emploi (pas encore sur le site)
+[group("2. PDF")]
+note-maconnerie:
+    just --justfile travail/note_theorie_maconnerie/justfile --working-directory travail/note_theorie_maconnerie all
+    Copy-Item travail/note_theorie_maconnerie/note_theorie_maconnerie.pdf livrables/; Copy-Item travail/note_theorie_maconnerie/HOWTO.pdf livrables/HOWTO_note-maconnerie.pdf
+    & '{{python}}' travail/outils/etat_pdf.py --fait note_maconnerie howto_maconnerie
+
+# Note « Calculer une structure avec Python », et son mode d'emploi (pas encore sur le site)
+[group("2. PDF")]
+note-python:
+    just --justfile travail/note_calcul-structure_python/justfile --working-directory travail/note_calcul-structure_python all
+    Copy-Item travail/note_calcul-structure_python/note_calcul-structure_python.pdf livrables/; Copy-Item travail/note_calcul-structure_python/HOWTO.pdf livrables/HOWTO_note-python.pdf
+    & '{{python}}' travail/outils/etat_pdf.py --fait note_python howto_python
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)
 [group("2. PDF")]
@@ -189,6 +203,12 @@ maquette:
 [group("4. Calculs et dessins des guides")]
 ouvrages vues="":
     if (-not (Test-Path '{{rhino}}')) { 'Perspectives : sautées, Rhino 9 est absent ; les vues versionnées restent.'; exit 0 }; $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $env:VUES = '{{vues}}'; $b = 'travail/ouvrages_3d/brut'; $j = "$b/journal.txt"; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/ouvrages_3d.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; Get-Content $j; if ((Get-Content $j -Raw) -notmatch '^OK') { exit 1 }; foreach ($f in Get-ChildItem "$b/*.png") { magick $f.FullName -trim +repage -resize '1400x1000>' -colors 256 "travail/ouvrages_3d/$($f.Name)"; magick $f.FullName -trim +repage -resize '900x640>' -quality 82 "web/src/images/vue-$($f.BaseName).webp" }; Remove-Item -Recurse $b
+
+# Croquis des notes théoriques : ouvrages à l'échelle dans Rhino, puis cotes, charges et diagrammes ; tout, ou « just croquis-theorie "arc poutre" ». Rhino s'ouvre une minute puis se ferme
+[group("4. Calculs et dessins des guides")]
+croquis-theorie vues="":
+    if (Test-Path '{{rhino}}') { $env:PROJET = '{{justfile_directory()}}' -replace '\\', '/'; $env:VUES = '{{vues}}'; $j = 'travail/croquis_theorie/journal.txt'; if (Test-Path $j) { Clear-Content $j }; $p = Start-Process '{{rhino}}' -ArgumentList '/nosplash', '/notemplate', "/runscript=`"_-ScriptEditor _Run $env:PROJET/travail/outils/croquis_theorie.py _Enter`"" -PassThru; if (-not $p.WaitForExit(180000)) { $p.Kill(); 'Rhino : délai dépassé'; exit 1 }; $t = Get-Content $j; Remove-Item $j; $t; if (($t -join ' ') -notmatch '^OK') { exit 1 } } else { 'Rhino 9 est absent : les vues versionnées restent, seules les cotes sont refaites.' }
+    & '{{python}}' travail/outils/cotes_theorie.py
 
 # Classeur Excel des guides, figures des logiciels et carte interactive des joints (après compiler : il lit les numéros des formules)
 [group("4. Calculs et dessins des guides")]

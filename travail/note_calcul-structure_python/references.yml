@@ -1,0 +1,45 @@
+python:
+  type: Web
+  title: "Le tutoriel Python, en français"
+  author: "Python Software Foundation"
+  url: "https://docs.python.org/fr/3/tutorial/"
+pynite:
+  type: Web
+  title: "Pynite, calcul de structures en trois dimensions"
+  author: "Brock, D. Craig"
+  url: "https://github.com/JWock82/Pynite"
+scipy:
+  type: Web
+  title: "SciPy, documentation"
+  author: "SciPy"
+  url: "https://docs.scipy.org/doc/scipy/"
+pytest:
+  type: Web
+  title: "pytest, documentation"
+  author: "pytest"
+  url: "https://docs.pytest.org/"
+pyclishot:
+  type: Web
+  title: "pyclishot, images de terminal à partir de vraies commandes"
+  author: "mpgn"
+  url: "https://github.com/mpgn/pyclishot"
+ec2:
+  type: Report
+  title: "NF EN 1992-1-1 : Eurocode 2, calcul des structures en béton"
+  author: "AFNOR"
+  date: 2005
+ec5:
+  type: Report
+  title: "NF EN 1995-1-1 : Eurocode 5, conception et calcul des structures en bois"
+  author: "AFNOR"
+  date: 2005
+pydroid:
+  type: Web
+  title: "Pydroid 3, Python sur Android"
+  author: "IIEC"
+  url: "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3"
+ashell:
+  type: Web
+  title: "a-Shell, terminal et Python sur iPhone et iPad"
+  author: "AsheKube"
+  url: "https://apps.apple.com/app/a-shell/id1473805438"

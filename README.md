@@ -120,6 +120,9 @@ Le dossier `DE/` est vide pour le public : c'est un dépôt privé, avec les nor
 | `travail/note_pronostic_ouvrages-existants/` | La note « Calculer un pronostic » : quatre ouvrages d'exemple, des capteurs, des tableaux de bord. Ses simulations sont en Python |
 | `travail/note_diagnostic_ponts/` | La note « Diagnostic des ponts » : désordres en photos, IQOA, VSC et IQOA+ comparées, fiches remplies, tableau de bord, croquis, affouillement, pronostic |
 | `travail/note_methodes_irp-iqoa-plus/` | La note « Deux méthodes en projet » : IRP et IQOA+, propositions pas encore appliquées, avec leurs sources et des fiches vierges |
+| `travail/note_theorie_maconnerie/` | La note « Théorie de la maçonnerie » : formules du mur, de l'appui et de l'arc démontrées, puis comparées à un livre ; première d'une série, pas encore sur le site |
+| `travail/note_calcul-structure_python/` | La note « Calculer une structure avec Python », ses dix programmes d'exemple et leurs tests ; pas encore sur le site |
+| `travail/croquis_theorie/` | Les vues Rhino des croquis de ces deux notes, à l'échelle. `just croquis-theorie` les refait et y pose cotes, charges et diagrammes |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
 | `releves/` | Le relevé du bâtiment d'exemple, l'atelier de la Combe, qui est imaginaire |

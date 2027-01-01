@@ -1,0 +1,7 @@
+{
+  "source": "Cheminée photographiée par O. Turlier. Dehors : diamètres et hauteurs mesurés sur une photo lointaine, corrigée de la perspective et calée sur une hauteur totale de 36 m ; à 10 % près. Dedans : SUPPOSÉ. Une brique (22 cm) en tête, une demi-brique de plus à chaque ressaut, comme la cheminée décrite par Lefèvre (1897). À remplacer par des carottes.",
+  "chapeau": 36, "tete": 33.5, "couronne": [3.1, 4.4],
+  "D_socle": 3.6, "D_couronne": 3.9, "D_bas": 3.15, "D_haut": 1.65,
+  "parois": [[0, 0.79], [4.4, 0.56], [12, 0.45], [18.5, 0.33], [25.5, 0.22]],
+  "arche": [4.9, 6.5], "reprises": [25.5]
+}

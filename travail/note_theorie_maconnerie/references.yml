@@ -1,0 +1,120 @@
+ec6:
+  type: Report
+  title: "NF EN 1996-1-1 : Eurocode 6, calcul des ouvrages en maçonnerie, partie 1-1 (lue dans la version anglaise EN 1996-1-1:2005 ; annexe nationale non consultée)"
+  author: "AFNOR"
+  date: 2006
+hurez:
+  type: Book
+  title: "Dimensionner les ouvrages en maçonnerie, guide d’application (Eurocode 6)"
+  author: ["Hurez, Marcel", "Juraszek, Nicolas", "Pelcé, Marc"]
+  publisher: "Eyrolles et AFNOR"
+  date: 2009
+heyman:
+  type: Article
+  title: "The stone skeleton"
+  author: "Heyman, Jacques"
+  date: 1966
+  url: "https://doi.org/10.1016/0020-7683(66)90018-7"
+  parent: { type: Periodical, title: "International Journal of Solids and Structures", volume: 2, issue: 2 }
+boothby:
+  type: Article
+  title: "The Stone Skeleton: A Reappraisal"
+  author: ["Boothby, Thomas E.", "Coronelli, Dario"]
+  date: 2024
+  url: "https://doi.org/10.3390/heritage7050107"
+  parent: { type: Periodical, title: "Heritage", volume: 7, issue: 5 }
+yokel:
+  type: Report
+  title: "Elastic stability and deflections of eccentrically-loaded compression members made of material with no tensile strength, rapport NBS 10388"
+  author: "Yokel, Felix Y."
+  publisher: "National Bureau of Standards"
+  date: 1970
+  url: "https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport10388.pdf"
+benedetti:
+  type: Article
+  title: "Compressive strength of heterogeneous masonry walls containing blends of brick types (rappelle la théorie de Hilsdorf, 1969)"
+  author: ["Benedetti, Andrea", "Tarozzi, Mirco"]
+  date: 2022
+  url: "https://doi.org/10.1617/s11527-022-01912-0"
+  parent: { type: Periodical, title: "Materials and Structures", volume: 55, issue: 2 }
+cocchetti:
+  type: Article
+  title: "Least-thickness symmetric circular masonry arch of maximum horizontal thrust"
+  author: ["Cocchetti, Giuseppe", "Rizzi, Egidio"]
+  date: 2021
+  url: "https://doi.org/10.1007/s00419-021-01909-1"
+  parent: { type: Periodical, title: "Archive of Applied Mechanics", volume: 91, issue: 6 }
+ochsendorf:
+  type: Article
+  title: "The masonry arch on spreading supports"
+  author: "Ochsendorf, John"
+  date: 2006
+  url: "https://www.istructe.org/journal/volumes/volume-84-(published-in-2006)/issue-2/the-masonry-arch-on-spreading-supports/"
+  parent: { type: Periodical, title: "The Structural Engineer", volume: 84, issue: 2 }
+domede:
+  type: Misc
+  title: "Le calcul des maçonneries endommagées et fissurées, journée technique de l’IMGC"
+  author: "Domede, Nathalie"
+  date: 2017-09-21
+cerema:
+  type: Report
+  title: "Murs de soutènement de type poids en maçonnerie : catalogue de désordres"
+  publisher: "Cerema"
+  date: 2018
+ec1:
+  type: Report
+  title: "EN 1991-1-4:2005, Eurocode 1, actions du vent (version anglaise, avec l’amendement A1 de 2010)"
+  publisher: "Comité européen de normalisation"
+  date: 2010
+mundet:
+  type: Article
+  title: "State of conservation of an industrial brick masonry chimney: a case-study in Montijo, Portugal"
+  author: ["Diaz Gonçalves, Teresa", "Santos, Teresa O."]
+  date: 2024
+  url: "https://doi.org/10.1007/s41024-024-00443-1"
+  parent: { type: Periodical, title: "Journal of Building Pathology and Rehabilitation", volume: 9, issue: 2 }
+lefevre:
+  type: Book
+  title: "Les cheminées d’usines : construction, réparations"
+  author: "Lefèvre, Victor"
+  publisher: "B. Tignol, Paris"
+  date: 1897
+guedes:
+  type: Article
+  title: "Brick masonry industrial chimneys: assessment, evaluation and intervention"
+  author: ["Guedes, João Miranda", "Lopes, Valter", "Quelhas, Bruno", "Costa, Aníbal", "Ilharco, Tiago", "Coelho, Fernanda"]
+  date: 2019
+  url: "https://doi.org/10.1098/rsta.2019.0012"
+  parent: { type: Periodical, title: "Philosophical Transactions of the Royal Society A", volume: 377 }
+aspe:
+  type: Report
+  title: "Memoria de impacto patrimonial de la chimenea Santa Faz de Aspe"
+  author: "Martínez Rey, Manuel"
+  date: 2021
+gerardmer:
+  type: Web
+  title: "Une cheminée en briques renforcée au carbone, Bâtiment actualité magazine n° 42"
+  author: "Fédération française du bâtiment"
+  date: 2016-03
+  url: "https://www.ffbatiment.fr/revues-guides/bam/42-mars-2016/une-cheminee-en-briques-renforcee-au-carbone"
+oxford:
+  type: Article
+  title: "Estimation of settlement-induced damage in masonry buildings from displacement measurements"
+  author: ["Liu, Yiyan", "Burd, Harvey", "Gulen, Derya Burcu", "Dalgic, Korhan Deniz", "Gilson, Ben", "Ilki, Alper", "Acikgoz, Sinan"]
+  date: 2025
+  url: "https://ora.ox.ac.uk/objects/uuid:576e823e-45b4-41e7-958c-cd8ec0e8a59e"
+  parent: { type: Periodical, title: "Tunnelling and Underground Space Technology", volume: 157 }
+corradi:
+  type: Article
+  title: "The use of transverse connectors as reinforcement of multi-leaf walls"
+  author: ["Corradi, Marco", "Borri, Antonio", "Poverello, Elena", "Castori, Giulio"]
+  date: 2017
+  url: "https://doi.org/10.1617/s11527-016-0977-3"
+  parent: { type: Periodical, title: "Materials and Structures", volume: 50, issue: 2 }
+chauvet:
+  type: Report
+  title: "La mise en œuvre des matériaux traditionnels en architecture rurale de Moselle, au XIXe siècle, d’après les archives communales"
+  author: "Chauvet, Jean-Yves"
+  publisher: "Maisons paysannes de Moselle"
+  date: 2017
+  url: "http://lorraine.maisons-paysannes.org/wp-content/uploads/sites/15/2018/08/Les-materiaux-de-construction-en-Moselle-au-XIXe-si%C3%A8cle.pdf"

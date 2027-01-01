@@ -1,0 +1,53 @@
+{
+ "source": "Cheminée photographiée par O. Turlier, cotes de coupe.json : dehors à 10 % près, parois SUPPOSÉES. Socle pris dans le prolongement du fût, donc un peu mince. Matériaux, vent et semelle : ceux de l'exemple, supposés.",
+ "h": 33.5,
+ "bouche": 1.21,
+ "fruit": 0.0515,
+ "parois": [
+  [
+   0,
+   0.79
+  ],
+  [
+   4.4,
+   0.56
+  ],
+  [
+   12,
+   0.45
+  ],
+  [
+   18.5,
+   0.33
+  ],
+  [
+   25.5,
+   0.22
+  ]
+ ],
+ "chapeau": [
+  2.5,
+  1.42
+ ],
+ "gamma": 18,
+ "E": 3000,
+ "alpha": 6e-06,
+ "nu": 0.15,
+ "fk": 3.0,
+ "gM": 3.0,
+ "ft": 0.1,
+ "vent": {
+  "vb": 26,
+  "z0": 0.05,
+  "kr": 0.19,
+  "zmin": 2,
+  "rho": 1.25,
+  "k": 0.003,
+  "delta": 0.03
+ },
+ "dT": 60,
+ "semelle": {
+  "B": 6.5,
+  "h": 1.5
+ }
+}

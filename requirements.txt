@@ -9,3 +9,5 @@ scipy
 lxml
 pillow
 scikit-learn
+pyclishot==1.4.0
+pytest
