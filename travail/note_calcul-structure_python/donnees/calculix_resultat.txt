@@ -1,0 +1,9 @@
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set MILIEU and time  0.1000000E+01
+
+         5  8.437500E-07  1.510775E-02 -1.080391E-15

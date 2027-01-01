@@ -1,5 +1,4 @@
 """Poutre en bois sur deux appuis (Eurocode 5)."""
-import sys
 from dataclasses import dataclass
 
 
@@ -34,12 +33,3 @@ def verifier(p: Poutre) -> dict[str, float]:
         "Cisaillement": tau / (p.kmod * p.fv / 1.3),
         "Flèche, L/250": finale / (p.L / 250),
     }
-
-
-if __name__ == "__main__":
-    L = float(sys.argv[1]) if len(sys.argv) > 1 else 4.5
-    taux = verifier(Poutre(L, b=0.20, h=0.22, g=1.5, q=3))
-    print(f"Poutre 20 x 22 cm, portée {L:.2f} m")
-    for nom, t in taux.items():
-        mot = "\033[32mOK" if t <= 1 else "\033[31mNON"
-        print(f"  {nom:<15}{t:5.2f}  {mot}\033[0m")

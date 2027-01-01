@@ -18,11 +18,6 @@ pytest:
   title: "pytest, documentation"
   author: "pytest"
   url: "https://docs.pytest.org/"
-pyclishot:
-  type: Web
-  title: "pyclishot, images de terminal à partir de vraies commandes"
-  author: "mpgn"
-  url: "https://github.com/mpgn/pyclishot"
 ec2:
   type: Report
   title: "NF EN 1992-1-1 : Eurocode 2, calcul des structures en béton"
@@ -43,3 +38,28 @@ ashell:
   title: "a-Shell, terminal et Python sur iPhone et iPad"
   author: "AsheKube"
   url: "https://apps.apple.com/app/a-shell/id1473805438"
+aster:
+  type: Web
+  title: "Code_aster, lancer une étude en ligne de commande"
+  author: "EDF R&D"
+  url: "https://codeaster.readthedocs.io/en/latest/devguide/run_aster/run_aster.html"
+sofistik:
+  type: Web
+  title: "SOFiSTiK, lancer un calcul sans fenêtre (SPS)"
+  author: "SOFiSTiK AG"
+  url: "https://docs.sofistik.com/2025/en/fea/calculation/special_features_start.html"
+abaqus:
+  type: Web
+  title: "Abaqus, lancer un calcul en ligne de commande"
+  author: "Dassault Systèmes"
+  url: "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXCRefMap/simaexc-c-analysisproc.htm"
+matlab:
+  type: Web
+  title: "MATLAB, options de lancement"
+  author: "MathWorks"
+  url: "https://www.mathworks.com/help/matlab/ref/matlabwindows.html"
+calculix:
+  type: Web
+  title: "CalculiX, logiciel libre d'éléments finis"
+  author: "Dhondt, Guido"
+  url: "https://dhondt.de/"

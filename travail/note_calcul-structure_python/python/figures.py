@@ -17,6 +17,7 @@ import doutes
 from aciers import section_acier
 from calcul import taux
 from donnees import charger
+from renfort import catalogue, chercher, partager
 from continue_ import element, poutre_continue
 from flambement import charge_critique, geometrique
 from poutre import Poutre, verifier
@@ -66,7 +67,24 @@ def histogramme():
     return dict(moyen=doutes.pire(), q05=float(np.quantile(t, .05)), q95=float(np.quantile(t, .95)), trop=float((t > 1).mean()), flexion=verifier(Poutre(**doutes.base))["Flexion"], r2={k: float(np.corrcoef(x, t)[0, 1] ** 2) for k, x in doutes.tirages.items()}, n=len(t))
 
 
+def renfort_():
+    d = charger(ICI / "exemples/renfort.toml"); P = catalogue(ICI / "exemples/catalogue_acier.csv"); l = list(chercher(d, P)); p = l[-1][0]; b = d.materiau.E * d.element.b * d.element.h ** 3 / 12; a = d.renfort.E * p["I"]
+    seule = verifier(Poutre(d.element.portee, d.element.b, d.element.h, d.charges.g, d.charges.q)); ipe = next(x for x in P if x["nom"] == "IPE 160")
+    return dict(choisi=p, essayes=len(l), taux=partager(d, p), part_acier=a / (a + b), part_acier_fluage=a / (a + b / 1.6), seule=seule, ipe160=partager(d, ipe), charge=1.35 * (d.charges.g + p["poids"]) + 1.5 * d.charges.q)
+
+
+def schema():
+    """Données, programme, résultat ; et la boucle qui change une valeur"""
+    fig, a = plt.subplots(figsize=(6.8, 1.75)); a.set_xlim(0, 13.6); a.set_ylim(0, 3.5); a.axis("off")
+    for x, t, l, c in ((.2, "Les données", "un fichier texte :\nportée, section, charges", BLEU), (5.1, "Le programme", "un autre fichier texte :\nles formules", ENCRE), (10, "Le résultat", "à l'écran ou dans un fichier :\nle taux de travail", BRIQUE)):
+        a.add_patch(plt.Rectangle((x, 1.5), 3.4, 1.7, fc=c, alpha=.1, ec="none")); a.add_patch(plt.Rectangle((x, 1.5), 3.4, 1.7, fc="none", ec=c, lw=1.1)); a.text(x + 1.7, 2.8, t, ha="center", va="center", fontweight="bold", color=c, fontsize=9); a.text(x + 1.7, 2.08, l, ha="center", va="center", fontsize=7.5)
+    for x in (3.65, 8.55): a.annotate("", (x + 1.4, 2.35), (x, 2.35), arrowprops=dict(arrowstyle="-|>", color=ENCRE, lw=1.3, shrinkA=0, shrinkB=0))
+    a.plot([11.7, 11.7, 1.9], [1.4, .55, .55], color=BRIQUE, lw=1.3, ls="--"); a.annotate("", (1.9, 1.45), (1.9, .53), arrowprops=dict(arrowstyle="-|>", color=BRIQUE, lw=1.3, shrinkA=0, shrinkB=0))
+    a.text(6.8, .2, "pour chercher : changer une valeur et recommencer, jusqu'à ce que cela passe", ha="center", va="center", color=BRIQUE, fontsize=8); fig.subplots_adjust(0, 0, 1, 1); fig.savefig(ICI / "images/schema.svg", metadata={"Date": None}); plt.close(fig)
+
+
 if __name__ == "__main__":
     (ICI / "donnees").mkdir(exist_ok=True); moments(); section(); P = modes(); H = histogramme()
-    p = {str(L): verifier(Poutre(L, .2, .22, 1.5, 3)) for L in (4.5, 4)}; d = charger(ICI / "exemples/solive.toml"); ba = charger(ICI / "exemples/poutre_ba.toml"); e, c, m = ba.element, ba.charges, ba.materiau; As = section_acier((1.35 * c.g + 1.5 * c.q) * e.portee ** 2 / 8, e.b, e.d, m.fck, m.fyk); M, x = moment_resistant(.3, .5, .45, 9.42e-4, 25e3 / 1.5, 500e3 / 1.15)
-    (ICI / "donnees/resultats_calcules.json").write_text(json.dumps(dict(aciers=dict(As=As, phi=(4 * As / 3 / np.pi) ** .5), solive=dict(M=(1.35 * d.charges.g + 1.5 * d.charges.q) * d.element.portee ** 2 / 8, taux=taux(d)), poutre=p, flambement=P, doutes=H, section=dict(M=M, x=x), continu=poutre_continue([4, 5, 4], [10] * 3, 8_000)[0].tolist()), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); print("Figures : OK")
+    p = {str(L): verifier(Poutre(L, .2, .22, 1.5, 3)) for L in (4.5, 4)}; d = charger(ICI / "exemples/poutre_bois.toml"); ba = charger(ICI / "exemples/poutre_ba.toml"); e, c, m = ba.element, ba.charges, ba.materiau; As = section_acier((1.35 * c.g + 1.5 * c.q) * e.portee ** 2 / 8, e.b, e.d, m.fck, m.fyk); M, x = moment_resistant(.3, .5, .45, 9.42e-4, 25e3 / 1.5, 500e3 / 1.15)
+    essais = [dict(L=L, t=verifier(Poutre(L, .2, .22, 1.5, 3))["Flèche, L/250"]) for L in (4.5, 4.45, 4.4, 4.35)]; schema()
+    (ICI / "donnees/resultats_calcules.json").write_text(json.dumps(dict(portees=essais, renfort=renfort_(), aciers=dict(As=As, phi=(4 * As / 3 / np.pi) ** .5), bois=dict(M=(1.35 * d.charges.g + 1.5 * d.charges.q) * d.element.portee ** 2 / 8, taux=taux(d)), poutre=p, flambement=P, doutes=H, section=dict(M=M, x=x), continu=poutre_continue([4, 5, 4], [10] * 3, 8_000)[0].tolist()), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); print("Figures : OK")

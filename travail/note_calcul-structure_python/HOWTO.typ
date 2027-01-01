@@ -20,28 +20,40 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 
 = Lancer un programme d'exemple
 
-*Objectif* : par exemple, vérifier une poutre de 4 m.
+*Objectif* : par exemple, vérifier la poutre en bois de la note.
 
 *Résultat attendu* : trois taux dans le terminal.
 
 + Aller dans le dossier : `cd exemples`.
-+ Lancer `..\..\..\.venv\Scripts\python.exe poutre.py 4`.
++ Lancer `..\..\..\.venv\Scripts\python.exe calcul.py poutre_bois.toml`.
 
-*Contrôle* : on lit « Flexion 0.73 OK », « Cisaillement 0.32 OK », « Flèche, L/250 0.77 OK ».
+*Contrôle* : on lit « Flexion 0.92 OK », « Cisaillement 0.36 OK », « Flèche, L/250 1.10 NON ».
+
+= Choisir un profilé de renfort
+
+*Objectif* : trouver le profilé le plus léger qui soulage une poutre en bois.
+
+*Résultat attendu* : la liste des profilés essayés, avec la cause de chaque refus, et le premier qui passe.
+
++ Dans `exemples`, copier `renfort.toml` sous un autre nom, par exemple `mon_renfort.toml`, et changer les valeurs. `hauteur_max` est le passage dont on dispose sous la poutre.
++ Lancer `..\..\..\.venv\Scripts\python.exe renfort.py mon_renfort.toml`.
++ Pour d'autres profilés, ajouter des lignes à `catalogue_acier.csv`.
+
+*Contrôle* : avec le modèle non modifié, la dernière ligne est « HE 140 A 0.75 Flèche, L/250 OK ». C'est un point de départ : éclisse, boulons, appuis et étaiement restent à calculer.
 
 = Calculer un élément à partir d'un fichier de données
 
-*Objectif* : par exemple, vérifier une solive relevée sur place, sans toucher au programme.
+*Objectif* : par exemple, vérifier une poutre relevée sur place, sans toucher au programme.
 
 *Résultat attendu* : ses taux dans le terminal.
 
 + Aller dans le dossier : `cd exemples`.
-+ Copier le modèle : `Copy-Item solive.toml ma_solive.toml`. Pour du béton armé, partir de `poutre_ba.toml` ; pour une poutrelle métallique continue, de `continue.toml`.
-+ Ouvrir `ma_solive.toml` et changer les valeurs, en m, kN et kPa, avec un point décimal. Noter après `#` d'où vient chacune.
-+ Lancer `..\..\..\.venv\Scripts\python.exe calcul.py ma_solive.toml`.
-+ Pour taper soi-même les calculs : `..\..\..\.venv\Scripts\python.exe -i donnees.py ma_solive.toml`, puis par exemple `1.35 * d.charges.g`. `quit()` pour sortir.
++ Copier le modèle : `Copy-Item poutre_bois.toml ma_poutre.toml`. Pour du béton armé, partir de `poutre_ba.toml` ; pour une poutrelle métallique continue, de `continue.toml`.
++ Ouvrir `ma_poutre.toml` et changer les valeurs, en m, kN et kPa, avec un point décimal. Noter après `#` d'où vient chacune.
++ Lancer `..\..\..\.venv\Scripts\python.exe calcul.py ma_poutre.toml`.
++ Pour taper soi-même les calculs : `..\..\..\.venv\Scripts\python.exe -i donnees.py ma_poutre.toml`, puis par exemple `1.35 * d.charges.g`. `quit()` pour sortir.
 
-*Contrôle* : avec le modèle non modifié, on lit « Flexion 0.52 OK », « Cisaillement 0.22 OK », « Flèche, L/250 0.70 OK ». Un message `has no attribute` donne le nom de la valeur qui manque ; `TOMLDecodeError`, la ligne mal écrite, souvent une virgule à la place d'un point.
+*Contrôle* : avec le modèle non modifié, on lit « Flexion 0.92 OK », « Cisaillement 0.36 OK », « Flèche, L/250 1.10 NON ». Un message `has no attribute` donne le nom de la valeur qui manque ; `TOMLDecodeError`, la ligne mal écrite, souvent une virgule à la place d'un point.
 
 = Trouver les aciers d'une poutre, sur un téléphone
 
@@ -58,7 +70,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 
 = Changer un programme
 
-*Objectif* : par exemple, adapter `poutre.py` à un autre bois.
+*Objectif* : par exemple, changer le coefficient de durée `kmod` dans `poutre.py`. Pour un autre bois, le programme ne change pas : il suffit de la fiche.
 
 *Résultat attendu* : le programme modifié, et la note qui en montre le nouveau texte.
 
@@ -66,7 +78,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 + Lancer `just tests`.
 + Lancer `just calculs`, puis `just rapport`.
 
-*Contrôle* : `just tests` finit par « 11 passed ». Relire ensuite les nombres écrits dans le texte : ceux des captures changent seuls, pas tous ceux des phrases.
+*Contrôle* : `just tests` finit par « 13 passed ». Relire ensuite les nombres écrits dans le texte : ceux des captures changent seuls, pas tous ceux des phrases.
 
 = Refaire les croquis
 
@@ -83,7 +95,7 @@ Les formes sont dans `travail/outils/croquis_theorie.py`, les cotes et les diagr
 
 = Ajouter une capture d'écran
 
-*Objectif* : montrer une nouvelle commande dans la note.
+*Objectif* : montrer une nouvelle commande dans la note. L'outil, pyclishot, ne sert qu'à celui qui écrit la note : il refait toutes les images d'un coup. Le lecteur n'en a pas besoin.
 
 *Résultat attendu* : une image dans `images/captures/`.
 

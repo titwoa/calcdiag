@@ -8,6 +8,7 @@ from continue_ import poutre_continue
 from donnees import charger
 from flambement import charge_critique
 from poutre import Poutre, verifier
+from renfort import catalogue, chercher, partager
 from section_ba import moment_resistant
 
 
@@ -49,11 +50,11 @@ def test_plus_long_plus_charge():
     assert t == sorted(t)
 
 
-def test_fichier_solive():
-    t = taux(charger("solive.toml"))
-    M = (1.35 * 0.45 + 1.5 * 0.75) * 4.2**2 / 8
-    W = 0.075 * 0.2**2 / 6
-    assert t["Flexion"] == approx(M / W / (0.8 * 24e3 / 1.3))
+def test_fichier_bois():
+    t = taux(charger("poutre_bois.toml"))
+    M = (1.35 * 1.5 + 1.5 * 3) * 4.5**2 / 8
+    W = 0.20 * 0.22**2 / 6
+    assert t["Flexion"] == approx(M / W / (0.8 * 18e3 / 1.3))
 
 
 def test_fichier_beton():
@@ -77,3 +78,24 @@ def test_fichier_continue():
     # théorème des trois moments, travées 4, 5 et 4 m
     M = p * (4**3 + 5**3) / 4 / (2 * (4 + 5) + 5)
     assert t["Sur appui"] == approx(M / (1.239e-4 * 235e3))
+
+
+def test_renfort_sans_acier():
+    """Un profilé nul doit redonner la poutre en bois seule."""
+    nul = dict(h=0, poids=0, I=0, W=1)
+    t = partager(charger("renfort.toml"), nul)
+    seule = verifier(Poutre(5.5, 0.2, 0.22, 1.5, 3))
+    assert t["Flèche, L/250"] == approx(seule["Flèche, L/250"])
+    assert t["Bois, flexion"] == approx(seule["Flexion"])
+
+
+def test_renfort_choisi():
+    """Aucun profilé plus léger et assez bas ne convient."""
+    d = charger("renfort.toml")
+    profils = catalogue("catalogue_acier.csv")
+    *_, (choisi, _, t) = chercher(d, profils)
+    assert t <= 1
+    for x in profils:
+        if x["poids"] < choisi["poids"]:
+            trop_haut = x["h"] > d.renfort.hauteur_max
+            assert trop_haut or max(partager(d, x).values()) > 1

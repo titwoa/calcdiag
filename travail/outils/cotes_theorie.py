@@ -150,6 +150,19 @@ def poutre():
     y -= .62; d.diagramme(X, -p * x * (L - x) / 2, y, .5 / M, ROUGE, "Moment", a[0] - .1); d.t((a[0] + b[0]) / 2, y - .32, f"{n(M)} kN·m"); y -= .82; u = x / L; w = 16 / 5 * (u - 2 * u ** 3 + u ** 4); d.li(X, y - .34 * w, ENCRE, 1.8); d.li([a[0], b[0]], [y, y], GRIS, .7, ls=(0, (4, 3))); d.t(a[0] - .1, y, "Flèche", ha="right", color=GRIS); d.t((a[0] + b[0]) / 2, y - .15, f"{n(f, 0)} mm, fluage compris ; limite L/250 = {n(L / 250 * 1000, 0)} mm"); d.fin(PY)
 
 
+def renfort():
+    """Élévation de la vue Rhino ; à droite, la coupe, cinq fois plus grande"""
+    K = P["renfort"]; L, z = 5.5, 4.6; d = Dessin("renfort", LARGE, (.15, 3.0, .75, .3)); a, b, h = d.p("g"), d.p("d"), d.p("hg"); u = d.p("bg")
+    for x in np.linspace(0, L, 21): d.fl(a[0] + x, h[1] + .42, a[0] + x, h[1] + .07, ROUGE, .9)
+    d.li([a[0], b[0]], [h[1] + .42] * 2, ROUGE, .9); d.t((a[0] + b[0]) / 2, h[1] + .55, f"{n(K['charge'], 2)} kN/m, charges majorées, poids du profilé compris", color=ROUGE)
+    d.cote((a[0], u[1]), (b[0], u[1]), (0, -12), "portée 5,50 m", (0, -7)); d.t((a[0] + b[0]) / 2, (a[1] + h[1]) / 2, "la poutre en bois, 20 × 22 cm")
+    d.li([a[0] + 3.9, a[0] + 3.9], [(a[1] + u[1]) / 2, u[1] - .62], GRIS, .6); d.t(a[0] + 3.9, u[1] - .72, f"le profilé ajouté dessous, {K['choisi']['nom']}", color=GRIS)
+    X, Y = d.L + .75, -d.K * .5; B, H, tw, tf = .14 * z, .133 * z, .0055 * z, .0085 * z
+    d.a.add_patch(Rectangle((X - .1 * z, Y), .2 * z, .22 * z, fc="#e0bd85", ec=ENCRE, lw=.7)); d.a.add_patch(Polygon([(X - B / 2, Y), (X + B / 2, Y), (X + B / 2, Y - tf), (X + tw / 2, Y - tf), (X + tw / 2, Y - H + tf), (X + B / 2, Y - H + tf), (X + B / 2, Y - H), (X - B / 2, Y - H), (X - B / 2, Y - H + tf), (X - tw / 2, Y - H + tf), (X - tw / 2, Y - tf), (X - B / 2, Y - tf)], fc="#85a3c2", ec=ENCRE, lw=.7))
+    d.t(X, Y + .22 * z + .16, "Coupe", fontweight="bold"); pc = lambda v: f"{100 * v:.0f} %"; x = X + .1 * z + .1
+    d.t(x, Y + .11 * z, f"le bois porte {pc(1 - K['part_acier'])},\npuis {pc(1 - K['part_acier_fluage'])} avec le temps", ha="left", fontsize=7.5); d.t(x, Y - H / 2, f"l'acier porte {pc(K['part_acier'])},\npuis {pc(K['part_acier_fluage'])}", ha="left", fontsize=7.5, color=BLEU); d.fin(PY)
+
+
 def continue_():
     T, q = [4, 5, 4], 10; M, Re = poutre_continue(T, [q] * 3, 8_000); d = Dessin("continue", LARGE, (1.5, .4, 1.3, 4.9)); A = [d.p(f"a{i}") for i in range(4)]; h = d.p("h0"); xs, V, m, iso, x0 = [], [], [], [], 0
     for i, l in enumerate(T): x = np.linspace(0, l, 80); v0 = q * l / 2 + (M[i + 1] - M[i]) / l; xs += list(A[0][0] + x0 + x); V += list(v0 - q * x); m += list(M[i] + v0 * x - q * x * x / 2); x0 += l
@@ -289,6 +302,6 @@ def peau():
 
 
 if __name__ == "__main__":
-    voulus = sys.argv[1:] or [k for k in ("chutes", "appui", "arete", "flambe", "contrevent", "voute", "arc", "double", "poutre", "continue", "ferraille", "poteau", "troncon", "tassement", "facade", "poids", "cheminee", "anneau", "appareils", "boutisses", "harpage", "croix", "peau")]
+    voulus = sys.argv[1:] or [k for k in ("chutes", "appui", "arete", "flambe", "contrevent", "voute", "arc", "double", "poutre", "renfort", "continue", "ferraille", "poteau", "troncon", "tassement", "facade", "poids", "cheminee", "anneau", "appareils", "boutisses", "harpage", "croix", "peau")]
     for k in voulus: globals()[k + "_" if k == "continue" else k]()
     print("Cotes posées :", ", ".join(voulus))

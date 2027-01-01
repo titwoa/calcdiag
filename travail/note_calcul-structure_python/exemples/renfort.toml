@@ -1,0 +1,20 @@
+# Poutre en bois à soulager. Unités : m, kN, kPa
+[element]
+type = "renfort"
+portee = 5.50        # mesurée
+b = 0.20             # mesurée
+h = 0.22
+
+[charges]            # par mètre de poutre
+g = 1.5              # plancher, relevé au sondage
+q = 3.0              # 1,5 kN/m², tous les 2 m
+
+[materiau]           # bois C18, supposé
+fm = 18_000
+fv = 3_400
+E = 9_000_000
+
+[renfort]            # profilé posé sous la poutre
+fy = 235_000         # acier S235
+E = 210_000_000
+hauteur_max = 0.15   # passage à garder dessous

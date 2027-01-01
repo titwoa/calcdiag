@@ -257,6 +257,18 @@ def poutre(s):
     return -90, 12
 
 
+def renfort(s):
+    """Poutre en bois de 20 x 22 cm, 5,50 m, sur un HE 140 A de même longueur"""
+    L, b, h, a, H, B, tw, tf = 5.5, .2, .22, .1, .133, .14, .0055, .0085
+    for x0, x1 in ((-.35, a), (L - a, L + .35)):
+        s.mur_x(x0, x1, -.35, .75, -.84 - H, -H)
+    s.add(bo(-a, 0, 0, L + a, b, h), BOIS)
+    for y0, y1, z0, z1 in ((b / 2 - B / 2, b / 2 + B / 2, -H, tf - H), (b / 2 - B / 2, b / 2 + B / 2, -tf, 0), (b / 2 - tw / 2, b / 2 + tw / 2, tf - H, -tf)):
+        s.add(bo(-a, y0, z0, L + a, y1, z1), ACIER)
+    A(g=(0, 0, 0), d=(L, 0, 0), hg=(0, 0, h), hd=(L, 0, h), bg=(0, 0, -H), bd=(L, 0, -H))
+    return -90, 12
+
+
 def continue_(s):
     """Poutre en béton sur quatre appuis : 4, 5 et 4 m"""
     xs, b, h = (0, 4, 9, 13), .25, .4
@@ -625,7 +637,7 @@ def peau(s):
     return -90, 48
 
 
-VUES = dict(peau=peau, chutes=chutes, appui=appui, arete=arete, flambe=flambe, contrevent=contrevent, voute=voute, arc=arc, double=double, poutre=poutre, ferraille=ferraille, poteau=poteau, troncon=troncon, tassement=tassement, facade=facade, poids=poids, cheminee=cheminee, anneau=anneau, appareils=appareils, boutisses=boutisses, harpage=harpage, croix=croix, **{"continue": continue_})
+VUES = dict(peau=peau, chutes=chutes, appui=appui, arete=arete, flambe=flambe, contrevent=contrevent, voute=voute, arc=arc, double=double, poutre=poutre, renfort=renfort, ferraille=ferraille, poteau=poteau, troncon=troncon, tassement=tassement, facade=facade, poids=poids, cheminee=cheminee, anneau=anneau, appareils=appareils, boutisses=boutisses, harpage=harpage, croix=croix, **{"continue": continue_})
 
 
 def vue(doc, v, nom, az, ht, larg=1800):

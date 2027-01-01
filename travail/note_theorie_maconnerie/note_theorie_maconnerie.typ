@@ -21,13 +21,7 @@
 
 #let auteur = "OLT"
 #let versions = (
-  (version: "A", date: "01-01-2027", auteur: auteur, modifications: "Première édition, note pilote de la série théorique. Recalage de la page Mur sur les exemples 5.1, 5.2, 5.4 et 5.5 du guide d'application de l'Eurocode 6. Pas encore relue par un ingénieur extérieur."),
-  (version: "B", date: "01-01-2027", auteur: auteur, modifications: "Chapitre 6 : « Quand l'arête de l'appui s'écrase », le plancher qui tourne sur son appui, calculé et comparé à l'annexe C de l'Eurocode 6."),
-  (version: "C", date: "01-01-2027", auteur: auteur, modifications: "Huit croquis modélisés aux cotes réelles dans Rhino, avec cotes, charges et schémas. Exemple du mur calculé pas à pas, majoration du moment par la flèche, équilibre de la voûte à trois rotules, effet d'un vide au bord. Corrigé : un vide de quelques millimètres n'annule pas l'effet de voûte. La page Mur du site propose désormais le plancher fléchi."),
-  (version: "D", date: "01-01-2027", auteur: auteur, modifications: "Trois chapitres nouveaux : le mur de soutènement (8), la cheminée industrielle de 37 m (9), les fissures et les forces qui les créent (10). Cinq croquis Rhino, six murs calculés par éléments finis. Les anciens chapitres 9 à 11 deviennent 11 à 13."),
-  (version: "E", date: "01-01-2027", auteur: auteur, modifications: "Chapitre 11, l'appareillage : appareils de brique, boutisses et parpaings, harpage des angles, avec calculs, trois croquis Rhino et méthode pour recoudre un mur. Les chapitres 11 à 13 deviennent 12 à 14."),
-  (version: "F", date: "01-01-2027", auteur: auteur, modifications: "Chapitre 9 : les fissures en X au pied d'une cheminée, avec le calcul du cisaillement et de la chaleur, un croquis Rhino et un tableau pour trouver la cause."),
-  (version: "G", date: "01-01-2027", auteur: auteur, modifications: "Chapitre 9 : la peau qui travaille seule (9.6). Le vent aplatit un anneau décollé et fend ses flancs ; dix photos d'une cheminée réelle, sa coupe de principe et son calcul (9.7), un croquis Rhino, et pourquoi ne pas injecter d'abord. Le tassement d'un côté et le vent qui s'y ajoute (9.8)."),
+  (version: "A", date: "01-01-2027", auteur: auteur, modifications: "Première édition. Mur, appui et plancher qui tourne, arc, effet de voûte, mur de soutènement, cheminée industrielle (fissures en X, peau qui travaille seule, tassement d'un côté et vent, cheminée photographiée et calculée), fissures et leurs forces, appareillage et harpage. Croquis modélisés aux cotes réelles dans Rhino. Formules comparées aux exemples 5.1, 5.2, 5.4 et 5.5 du guide d'application de l'Eurocode 6. Pas encore relue par un ingénieur extérieur."),
 )
 
 #show: doc => note_technique_mdl(

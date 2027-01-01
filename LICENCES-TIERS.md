@@ -35,7 +35,17 @@ Ces photos et captures figurent dans les guides publiés, avec leur source. Elle
 | `photo_poutrelles_c.png` | voir la page d'origine | domaine public | <https://commons.wikimedia.org/wiki/File:Pose_Plancher_3.png> |
 | `photo_dcp_c.jpg` | D. Tymosiak | CC BY | <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12348088/> |
 
-Elles ont été réduites. Les photos du site ont leur auteur et leur licence dans `web/textes/0-site.md`, sous `photos`.
+Elles ont été réduites.
+
+La note « Calculer une structure avec Python » montre trois images de Wikimedia Commons, recadrées et réduites (`travail/note_calcul-structure_python/images/photos/`) :
+
+| Fichier | Source | Licence |
+|---|---|---|
+| `cartes.jpg` | [Keypunching at Texas A&M2](https://commons.wikimedia.org/wiki/File:Keypunching_at_Texas_A%26M2.jpg), Cushing Memorial Library and Archives, Texas A&M | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `nastran.jpg` | [Porsche 911 model imported from a NASTRAN bulk data file](https://commons.wikimedia.org/wiki/File:Porsche_911_model_imported_from_a_NASTRAN_bulk_data_file.jpg), maillage AVL | domaine public |
+| `nasa.jpg` | [Finite Element Analysis photos, KSC-20260924-PH-RCR01 0022](https://commons.wikimedia.org/wiki/File:Finite_Element_Analysis_photos_(KSC-20260924-PH-RCR01_0022).jpg), NASA, Clayton Rougelot | domaine public |
+
+Les photos du site ont leur auteur et leur licence dans `web/textes/0-site.md`, sous `photos`.
 
 ## Polices
 
