@@ -42,6 +42,7 @@ listes:
   matiere: { titre: "Maçonnerie", v_brique: "Briques pleines", v_pierre: "Pierres de taille, à lits réguliers", v_connue: "Moellons, ou résistance connue par un essai" }
   joint: { titre: "Joint de mortier dans l'épaisseur", v_oui: "Oui : plusieurs briques ou pierres dans l'épaisseur", v_non: "Non : une seule brique ou pierre" }
   plancher: { titre: "Plancher qui tient le mur", v_bois: "En bois", v_beton: "En béton" }
+  pose: { titre: "Appui du plancher sur le mur", v_tiers: "À plat : charge au tiers de l'appui", v_arete: "Plancher fléchi : l'arête du mur s'écrase" }
 vues:
   coupe:
     titre: "Où la charge appuie"
@@ -51,6 +52,7 @@ vues:
     poutre: "poutre"
     dessus: "{n} kN/m, sur l'axe"
     du_plancher: "plancher : {n} kN/m, à {e} cm de l'axe"
+    arete: "arête écrasée sur {x} cm"
     de_la_poutre: "poutre : {n} kN, à {e} cm de l'axe"
     tiers: "moitié centrale du mur : la charge de la poutre doit y tomber"
     elu: "charges majorées"
@@ -111,6 +113,7 @@ verifs:
   B: "Mur au pied | 6.1.2"
   E: "Élancement du mur | 5.5.1.4"
   C: "Appui de la poutre | 6.1.3"
+  F: "Maçonnerie sous le plancher | 6.1.2 et annexe C"
 alertes:
   hors_limites: "Une valeur saisie est hors des limites : la dernière valeur correcte est utilisée."
   appui: "Le plancher ne peut pas s'appuyer sur plus que l'épaisseur du mur."
@@ -124,6 +127,9 @@ alertes:
   joints: "Joints en dehors de 6 à 15 mm : la formule de résistance de l'Eurocode 6 est écrite pour des joints de cette épaisseur (8.1.5). Des joints plus épais donnent un mur plus faible : choisir « résistance connue » et demander un essai."
   appui_court: "Le plancher s'appuie sur moins des deux tiers du mur : sa hauteur entière est comptée pour le flambement. Vérifier aussi qu'il est ancré au mur : sans attache, il ne le tient pas."
   excentre: "Charge très décalée : une fissure peut s'ouvrir sur la face opposée."
+  dalle: "Une dalle qui a fléchi porte sur l'arête du mur, plus loin de l'axe que le tiers de l'appui. Essayer aussi « plancher fléchi », surtout pour un mur mince ou au dernier étage."
+  arete: "Plancher fléchi : l'Eurocode 6 (annexe C) prévient que sa rotation peut fissurer la face opposée du mur. Chercher cette fissure, et des éclats sous l'arête."
+  arete_large: "Il faudrait écraser {x} cm de maçonnerie. L'Eurocode 6 n'en admet que {l}, un dixième du mur : la page place la charge comme pour {l} cm, ce qui est prudent. Améliorer l'appui."
   petit: "Petite section, moins de 0,1 m² : la résistance est réduite (6.1.2.1 (3))."
   aplomb: "Défaut mesuré de {w} mm, ajouté à l'écart des charges. L'Eurocode compte {n} mm d'office."
   poutre_axe: "Une poutre qui fléchit appuie surtout sur le bord du mur. Une cale placée au milieu de l'appui garde la charge à l'endroit calculé."
@@ -148,6 +154,8 @@ calcul:
   elancement: "Élancement"
   einit: "Défaut de construction"
   ef: "Écart de la charge du plancher"
+  arete: "Profondeur écrasée à l'arête (annexe C)"
+  ef_arete: "Écart de la charge du plancher"
   t3: "3. En tête, sous le plancher (6.1.2)"
   tete_e: "Écart à l'axe, en tête"
   tete_phi: "Réduction en tête"
@@ -165,6 +173,8 @@ calcul:
   beta: "Majoration sous l'appui"
   axe: "Écart de la poutre à l'axe"
   appui: "Appui de la poutre"
+  t7: "Sous le plancher fléchi (6.1.2 et annexe C)"
+  ecrase: "Maçonnerie sous le plancher"
 guide:
   - "{renvoi:ch-pp-murs} : ce que devient la charge dans les murs"
 ---
@@ -194,6 +204,10 @@ K baisse de 20 % quand un joint de mortier court dans l'épaisseur du mur : c'es
 Le plancher ne s'appuie que sur un bord du mur. La page place sa charge au tiers de l'appui, du côté du vide.
 
 [formule] Écart de la charge du plancher | e<sub>f</sub> = t / 2 − a / 3
+
+Un plancher qui fléchit tourne sur son appui : l'arrière se soulève, et l'arête du mur prend tout. Choisissez alors « plancher fléchi ». L'arête s'écrase sur une petite profondeur, et la charge s'éloigne de l'axe.
+
+[formule] Profondeur écrasée à l'arête (annexe C) | x<sub>c</sub> = R / f<sub>d</sub>, au plus t / 10 ; puis e<sub>f</sub> = t / 2 − x<sub>c</sub> / 2
 
 [formule] Défaut de construction | e<sub>init</sub> = h<sub>ef</sub> / 450, ou le défaut mesuré s'il est plus grand
 
@@ -243,6 +257,14 @@ L'Eurocode ne donne pas de formule pour des pierres irrégulières. Choisissez �
 
 Beaucoup de murs épais sont faits de deux faces en pierre et d'un remplissage. Si elles ne sont pas liées, chaque face travaille seule. La page ne sait pas le voir : percez ou sondez.
 
+### Un plancher qui a fléchi
+
+- **Une dalle en béton** porte presque toujours sur l'arête dès qu'elle a pris une flèche visible. Choisissez « plancher fléchi ».
+- **Des solives en bois** s'écrasent en travers et répartissent mieux. Le choix « plancher fléchi » est alors prudent.
+- **Un mur mince, au dernier étage,** y perd le plus : rien au-dessus ne ramène la charge vers l'axe.
+
+Sur place, cherchez des éclats sous l'arête côté pièce, un jour à l'arrière de l'appui, et une fissure horizontale dehors, au niveau du plancher.
+
 ### Un trumeau entre deux fenêtres
 
 Il porte aussi ce qui passe au-dessus des fenêtres. Divisez toute cette charge par la longueur du trumeau, et saisissez cette longueur.
@@ -266,6 +288,7 @@ La page [Mesurer](lien:mesurer) dit à quoi sert chaque essai, et quand il est i
 |---|---|
 | Appui de la poutre | Platine plus longue ; sommier en béton ; poteau contre le mur |
 | Mur en tête ou à mi-hauteur | Appui plus profond du plancher ; moins de charge ; appui intermédiaire |
+| Arête écrasée sous le plancher | Étayer et réduire la flèche ; reculer la charge par une semelle centrée ou une bande souple le long de l'arête |
 | Élancement | Attacher les planchers au mur ; mur de refend |
 | Mur abîmé | Rejointoyer, reprendre ou injecter, après l'avis d'un ingénieur |
 

@@ -54,6 +54,7 @@ regles:
   ec6-resistance: { guide: [f-pp-mur], site: [moteur-mur.js:resistance], python: [controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
   ec6-hauteur: { guide: [ch-pp-murs], site: [moteur-mur.js:verifier], python: [etats_ac.py:phi_milieu, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
   mur-ecart: { guide: [ch-pp-murs], site: [moteur-mur.js:verifier], python: [etats_ac.py:etat_mur, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
+  mur-arete: { guide: [], sans: "le guide ne traite que l'appui à plat", site: [moteur-mur.js:posePlancher], python: [controle_mur.py:mur], classeurs: [] }
   ec6-compression: { guide: [f-pp-mur], site: [moteur-mur.js:phiTete, moteur-mur.js:phiMilieu], python: [etats_ac.py:phi_tete, etats_ac.py:phi_milieu], classeurs: [planchers, mur-maconnerie] }
   ec6-concentree: { guide: [ch-pp-murs], site: [moteur-mur.js:appui], python: [etats_ac.py:etat_mur, controle_mur.py:mur], classeurs: [planchers, mur-maconnerie] }
   moise-partage: { guide: [], sans: "le guide ne traite pas le moisage d'une poutre en béton", site: [moteur-moise.js:moise], python: [controle_web.py:poutre], classeurs: [] }

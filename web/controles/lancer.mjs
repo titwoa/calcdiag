@@ -28,6 +28,19 @@ for (const c of JSON.parse(readFileSync(new URL("cas.json", import.meta.url), "u
   for (const [N, R] of [[688.8, 487.2], [526.1, 372.1], [510.2, 360.9]]) noter(page, `Cerema, exemple 2, glissement sous ${N} kN`, N * Math.tan(35 * Math.PI / 180) / GLISSE, R, .001);
 }
 
+// ---- 1 quinquies. Guide d'application de l'Eurocode 6 (Hurez, Juraszek, Pelcé, 2009), exemples 5.2 et 5.4. Les écarts e sont ceux du livre. Ses résistances sous appui ne sont pas reprises : elles ne correspondent pas au fd qu'il annonce (travail/note_theorie_maconnerie, chapitre 10). Tolérance de 2 % : le livre arrondit Φ et l'aire à deux chiffres
+{
+  const { appui, phiMilieu, phiTete } = await import("../src/calcul/moteur-mur.js"), page = "Mur", L = JSON.parse(readFileSync(new URL("../../travail/note_theorie_maconnerie/donnees/exemples_livre.json", import.meta.url), "utf8"));
+  for (const w of L.ex52.murs) { const t = L.ex52.t; noter(page, `Eurocode 6, exemple 5.2, ${w.nom}, Φ en tête`, phiTete(w.tete.e, t), w.tete.phi, .02); noter(page, `Eurocode 6, exemple 5.2, ${w.nom}, Φ au milieu`, phiMilieu(w.milieu.e, t, w.hef / t).phi, w.milieu.phi, .02); }
+  for (const w of L.ex54.appuis) { const c = appui({ t: L.ex54.t, h: L.ex54.hc, Lw: w.l, lb: L.ex54.lb, pb: L.ex54.t, a1: 0, s: 99, matiere: "brique" }, { fd: L.ex54.fd }); noter(page, `Eurocode 6, exemple 5.4, ${w.nom}, aire`, c.le * L.ex54.t, w.Aef, .02); noter(page, `Eurocode 6, exemple 5.4, ${w.nom}, β`, c.beta, w.beta, .01); }
+}
+
+// ---- 1 sexies. Plancher fléchi, arête écrasée : mur d'exemple, contre le calcul de la note théorique (travail/note_theorie_maconnerie/python/calculs.py, appui_tournant), écrit à part
+{
+  const { verifier } = await import("../src/calcul/moteur-mur.js"), lire = f => JSON.parse(readFileSync(new URL(`../../travail/note_theorie_maconnerie/donnees/${f}`, import.meta.url), "utf8")), I = lire("site_calcules.json").mur.I, b = lire("resultats_calcules.json").arete.dalle, r = verifier({ ...I, P: null, pose: "arete" });
+  noter("Mur", "arête écrasée, profondeur (m)", r.pose.xc, b.plein, 1e-6); noter("Mur", "arête écrasée, Φ en tête", r.T.phi, b.bord.phi, 1e-6);
+}
+
 // ---- 1 quater. Bout de poutre sur un plat soudé : exemples 1 et 3 du guide SCI-BCSA P358 (2014), résistances en kN. fu = 410 MPa y est pris pour l’acier S275, 430 ici ; écarts jusqu’à 3 %, car le guide arrondit α et β à deux chiffres
 {
   const { deverse, verifier } = await import("../src/calcul/moteur-assemblage.js"), base = { genre: "about", G: 100 / 1.35, Q: 0, cl: "c88", d: 20, nuance: "S275", e1: 40, p1: 70, e2: 50, p2: 60, tp: 10, jeu: 10, a: 5.7 }, k = 410 / 430;
@@ -221,7 +234,8 @@ noter("Mur", "2,5 m, appui de 20 cm, sans armatures", m.longueur({ a: .2, H: 2.5
 {
   const W = await import("../src/calcul/moteur-mur.js"), x = r => W.taux(r);
   for (let i = 0; i < 3000; i++) {
-    const t = al(.1, 1), Lw = al(.5, 10), lb = al(.05, .4), I = { t, h: al(1, 6), Lw, w: i % 4 ? 0 : al(0, .05), matiere: ["brique", "pierre", "connue"][i % 3], joint: i % 2 === 0, fb: al(3, 80), fm: al(.3, 12), fk: al(.5, 8), gM: al(1.5, 3), gm: 20, plancher: i % 2 ? "beton" : "bois", sain: true, NGs: al(1, 200), NQs: al(0, 60), NGf: al(0, 30), NQf: al(0, 60), a: al(.2, 1) * t, lb, pb: al(.3, 1) * t, a1: al(0, Lw - lb), s: al(.5, 6), P: i % 5 ? { G: al(0, 80), Q: al(1, 120) } : null }, r = W.verifier(I), cas = `cas ${i}`; n += 7;
+    const t = al(.1, 1), Lw = al(.5, 10), lb = al(.05, .4), I = { t, h: al(1, 6), Lw, w: i % 4 ? 0 : al(0, .05), matiere: ["brique", "pierre", "connue"][i % 3], joint: i % 2 === 0, fb: al(3, 80), fm: al(.3, 12), fk: al(.5, 8), gM: al(1.5, 3), gm: 20, plancher: i % 2 ? "beton" : "bois", sain: true, NGs: al(1, 200), NQs: al(0, 60), NGf: al(0, 30), NQf: al(0, 60), a: al(.2, 1) * t, lb, pb: al(.3, 1) * t, a1: al(0, Lw - lb), s: al(.5, 6), P: i % 5 ? { G: al(0, 80), Q: al(1, 120) } : null }, r = W.verifier(I), cas = `cas ${i}`; n += 8;
+    { const A = W.verifier({ ...I, pose: "arete" }), q = id => A.V.find(v => v.id === id).taux / r.V.find(v => v.id === id).taux; vrai("Mur", "arête écrasée : jamais plus favorable que le tiers", q("T") >= 1 - 1e-9 && q("M") >= 1 - 1e-9, cas); }
     vrai("Mur", "réductions entre 0 et 1", [r.T, r.M, r.B].every(z => z.phi > 0 && z.phi <= .9 + 1e-9), cas); vrai("Mur", "mi-hauteur plus sévère que la seule excentricité", r.M.phi <= W.phiTete(r.M.e, t) + 1e-12, cas); if (r.C) vrai("Mur", "majoration entre 1 et 1,5", r.C.beta >= 1 && r.C.beta <= 1.5 && r.C.le <= Math.max(Lw, lb) + 1e-9, `${r.C.beta} ; ${cas}`);
     vrai("Mur", "un mortier plus fort n'augmente pas le taux", x(W.verifier({ ...I, fm: I.fm * 1.2 })) <= x(r) * (1 + 1e-9), cas); vrai("Mur", "un défaut d'aplomb n'aide pas", x(W.verifier({ ...I, w: (I.w || 0) + .02 })) >= x(r) * (1 - 1e-9), cas);
     vrai("Mur", "une charge d'exploitation plus forte n'aide pas", x(W.verifier({ ...I, NQf: I.NQf + 5, NQs: I.NQs + 5 })) >= x(r) * (1 - 1e-9), cas); vrai("Mur", "mur abîmé : jamais vérifié", m.issue(W.verifier({ ...I, sain: false }).V) !== "ok", cas);

@@ -336,9 +336,13 @@
    "guide": "e3b0c44298fc",
    "site": "79a83c4c1b94"
   },
+  "mur-arete": {
+   "guide": "e3b0c44298fc",
+   "site": "22b8e9f7eba0"
+  },
   "mur-ecart": {
    "guide": "e3b0c44298fc",
-   "site": "72f98cb4a2fd"
+   "site": "54fccf677edf"
   },
   "murs-diffusion": {
    "guide": "e3b0c44298fc",

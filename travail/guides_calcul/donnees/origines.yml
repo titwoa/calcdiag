@@ -175,6 +175,7 @@ feu:
   essence: [C24, "Exemple : à confirmer par un classement"]
   faces: ["3", "Exemple : le plancher protège la face du haut"]
 mur:
+  pose: [tiers, "Exemple : plancher posé à plat ; choisir « plancher fléchi » s'il a pris de la flèche"]
   t: [50, "Exemple : à mesurer dans une ouverture, sans l'enduit"]
   h: [3.5, "Exemple : à mesurer sur place"]
   Lw: [5, "Exemple : à mesurer sur place"]

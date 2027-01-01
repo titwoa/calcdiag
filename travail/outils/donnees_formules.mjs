@@ -115,10 +115,11 @@ const AUTRES = {
     "Distance demandée": { donnees: [`dalle de ${v("hd")}, 1 heure`, `θ<sub>cr</sub> = ${res("Température critique", d)}`, `barres à ${v("a")}`], de: ["Distance demandée", d], encore: [{ de: ["Distance demandée", p], donnees: [`poutre de ${v("b")} de large, 1 heure`, `barres à ${v("a")}`] }] },
     "Épaisseur perdue pour le calcul": { donnees: ["β<sub>n</sub> = 0,8 mm/min, résineux massif", "t = 60 min"], de: ["Épaisseur perdue pour le calcul", b] },
     "Flexion": { donnees: [`${v("bb", "b")} ; ${v("hb", "h")}`, `reste : ${res("Section qui reste", b)}`, `${v("Lb", "portée")} ; ${v("g", "g")} ; ${v("q", "q")}`, `${v("psi", "ψ")}`], de: ["Flexion", b] } }; },
-  mur: ({ v, res }) => { const p = "poutre", fd = `f<sub>d</sub> = ${res("Résistance de calcul")}`, t = v("t", "t"); return {
+  mur: ({ v, res, E }) => { const p = "poutre", fd = `f<sub>d</sub> = ${res("Résistance de calcul")}`, t = v("t", "t"); return {
     "Résistance de la maçonnerie": { donnees: [v("fb", "f<sub>b</sub>"), v("fm", "f<sub>m</sub>"), "brique pleine : K = 0,55, moins 20 % pour le joint dans l'épaisseur"] },
     "Résistance de calcul": { donnees: [`f<sub>k</sub> = ${res("Résistance de la maçonnerie")}`, v("gM", "γ<sub>M</sub>")] },
     "Écart de la charge du plancher": { donnees: [t, v("a", "appui a")] },
+    "Profondeur écrasée à l'arête (annexe C)": (() => { const R = 1.35 * E.NGf + 1.5 * E.NQf, f = parseFloat(res("Résistance de calcul").replace(",", ".")), x = Math.min(R / f / 10, E.t / 10); return { donnees: ["variante : choix « plancher fléchi »", `R = 1,35 × ${v("NGf", "G")} + 1,5 × ${v("NQf", "Q")}`, fd], calcul: `${fr(R, 1)} kN/m / ${fr(f)} MPa ; puis ${E.t} / 2 − ${fr(x, 1)} / 2`, resultat: `x<sub>c</sub> = ${fr(x, 1)} cm ; e<sub>f</sub> = ${fr(E.t / 2 - x / 2, 1)} cm` }; })(),
     "Défaut de construction": { donnees: [`h<sub>ef</sub> = ${res("Hauteur de flambement")}`, v("w", "défaut mesuré")] },
     "Réduction en tête": { donnees: [`e<sub>i</sub> = ${res("Écart à l'axe, en tête")}`, t] },
     "Mur en tête": { donnees: [`${v("NGs", "dessus G")} ; ${v("NQs", "Q")}`, `${v("NGf", "plancher G")} ; ${v("NQf", "Q")}`, `Φ<sub>i</sub> = ${res("Réduction en tête")} ; ${fd}`] },

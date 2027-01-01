@@ -1,6 +1,6 @@
 // mur.js — onglet « Mur et appui de poutre », en pierre ou en brique. Les textes sont dans textes/14-mur.md.
 import { GG, GQ } from "./moteur.js";
-import { verifier, admissible, longueurAppui, resistance, ELANCEMENT, TAN } from "./moteur-mur.js";
+import { verifier, admissible, longueurAppui, posePlancher, resistance, ARETE, ELANCEMENT, TAN } from "./moteur-mur.js";
 import { appareil, dimensions } from "./appareil.js";
 import { premier } from "./recherche.js";
 import { fr, pct, T, LG, RC, SVG, RG, fleche, coteH, coteV, tableau, liste, brisee, briseeH, nappe, classe } from "./commun.js";
@@ -12,22 +12,23 @@ export const champs = {
   dessus: [["NGs", "kN/m", 40, 0, 3000], ["NQs", "kN/m", 5, 0, 2000]],
   charge: [["NGf", "kN/m", 3, 0, 1000], ["NQf", "kN/m", 10, 0, 1000], ["a", "cm", 20, 3, 200], ["PG", "kN", 10, 0, 3000], ["PQ", "kN", 30, 0, 3000], ["lb", "cm", 20, 3, 300], ["pb", "cm", 25, 3, 200], ["a1", "m", 2, 0, 50], ["s", "m", 4, .2, 50]],
 };
-const MATIERE = ["brique", "pierre", "connue"], JOINT = ["oui", "non"], PLANCHER = ["bois", "beton"], SAIN = ["oui", "non"], ROUGE = "#efc9b0", JOINTS = "#f7efe6", etalee = ["NGf", "NQf", "a"];
+const MATIERE = ["brique", "pierre", "connue"], JOINT = ["oui", "non"], PLANCHER = ["bois", "beton"], POSE = ["tiers", "arete"], SAIN = ["oui", "non"], ROUGE = "#efc9b0", JOINTS = "#f7efe6", etalee = ["NGf", "NQf", "a"];
 export default ({ $, t, C }) => {
   let E, mode;
-  const donnees = () => ({ t: E.t / 100, h: E.h, Lw: E.Lw, w: E.w / 1000, matiere: C.matiere, joint: C.joint !== "non", fb: E.fb, fm: E.fm, fk: E.fk, gM: E.gM, gm: E.gm, plancher: C.plancher, sain: C.sain !== "non", NGs: E.NGs, NQs: E.NQs, NGf: E.NGf, NQf: E.NQf, a: E.a / 100, lb: E.lb / 100, pb: E.pb / 100, a1: E.a1, s: E.s, P: mode === "poutre" ? { G: E.PG, Q: E.PQ } : null });
+  const donnees = () => ({ t: E.t / 100, h: E.h, Lw: E.Lw, w: E.w / 1000, matiere: C.matiere, joint: C.joint !== "non", fb: E.fb, fm: E.fm, fk: E.fk, gM: E.gM, gm: E.gm, plancher: C.plancher, pose: C.pose, sain: C.sain !== "non", NGs: E.NGs, NQs: E.NQs, NGf: E.NGf, NQf: E.NQf, a: E.a / 100, lb: E.lb / 100, pb: E.pb / 100, a1: E.a1, s: E.s, P: mode === "poutre" ? { G: E.PG, Q: E.PQ } : null });
   const erreurs = I => [...(I.a > I.t + 1e-9 ? ["appui"] : []), ...(I.P && I.pb > I.t + 1e-9 ? ["profondeur"] : []), ...(I.P && I.a1 + I.lb > I.Lw + 1e-9 ? ["bout"] : []), ...(I.P && I.s < I.lb ? ["ecart"] : []), ...(I.NGs + I.NQs + I.NGf + I.NQf + (I.P ? I.P.G + I.P.Q : 0) > 0 ? [] : ["vide"])].map(k => t("alertes." + k));
   const cm = x => `${fr(x * 100, 1)} cm`, leg = (f, x) => `<span>${f ? `<i style="${f}"></i>` : ""}${x}</span>`;
 
   // Coupe dans l'épaisseur, au niveau du plancher : où chaque charge appuie
   function coupe(I, r) {
-    const W = 760, k = 230 / I.t, x0 = 215, X = z => x0 + z * k, ys = 172, bas = 372, v = (q, o) => t("vues.coupe." + q, o), p = I.P ? I.pb : I.a, ep = 34, axe = X(I.t / 2), xf = X(I.t - I.a / 3), xp = X(I.t - I.pb / 2);
+    const W = 760, k = 230 / I.t, x0 = 215, X = z => x0 + z * k, ys = 172, bas = 372, v = (q, o) => t("vues.coupe." + q, o), p = I.P ? I.pb : I.a, ep = 34, axe = X(I.t / 2), xf = X(I.t / 2 + r.ef), xp = X(I.t - I.pb / 2);
     const D = dimensions(I.matiere, E), kc = k / 100, A = appareil(D, { x: X(0), y: 58, l: 230, h: bas - 58, k: kc, coupe: true, seul: I.matiere !== "connue" && !I.joint, fond: ROUGE });
     let s = RC(X(0), 58, 230, bas - 58, `fill="${A ? JOINTS : ROUGE}"`) + (A ? A.dessin : "") + RC(X(I.t - p), ys - ep, p * k, ep, 'fill="#fff"') + LG(X(0), 58, X(0), bas, 'stroke-width="1.6"') + LG(X(I.t), 58, X(I.t), ys - ep, 'stroke-width="1.6"') + LG(X(I.t), ys, X(I.t), bas, 'stroke-width="1.6"') + briseeH(58, X(0) - 8, X(I.t) + 8) + briseeH(bas, X(0) - 8, X(I.t) + 8);
     s += RC(X(I.t - p), ys - ep, 640 - X(I.t - p), ep, `fill="${I.P ? "#d3e0ec" : I.plancher === "bois" ? "#e3cfa4" : "#e8ebee"}" stroke="#16202a" stroke-width="1.5"`) + brisee(640, ys - ep - 6, ys + 6) + T(X(I.t) + 60, ys - ep / 2 + 5, v(I.P ? "poutre" : "plancher"), 'font-weight="700"');
     s += LG(axe, 40, axe, bas + 3, 'stroke-width=".9" stroke-dasharray="12 4 2 4"') + T(axe, bas + 46, v("axe"), 'text-anchor="middle"');
     s += fleche(axe, 100, 46) + T(axe - 14, 34, v("dessus", { n: fr(GG * I.NGs + GQ * I.NQs, 1) }), `text-anchor="end" ${RG}`);
     const n = GG * I.NGf + GQ * I.NQf; if (n > 0) s += fleche(xf, ys + 50, 46) + T(X(I.t) + 14, ys + (I.P ? 66 : 44), v("du_plancher", { n: fr(n, 1), e: fr(r.ef * 100, 1) }), RG) + LG(xf, ys + 54, xf, ys + 60);
+    if (I.pose === "arete" && n > 0) s += RC(X(I.t - r.pose.xc), ys, r.pose.xc * k, 16, 'fill="#a3341f" fill-opacity=".75"') + T(X(I.t) + 14, ys + 13, v("arete", { x: fr(r.pose.xc * 100, 1) }), RG);
     if (I.P) s += `<path d="M${xp} ${ys + 4}V${ys + 34}m-6 -11l6 11l6 -11" fill="none" stroke="#2b6cb0" stroke-width="3.5"/>` + T(X(I.t) + 14, ys + 34, v("de_la_poutre", { n: fr(r.C.NEd, 1), e: fr(r.C.e * 100, 1) }), RG);
     s += coteH(X(0), X(I.t), bas + 24, `t = ${fr(E.t, 0)} cm`, bas + 6) + coteH(X(I.t - p), X(I.t), 34, fr(p * 100, 0), 50);
     // Cotes des blocs et des joints, à gauche : autant d'assises que la place le permet, sous la charge
@@ -80,7 +81,8 @@ export default ({ $, t, C }) => {
     li("hauteur", `h<sub>ef</sub> = ρ<sub>2</sub> h`, `${f2(r.rho)} × ${f2(I.h)}`, `${f2(r.hef)} m`);
     li("elancement", `h<sub>ef</sub> / t ≤ ${ELANCEMENT}`, `${f2(r.hef)} / ${f2(I.t)} = ${f1(r.el)}`, tx("E"));
     li("einit", "e<sub>init</sub> = h<sub>ef</sub> / 450, ou le défaut mesuré s'il est plus grand", `max(1000 × ${f2(r.hef)} / 450 ; ${fr(E.w, 0)})`, `${f1(r.einit * 1000)} mm`);
-    li("ef", "e<sub>f</sub> = t / 2 − a / 3", `${f1(E.t)} / 2 − ${f1(E.a)} / 3`, `${f1(r.ef * 100)} cm`);
+    if (I.pose === "arete") { const n = r.T.Nf || GG * I.NGf + GQ * I.NQf, q = posePlancher(I, f.fd, n); li("arete", `x<sub>c</sub> = R / f<sub>d</sub> ≤ 0,1 t`, `min(${f2(n)} kN/m / ${f3(f.fd)} MPa ; 0,1 × ${f1(E.t)} ; ${f1(E.a)})`, `${f2(q.xc * 100)} cm`); li("ef_arete", "e<sub>f</sub> = t / 2 − x<sub>c</sub> / 2", `${f1(E.t)} / 2 − ${f2(q.xc * 100)} / 2`, `${f1(q.ef * 100)} cm`); }
+    else li("ef", "e<sub>f</sub> = t / 2 − a / 3", `${f1(E.t)} / 2 − ${f1(E.a)} / 3`, `${f1(r.ef * 100)} cm`);
     h3(c("t3"));
     li("tete_e", `e<sub>i</sub> = M<sub>id</sub> / N<sub>id</sub> + e<sub>init</sub> ≥ 0,05 t`, `${cas(r.T)} ; max(100 × ${f2(r.T.M)} / ${f1(r.T.N)} + ${f2(r.einit * 100)} ; 0,05 × ${f1(E.t)})`, `${f1(r.T.e * 100)} cm`);
     li("tete_phi", "Φ<sub>i</sub> = 1 − 2 e<sub>i</sub> / t", `1 − 2 × ${f1(r.T.e * 100)} / ${f1(E.t)}`, f3(r.T.phi));
@@ -91,6 +93,7 @@ export default ({ $, t, C }) => {
     li("milieu_phi", "Φ<sub>m</sub> = (1 − 2 e<sub>mk</sub> / t) e<sup>−u²/2</sup>", `λ = ${f3(r.M.lam)} ; u = ${f3(r.M.u)}`, f3(r.M.phi));
     li("milieu", "N<sub>md</sub> / (Φ<sub>m</sub> t f<sub>d</sub>)", `${f1(r.M.NEd)} / (${res(r.M)})`, tx("M"));
     h3(c("t5")); li("pied", "N<sub>Ed</sub> / (Φ t f<sub>d</sub>), avec tout le poids du mur", `${f1(r.B.NEd)} / (${res(r.B)})`, tx("B"));
+    if (r.V.some(v => v.id === "F")) { h3(c("t7")); li("ecrase", "R / (a f<sub>d</sub>)", `${f1(GG * I.NGf + GQ * I.NQf)} / (${f1(E.a)} cm × ${f3(f.fd)} MPa)`, tx("F")); }
     if (I.P) {
       const a = r.C; h3(c("t6"));
       li("poutre_n", "N<sub>Edc</sub> = 1,35 P<sub>G</sub> + 1,5 P<sub>Q</sub>", `1,35 × ${f1(I.P.G)} + 1,5 × ${f1(I.P.Q)}`, `${f1(a.NEd)} kN`);
@@ -102,8 +105,8 @@ export default ({ $, t, C }) => {
     $("calcul").innerHTML = html();
   }
   return {
-    champs, modes: ["plancher", "poutre"], visible: { plancher: etalee, poutre: [...etalee, "PG", "PQ", "lb", "pb", "a1", "s"] }, choix: { matiere: MATIERE, joint: JOINT, plancher: PLANCHER, sain: SAIN }, communs: {},
-    aides: { geometrie: liste(t, "sain", SAIN), maconnerie: liste(t, "matiere", MATIERE) + liste(t, "joint", JOINT), charge: liste(t, "plancher", PLANCHER) },
+    champs, modes: ["plancher", "poutre"], visible: { plancher: etalee, poutre: [...etalee, "PG", "PQ", "lb", "pb", "a1", "s"] }, choix: { matiere: MATIERE, joint: JOINT, plancher: PLANCHER, pose: POSE, sain: SAIN }, communs: {},
+    aides: { geometrie: liste(t, "sain", SAIN), maconnerie: liste(t, "matiere", MATIERE) + liste(t, "joint", JOINT), charge: liste(t, "plancher", PLANCHER) + liste(t, "pose", POSE) },
     plies: ["blocs"], caches: (E, m, C) => C.matiere === "connue" ? ["fb", "fm", "joint"] : ["fk"],
     genres: { t: "epaisseur", h: "portee_courte", fb: "bloc", fm: "mortier", fk: "maconnerie", NGs: "charge", NQs: "charge", NGf: "charge", NQf: "charge", PG: "charge", PQ: "charge", a: "appui_mur", pb: "appui_mur" },
     evaluer(E_, mode_) { const g = [E, mode]; E = E_; mode = mode_; const I = donnees(), non = erreurs(I).length; [E, mode] = g; return non ? null : verifier(I).V; },
@@ -118,7 +121,7 @@ export default ({ $, t, C }) => {
     },
     calculer(E_, mode_) {
       E = E_; mode = mode_; const I = donnees(), l = erreurs(I), avis = [], si = (c, k, v) => c && avis.push(t("alertes." + k, v)); if (l.length) return { bloque: l };
-      const r = verifier(I); si(I.matiere === "connue", "moellons"); si(I.matiere !== "connue" && E.fm > 3, "mortier"); si(I.matiere === "pierre", "taille"); { const j = [E.jb1, E.jb2].filter(x => x > 0); si(I.matiere !== "connue" && j.length && (Math.min(...j) < 6 || Math.max(...j) > 15), "joints"); } si(I.a < I.t * 2 / 3 - 1e-9, "appui_court"); si(r.eMax > I.t / 4, "excentre"); si(r.f.petit < 1, "petit"); si(I.w > 0, "aplomb", { w: fr(E.w, 0), n: fr(r.hef / .45, 0) }); si(I.P, "poutre_axe");
+      const r = verifier(I); si(I.matiere === "connue", "moellons"); si(I.matiere !== "connue" && E.fm > 3, "mortier"); si(I.matiere === "pierre", "taille"); { const j = [E.jb1, E.jb2].filter(x => x > 0); si(I.matiere !== "connue" && j.length && (Math.min(...j) < 6 || Math.max(...j) > 15), "joints"); } si(I.a < I.t * 2 / 3 - 1e-9, "appui_court"); si(r.eMax > I.t / 4, "excentre"); si(I.pose !== "arete" && I.plancher === "beton" && I.NGf + I.NQf > 0, "dalle"); si(I.pose === "arete", "arete"); si(I.pose === "arete" && r.pose.x > ARETE * I.t, "arete_large", { x: fr(r.pose.x * 100, 1), l: fr(ARETE * E.t, 1) }); si(r.f.petit < 1, "petit"); si(I.w > 0, "aplomb", { w: fr(E.w, 0), n: fr(r.hef / .45, 0) }); si(I.P, "poutre_axe");
       coupe(I, r); elevation(I, r); niveaux(I, r); appuis(I, r); sensible(I); deroule(I, r);
       const resume = [["mur", `${fr(E.t, 0)} cm × ${fr(I.h)} m`], ["fk", `${fr(r.f.fk)} / ${fr(r.f.fd)} MPa`], ["pire", `${fr(r.M.NEd, 0)} / ${fr(r.M.NRd, 0)} kN/m`, r.M.NEd > r.M.NRd ? "non" : ""], ...(I.P ? [["appui", `${fr(r.C.NEd, 0)} / ${fr(r.C.NRd, 0)} kN`, r.C.NEd > r.C.NRd ? "non" : ""]] : [])];
       return { V: r.V, resume, avis, adm: admissible(I), unite: t("unites." + mode), decimales: mode === "poutre" ? 0 : 1 };
