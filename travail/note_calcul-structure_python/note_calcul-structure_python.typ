@@ -23,6 +23,7 @@
   let l = extrait(read(if nom.starts-with("donnees/") { nom } else { "exemples/" + nom }).replace("\r", "").trim().split("\n"))
   figure({ show raw: set text(font: "Victor Mono", size: 6.1pt); set align(left); block(breakable: false, width: 100%, raw(l.join("\n"), lang: if nom.ends-with(".toml") { "toml" } else if nom.ends-with(".md") { "md" }, block: true)) }, kind: image, caption: [Fichier #text(style: "normal", raw(nom.split("/").last())) : #legende])
 }
+#let _sans-objet(l) = l.slice(0, 1) + l.slice(l.position(x => x == "") + 1)   // la partie [objet], montrée une fois au 6.1
 #let croquis(nom, legende) = _fig-large(image("images/croquis_" + nom + ".svg", width: 100%), legende, inset: 5pt)
 #let ecran(nom, legende) = _fig(image("images/captures/" + nom + ".png", width: 100%), legende, inset: 0pt)
 
@@ -297,7 +298,7 @@ Les deux sont des fichiers texte. Un CSV s'ouvre aussi dans Excel, pratique pour
 
 #fichier("fiches/poutre_bois.toml", [la poutre en bois, exemple 1.])
 
-- Entre crochets, *un titre*, qui range les valeurs. `[objet]` dit de quelle pièce il s'agit.
+- Entre crochets, *un titre*, qui range les valeurs. `[objet]` dit de quelle pièce il s'agit ; les fiches suivantes sont montrées sans lui.
 - Après `#`, *une remarque*, que le programme ignore : mesuré, ou supposé ?
 - La virgule décimale est un *point*. Les `_` aident à lire les grands nombres.
 - *Tout est en m, kN et kPa.* Un bois C18 résiste à 18 MPa : on écrit `18_000`.
@@ -411,13 +412,13 @@ Chaque ligne se relit à voix haute : le moment vaut charge × portée² / 8 ; l
 
 #ecran("calcul", [Un autre élément, une autre fiche, le même programme. Il n'affiche que ce qu'il vérifie (2.2).])
 
-#fichier("fiches/poutre_ba.toml", [la poutre en béton armé, exemple 3.])
+#fichier("fiches/poutre_ba.toml", extrait: _sans-objet, [la poutre en béton armé, exemple 3.])
 
 == Additionner les charges d'un plancher
 
 Avant de vérifier une poutre, il faut ses charges. La fiche donne *l'épaisseur de chaque couche* ; un catalogue donne *le poids de chaque matériau*.
 
-#fichier("fiches/plancher.toml", [les couches relevées au sondage, les solives, l'usage.])
+#fichier("fiches/plancher.toml", extrait: _sans-objet, [les couches relevées au sondage, les solives, l'usage.])
 
 #fichier("catalogues/poids_volumiques.csv", extrait: l => l.slice(0, 5) + ("...",), [poids volumiques en kN/m³, avec leur source @ec1.])
 
@@ -489,7 +490,7 @@ Le treillis se pose *fils porteurs dans le sens de la portée*. Les treillis et 
 
 Au 8.1, on connaît la poutre et l'on cherche la portée. Ici, c'est l'inverse : on connaît *la portée, l'entraxe et les charges*, et l'on cherche la section.
 
-#fichier("fiches/solive_bois.toml", [ce que l'on connaît. Ni largeur ni hauteur.])
+#fichier("fiches/solive_bois.toml", extrait: _sans-objet, [ce que l'on connaît. Ni largeur ni hauteur.])
 
 Il n'y a pas de formule directe, car trois vérifications se disputent la réponse. On essaie donc chaque section du commerce :
 
@@ -507,7 +508,7 @@ La flèche décide. Une section haute et mince gagne, mais elle peut se coucher 
 
 La fiche dit ce que l'on veut soulager, et la place dont on dispose :
 
-#fichier("fiches/renfort.toml", [la poutre à soulager, et la place disponible dessous, exemple 5.])
+#fichier("fiches/renfort.toml", extrait: _sans-objet, [la poutre à soulager, et la place disponible dessous, exemple 5.])
 
 Une première recette partage la charge entre le bois et l'acier, et rend quatre taux :
 
