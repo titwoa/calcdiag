@@ -66,7 +66,7 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 + Lancer le calcul. Le dernier mot affiché est le nom de la fiche écrite.
 + L'ouvrir avec le Bloc-notes et l'imprimer. Pour Word : `pandoc resultats/2027-01-01_poutre_bois_verifier.md -o P1.docx`.
 
-*Contrôle* : la fiche tient sur une page. Les valeurs et les remarques sont celles de la fiche de données. Le même calcul, relancé le même jour, remplace la fiche ; un autre jour, il en écrit une nouvelle.
+*Contrôle* : la conclusion, en gras, ouvre les résultats. Dans Word, la fiche tient sur une page, ou deux si la liste des essais est longue. Les valeurs et les remarques sont celles de la fiche de données. Le même calcul, relancé le même jour, remplace la fiche ; un autre jour, il en écrit une nouvelle.
 
 = Trouver les armatures d'une poutre ou d'une dalle
 

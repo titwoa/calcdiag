@@ -36,8 +36,11 @@ if __name__ == "__main__":
         ajouts[nom] = {"taux": f"{t:.2f}", "cause": cause,
                        "portee_a_viser": viser}
     completer(liste, ajouts)
+    trop = ", ".join(nom for nom, x in ajouts.items()
+                     if x["portee_a_viser"])
     enregistrer(
-        liste, ("Repère", "Taux", "Ce qui décide",
+        liste, f"Portée à réduire : {trop or 'aucune'}",
+        ("Repère", "Taux", "Ce qui décide",
                 "Portée à viser, m"),
         [(nom, *x.values()) for nom, x in ajouts.items()],
         "bois C18 abrité, charge de moyen terme (kmod 0,8)",

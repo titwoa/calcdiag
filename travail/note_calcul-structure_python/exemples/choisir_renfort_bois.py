@@ -70,6 +70,8 @@ if __name__ == "__main__":
         print("Aucun profilé de la table ne convient")
     enregistrer(
         sys.argv[1],
+        f"Convient : {profil['nom']}, {t:.2f}" if t <= 1
+        else "Aucun profilé du catalogue ne convient",
         ("Profilé", "Taux", "Ce qui décide", "1 au plus"),
         essais,
         "bois et acier plient ensemble, poutre étayée",

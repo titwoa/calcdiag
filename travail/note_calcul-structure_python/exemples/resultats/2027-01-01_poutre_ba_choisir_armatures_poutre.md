@@ -6,26 +6,26 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN, kPa
+## Données d'entrée (m, kN, kPa)
 
 | Donnée          | Valeur  | Origine                      |
 | --------------- | ------- | ---------------------------- |
-| ÉLÉMENT         |         |                              |
+| **ÉLÉMENT**     |         |                              |
 | Portée          | 5,00    | mesurée                      |
 | Largeur b       | 0,30    |                              |
 | Hauteur h       | 0,50    |                              |
 | Hauteur utile d | 0,45    | du haut aux aciers, au radar |
 | Acier tendu As  | 9,42e-4 | 3 HA20, après sondage        |
-| CHARGES         |         | par mètre de poutre          |
+| **CHARGES**     |         | par mètre de poutre          |
 | Permanente g    | 18,0    | poids de la poutre compris   |
 | Exploitation q  | 12,0    |                              |
-| MATÉRIAU        |         |                              |
+| **MATÉRIAU**    |         |                              |
 | Béton fck       | 25 000  | supposé, à carotter          |
 | Acier fyk       | 500 000 | supposé                      |
 
 ## Résultats
+
+**Il faut 7,27 cm² d'acier**
 
 | Résultat    | Valeur     |
 | ----------- | ---------- |
@@ -43,4 +43,4 @@ Unités : m, kN, kPa
 
 Programme : `choisir_armatures_poutre.py`, données : `poutre_ba.toml`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

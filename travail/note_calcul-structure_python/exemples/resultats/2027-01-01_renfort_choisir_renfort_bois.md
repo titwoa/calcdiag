@@ -6,39 +6,39 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN, kPa
+## Données d'entrée (m, kN, kPa)
 
 | Donnée          | Valeur      | Origine                     |
 | --------------- | ----------- | --------------------------- |
-| ÉLÉMENT         |             |                             |
+| **ÉLÉMENT**     |             |                             |
 | Portée          | 5,50        | mesurée                     |
 | Largeur b       | 0,20        | mesurée                     |
 | Hauteur h       | 0,22        |                             |
-| CHARGES         |             | par mètre de poutre         |
+| **CHARGES**     |             | par mètre de poutre         |
 | Permanente g    | 1,5         | plancher, relevé au sondage |
 | Exploitation q  | 3,0         | 1,5 kN/m², tous les 2 m     |
-| MATÉRIAU        |             | bois C18, supposé           |
+| **MATÉRIAU**    |             | bois C18, supposé           |
 | Flexion fm      | 18 000      |                             |
 | Cisaillement fv | 3 400       |                             |
 | Module E        | 9 000 000   |                             |
-| RENFORT         |             | profilé posé sous la poutre |
+| **RENFORT**     |             | profilé posé sous la poutre |
 | Limite fy       | 235 000     | acier S235                  |
 | Module E        | 210 000 000 |                             |
 | Hauteur maxi    | 0,15        | passage à garder dessous    |
 
 ## Résultats
 
+**Convient : HE 140 A, 0,75**
+
 | Profilé  | Taux | Ce qui décide | 1 au plus |
 | -------- | ---- | ------------- | --------- |
-| IPE 80   | 1,79 | Flèche, L/250 | NON       |
-| IPE 100  | 1,57 | Flèche, L/250 | NON       |
-| IPE 120  | 1,32 | Flèche, L/250 | NON       |
-| IPE 140  | 1,06 | Flèche, L/250 | NON       |
-| HE 100 A | 1,29 | Flèche, L/250 | NON       |
-| HE 120 A | 1,02 | Flèche, L/250 | NON       |
-| HE 100 B | 1,17 | Flèche, L/250 | NON       |
+| IPE 80   | 1,79 | Flèche, L/250 | **NON**   |
+| IPE 100  | 1,57 | Flèche, L/250 | **NON**   |
+| IPE 120  | 1,32 | Flèche, L/250 | **NON**   |
+| IPE 140  | 1,06 | Flèche, L/250 | **NON**   |
+| HE 100 A | 1,29 | Flèche, L/250 | **NON**   |
+| HE 120 A | 1,02 | Flèche, L/250 | **NON**   |
+| HE 100 B | 1,17 | Flèche, L/250 | **NON**   |
 | HE 140 A | 0,75 | Flèche, L/250 | OK        |
 
 ## Limites
@@ -48,4 +48,4 @@ Unités : m, kN, kPa
 
 Programme : `choisir_renfort_bois.py`, données : `renfort.toml`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

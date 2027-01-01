@@ -50,6 +50,7 @@ if __name__ == "__main__":
         print(f"  {n} {nom:<11}{aire * 1e4:6.2f} cm²")
     print(f"Portée / d     {e.portee / e.d:6.1f}  (14 au plus)")
     enregistrer(
-        sys.argv[1], ("Résultat", "Valeur"), bilan,
+        sys.argv[1], f"Il faut {As * 1e4:.2f} cm² d'acier",
+        ("Résultat", "Valeur"), bilan,
         "flexion seule, barres sur un lit",
         "effort tranchant, flèche, ancrages, fissuration, feu")

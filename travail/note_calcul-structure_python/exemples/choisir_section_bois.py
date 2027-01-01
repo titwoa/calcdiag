@@ -36,8 +36,12 @@ if __name__ == "__main__":
     for b, h, cause, t in choix:
         print(f"{b * 1000:3.0f} × {h * 1000:3.0f} mm"
               f"  {t:4.2f}  {cause}")
+    b, h = choix[0][:2] if choix else (0, 0)
     enregistrer(
-        sys.argv[1], ("Section", "Taux", "Ce qui décide"),
+        sys.argv[1],
+        f"Convient : {b * 1000:.0f} × {h * 1000:.0f} mm"
+        if choix else "Aucune section du catalogue ne convient",
+        ("Section", "Taux", "Ce qui décide"),
         [(f"{b * 1000:.0f} × {h * 1000:.0f} mm", f"{t:.2f}",
           cause) for b, h, cause, t in choix]
         or [("aucune ne convient", "", "")],

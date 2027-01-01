@@ -6,25 +6,25 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN, kPa
+## Données d'entrée (m, kN, kPa)
 
 | Donnée          | Valeur  | Origine                            |
 | --------------- | ------- | ---------------------------------- |
-| ÉLÉMENT         |         |                                    |
+| **ÉLÉMENT**     |         |                                    |
 | Portée          | 3,60    | entre appuis, dans le sens porteur |
 | Largeur b       | 1,00    | la bande calculée                  |
 | Hauteur h       | 0,15    |                                    |
 | Hauteur utile d | 0,12    | du haut aux aciers                 |
-| CHARGES         |         | sur 1 m de large : kN/m² = kN/m    |
+| **CHARGES**     |         | sur 1 m de large : kN/m² = kN/m    |
 | Permanente g    | 5,25    | dalle 3,75 et revêtement 1,5       |
 | Exploitation q  | 1,5     | logement                           |
-| MATÉRIAU        |         |                                    |
+| **MATÉRIAU**    |         |                                    |
 | Béton fck       | 25 000  | supposé                            |
 | Acier fyk       | 500 000 | supposé                            |
 
 ## Résultats
+
+**Il faut 3,00 cm² d'acier par mètre**
 
 | Résultat, par mètre | Valeur    |
 | ------------------- | --------- |
@@ -44,4 +44,4 @@ Unités : m, kN, kPa
 
 Programme : `choisir_treillis_dalle.py`, données : `dalle_ba.toml`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

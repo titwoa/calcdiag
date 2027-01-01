@@ -49,6 +49,8 @@ if __name__ == "__main__":
         bilan.append((f"{nom} / {cm} cm",
                       f"{aire * 1e4:.2f} cm²"))
     enregistrer(
-        sys.argv[1], ("Résultat, par mètre", "Valeur"), bilan,
+        sys.argv[1],
+        f"Il faut {As * 1e4:.2f} cm² d'acier par mètre",
+        ("Résultat, par mètre", "Valeur"), bilan,
         "flexion seule, dalle portant dans un sens",
         "effort tranchant, flèche, ancrages, fissuration, feu")

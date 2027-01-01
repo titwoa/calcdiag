@@ -124,10 +124,12 @@ def test_fiche_de_calcul(tmp_path, monkeypatch):
         copy(f, tmp_path)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sys.argv", ["verifier.py"])
-    enregistrer("poutre_bois.toml", ("Nom", "Taux"),
-                [("Flexion", "0.92")], "aucune", "appuis")
+    enregistrer("poutre_bois.toml", "Ne convient pas",
+                ("Nom", "Taux", "1 au plus"),
+                [("Flèche", "1.10", "NON")], "aucune", "appuis")
     texte = next(Path("resultats").glob("*.md")).read_text(
         encoding="utf-8")
     for x in ("P1, poutre du 1er étage", "| 4,50 ", "| 18 000 ",
-              "mesurée en 3 points", "| 0,92 ", "appuis"):
+              "mesurée en 3 points", "| 1,10 ", "**NON**",
+              "**Ne convient pas**", "**CHARGES**", "appuis"):
         assert x in texte

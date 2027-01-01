@@ -6,24 +6,24 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN, kPa
+## Données d'entrée (m, kN, kPa)
 
 | Donnée          | Valeur     | Origine                   |
 | --------------- | ---------- | ------------------------- |
-| ÉLÉMENT         |            |                           |
+| **ÉLÉMENT**     |            |                           |
 | Portée          | 4,00       | entre appuis              |
 | Entraxe         | 0,50       | d'une solive à l'autre    |
-| CHARGES         |            | par m² de plancher, kN/m² |
+| **CHARGES**     |            | par m² de plancher, kN/m² |
 | Permanente g    | 0,5        | plancher et solives       |
 | Exploitation q  | 1,5        | logement                  |
-| MATÉRIAU        |            | bois C24, neuf            |
+| **MATÉRIAU**    |            | bois C24, neuf            |
 | Flexion fm      | 24 000     |                           |
 | Cisaillement fv | 4 000      |                           |
 | Module E        | 11 000 000 |                           |
 
 ## Résultats
+
+**Convient : 50 × 200 mm**
 
 | Section     | Taux | Ce qui décide |
 | ----------- | ---- | ------------- |
@@ -38,4 +38,4 @@ Unités : m, kN, kPa
 
 Programme : `choisir_section_bois.py`, données : `solive_bois.toml`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

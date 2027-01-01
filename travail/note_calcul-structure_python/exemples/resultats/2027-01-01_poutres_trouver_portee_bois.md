@@ -6,9 +6,7 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN/m
+## Données d'entrée (m, kN/m)
 
 | Repère | Portée | Largeur b | Hauteur h | Permanente g | Exploitation q |
 | ------ | ------ | --------- | --------- | ------------ | -------------- |
@@ -19,6 +17,8 @@ Unités : m, kN/m
 | P5     | 5,1    | 0,22      | 0,28      | 1,8          | 3              |
 
 ## Résultats
+
+**Portée à réduire : P1**
 
 | Repère | Taux | Ce qui décide | Portée à viser, m |
 | ------ | ---- | ------------- | ----------------- |
@@ -35,4 +35,4 @@ Unités : m, kN/m
 
 Programme : `trouver_portee_bois.py`, données : `poutres.csv`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

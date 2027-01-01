@@ -6,27 +6,27 @@
 - **Date** : 01/01/2027
 - **Auteur** : OLT
 
-## Données d'entrée
-
-Unités : m, kN/m²
+## Données d'entrée (m, kN/m²)
 
 | Donnée                | Valeur   | Origine                       |
 | --------------------- | -------- | ----------------------------- |
-| COUCHES               |          | épaisseur, de haut en bas     |
+| **COUCHES**           |          | épaisseur, de haut en bas     |
 | chene D30             | 0,014    |                               |
 | panneau de particules | 0,022    |                               |
 | laine minerale        | 0,10     |                               |
 | plaque de platre      | 0,013    |                               |
-| SOLIVES               |          |                               |
+| **SOLIVES**           |          |                               |
 | Bois                  | bois C24 |                               |
 | Largeur b             | 0,05     |                               |
 | Hauteur h             | 0,20     |                               |
 | Entraxe               | 0,50     |                               |
-| USAGE                 |          |                               |
+| **USAGE**             |          |                               |
 | Exploitation q        | 1,5      | logement                      |
 | Cloisons              | 0,5      | cloisons légères, déplaçables |
 
 ## Résultats
+
+**g = 0,53 kN/m², q = 2,00 kN/m²**
 
 | Charge                | kN/m² |
 | --------------------- | ----- |
@@ -45,4 +45,4 @@ Unités : m, kN/m²
 
 Programme : `calculer_charges_plancher.py`, données : `plancher.toml`
 
-Relu par :                    Le :
+Relu par : ............................  Le : ..............

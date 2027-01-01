@@ -31,7 +31,8 @@ def ecrire(x):
 
 def tableau(titres, lignes):
     """Colonnes alignées : lisible aussi sans mise en forme."""
-    lignes = [[ecrire(x) for x in y] for y in (titres, *lignes)]
+    lignes = [["**NON**" if x == "NON" else ecrire(x)
+               for x in y] for y in (titres, *lignes)]
     larges = [max(3, *map(len, c)) for c in zip(*lignes)]
     lignes.insert(1, ["-" * n for n in larges])
     return ["| " + " | ".join(x.ljust(n)
@@ -50,7 +51,8 @@ def lire_fiche(fichier):
         if nom.startswith("["):
             partie = nom.strip("[]")
             if partie != "objet":
-                lignes.append((NOMS.get(partie, partie), "",
+                titre = NOMS.get(partie, partie)
+                lignes.append((f"**{titre}**", "",
                                note.strip()))
         elif egal and partie != "objet" and nom != "type":
             lignes.append((NOMS.get(nom, nom),
@@ -78,7 +80,8 @@ def nom_sortie(entree, suffixe):
     return Path("resultats") / nom
 
 
-def enregistrer(entree, titres, lignes, hypotheses, absents):
+def enregistrer(entree, conclusion, titres, lignes,
+                hypotheses, absents):
     """Écrire la fiche de calcul."""
     releve = Path(entree).suffix == ".csv"
     lire = lire_releve if releve else lire_fiche
@@ -91,15 +94,15 @@ def enregistrer(entree, titres, lignes, hypotheses, absents):
         f"- **Objet** : {objet}",
         f"- **Date** : {date.today():%d/%m/%Y}",
         f"- **Auteur** : {p.auteur}", "",
-        "## Données d'entrée", "",
-        f"Unités : {unites}", "", *donnees, "",
-        "## Résultats", "", *tableau(titres, lignes), "",
+        f"## Données d'entrée ({unites})", "", *donnees, "",
+        "## Résultats", "",
+        f"**{ecrire(conclusion)}**", "", *tableau(titres, lignes), "",
         "## Limites", "",
         f"- **Hypothèses** : {hypotheses}",
         f"- **Non vérifié** : {absents}", "",
         f"Programme : `{Path(sys.argv[0]).name}`, "
         f"données : `{Path(entree).name}`", "",
-        "Relu par :                    Le :", ""]
+        f"Relu par : {'.' * 28}  Le : {'.' * 14}", ""]
     nom_sortie(entree, ".md").write_text(
         "\n".join(texte), encoding="utf-8", newline="\n")
 

@@ -32,7 +32,9 @@ if __name__ == "__main__":
     print(f"{'q, exploitation':<24}{q:5.2f} kN/m²")
     lignes |= {"g, permanente": g, "q, exploitation": q}
     enregistrer(
-        sys.argv[1], ("Charge", "kN/m²"),
+        sys.argv[1],
+        f"g = {g:.2f} kN/m², q = {q:.2f} kN/m²",
+        ("Charge", "kN/m²"),
         [(nom, f"{p:.2f}") for nom, p in lignes.items()],
         "poids du catalogue, à comparer au sondage",
         "charge concentrée, cloisons lourdes")

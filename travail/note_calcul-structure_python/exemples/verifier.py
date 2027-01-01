@@ -54,8 +54,12 @@ if __name__ == "__main__":
         d = charger(fichier)
         resultats = taux(d)
         afficher(resultats)
+        pire = max(resultats, key=resultats.get)
+        mot = "Convient" if resultats[pire] <= 1 \
+            else "Ne convient pas"
         enregistrer(
-            fichier, ("Vérification", "Taux", "1 au plus"),
+            fichier, f"{mot} : {pire}, {resultats[pire]:.2f}",
+            ("Vérification", "Taux", "1 au plus"),
             [(nom, f"{t:.2f}", "OK" if t <= 1 else "NON")
              for nom, t in resultats.items()],
             *LIMITES[d.element.type])
