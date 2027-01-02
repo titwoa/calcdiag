@@ -25,6 +25,10 @@ def finir(fig, nom): fig.savefig(ICI / f"images/{nom}.svg", bbox_inches="tight",
 def fr(a, dx=1, dy=1): a.xaxis.set_major_formatter(lambda v, _: f"{v:.{dx}f}".replace(".", ",").replace("-", "−")); a.yaxis.set_major_formatter(lambda v, _: f"{v:.{dy}f}".replace(".", ",").replace("-", "−"))
 
 
+def moises():
+    d = charger(ICI / "exemples/fiches/moises.toml"); *_, (p, _, _) = chercher(d, catalogue(ICI / "exemples/catalogues/profiles_acier.csv")); return dict(choisi=p, taux=partager(d, p))
+
+
 def renfort_():
     d = charger(ICI / "exemples/fiches/renfort.toml"); P = catalogue(ICI / "exemples/catalogues/profiles_acier.csv"); l = list(chercher(d, P)); p = l[-1][0]; b = d.materiau.E * d.element.b * d.element.h ** 3 / 12; a = d.renfort.E * p["I"]
     seule = verifier(Poutre(d.element.portee, d.element.b, d.element.h, d.charges.g, d.charges.q)); ipe = next(x for x in P if x["nom"] == "IPE 160")
@@ -45,4 +49,4 @@ if __name__ == "__main__":
     (ICI / "donnees").mkdir(exist_ok=True)
     p = {str(L): verifier(Poutre(L, .2, .22, 1.5, 3)) for L in (4.5, 4)}; d = charger(ICI / "exemples/fiches/poutre_bois.toml"); ba = charger(ICI / "exemples/fiches/poutre_ba.toml"); e, c, m = ba.element, ba.charges, ba.materiau; As = section_acier((1.35 * c.g + 1.5 * c.q) * e.portee ** 2 / 8, e.b, e.d, m.fck, m.fyk); M, x = moment_resistant(.3, .5, .45, 9.42e-4, 25e3 / 1.5, 500e3 / 1.15)
     essais = [dict(L=L, t=verifier(Poutre(L, .2, .22, 1.5, 3))["Flèche, L/250"]) for L in (4.5, 4.45, 4.4, 4.35)]; schema()
-    (ICI / "donnees/resultats_calcules.json").write_text(json.dumps(dict(portees=essais, renfort=renfort_(), aciers=dict(As=As, phi=(4 * As / 3 / np.pi) ** .5), bois=dict(M=(1.35 * d.charges.g + 1.5 * d.charges.q) * d.element.portee ** 2 / 8, taux=taux(d)), poutre=p, section=dict(M=M, x=x)), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); print("Figures : OK")
+    (ICI / "donnees/resultats_calcules.json").write_text(json.dumps(dict(portees=essais, renfort=renfort_(), moises=moises(), aciers=dict(As=As, phi=(4 * As / 3 / np.pi) ** .5), bois=dict(M=(1.35 * d.charges.g + 1.5 * d.charges.q) * d.element.portee ** 2 / 8, taux=taux(d)), poutre=p, section=dict(M=M, x=x)), indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); print("Figures : OK")

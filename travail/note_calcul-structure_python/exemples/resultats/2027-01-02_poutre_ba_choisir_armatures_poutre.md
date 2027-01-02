@@ -3,7 +3,7 @@
 - **Projet** : Maison d'exemple, plancher de l'étage
 - **Lieu** : commune à préciser
 - **Objet** : P2, poutre du garage
-- **Date** : 01/01/2027
+- **Date** : 02/01/2027
 - **Auteur** : OLT
 
 ## Données d'entrée (m, kN, kPa)
@@ -25,17 +25,22 @@
 
 ## Résultats
 
-**Convient : Flexion, 0,79**
+**Il faut 7,27 cm² d'acier**
 
-| Vérification | Taux | 1 au plus |
-| ------------ | ---- | --------- |
-| Flexion      | 0,79 | OK        |
+| Résultat    | Valeur     |
+| ----------- | ---------- |
+| Moment      | 132,2 kN·m |
+| Acier, mini | 7,27 cm²   |
+| 5 HA14      | 7,70 cm²   |
+| 4 HA16      | 8,04 cm²   |
+| 3 HA20      | 9,42 cm²   |
+| 2 HA25      | 9,82 cm²   |
 
 ## Limites
 
-- **Hypothèses** : flexion seule, aciers sur un lit
+- **Hypothèses** : flexion seule, barres sur un lit
 - **Non vérifié** : effort tranchant, flèche, ancrages, fissuration, feu
 
-Programme : `verifier.py`, données : `poutre_ba.toml`
+Programme : `choisir_armatures_poutre.py`, données : `poutre_ba.toml`
 
 Relu par : ............................  Le : ..............

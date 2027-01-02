@@ -13,6 +13,6 @@ Les recettes du `justfile` écrivent ici les PDF, les classeurs et la version ho
 | `dossiers/<nom>/` | `releves/Releves_<nom>.xlsx` et `travail/note/Note.typ` | `just dossier <nom>` |
 | `relecture/` | Textes du site, `web/textes/` | `just relecture` |
 | `calcdiag.html` | Le site, `web/` | `just web` |
-| `classeurs/` | `travail/outils/classeurs_site.py` | `just classeurs-site`, puis `just web` |
+| `classeurs/` | `travail/outils/classeurs_site.py` et `classeur_contre_calcul.py` | `just classeurs-site`, puis `just web` |
 
 `just etat-pdf` dit quels PDF sont à refaire. Tout est versionné, pour le retrouver sur chaque ordinateur. Le site prend ses copies dans `web/public/guides/` et `web/public/classeurs/`.

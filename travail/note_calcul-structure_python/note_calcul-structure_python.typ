@@ -29,7 +29,7 @@
 
 #let auteur = "OLT"
 #let versions = (
-  (version: "A", date: "01-01-2027", auteur: auteur, modifications: "Première édition. Chercher une portée, une section, des barres ou un renfort par essais successifs : principe, cinq exemples avec leurs croquis Rhino, dossier de calcul type (fiches, catalogues, programmes, fiches de calcul à imprimer), contrôles, puis passage au site CalcDiag. Programmes lancés et captures prises avec Python 3.13, pytest 9, CalculiX 2.21 et le site CalcDiag."),
+  (version: "A", date: "02-01-2027", auteur: auteur, modifications: "Première édition. Cinq recherches par essais successifs, moisage compris, dossier de calcul type, contrôles, puis passage à CalcDiag. Programmes lancés avec Python 3.13, pytest 9 et CalculiX 2.21."),
 )
 
 #show: doc => note_technique_mdl(
@@ -226,7 +226,9 @@ Aucun programme dans ce chapitre : seulement la question, le croquis, et ce que 
 
 *Résultat* : un *#R.renfort.choisi.nom*, au #(R.renfort.essayes)#super[e] essai. L'IPE 160, plus léger, suffirait aussi (#n(R.renfort.ipe160.at("Flèche, L/250"))), mais il est trop haut d'un centimètre.
 
-#warn[*C'est une première approche, à affiner.* Le programme choisit un profilé, rien de plus. Une barre de 5,50 m entre rarement d'un seul tenant : il faut alors une *éclisse*, avec ses boulons. Si l'on préfère des *moises*, deux profilés serrés de part et d'autre, s'ajoutent les boulons qui traversent le bois, et l'affaiblissement de leurs trous. Ces fixations décident souvent du projet, plus que le profilé. Restent aussi les appuis dans le mur, le déversement, le feu, et l'*étaiement* : sans lui, l'acier ne reprend que les charges ajoutées après sa pose.]
+*En moises* : et si l'on serrait le bois entre deux U, sans rien perdre dessous ? Même programme, autre fiche. Il répond *deux #R.moises.choisi.nom* (#n(R.moises.taux.at("Flèche, L/250"))). Un U va par deux : seul sous une poutre, il se vrille.
+
+#warn[*C'est une première approche, à affiner.* Le programme choisit un profilé, rien de plus. Une barre de 5,50 m entre rarement d'un seul tenant : il faut alors une *éclisse*, avec ses boulons. Avec des *moises* s'ajoutent les boulons qui traversent le bois, et l'affaiblissement de leurs trous. Ces fixations décident souvent du projet, plus que le profilé. Restent aussi les appuis dans le mur, le déversement, le feu, et l'*étaiement* : sans lui, l'acier ne reprend que les charges ajoutées après sa pose.]
 
 *Difficulté* : forte. Une recherche dans une table, avec plusieurs critères à la fois.
 
@@ -335,13 +337,14 @@ Le dossier `exemples` fourni avec la note est un dossier prêt à l'emploi : des
   ("│   ├── solive_bois.toml", _bleu[solive à choisir]),
   ("│   ├── plancher.toml", _bleu[couches d'un plancher]),
   ("│   ├── renfort.toml", _bleu[poutre en bois à soulager]),
+  ("│   ├── moises.toml", _bleu[la même, entre deux U]),
   ("│   ├── poutre_ba.toml", _bleu[poutre en béton armé]),
   ("│   ├── dalle_ba.toml", _bleu[dalle, bande de 1 m]),
   ("│   ├── poutre.inp", _bleu[poutre en bois, pour CalculiX]),
   ("│   └── poutres.csv", _bleu[relevé de plusieurs poutres]),
   ("├── catalogues/", _bleu[*les produits du commerce*]),
   ("│   ├── poids_volumiques.csv", _bleu[poids des matériaux]),
-  ("│   ├── profiles_acier.csv", _bleu[IPE, HEA et HEB]),
+  ("│   ├── profiles_acier.csv", _bleu[IPE, HEA, HEB, UPE et UPN]),
   ("│   ├── barres_ha.csv", _bleu[barres HA, de 8 à 25 mm]),
   ("│   ├── treillis_soudes.csv", _bleu[panneaux de treillis soudés]),
   ("│   └── sections_bois.csv", _bleu[bois scié]),
@@ -508,7 +511,7 @@ La flèche décide. Une section haute et mince gagne, mais elle peut se coucher 
 
 La fiche dit ce que l'on veut soulager, et la place dont on dispose :
 
-#fichier("fiches/renfort.toml", extrait: _sans-objet, [la poutre à soulager, et la place disponible dessous, exemple 5.])
+#fichier("fiches/renfort.toml", extrait: _sans-objet, [la poutre à soulager, exemple 5.])
 
 Une première recette partage la charge entre le bois et l'acier, et rend quatre taux :
 
@@ -521,6 +524,8 @@ Une seconde parcourt le catalogue, *du plus léger au plus lourd*. Trop haut : a
 #ecran("renfort", [Exemple 5. Le premier qui passe est le plus léger possible. À chaque essai, la cause du refus.])
 
 *Ce que la liste apprend.* C'est toujours la flèche qui refuse, jamais la résistance de l'acier. Un acier plus résistant ne changerait donc rien : il faut de la *raideur*. Avec le HE 120 A, il ne manque que 2~% : en parler avant de commander plus lourd.
+
+*Le moisage.* Dans `moises.toml`, trois lignes changent : `nombre = 2`, `hauteur_max = 0.20`, pour rester dans la hauteur du bois, et `familles = ["UPE"]`. Le troisième essai est le bon : UPE 120.
 
 Pour un autre catalogue, on ajoute des lignes au fichier CSV. Le programme ne change pas.
 
@@ -562,9 +567,9 @@ Un *test* compare un résultat à une valeur connue autrement. Avec pytest @pyte
 
 Changeons un seul signe dans `choisir_renfort_bois.py` : le bois vieilli devient `bois * 1.6`, au lieu de `bois / 1.6`.
 
-#ecran("tests_erreur", [Un seul test tombe : celui du cas connu.])
+#ecran("tests_erreur", [Deux tests tombent : le cas connu, et la comparaison avec CalcDiag.])
 
-*Le programme faux tourne sans rien dire*, et propose un profilé plausible, un *IPE 120*, au lieu du HE 140 A. Seul le cas connu l'a dénoncé.
+*Le programme faux tourne sans rien dire*, et propose un profilé plausible, un *IPE 120*, au lieu du HE 140 A. Seuls les tests l'ont dénoncé.
 
 #_a-retenir[Écrire le test *avant* de faire confiance au programme. Le jour où l'on change une ligne, il dit si l'on a cassé autre chose.]
 
@@ -576,7 +581,7 @@ Le programme a trouvé *une dimension*. Il ne dit rien des boulons, de l'écliss
 #_fig-large(grid(columns: (1fr, 1fr, 1fr, 1fr), gutter: 7pt,
   _tel("saisie", [*a.* La poutre de l'exemple 1, saisie.]),
   _tel("verdict", [*b.* Elle plie trop : 1,10, comme avec Python.]),
-  _tel("renfort", [*c.* Sur 5,50 m, avec un U de chaque côté.]),
+  _tel("renfort", [*c.* Sur 5,50 m, entre deux UPE 160.]),
   _tel("boulons", [*d.* Ce que Python ne calculait pas : boulons, éclisse.]),
 ), [La page « Poutre ou solive en bois » de CalcDiag, affichée à la largeur d'un téléphone.], inset: 5pt) <fig-calcdiag>
 
@@ -596,9 +601,15 @@ CalcDiag ajoute lui-même le poids de la poutre. On lui donne donc 0,67 kN/m² d
 
 == Ensuite, calculer ce qui manquait
 
-Sur 5,50 m, Python a proposé un profilé *sous* la poutre (3.5). CalcDiag étudie les *moises* : deux U boulonnés sur les côtés, ici des UPE 160, coupés en morceaux de 33 kg pour passer par l'escalier.
+Pour les *moises*, Python a choisi deux UPE 120 (3.5). CalcDiag trouve la même flèche finale, 0,93. Il vérifie aussi la flèche au début et les boulons :
 
-Le résultat change de nature. La flèche ne décide plus (0,58). *Ce sont les boulons*, ici ceux que le site propose en exemple : 0,80, pour leur distance au bord du bois. Puis la place des boulons dans l'éclisse, 0,72. C'est ce que l'encadré du 3.5 annonçait : les fixations décident souvent plus que le profilé.
+#_tab(([Deux U], [Taux], [Ce qui décide]), cols: (1.5fr, .6fr, 1.5fr), align-corps: left,
+  [UPE 120, une pièce], [0,99], [la flèche au début],
+  [UPE 120, éclissé], [*1,44*], [la résistance],
+  [UPE 160, éclissé], [0,80], [les boulons dans le bois],
+)
+
+D'une seule pièce, l'UPE 120 passe de justesse, mais chaque U pèse 69 kg. Coupé pour l'escalier, *il ne passe plus*. L'UPE 160, en morceaux de 33 kg, garde de la marge (@fig-calcdiag). Les fixations ont décidé, pas le profilé.
 
 #_a-retenir(titre: "Trois temps")[*Python* pour chercher, sur un ou cent éléments. *CalcDiag* pour vérifier l'élément choisi, avec ses fixations. *Un ingénieur structure* pour décider : aucun des deux ne remplace sa note.]
 
@@ -612,7 +623,7 @@ Le résultat change de nature. La flèche ne décide plus (0,58). *Ce sont les b
 
 Recopier un résultat à la main, c'est se tromper un jour. Mieux vaut *joindre la fiche de calcul* (7.5) en annexe, et ne citer dans le texte que le taux qui décide.
 
-On peut aller plus loin : le rapport lit lui-même les résultats. Cette note est faite ainsi, avec Typst, un logiciel de mise en page qui se commande aussi par écrit. Les extraits de programme et presque tous les nombres viennent des fichiers.
+On peut aller plus loin : cette note, faite avec Typst, lit elle-même presque tous ses nombres dans les fichiers de résultats.
 
 = Erreurs courantes
 
@@ -626,7 +637,7 @@ On peut aller plus loin : le rapport lit lui-même les résultats. Cette note es
 
 = Pour aller plus loin : les formules
 
-Ce chapitre explique ce que les programmes ont dans le ventre. On peut s'en servir sans l'avoir lu ; pas les modifier.
+À lire avant de modifier un programme.
 
 == La poutre : trois formules
 
@@ -642,7 +653,7 @@ $ M = 1/2 times L / 2 times (p L) / 2 = (p L^2) / 8 $ <eq-m>
 
 $ f = 5 / 384 (p L^4) / (E I) $ <eq-f>
 
-Elle se calcule avec les charges *réelles*, non majorées : elle gêne, elle ne fait pas tomber. Le fluage l'augmente ensuite de 60~% sous la charge permanente.
+Elle se calcule avec les charges *réelles*, non majorées. Le fluage l'augmente ensuite de 60~% sous la charge permanente.
 
 == Le renfort : partager selon la raideur
 
@@ -650,9 +661,9 @@ Deux poutres l'une contre l'autre ont la même flèche. D'après l'équation de 
 
 $ p_"acier" / p = (E I)_"acier" / ((E I)_"acier" + (E I)_"bois") $ <eq-part>
 
-Avec le temps, le bois se comporte comme s'il était 1,6 fois plus souple : $(E I)_"bois"$ est divisé par 1,6. On vérifie donc *le bois au début*, quand il porte le plus, et *l'acier à la fin*. La flèche additionne les deux périodes : charge durable avec le bois assoupli, charge passagère avec le bois raide.
+Avec le temps, le bois se comporte comme s'il était 1,6 fois plus souple : $(E I)_"bois"$ est divisé par 1,6. On vérifie donc *le bois au début*, quand il porte le plus, et *l'acier à la fin*. La flèche additionne les deux périodes.
 
-Le calcul suppose que les deux se touchent partout, sans être liés : ils plient ensemble, mais *glissent* l'un sur l'autre. Liés par des boulons qui empêcheraient ce glissement, ils seraient plus raides ; ces boulons se calculent alors, et le bois autour d'eux.
+Le calcul suppose que les deux plient ensemble, mais *glissent* l'un sur l'autre. Le résultat est donc prudent, boulons à part.
 
 #heading(numbering: none)[Références]
 

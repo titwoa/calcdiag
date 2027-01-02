@@ -112,10 +112,23 @@ def test_renfort_choisi():
     profils = catalogue("catalogues/profiles_acier.csv")
     *_, (choisi, _, t) = chercher(d, profils)
     assert t <= 1
+    assert any(x["nom"].startswith("UPN") for x in profils)
     for x in profils:
-        if x["poids"] < choisi["poids"]:
+        if x["nom"][0] != "U" and x["poids"] < choisi["poids"]:
             trop_haut = x["h"] > d.renfort.hauteur_max
             assert trop_haut or max(partager(d, x).values()) > 1
+
+
+def test_moises():
+    """Deux U : mêmes taux que CalcDiag, hors boulons."""
+    d = charger("fiches/moises.toml")
+    profils = catalogue("catalogues/profiles_acier.csv")
+    *_, (choisi, _, _) = chercher(d, profils)
+    assert choisi["nom"] == "UPE 120"
+    t = partager(d, choisi)
+    assert t["Flèche, L/250"] == approx(20.5 / 22, abs=0.005)
+    assert t["Bois, flexion"] == approx(0.75, abs=0.015)
+    assert t["Acier, flexion"] == approx(0.56, abs=0.015)
 
 
 def test_fiche_de_calcul(tmp_path, monkeypatch):

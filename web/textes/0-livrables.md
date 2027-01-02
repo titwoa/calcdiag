@@ -1,7 +1,7 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et sept notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+chapeau: "Six guides et sept notes à lire, et sept classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
 # {version} : lue dans le document par « just captures »
 mention: "{poids}, {version}"
 detail_titre: "Le détail de chaque document"
@@ -224,12 +224,23 @@ classeurs:
     limites:
       - "Charge centrée seulement, sans calcul du tassement."
       - "Dans les moellons, l'étalement de la charge à 30° est une règle de l'art, à confirmer."
+  - fichier: "calcdiag_classeur-contre-calcul.xlsx"
+    titre: "Contre-calcul d'une poutre"
+    texte: "Refaire en une minute le résultat d'un logiciel, et voir d'où vient l'écart."
+    pour:
+      - "Quatre feuilles : poutre en bois, poutre en acier, poutre en béton armé, charges d'un plancher."
+      - "Le moment, l'effort tranchant, la flèche et le taux, avec la formule à côté de chaque résultat."
+      - "Le rapport entre la valeur annoncée et la valeur recalculée, et la cause la plus courante d'un tel rapport : unité, charges majorées deux fois, console, largeur portée."
+    limites:
+      - "Poutres sur deux appuis, charge répartie. Ni assemblages, ni déversement, ni feu."
+      - "Un accord écarte une faute de saisie ou d'unité, pas une mauvaise hypothèse : une portée mal mesurée donne deux fois le même résultat faux."
+      - "La cause affichée est une piste, pas une preuve."
 ---
 
 ## Bien se servir des classeurs
 
 1. **Ne remplissez que les cases jaunes.** Les autres contiennent les formules. Dans la poutre, les cases grises de l'état actuel reprennent l'état d'origine : changez-les si vous avez mesuré autre chose.
-2. **Remplacez tout l'exemple.** Une valeur de l'exemple laissée en place fausse le résultat sans prévenir. Dans les classeurs du linteau, du mur, du poteau et de la semelle, une case de nombre vide bloque la conclusion.
+2. **Remplacez tout l'exemple.** Une valeur de l'exemple laissée en place fausse le résultat sans prévenir. Dans les classeurs du linteau, du mur, du poteau, de la semelle et du contre-calcul, une case de nombre vide bloque la conclusion.
 3. **Lisez la synthèse**, puis les alertes de chaque feuille.
 4. **Cherchez le signe ⚠.** Il marque une valeur que nous n'avons pas pu relire dans le texte officiel : confirmez-la avant de vous y fier.
 
@@ -243,7 +254,7 @@ La page [{onglet:poutre}](lien:poutre) répond plus vite, accepte les doutes et 
 
 ## Comment les classeurs sont contrôlés
 
-Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un second programme, écrit à part. Les résultats sont les mêmes, sauf pour la poutre, où l'écart reste sous 1,5 %, car la flèche et les moments y sont calculés avec un autre découpage. Cela montre que les formules sont bien appliquées, pas que la méthode convient à votre ouvrage.
+Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un second programme, écrit à part. Les résultats sont les mêmes, sauf pour la poutre, où l'écart reste sous 1,5 %, car la flèche et les moments y sont calculés avec un autre découpage. Pour le contre-calcul, 24 cas portent sur ses quatre feuilles, avec des erreurs glissées exprès : le classeur a chaque fois affiché la cause prévue. Cela montre que les formules sont bien appliquées, pas que la méthode convient à votre ouvrage.
 
 ## Droits
 

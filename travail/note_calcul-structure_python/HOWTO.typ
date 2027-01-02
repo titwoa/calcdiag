@@ -37,9 +37,11 @@ Les commandes se lancent dans un terminal ouvert dans le dossier `travail/note_c
 
 + Dans `exemples/fiches`, copier `renfort.toml` sous un autre nom, par exemple `mon_renfort.toml`, et changer les valeurs. `hauteur_max` est le passage dont on dispose sous la poutre.
 + Lancer `..\..\..\.venv\Scripts\python.exe choisir_renfort_bois.py fiches/mon_renfort.toml`.
++ `familles` dit quels profilés essayer. Les U (UPE, UPN) sont au catalogue, mais écartés : un U seul sous une poutre se vrille.
++ Pour un moisage, un U de chaque côté du bois, partir de `moises.toml` : `nombre = 2` et `familles = ["UPE"]`.
 + Pour d'autres profilés, ajouter des lignes à `catalogues/profiles_acier.csv`.
 
-*Contrôle* : avec le modèle non modifié, la dernière ligne est « HE 140 A 0.75 Flèche, L/250 OK ». C'est un point de départ : éclisse, boulons, appuis et étaiement restent à calculer.
+*Contrôle* : avec le modèle non modifié, la dernière ligne est « HE 140 A 0.75 Flèche, L/250 OK ». Avec `moises.toml`, elle est « UPE 120 0.93 Flèche, L/250 OK ». C'est un point de départ : éclisse, boulons, appuis et étaiement restent à calculer.
 
 = Calculer un élément à partir d'un fichier de données
 

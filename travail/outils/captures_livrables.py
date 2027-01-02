@@ -39,6 +39,8 @@ PAGES = {
     "note_calcul-structure_python": "Quelle section pour une solive ?",
 }
 
+VUES = {"calcdiag_classeur-contre-calcul": ("Poutre bois", "Charges plancher")}      # classeur sans feuille de synthèse : les deux feuilles à montrer
+
 
 def image(page, rogner=False):
     im = Image.open(io.BytesIO(page.get_pixmap(dpi=200).tobytes("png"))).convert("RGB")
@@ -80,10 +82,12 @@ def classeurs():
         tmp = Path(tmp)
         for f in liste:                     # seules la saisie et la synthèse s'impriment, chacune sur la largeur d'une page
             b = openpyxl.load_workbook(f)
-            synthese = next(s for s in b if "Synthèse" in s.title)
-            saisie = next(s for s in b if s.title in ("Données", "8 carottes ou plus"))
+            vues = VUES.get(f.stem)
+            synthese = b[vues[0]] if vues else next(s for s in b if "Synthèse" in s.title)
+            saisie = b[vues[1]] if vues else next(s for s in b if s.title in ("Données", "8 carottes ou plus"))
             for s in b:
                 s.sheet_state = "visible" if s in (synthese, saisie) else "hidden"
+                if f.stem in VUES and s.sheet_state == "hidden": s.print_area = None       # LibreOffice imprime une feuille masquée qui a une zone d'impression
                 s.sheet_properties.pageSetUpPr = openpyxl.worksheet.properties.PageSetupProperties(fitToPage=True)
                 s.page_setup.fitToWidth, s.page_setup.fitToHeight = 1, 0
                 s.oddHeader.left.text = s.oddHeader.center.text = s.oddHeader.right.text = s.oddFooter.left.text = s.oddFooter.center.text = s.oddFooter.right.text = None
@@ -92,7 +96,7 @@ def classeurs():
         subprocess.run([str(SOFFICE), f"-env:UserInstallation={(tmp / 'profil').as_uri()}", "--headless", "--convert-to", "pdf", "--outdir", str(tmp), *map(str, tmp.glob("*.xlsx"))], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=100)
         for f in tmp.glob("*.pdf"):
             with pymupdf.open(f) as d:
-                s = next(i for i, p in enumerate(d) if "Synthèse" in p.get_text()[:400])
+                s = 0 if f.stem in VUES else next(i for i, p in enumerate(d) if "Synthèse" in p.get_text()[:400])
                 ecrire(f.stem, image(d[s], True), image(d[0 if s else 1], True))
 
 

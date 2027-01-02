@@ -15,6 +15,7 @@ NOMS = {
     "fm": "Flexion fm", "fv": "Cisaillement fv",
     "E": "Module E", "fck": "Béton fck", "fyk": "Acier fyk",
     "fy": "Limite fy", "hauteur_max": "Hauteur maxi",
+    "familles": "Familles", "nombre": "Nombre",
     "bois": "Bois", "cloisons": "Cloisons", "repere": "Repère",
     "element": "ÉLÉMENT", "charges": "CHARGES",
     "materiau": "MATÉRIAU", "renfort": "RENFORT",

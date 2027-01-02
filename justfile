@@ -162,10 +162,10 @@ web-voir:
 web-essai:
     node travail/outils/essai_site.mjs
 
-# Classeurs Excel du site : écrits, corrigés, puis contrôlés par un second calcul (LibreOffice, 45 s ; puis web)
+# Classeurs Excel du site : écrits, corrigés, puis contrôlés par un second calcul (LibreOffice, 1 min 30 ; puis web)
 [group("3. Site")]
 classeurs-site:
-    & '{{python}}' travail/outils/classeurs_site.py
+    & '{{python}}' travail/outils/classeurs_site.py; if ($LASTEXITCODE) { exit 1 }; & '{{python}}' travail/outils/classeur_contre_calcul.py
 
 # Images de la page Livrables, pour les PDF et les classeurs changés depuis (25 s si tous le sont)
 [group("3. Site")]

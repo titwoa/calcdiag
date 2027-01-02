@@ -1,4 +1,4 @@
-"""Le profilé le plus léger pour soulager une poutre."""
+"""Le profilé le plus léger pour soulager une poutre, dessous ou en moises."""
 import csv
 import sys
 
@@ -21,13 +21,12 @@ def catalogue(fichier):
 def partager(d, profil):
     """Bois et acier plient ensemble : à chacun sa part."""
     e, c, m, r = d.element, d.charges, d.materiau, d.renfort
-    g = c.g + profil["poids"]
+    g = c.g + r.nombre * profil["poids"]
     charge = 1.35 * g + 1.5 * c.q
     M, V = charge * e.portee**2 / 8, charge * e.portee / 2
-
     bois = m.E * e.b * e.h**3 / 12
     vieux = bois / 1.6                 # après fluage
-    acier = r.E * profil["I"]
+    acier = r.E * r.nombre * profil["I"]
     part_bois = bois / (bois + acier)
     part_acier = acier / (vieux + acier)
 
@@ -39,14 +38,18 @@ def partager(d, profil):
         / (0.8 * m.fm / 1.3),
         "Bois, cisaillement": part_bois * 1.5 * V
         / (0.67 * e.b * e.h) / (0.8 * m.fv / 1.3),
-        "Acier, flexion": part_acier * M / (profil["W"] * r.fy),
+        "Acier, flexion": part_acier * M
+        / (r.nombre * profil["W"] * r.fy),
         "Flèche, L/250": fleche / (e.portee / 250),
     }
 
 
 def chercher(d, profils):
     """Essayer chaque profilé, s'arrêter au premier bon."""
+    familles = tuple(d.renfort.familles)
     for profil in profils:
+        if not profil["nom"].startswith(familles):
+            continue                   # famille écartée
         if profil["h"] > d.renfort.hauteur_max:
             continue                   # trop haut : au suivant
         taux = partager(d, profil)

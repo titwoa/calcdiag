@@ -7,14 +7,14 @@
 #   classeurs planchers = Verification_planchers.xlsx, le classeur des guides ; les autres sont ceux du site
 
 regles:
-  poids-volumiques: { guide: [], sans: "valeur rappelée dans chaque calcul", site: [moteur-poutre.js:verifier, moteur-acier.js:verifier], python: [calculs.py:POIDS_BETON], classeurs: [planchers, poutre-beton, poteau-semelle, semelle-filante] }
-  combinaisons: { guide: [ch-els-elu, eq-db-qadm], site: [moteur.js:GG, moteur.js:GQ], python: [calculs.py:GAMMA_G, calculs.py:GAMMA_Q], classeurs: [planchers, poutre-beton, linteau-beton, mur-maconnerie, poteau-semelle, semelle-filante] }
+  poids-volumiques: { guide: [], sans: "valeur rappelée dans chaque calcul", site: [moteur-poutre.js:verifier, moteur-acier.js:verifier], python: [calculs.py:POIDS_BETON], classeurs: [planchers, poutre-beton, poteau-semelle, semelle-filante, contre-calcul] }
+  combinaisons: { guide: [ch-els-elu, eq-db-qadm], site: [moteur.js:GG, moteur.js:GQ], python: [calculs.py:GAMMA_G, calculs.py:GAMMA_Q], classeurs: [planchers, poutre-beton, linteau-beton, mur-maconnerie, poteau-semelle, semelle-filante, contre-calcul] }
   chariots: { guide: [ch-comp-chariots], site: [moteur-usage.js:CHARIOT, moteur-dallage.js:chariot], python: [complements.py:centre], classeurs: [planchers] }
   charge-ponctuelle: { guide: [f-db-cohabitation, ch-comp-chariots], site: [moteur-usage.js:resume], python: [controle_plancher.py:controler], classeurs: [] }
-  statique: { guide: [ch-comp-descente], site: [moteur.js:momentEn, moteur.js:appuis], python: [calculs.py:moment_max_poutre_isostatique], classeurs: [planchers, poutre-beton] }
+  statique: { guide: [ch-comp-descente], site: [moteur.js:momentEn, moteur.js:appuis], python: [calculs.py:moment_max_poutre_isostatique], classeurs: [planchers, poutre-beton, contre-calcul] }
   murs-diffusion: { guide: [ch-pp-murs], site: [moteur.js:hauteurDiffusion, moteur.js:etalee], python: [etats_ac.py:etat_mur], classeurs: [planchers, semelle-filante] }
   ec2-materiaux: { guide: [f-mrd], site: [moteur.js:GC, moteur.js:GS], python: [calculs.py:beton_ec2, calculs.py:acier_ec2], classeurs: [planchers, poutre-beton, linteau-beton, poteau-semelle] }
-  ec2-flexion: { guide: [f-mrd], site: [moteur.js:flexionTe], python: [calculs.py:flexion_te, calculs.py:acier_tendu], classeurs: [planchers, poutre-beton, linteau-beton] }
+  ec2-flexion: { guide: [f-mrd], site: [moteur.js:flexionTe], python: [calculs.py:flexion_te, calculs.py:acier_tendu], classeurs: [planchers, poutre-beton, linteau-beton, contre-calcul] }
   ec2-continuite: { guide: [], sans: "le guide calcule sur appuis simples et le déclare", site: [moteur.js:reprise], python: [controle_web.py:poutre], classeurs: [] }
   ec2-portee: { guide: [f-beff, eq-mrd], site: [moteur-plancher.js:verifier], python: [calculs.py:largeur_participante], classeurs: [planchers] }
   ec2-plaque: { guide: [], sans: "le guide calcule la dalle dans un seul sens", site: [moteur-plaque.js:plaque], python: [controle_plancher.py:plaque_df], classeurs: [] }
@@ -63,11 +63,11 @@ regles:
   carbone-flexion: { guide: [ch-db-renforts], site: [moteur-carbone.js:flexion], python: [controle_web.py:poutre], classeurs: [] }
   carbone-tranchant: { guide: [], sans: "le guide ne calcule le carbone qu'en flexion", site: [moteur-carbone.js:tranchant], python: [controle_web.py:poutre], classeurs: [] }
   ec5-durees: { guide: [f-bois-resistance], site: [moteur-bois.js:KMOD, moteur-bois.js:KDEF], python: [bois.py:KDEF, controle_bois.py:KM], classeurs: [] }
-  ec5-resistance: { guide: [f-bois-classe, f-bois-flexion, f-bois-appui], site: [moteur-bois.js:CLASSES, moteur-bois.js:verifier], python: [bois.py:calcul, controle_bois.py:BOIS], classeurs: [] }
+  ec5-resistance: { guide: [f-bois-classe, f-bois-flexion, f-bois-appui], site: [moteur-bois.js:CLASSES, moteur-bois.js:verifier], python: [bois.py:calcul, controle_bois.py:BOIS], classeurs: [contre-calcul] }
   mixte-partage: { guide: [ch-bois-renforts], site: [moteur-bois.js:verifier], python: [controle_bois.py:bois], classeurs: [] }
   ec5-boulons: { guide: [], sans: "le guide renvoie au site pour les boulons du moisage", site: [moteur-bois.js:boulonBois], python: [controle_bois.py:johansen], classeurs: [] }
   ec3-boulons: { guide: [], sans: "le guide renvoie au site pour l'éclisse", site: [moteur-bois.js:eclisse], python: [controle_bois.py:pression], classeurs: [] }
-  ec5-fleches: { guide: [f-bois-fleche], site: [moteur-bois.js:verifier], python: [bois.py:calcul], classeurs: [] }
+  ec5-fleches: { guide: [f-bois-fleche], site: [moteur-bois.js:verifier], python: [bois.py:calcul], classeurs: [contre-calcul] }
   poutre-continue: { guide: [], sans: "chapitre tiré de la page du site : même texte, même programme", site: [moteur-continue.js:appuis, moteur-continue.js:verifier], python: [controle_nouveaux.py:continue_], classeurs: [] }
   ec3-traction: { guide: [], sans: "chapitre tiré de la page du site : même texte, même programme", site: [moteur-assemblage.js:verifier, moteur-arc.js:verifier], python: [controle_nouveaux.py:assemblage], classeurs: [] }
   ec3-attaches: { guide: [], sans: "chapitre tiré de la page du site : même texte, même programme", site: [moteur-assemblage.js:cisaillement, moteur-assemblage.js:pression], python: [controle_nouveaux.py:assemblage], classeurs: [] }
