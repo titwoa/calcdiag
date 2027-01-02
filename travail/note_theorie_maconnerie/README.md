@@ -1,6 +1,6 @@
 # Théorie de la maçonnerie
 
-Note de trente et une pages (CD-T-01) qui démontre les formules que les guides et le site CalcDiag emploient pour un mur, un appui, un arc, un mur poussé de côté ou un mur de soutènement, puis les compare à un livre publié. Un chapitre calcule une cheminée industrielle de 37 m ; un autre relie chaque fissure à la force qui la crée ; un troisième calcule ce qu'apportent les boutisses et le harpage des angles. Elle s'adresse à qui veut comprendre d'où vient une formule et jusqu'où la croire. Elle produit `note_theorie_maconnerie.pdf`. C'est la première d'une série prévue par famille ; elle n'a pas encore été relue par un ingénieur extérieur.
+Note de trente pages (CD-T-01) qui démontre les formules que les guides et le site CalcDiag emploient pour un mur, un appui, un arc, un mur poussé de côté ou un mur de soutènement, puis les compare à un livre publié. Un chapitre calcule une cheminée industrielle de 37 m ; un autre relie chaque fissure à la force qui la crée ; un troisième calcule ce qu'apportent les boutisses et le harpage des angles. Elle s'adresse à qui veut comprendre d'où vient une formule et jusqu'où la croire. Elle produit `note_theorie_maconnerie.pdf`. C'est la première d'une série prévue par famille ; elle n'a pas encore été relue par un ingénieur extérieur.
 
 © 2027 Olivier Turlier, sous [licence EUPL 1.2](../../LICENSE).
 

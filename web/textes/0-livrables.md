@@ -1,7 +1,7 @@
 ---
 # Page « Livrables » : les guides PDF de public/guides (« just guides-site ») et les fichiers Excel de public/classeurs, écrits par « just classeurs-site ». Une correction faite au classeur s'ajoute ici, sous « corrections ».
 titre: "Livrables"
-chapeau: "Six guides et cinq notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
+chapeau: "Six guides et sept notes à lire, et six classeurs Excel à remplir. Tout se télécharge et s'utilise sans connexion. Cliquez sur une image : elle mène à la description du document et à son téléchargement."
 # {version} : lue dans le document par « just captures »
 mention: "{poids}, {version}"
 detail_titre: "Le détail de chaque document"
@@ -110,6 +110,26 @@ guides:
       - "Une fiche vierge de chaque, à imprimer."
     limites:
       - "Ce sont des propositions : elles ne sont pas encore appliquées, et personne ne les a validées. Les essais à faire y sont décrits."
+  theorie:
+    pour:
+      - "Pourquoi un mur tombe ou s'écrase, et pourquoi tout part d'un joint qui s'ouvre."
+      - "Les formules du mur, de l'appui, de l'arc et du soutènement, démontrées puis comparées à l'Eurocode 6."
+      - "Relier une fissure à la force qui la crée : tassement, froid, poussée du toit, charge locale."
+      - "Ce qu'apportent les boutisses, et le harpage des angles."
+      - "Une cheminée industrielle de 37 m : poids, vent, chaleur, tassement, avec des photos."
+      - "Les pages du site face à quatre exemples publiés, écarts compris."
+    limites:
+      - "Ni séisme, ni feu, ni maçonnerie armée. Elle explique les formules ; pour calculer un mur, prenez le guide Maçonnerie ou la page Mur."
+  python:
+    pour:
+      - "Comprendre ce que fait un programme de calcul, sans avoir jamais programmé."
+      - "Cinq recherches par essais : portée, aciers d'une poutre ou d'une dalle, section de bois, profilé de renfort."
+      - "Les charges d'un plancher, couche par couche."
+      - "Écrire une fiche de calcul à imprimer : données, résultats, ce qui n'est pas vérifié."
+      - "Contrôler un logiciel en une minute, et la même poutre calculée avec CalcDiag."
+    limites:
+      - "Des vérifications simples, sur deux appuis : ni assemblages, ni éclisse, ni bâtiment entier."
+      - "Les programmes ne sont pas dans le PDF. Ils se trouvent dans le dépôt GitHub du projet, dossier travail/note_calcul-structure_python/exemples."
 classeurs_titre: "Les classeurs Excel"
 classeurs_texte: "Des feuilles de calcul à remplir et à garder avec votre dossier. Chacune s'ouvre sur un exemple inventé."
 telecharger: "Télécharger le classeur"
@@ -227,4 +247,4 @@ Pour chaque classeur, 40 cas tirés au hasard ont été recalculés par un secon
 
 ## Droits
 
-Les classeurs et les cinq notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.
+Les classeurs et les sept notes suivent la licence du site, EUPL 1.2 : vous pouvez les utiliser, les modifier et les diffuser sous la même licence. L'avis reste celui de l'ingénieur qui signe.

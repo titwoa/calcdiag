@@ -111,7 +111,7 @@ Le dossier `DE/` est vide pour le public : c'est un dépôt privé, avec les nor
 | `web/src/calcul/` | Les calculs du site et leur affichage |
 | `web/controles/` | Les cas de référence, les invariants et la relecture des lignes affichées, lancés par GitHub avant toute publication |
 | `web/src/note/` | La note en PDF, composée par Typst dans le navigateur |
-| `web/public/` | Les classeurs Excel, les six guides et les cinq notes en PDF joints au site |
+| `web/public/` | Les classeurs Excel, les six guides et les sept notes en PDF joints au site |
 | `web/LISEZMOI.md` | Le mode d'emploi détaillé, pour qui entretient le site |
 | `travail/guides_calcul/` | Les sources des six guides : un par famille de calcul, et un pour les investigations. Nom d'un document : `guide_calcul_<famille>` ou `note_<sujet>_<précision>` |
 | `DE/` | Les normes, catalogues et guides consultés : dépôt privé, vide pour le public |
@@ -120,8 +120,8 @@ Le dossier `DE/` est vide pour le public : c'est un dépôt privé, avec les nor
 | `travail/note_pronostic_ouvrages-existants/` | La note « Calculer un pronostic » : quatre ouvrages d'exemple, des capteurs, des tableaux de bord. Ses simulations sont en Python |
 | `travail/note_diagnostic_ponts/` | La note « Diagnostic des ponts » : désordres en photos, IQOA, VSC et IQOA+ comparées, fiches remplies, tableau de bord, croquis, affouillement, pronostic |
 | `travail/note_methodes_irp-iqoa-plus/` | La note « Deux méthodes en projet » : IRP et IQOA+, propositions pas encore appliquées, avec leurs sources et des fiches vierges |
-| `travail/note_theorie_maconnerie/` | La note « Théorie de la maçonnerie » : formules du mur, de l'appui et de l'arc démontrées, puis comparées à un livre ; première d'une série, pas encore sur le site |
-| `travail/note_calcul-structure_python/` | La note « Calculer une structure avec Python », son dossier de calcul type (dix programmes, fiches, catalogues) et leurs tests ; pas encore sur le site |
+| `travail/note_theorie_maconnerie/` | La note « Théorie de la maçonnerie » : formules du mur, de l'appui et de l'arc démontrées, puis comparées à un livre |
+| `travail/note_calcul-structure_python/` | La note « Calculer une structure avec Python », son dossier de calcul type (dix programmes, fiches, catalogues) et leurs tests |
 | `travail/croquis_theorie/` | Les vues Rhino des croquis de ces deux notes, à l'échelle. `just croquis-theorie` les refait et y pose cotes, charges et diagrammes |
 | `travail/outils/` | Les programmes Python : calculs des guides, second calcul du site, croquis, contrôles |
 | `travail/classeurs/` | Les programmes et les originaux des classeurs Excel, avant leurs corrections pour le site |
@@ -130,7 +130,7 @@ Le dossier `DE/` est vide pour le public : c'est un dépôt privé, avec les nor
 
 ## Licence
 
-Les programmes, les textes et les classeurs Excel du site, ainsi que les cinq notes (`travail/note_normes_diagnostic-structure/`, `travail/note_diagnostic_bati-ancien/`, `travail/note_pronostic_ouvrages-existants/`, `travail/note_diagnostic_ponts/` et `travail/note_methodes_irp-iqoa-plus/`, © 2026 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
+Les programmes, les textes et les classeurs Excel du site, ainsi que les sept notes (`travail/note_normes_diagnostic-structure/`, `travail/note_diagnostic_bati-ancien/`, `travail/note_pronostic_ouvrages-existants/`, `travail/note_diagnostic_ponts/`, `travail/note_methodes_irp-iqoa-plus/`, `travail/note_theorie_maconnerie/` et `travail/note_calcul-structure_python/`, © 2026 et 2027 Olivier Turlier), sont sous **licence publique de l'Union européenne, EUPL 1.2** : [texte anglais](LICENSE), [texte français officiel](EUPL-1.2-fr.pdf). Vous pouvez les utiliser, les modifier et les diffuser ; une version modifiée et diffusée reste sous une licence libre, dans les conditions de l'EUPL.
 
 Ne sont pas couverts par cette licence :
 

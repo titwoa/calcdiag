@@ -88,7 +88,7 @@ pages:
   colophon: { nom: "À propos" }
 accueil_lien: "Accueil"
 documents_titre: "Documents compagnons"
-documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; une note présente les normes du diagnostic, une autre les bâtiments anciens et les monuments historiques, une troisième le calcul d'un pronostic, une quatrième les ponts, une cinquième deux méthodes encore en projet. Les renvois marqués PDF ouvrent le guide à la bonne page."
+documents_texte: "Six guides, un par famille, expliquent les méthodes et leurs sources ; une note présente les normes du diagnostic, une autre les bâtiments anciens et les monuments historiques, une troisième le calcul d'un pronostic, une quatrième les ponts, une cinquième deux méthodes encore en projet ; deux notes théoriques démontrent les formules de la maçonnerie et montrent comment calculer avec Python. Les renvois marqués PDF ouvrent le guide à la bonne page."
 # fichier : nom du PDF, copié par « just guides-site » dans web/public/guides ; pages : pages du site dont l'encadré « Dans les guides » le cite
 documents:
   - { guide: "investigations", fichier: "guide_investigations_ouvrages-existants.pdf", titre: "Guide Investigations", texte: "Que relever, avec quel appareil, et comment lire la réponse.", pages: "ouvrage dallage plancher poutrelles poutre portance" }
@@ -102,6 +102,8 @@ documents:
   - { guide: "pronostic", fichier: "note_pronostic_ouvrages-existants.pdf", titre: "Note, calculer un pronostic", texte: "Quatre exemples : immeuble ancien, bâtiment récent, pont, mur de soutènement. Capteurs et seuils d'alerte, méthodes comparées, tableaux de bord." }
   - { guide: "ponts", fichier: "note_diagnostic_ponts.pdf", titre: "Note, les ponts", texte: "Ponts, ponceaux et buses : désordres en photos, IQOA, VSC et IQOA+ comparées, tableau de bord, affouillement, pronostic." }
   - { guide: "methodes", fichier: "note_methodes_irp-iqoa-plus.pdf", titre: "Note, IRP et IQOA+", texte: "Deux méthodes proposées, pas encore appliquées : d'où elles viennent, comment les refaire, ce qu'il reste à prouver." }
+  - { guide: "theorie", fichier: "note_theorie_maconnerie.pdf", titre: "Note, théorie de la maçonnerie", texte: "Mur, appui, arc, soutènement, cheminée : d'où viennent les formules, et quelle force crée chaque fissure." }
+  - { guide: "python", fichier: "note_calcul-structure_python.pdf", titre: "Note, calculer avec Python", texte: "Chercher une portée, une section ou un renfort par essais successifs, sans être informaticien." }
 # Questions et commentaires des internautes, publiés dans les « issues » du dépôt GitHub. ouvert: true seulement quand le dépôt existe et est public.
 avis:
   ouvert: true

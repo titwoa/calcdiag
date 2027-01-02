@@ -1,10 +1,10 @@
 set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
-# CalcDiag : site de calcul, six guides et cinq notes en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
+# CalcDiag : site de calcul, six guides et sept notes en PDF, classeurs Excel. Mode d'emploi : livrables/HOWTO.pdf (just howto).
 # Guides : nom, fichier, couverture, version et parties sont dans travail/guides_calcul/donnees/guides.json. Clés : investigations, sol, beton, maconnerie, bois, metal
 sources  := "travail/guides_calcul"
 liste    := "travail/guides_calcul/donnees/guides.json"
-notes    := "note_normes_diagnostic-structure.pdf,note_diagnostic_bati-ancien.pdf,note_pronostic_ouvrages-existants.pdf,note_diagnostic_ponts.pdf,note_methodes_irp-iqoa-plus.pdf"
+notes    := "note_normes_diagnostic-structure.pdf,note_diagnostic_bati-ancien.pdf,note_pronostic_ouvrages-existants.pdf,note_diagnostic_ponts.pdf,note_methodes_irp-iqoa-plus.pdf,note_theorie_maconnerie.pdf,note_calcul-structure_python.pdf"
 images   := "travail/guides_calcul/images"
 racine   := "travail"                         # --root de Typst (les guides importent travail/assets)
 polices  := "travail/assets/fonts"
@@ -103,18 +103,18 @@ note-methodes:
     Copy-Item travail/note_methodes_irp-iqoa-plus/note_methodes_irp-iqoa-plus.pdf livrables/; Copy-Item travail/note_methodes_irp-iqoa-plus/note_methodes_irp-iqoa-plus.pdf web/public/guides/; Copy-Item travail/note_methodes_irp-iqoa-plus/HOWTO.pdf livrables/HOWTO_note-methodes.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_methodes howto_methodes
 
-# Note « Théorie de la maçonnerie », et son mode d'emploi (pas encore sur le site)
+# Note « Théorie de la maçonnerie », et son mode d'emploi ; la copie allégée est publiée
 [group("2. PDF")]
 note-maconnerie:
     just --justfile travail/note_theorie_maconnerie/justfile --working-directory travail/note_theorie_maconnerie all
-    Copy-Item travail/note_theorie_maconnerie/note_theorie_maconnerie.pdf livrables/; Copy-Item travail/note_theorie_maconnerie/HOWTO.pdf livrables/HOWTO_note-maconnerie.pdf
+    foreach ($d in 'livrables', 'web/public/guides') { Copy-Item travail/note_theorie_maconnerie/note_theorie_maconnerie_c.pdf "$d/note_theorie_maconnerie.pdf" }; Copy-Item travail/note_theorie_maconnerie/HOWTO.pdf livrables/HOWTO_note-maconnerie.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_maconnerie howto_maconnerie
 
-# Note « Calculer une structure avec Python », et son mode d'emploi (pas encore sur le site)
+# Note « Calculer une structure avec Python », et son mode d'emploi
 [group("2. PDF")]
 note-python:
     just --justfile travail/note_calcul-structure_python/justfile --working-directory travail/note_calcul-structure_python all
-    Copy-Item travail/note_calcul-structure_python/note_calcul-structure_python.pdf livrables/; Copy-Item travail/note_calcul-structure_python/HOWTO.pdf livrables/HOWTO_note-python.pdf
+    Copy-Item travail/note_calcul-structure_python/note_calcul-structure_python.pdf livrables/; Copy-Item travail/note_calcul-structure_python/note_calcul-structure_python.pdf web/public/guides/; Copy-Item travail/note_calcul-structure_python/HOWTO.pdf livrables/HOWTO_note-python.pdf
     & '{{python}}' travail/outils/etat_pdf.py --fait note_python howto_python
 
 # Un bâtiment, du relevé à la note : releves/Releves_<nom>.xlsx -> livrables/dossiers/<nom>/ (classeur rempli et note de 2 pages)

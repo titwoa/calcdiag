@@ -35,6 +35,8 @@ PAGES = {
     "note_pronostic_ouvrages-existants": "En haut, on croit voir la fissure",
     "note_diagnostic_ponts": "aspect que prend un désordre",
     "note_methodes_irp-iqoa-plus": "Fiche IQOA+",
+    "note_theorie_maconnerie": "Arc de 4 m de diamètre moyen",
+    "note_calcul-structure_python": "Quelle section pour une solive ?",
 }
 
 
@@ -100,7 +102,8 @@ def versions():
     for nom in PAGES:
         with pymupdf.open(PUBLIC / f"guides/{nom}.pdf") as d:
             m = re.search(r"version\s+([A-Z]?\d+(?:\.\d+)*)", d[0].get_text(), re.I)
-        v[f"{nom}.pdf"] = m and f"version {m[1]}"
+            r = re.search(r"rév\.\s+([A-Z])\b", d[0].get_text())          # notes théoriques : une lettre
+        v[f"{nom}.pdf"] = f"version {m[1]}" if m else r and f"révision {r[1]}"
     for f in sorted((PUBLIC / "classeurs").glob("*.xlsx")):
         b = openpyxl.load_workbook(f, read_only=True)
         m = next((m for s in b for l in s.iter_rows(values_only=True) for c in l if isinstance(c, str) and (m := re.match(r"Version du site CalcDiag, (\d\d/\d\d/\d{4})", c))), None)
